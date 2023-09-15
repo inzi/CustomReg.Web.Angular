@@ -5,16 +5,13 @@ import { AbstractControl, NG_VALIDATORS, Validator } from '@angular/forms';
 
 @Directive({
     selector: '[validateEqual][formControlName],[validateEqual][formControl],[validateEqual][ngModel]',
-    providers: [
-        { provide: NG_VALIDATORS, useExisting: forwardRef(() => EqualValidator), multi: true }
-    ]
+    providers: [{ provide: NG_VALIDATORS, useExisting: forwardRef(() => EqualValidator), multi: true }],
 })
 export class EqualValidator implements Validator {
     constructor(
         @Attribute('validateEqual') public validateEqual: string,
         @Attribute('reverse') public reverse: string
-    ) {
-    }
+    ) {}
 
     private get isReverse() {
         if (!this.reverse) {
@@ -34,21 +31,16 @@ export class EqualValidator implements Validator {
         const pairValue = pairControl.value;
 
         if (!value && !pairValue) {
+            this.deleteErrors(pairControl);
             return null;
         }
 
         if (this.isReverse) {
             if (value === pairValue) {
-                if (pairControl.errors) {
-                    delete pairControl.errors['validateEqual'];
-                }
-
-                if (!Object.keys(pairControl.errors).length) {
-                    pairControl.setErrors(null);
-                }
+                this.deleteErrors(pairControl);
             } else {
                 pairControl.setErrors({
-                    validateEqual: true
+                    validateEqual: true,
                 });
             }
 
@@ -56,9 +48,19 @@ export class EqualValidator implements Validator {
         } else {
             if (value !== pairValue) {
                 return {
-                    validateEqual: true
+                    validateEqual: true,
                 };
             }
+        }
+    }
+
+    deleteErrors(control: AbstractControl) {
+        if (control.errors) {
+            delete control.errors['validateEqual'];
+        }
+
+        if (control.errors && !Object.keys(control.errors).length) {
+            control.setErrors(null);
         }
     }
 }

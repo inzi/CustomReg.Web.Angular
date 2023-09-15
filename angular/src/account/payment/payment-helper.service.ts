@@ -1,9 +1,13 @@
 import { Injectable } from '@angular/core';
-import { EditionPaymentType, SubscriptionPaymentGatewayType } from '@shared/service-proxies/service-proxies';
+import {
+    EditionPaymentType,
+    SubscriptionPaymentGatewayType,
+    EditionSelectDto,
+    PaymentPeriodType,
+} from '@shared/service-proxies/service-proxies';
 
 @Injectable()
 export class PaymentHelperService {
-
     getPaymentGatewayType(gatewayType) {
         if (parseInt(gatewayType) === SubscriptionPaymentGatewayType.Paypal) {
             return 'Paypal';
@@ -22,5 +26,19 @@ export class PaymentHelperService {
         }
 
         return 'Upgrade';
+    }
+
+    getInitialSelectedPaymentPeriodType(edition: EditionSelectDto) {
+        if (edition.dailyPrice > 0) {
+            return PaymentPeriodType.Daily;
+        } else if (edition.weeklyPrice > 0) {
+            return PaymentPeriodType.Weekly;
+        } else if (edition.monthlyPrice > 0) {
+            return PaymentPeriodType.Monthly;
+        } else if (edition.annualPrice > 0) {
+            return PaymentPeriodType.Annual;
+        }
+
+        return undefined;
     }
 }

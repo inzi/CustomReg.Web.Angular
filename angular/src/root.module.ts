@@ -1,12 +1,11 @@
-import { AbpModule } from '@abp/abp.module';
 import { PlatformLocation, registerLocaleData } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
-import { APP_INITIALIZER, Injector, LOCALE_ID, NgModule } from '@angular/core';
+import { APP_INITIALIZER, DEFAULT_CURRENCY_CODE, Injector, LOCALE_ID, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppAuthService } from '@app/shared/common/auth/app-auth.service';
 import { AppConsts } from '@shared/AppConsts';
-import { CommonModule } from '@shared/common/common.module';
+import { CustomRegCommonModule } from '@shared/common/common.module';
 import { AppSessionService } from '@shared/common/session/app-session.service';
 import { AppUiCustomizationService } from '@shared/common/ui/app-ui-customization.service';
 import { UrlHelper } from '@shared/helpers/UrlHelper';
@@ -19,12 +18,10 @@ import {
     ThemeHeaderSettingsDto,
     ThemeSubHeaderSettingsDto,
     ThemeFooterSettingsDto,
-    ApplicationInfoDto
+    ApplicationInfoDto,
 } from '@shared/service-proxies/service-proxies';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
 import * as localForage from 'localforage';
-import * as _ from 'lodash';
-import * as moment from 'moment';
 import { AppPreBootstrap } from './AppPreBootstrap';
 import { AppModule } from './app/app.module';
 import { RootRoutingModule } from './root-routing.module';
@@ -33,39 +30,50 @@ import { DomHelper } from '@shared/helpers/DomHelper';
 import { CookieConsentService } from '@shared/common/session/cookie-consent.service';
 import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bootstrap-datepicker-config.service';
 import { LocaleMappingService } from '@shared/locale-mapping.service';
+import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
+import { DateTimeService } from '@app/shared/common/timing/date-time.service';
 
-export function appInitializerFactory(
-    injector: Injector,
-    platformLocation: PlatformLocation) {
+export function appInitializerFactory(injector: Injector, platformLocation: PlatformLocation) {
     return () => {
-        abp.ui.setBusy();
+        let spinnerService = injector.get(NgxSpinnerService);
+
+        spinnerService.show();
 
         return new Promise<boolean>((resolve, reject) => {
             AppConsts.appBaseHref = getBaseHref(platformLocation);
             let appBaseUrl = getDocumentOrigin() + AppConsts.appBaseHref;
 
-            AppPreBootstrap.run(appBaseUrl, () => {
-                handleLogoutRequest(injector.get(AppAuthService));
-                initializeLocalForage();
+            initializeLocalForage();
 
-                if (UrlHelper.isInstallUrl(location.href)) {
-                    doConfigurationForInstallPage(injector);
-                    abp.ui.clearBusy();
-                    resolve(true);
-                } else {
-                    let appSessionService: AppSessionService = injector.get(AppSessionService);
-                    appSessionService.init().then((result) => {
-                        initializeAppCssClasses(injector, result);
-                        initializeTenantResources(injector);
-                        initializeCookieConsent(injector);
-                        registerLocales(resolve, reject);
-                    }, (err) => {
-                        abp.ui.clearBusy();
-                        reject(err);
-                    });
-                }
+            AppPreBootstrap.run(
+                appBaseUrl,
+                injector,
+                () => {
+                    handleLogoutRequest(injector.get(AppAuthService));
 
-            }, resolve, reject);
+                    if (UrlHelper.isInstallUrl(location.href)) {
+                        doConfigurationForInstallPage(injector);
+                        spinnerService.hide();
+                        resolve(true);
+                    } else {
+                        let appSessionService: AppSessionService = injector.get(AppSessionService);
+                        appSessionService.init().then(
+                            (result) => {
+                                initializeAppCssClasses(injector, result);
+                                initializeTenantResources(injector);
+                                initializeCookieConsent(injector);
+                                registerLocales(resolve, reject, spinnerService);
+                            },
+                            (err) => {
+                                spinnerService.hide();
+                                reject(err);
+                            }
+                        );
+                    }
+                },
+                resolve,
+                reject
+            );
         });
     };
 }
@@ -76,7 +84,7 @@ function initializeLocalForage() {
         name: 'CustomReg',
         version: 1.0,
         storeName: 'abpzerotemplate_local_storage',
-        description: 'Cached data for CustomReg'
+        description: 'Cached data for CustomReg',
     });
 }
 
@@ -88,7 +96,6 @@ function getDefaultThemeForInstallPage(): UiCustomizationSettingsDto {
     theme.baseSettings.menu.asideSkin = 'light';
 
     theme.baseSettings.header = new ThemeHeaderSettingsDto();
-    theme.baseSettings.header.headerSkin = 'light';
 
     theme.baseSettings.subHeader = new ThemeSubHeaderSettingsDto();
 
@@ -101,10 +108,10 @@ function getDefaultThemeForInstallPage(): UiCustomizationSettingsDto {
 
 function setApplicationInfoForInstallPage(injector, theme: UiCustomizationSettingsDto) {
     let appSessionService: AppSessionService = injector.get(AppSessionService);
+    let dateTimeService: DateTimeService = injector.get(DateTimeService);
     appSessionService.theme = theme;
     appSessionService.application = new ApplicationInfoDto();
-    appSessionService.application.releaseDate = moment().startOf('day');
-
+    appSessionService.application.releaseDate = dateTimeService.getStartOfDay();
 }
 
 function doConfigurationForInstallPage(injector) {
@@ -118,11 +125,13 @@ function initializeAppCssClasses(injector: Injector, theme: UiCustomizationSetti
     let appUiCustomizationService = injector.get(AppUiCustomizationService);
     appUiCustomizationService.init(theme);
 
-    //Css classes based on the layout
+    // Css classes based on the layout
     if (abp.session.userId) {
         document.body.className = appUiCustomizationService.getAppModuleBodyClass();
+        document.body.setAttribute('style', appUiCustomizationService.getAppModuleBodyStyle());
     } else {
         document.body.className = appUiCustomizationService.getAccountModuleBodyClass();
+        document.body.setAttribute('style', appUiCustomizationService.getAccountModuleBodyStyle());
     }
 }
 
@@ -134,16 +143,20 @@ function initializeTenantResources(injector: Injector) {
             DomHelper.createElement('link', [
                 {
                     key: 'id',
-                    value: 'TenantCustomCss'
+                    value: 'TenantCustomCss',
                 },
                 {
                     key: 'rel',
-                    value: 'stylesheet'
+                    value: 'stylesheet',
                 },
                 {
                     key: 'href',
-                    value: AppConsts.remoteServiceBaseUrl + '/TenantCustomization/GetCustomCss?id=' + appSessionService.tenant.customCssId
-                }])
+                    value:
+                        AppConsts.remoteServiceBaseUrl +
+                        '/TenantCustomization/GetCustomCss?tenantId=' +
+                        appSessionService.tenant.id,
+                },
+            ])
         );
     }
 
@@ -152,9 +165,20 @@ function initializeTenantResources(injector: Injector) {
         //set og share image meta tag
         if (!appSessionService.tenant || !appSessionService.tenant.logoId) {
             let ui: AppUiCustomizationService = injector.get(AppUiCustomizationService);
-            metaImage.setAttribute('content', window.location.origin + '/assets/common/images/app-logo-on-' + abp.setting.get(appSessionService.theme.baseSettings.theme + '.' + 'App.UiManagement.Left.AsideSkin') + '.svg');
+            metaImage.setAttribute(
+                'content',
+                window.location.origin +
+                    '/assets/common/images/app-logo-on-' +
+                    abp.setting.get(
+                        appSessionService.theme.baseSettings.theme + '.' + 'App.UiManagement.Left.AsideSkin'
+                    ) +
+                    '.svg'
+            );
         } else {
-            metaImage.setAttribute('content', AppConsts.remoteServiceBaseUrl + '/TenantCustomization/GetLogo?id=' + appSessionService.tenant.logoId);
+            metaImage.setAttribute(
+                'content',
+                AppConsts.remoteServiceBaseUrl + '/TenantCustomization/GetLogo?tenantId=' + appSessionService.tenant.id
+            );
         }
     }
 }
@@ -166,27 +190,35 @@ function initializeCookieConsent(injector: Injector) {
 
 function getDocumentOrigin() {
     if (!document.location.origin) {
-        return document.location.protocol + '//' + document.location.hostname + (document.location.port ? ':' + document.location.port : '');
+        return (
+            document.location.protocol +
+            '//' +
+            document.location.hostname +
+            (document.location.port ? ':' + document.location.port : '')
+        );
     }
 
     return document.location.origin;
 }
 
-function registerLocales(resolve: (value?: boolean | Promise<boolean>) => void, reject: any) {
+function registerLocales(
+    resolve: (value?: boolean | Promise<boolean>) => void,
+    reject: any,
+    spinnerService: NgxSpinnerService
+) {
     if (shouldLoadLocale()) {
         let angularLocale = convertAbpLocaleToAngularLocale(abp.localization.currentLanguage.name);
-        import(`@angular/common/locales/${angularLocale}.js`)
-            .then(module => {
-                registerLocaleData(module.default);
-                NgxBootstrapDatePickerConfigService.registerNgxBootstrapDatePickerLocales().then(_ => {
-                    resolve(true);
-                    abp.ui.clearBusy();
-                });
-            }, reject);
+        import(`/node_modules/@angular/common/locales/${angularLocale}.mjs`).then((module) => {
+            registerLocaleData(module.default);
+            NgxBootstrapDatePickerConfigService.registerNgxBootstrapDatePickerLocales().then((_) => {
+                resolve(true);
+                spinnerService.hide();
+            });
+        }, reject);
     } else {
-        NgxBootstrapDatePickerConfigService.registerNgxBootstrapDatePickerLocales().then(_ => {
+        NgxBootstrapDatePickerConfigService.registerNgxBootstrapDatePickerLocales().then((_) => {
             resolve(true);
-            abp.ui.clearBusy();
+            spinnerService.hide();
         });
     }
 }
@@ -204,7 +236,12 @@ export function getRemoteServiceBaseUrl(): string {
 }
 
 export function getCurrentLanguage(): string {
-    return abp.localization.currentLanguage.name;
+    return convertAbpLocaleToAngularLocale(abp.localization.currentLanguage.name);
+}
+
+export function getCurrencyCode(injector: Injector): string {
+    let appSessionService: AppSessionService = injector.get(AppSessionService);
+    return appSessionService.application.currency;
 }
 
 export function getBaseHref(platformLocation: PlatformLocation): string {
@@ -219,7 +256,7 @@ export function getBaseHref(platformLocation: PlatformLocation): string {
 function handleLogoutRequest(authService: AppAuthService) {
     let currentUrl = UrlHelper.initialUrl;
     let returnUrl = UrlHelper.getReturnUrl();
-    if (currentUrl.indexOf(('account/logout')) >= 0 && returnUrl) {
+    if (currentUrl.indexOf('account/logout') >= 0 && returnUrl) {
         authService.logout(true, returnUrl);
     }
 }
@@ -229,30 +266,31 @@ function handleLogoutRequest(authService: AppAuthService) {
         BrowserModule,
         BrowserAnimationsModule,
         AppModule,
-        CommonModule.forRoot(),
-        AbpModule,
+        CustomRegCommonModule.forRoot(),
         ServiceProxyModule,
         HttpClientModule,
-        RootRoutingModule
+        RootRoutingModule,
+        NgxSpinnerModule,
     ],
-    declarations: [
-        RootComponent
-    ],
+    declarations: [RootComponent],
     providers: [
         { provide: API_BASE_URL, useFactory: getRemoteServiceBaseUrl },
         {
             provide: APP_INITIALIZER,
             useFactory: appInitializerFactory,
             deps: [Injector, PlatformLocation],
-            multi: true
+            multi: true,
         },
         {
             provide: LOCALE_ID,
-            useFactory: getCurrentLanguage
-        }
+            useFactory: getCurrentLanguage,
+        },
+        {
+            provide: DEFAULT_CURRENCY_CODE,
+            useFactory: getCurrencyCode,
+            deps: [Injector],
+        },
     ],
-    bootstrap: [RootComponent]
+    bootstrap: [RootComponent],
 })
-export class RootModule {
-
-}
+export class RootModule {}

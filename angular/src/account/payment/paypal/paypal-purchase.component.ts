@@ -7,24 +7,20 @@ import { XmlHttpRequestHelper } from '@shared/helpers/XmlHttpRequestHelper';
 import { TenantRegistrationHelperService } from '@account/register/tenant-registration-helper.service';
 
 import {
-    CancelPaymentDto,
     PayPalPaymentServiceProxy,
     SubscriptionPaymentDto,
     PaymentServiceProxy,
     PayPalConfigurationDto,
-    PaymentPeriodType,
     SubscriptionPaymentGatewayType,
-    EditionPaymentType
+    EditionPaymentType,
 } from '@shared/service-proxies/service-proxies';
 
 @Component({
     selector: 'paypal-purchase-component',
     templateUrl: './paypal-purchase.component.html',
-    animations: [accountModuleAnimation()]
+    animations: [accountModuleAnimation()],
 })
-
 export class PayPalPurchaseComponent extends AppComponentBase implements OnInit {
-    @Input() selectedPaymentPeriodType: PaymentPeriodType = PaymentPeriodType.Monthly;
     @Input() editionPaymentType: EditionPaymentType;
 
     config: PayPalConfigurationDto;
@@ -51,71 +47,93 @@ export class PayPalPurchaseComponent extends AppComponentBase implements OnInit 
     }
 
     ngOnInit(): void {
+
+        this.setTenantIdCookieIfNeeded();
+
         this.paymentId = this._activatedRoute.snapshot.queryParams['paymentId'];
         this.redirectUrl = this._activatedRoute.snapshot.queryParams['redirectUrl'];
 
-        new ScriptLoaderService().load('https://www.paypalobjects.com/api/checkout.js').then(() => {
+        this._payPalPaymentAppService.getConfiguration().subscribe((config: PayPalConfigurationDto) => {
+            this.config = config;
 
-            this._paymentAppService.getPayment(this.paymentId)
-                .subscribe((result: SubscriptionPaymentDto) => {
-                    this.description = result.description;
-                    this.totalAmount = result.amount;
-                    this.successCallbackUrl = result.successUrl;
-                    this.errorCallbackUrl = result.errorUrl;
+            let disabledFundings = this.GetDisabledFundingsQueryString(config);
+            new ScriptLoaderService()
+                .load(
+                    'https://www.paypal.com/sdk/js?client-id=' +
+                        config.clientId +
+                        '&currency=' +
+                        this.appSession.application.currency +
+                        disabledFundings
+                )
+                .then(() => {
+                    this._paymentAppService.getPayment(this.paymentId).subscribe((result: SubscriptionPaymentDto) => {
+                        this.description = result.description;
+                        this.totalAmount = result.amount;
+                        this.successCallbackUrl = result.successUrl;
+                        this.errorCallbackUrl = result.errorUrl;
 
-                    this.subscriptionPaymentGateway = ((result.gateway) as any);
+                        this.subscriptionPaymentGateway = result.gateway as any;
 
-                    this._payPalPaymentAppService.getConfiguration()
-                        .subscribe((config: PayPalConfigurationDto) => {
-                            this.config = config;
-
-                            this.paypalIsLoading = false;
-                            this.preparePaypalButton();
-                        });
+                        this.paypalIsLoading = false;
+                        this.preparePaypalButton();
+                    });
                 });
         });
     }
 
     preparePaypalButton(): void {
         const self = this;
-        (<any>window).paypal.Button.render({
-            style: { size: 'responsive' },
-            env: self.config.environment,
-            client: {
-                sandbox: self.config.clientId,
-                production: ''
-            },
-            commit: true,
-            payment(data, actions) {
-                return actions.payment.create({
-                    transactions: [{
-                        amount: {
-                            total: self.totalAmount,
-                            currency: self.appSession.application.currency
-                        }
-                    }]
-                });
-            },
-            onAuthorize(data) {
-                self._payPalPaymentAppService.confirmPayment(self.paymentId, data.paymentID, data.payerID)
-                    .subscribe(() => {
-                        XmlHttpRequestHelper.ajax('post',
-                            self.successCallbackUrl + (self.successCallbackUrl.includes('?') ? '&' : '?') + 'paymentId=' + self.paymentId,
+        (<any>window).paypal
+            .Buttons({
+                createOrder: function (data, actions) {
+                    return actions.order.create({
+                        purchase_units: [
+                            {
+                                amount: {
+                                    value: self.totalAmount,
+                                    currency_code: self.appSession.application.currency,
+                                },
+                            },
+                        ],
+                    });
+                },
+                onApprove: function (data, actions) {
+                    self._payPalPaymentAppService.confirmPayment(self.paymentId, data.orderID).subscribe(() => {
+                        XmlHttpRequestHelper.ajax(
+                            'post',
+                            self.successCallbackUrl +
+                                (self.successCallbackUrl.includes('?') ? '&' : '?') +
+                                'paymentId=' +
+                                self.paymentId,
                             null,
                             null,
                             (result) => {
-                                this._tenantRegistrationHelper.registrationResult.isActive = true;
+                                if (self._tenantRegistrationHelper.registrationResult) {
+                                    self._tenantRegistrationHelper.registrationResult.isActive = true;
+                                }
                                 self._router.navigate([self.redirectUrl]);
-                            });
+                            }
+                        );
                     });
-            },
-            onCancel(data) {
-                const input = new CancelPaymentDto();
-                input.gateway = self.subscriptionPaymentGateway.Paypal;
-                input.paymentId = data.paymentID;
-                self._payPalPaymentAppService.cancelPayment(input).toPromise();
-            }
-        }, '#paypal-button');
+                },
+            })
+            .render('#paypal-button');
+    }
 
+    GetDisabledFundingsQueryString(config: PayPalConfigurationDto): string {
+        if (!config.disabledFundings || config.disabledFundings.length <= 0) {
+            return '';
+        }
+
+        return '&disable-funding=' + config.disabledFundings.join();
+    }
+
+    setTenantIdCookieIfNeeded(): void{
+        if (!this._activatedRoute.snapshot.queryParams['tenantId']) {
+            return;
+        }
+
+        let tenantId = parseInt(this._activatedRoute.snapshot.queryParams['tenantId']);
+        abp.multiTenancy.setTenantIdCookie(tenantId);
     }
 }
