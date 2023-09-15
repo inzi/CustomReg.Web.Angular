@@ -1,0 +1,48 @@
+<div class="kt-portlet kt-portlet--full-height" [busyIf]="loading">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    {{l("LastTenRegistrations")}}
+                </h3>
+            </div>
+        </div>
+    </div>
+    <div class="kt-portlet__body">
+        <div class="table-responsive" *ngIf="registrants?.length; else noRegistrants">
+            <table class="table table-hover table-light">
+                <thead>
+                    <tr class="uppercase">
+                        <th colspan="2">
+                            {{l("Name")}}
+                        </th>
+                        <th>
+                            {{l("Company")}}
+                        </th>
+                        <th>
+                            {{l("Type")}}
+                        </th>
+                    </tr>
+                </thead>
+                <tr *ngFor="let registrant of registrants">
+                    <td class="fit">
+                        <i class="la la-user"></i>
+                    </td>
+                    <td class="bold">
+                        <a [routerLink]="['/app/main/event/', event.id, 'attendees', registrant.id]" class="kt-link">{{registrant.firstName}} {{registrant.lastName}}</a>
+                    </td>
+                    <td>
+                        {{registrant.companyName}}
+                    </td>
+                    <td>
+                        {{registrant.type}}
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <ng-template #noRegistrants>
+            <div *ngIf="!loading" class="alert alert-secondary">{{l('NoRegistrantsYet')}}</div>
+        </ng-template>
+    </div>
+</div>

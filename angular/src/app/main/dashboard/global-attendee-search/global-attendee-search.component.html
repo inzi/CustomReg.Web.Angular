@@ -1,0 +1,103 @@
+<div class="row">
+
+  <div class="col-md-6">
+    <div class="kt-portlet kt-portlet--full-height" [busyIf]="loading">
+      <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+          <div class="kt-portlet__head-label">
+            <h3 class="kt-portlet__head-title">
+              Global Attendee Search
+            </h3>
+          </div>
+        </div>
+      </div>
+      <div class="kt-portlet__body">
+
+        <form #searchForm
+          (ngSubmit)="search(firstNameInput.value, lastNameInput.value, companyNameInput.value, emailAddressInput.value)">
+          <div class="form-group row">
+            <label for="example-text-input" class="col-2 col-form-label">{{"FirstName" | localize}}</label>
+            <div class="col-10">
+              <input class="form-control" type="text" #firstNameInput />
+            </div>
+          </div>
+          <div class="form-group row">
+            <label for="example-text-input" class="col-2 col-form-label">{{"LastName" | localize}}</label>
+            <div class="col-10">
+              <input class="form-control" type="text" #lastNameInput />
+            </div>
+          </div>
+          <div class="form-group row">
+            <label for="example-text-input" class="col-2 col-form-label">{{"CompanyName" | localize}}</label>
+            <div class="col-10">
+              <input class="form-control" type="text" #companyNameInput />
+            </div>
+          </div>
+          <div class="form-group row">
+            <label for="example-text-input" class="col-2 col-form-label">{{"EmailAddress" | localize}}</label>
+            <div class="col-10">
+              <input class="form-control" type="text" #emailAddressInput />
+            </div>
+          </div>
+          <div class="kt-form__actions">
+            <button type="submi" class="btn btn-primary">{{"Search" | localize}}</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+  <div class="col-md-6" *ngIf="loading || registrants?.length; else noRegistrants">
+
+    <div class="kt-portlet kt-portlet--full-height" [busyIf]="loading">
+      <div class="kt-portlet__body">
+
+        <div class="table-responsive">
+          <table class="table table-hover table-light">
+            <thead>
+              <tr class="uppercase">
+                <th colspan="2">
+                  {{l("Name")}}
+                </th>
+                <th>
+                  {{l("EventName")}}
+                </th>
+                <th>
+                  {{l("Type")}}
+                </th>
+              </tr>
+            </thead>
+            <tr *ngFor="let registrant of registrants">
+              <td class="fit" [popover]="popTemplate" triggers="mouseenter:mouseleave">
+                <i class="la la-user"></i>
+              </td>
+              <td class="bold" [popover]="popTemplate" triggers="mouseenter:mouseleave">
+                <a [routerLink]="['/app/main/event/', registrant.eventId, 'attendees', registrant.id]"
+                  class="kt-link">{{registrant.firstName}} {{registrant.lastName}}</a>
+              </td>
+              <td>
+                {{registrant.eventName}}
+              </td>
+              <td>
+                {{registrant.type}}
+              </td>
+              <ng-template #popTemplate>
+                <dl>
+                  <dt *ngIf="registrant.companyName">{{l("CompanyName")}}</dt>
+                  <dd *ngIf="registrant.companyName">{{ registrant.companyName }}</dd>
+                  <dt *ngIf="registrant.emailAddress">{{l("EmailAddress")}}</dt>
+                  <dd *ngIf="registrant.emailAddress">{{ registrant.emailAddress }}</dd>
+                </dl>
+              </ng-template>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-template #noRegistrants>
+    <div class="col-md-4">
+      <div *ngIf="usedOnce && !loading" class="alert alert-secondary">{{l('NoAttendeesFound')}}</div>
+    </div>
+  </ng-template>
+</div>

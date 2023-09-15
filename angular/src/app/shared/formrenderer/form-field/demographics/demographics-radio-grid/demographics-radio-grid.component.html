@@ -1,0 +1,18 @@
+<form [formGroup]="formGroup" (mouseleave)="field.control.markAsTouched()">
+  <div class="kt-radio-list">
+    <ng-container *ngFor="let child of field.children; let i = index">
+      <label *ngIf="child.visible" class="kt-radio" [class.mt-radio-disabled]="child.disabled">
+        <input type="radio" [name]="field.id" [formControl]="demographicAnswer" [value]="child.description.text" />
+        {{child.description.text }}
+        <span></span>
+      </label>
+      <div *ngIf="showOtherTextbox && selectedChild === child">
+        <input type="text" class="form-control" [formControl]="otherAnswer" [ngClass]="{
+          'is-invalid': field.control.touched && field.control.invalid,
+          'is-valid': field.control.touched && field.control.valid }" />
+        <div class="form-control-feedback" *ngIf="otherAnswer.touched && otherAnswer.hasError('required')">Required.
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</form>

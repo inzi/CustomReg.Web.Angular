@@ -1,0 +1,84 @@
+<div class="kt-portlet">
+  <div class="kt-portlet__head">
+    <div class="kt-portlet__head-label">
+      <div class="kt-portlet__head-label">
+        <span class="kt-portlet__head-icon">
+          <i class="flaticon-light"></i>
+        </span>
+        <h3 class="kt-portlet__head-title">
+          {{l("Visibility")}}
+          <i class="la la-question-circle" [tooltip]="l('VisibilityTooltip')" container="body"></i>
+        </h3>
+      </div>
+    </div>
+  </div>
+  <div class="kt-portlet__body">
+
+    <div class="form-group">
+      <div class="btn-group">
+        <button class="btn" [class.btn-success]="!field.hidden" [class.btn-default]="field.hidden" (click)="markAsVisible()">
+          <i class="la la-eye"></i>
+          {{l("Visible")}}
+        </button>
+        <button class="btn" [class.btn-danger]="field.hidden" [class.btn-default]="!field.hidden" (click)="markAsHidden()">
+          <i class="la la-eye-slash"></i>
+          {{l("Hidden")}}
+        </button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div *ngFor="let rule of visibilityRules" class="row">
+        <div class="col-md-10">
+          <field-state-rule [field]="field" [rule]="rule" (saveChanges)="save()"></field-state-rule>
+        </div>
+        <div class="col-md-2 actions">
+          <button class="btn btn-sm btn-secondary" (click)="deleteVisibilityRule(rule)">
+            <i class="la la-trash"></i>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn btn-sm btn-secondary" (click)="addVisibilityRule()">{{l("AddRule")}}
+      </button>
+    </div>
+
+    <hr />
+
+    <div *ngIf="['html-content', 'hidden-field'].indexOf(field.type) < 0">
+      <!-- do not show disabled rules for these types -->
+      <div class="form-group">
+        <div class="btn-group">
+          <button class="btn" [class.btn-brand]="!field.disabled" [class.btn-secondary]="field.disabled"
+            (click)="markAsEnabled();">
+            <i class="la la-thumbs-o-up"></i>
+            {{l("Enabled")}}
+          </button>
+          <button class="btn" [class.btn-warning]="field.disabled" [class.btn-secondary]="!field.disabled"
+            (click)="markAsDisabled();">
+            <i class="la la-minus-square"></i>
+            {{l("Disabled")}}
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div *ngFor="let rule of disabledRules" class="row">
+          <div class="col-md-10">
+            <field-state-rule [field]="field" [rule]="rule" (saveChanges)="save()"></field-state-rule>
+          </div>
+          <div class="col-md-2 actions">
+            <button class="btn btn-sm btn-secondary" (click)="deleteDisabledRule(rule)">
+              <i class="la la-trash"></i>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-sm btn-secondary" (click)="addDisabledRule()">{{l("AddRule")}}
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>

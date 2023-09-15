@@ -17,3 +17,6 @@ import 'core-js/es/symbol';
 import 'core-js/es/reflect';
 import { finalize } from 'rxjs/operators';
 import 'zone.js/dist/zone';
+
+// Add global to window, assigning the value of window itself.
+(window as any).global = window;

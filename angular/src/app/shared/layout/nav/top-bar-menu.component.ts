@@ -1,5 +1,5 @@
 import { PermissionCheckerService } from '@abp/auth/permission-checker.service';
-import { Component, Injector, OnInit, ViewEncapsulation, Input, Renderer2 } from '@angular/core';
+import { Component, Injector, OnInit, ViewEncapsulation, Input, Renderer2, ChangeDetectorRef } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AppMenu } from './app-menu';
@@ -49,18 +49,25 @@ export class TopBarMenuComponent extends AppComponentBase implements OnInit {
         private router: Router,
         public permission: PermissionCheckerService,
         private _appNavigationService: AppNavigationService,
+        private changeDetector: ChangeDetectorRef,
         private render: Renderer2) {
         super(injector);
     }
 
     ngOnInit() {
-        this.menu = this._appNavigationService.getMenu();
+        this.menu = this._appNavigationService.getMenu(null);
         this.currentRouteUrl = this.router.url;
 
         this.router.events
             .pipe(filter(event => event instanceof NavigationEnd))
             .subscribe(event => {
                 this.currentRouteUrl = this.router.url;
+            });
+
+        this.eventDataService.$eventChanged
+            .subscribe(e => {
+                this.menu = this._appNavigationService.getMenu(e);
+                this.changeDetector.detectChanges(); //fixes a display bug when moving in between events.  Menu was not updating until you mouse over it
             });
     }
 

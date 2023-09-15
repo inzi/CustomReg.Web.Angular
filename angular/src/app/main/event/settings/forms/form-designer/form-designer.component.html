@@ -1,0 +1,68 @@
+<div [@routerTransition]>
+  <div class="kt-subheader kt-grid__item">
+    <div class="kt-subheader__main">
+
+      <button class="btn btn-secondary" routerLink="../../manage">
+        <i class="flaticon-app"></i> {{l("RegistrationFormManage")}}
+      </button>
+      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+      <h3 class="kt-subheader__title">
+        <span>{{formRenderer?.formName}}</span>
+      </h3>
+      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+      <button class="btn btn-secondary" *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Build')"
+        [routerLink]="['../../build', formId]">
+        <i class="la la-wrench"></i> {{l("RegistrationFormBuild")}}
+      </button>
+      <span class="kt-subheader__desc">
+        <i class="la la-magic"></i>
+        {{l("RegistrationFormDesign")}}
+      </span>
+      <button class="btn btn-secondary"
+        *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Preview')"
+        [routerLink]="['../../preview', formId]">
+        <i class="la la-eye"></i> {{l("RegistrationFormPreview")}}
+      </button>
+    </div>
+    <div class="kt-subheader__toolbar">
+      <div class="kt-subheader__wrapper">
+        <button class="btn btn-lg btn-primary" (click)="saveAndNavigate()">
+          <i class="la la-save"></i> {{l("SaveDesign")}}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kt-content">
+
+    <div class="alert alert-info d-block d-lg-none">
+      {{l("PleaseUseDesktopForThisPage")}}
+    </div>
+
+    <hr />
+
+    <div class="design-container d-none d-lg-block" *ngIf="formDefinition">
+
+      <render-form [formId]="formId" #formRenderer>
+
+        <div content-key="headerContent">
+          <app-wysiwyg name="headerContent" [(ngModel)]="formDefinition.content.headerContent" [inline]="true"
+            placeholder="Top Content"></app-wysiwyg>
+        </div>
+        <div content-key="leftContent">
+          <app-wysiwyg name="leftContent" [(ngModel)]="formDefinition.content.leftContent" [inline]="true"
+            placeholder="Left Content"></app-wysiwyg>
+        </div>
+        <div content-key="footerContent">
+          <app-wysiwyg name="footerContent" [(ngModel)]="formDefinition.content.footerContent" [inline]="true"
+            placeholder="Bottom Content"></app-wysiwyg>
+        </div>
+
+      </render-form>
+
+    </div>
+
+
+  </div>
+
+</div>

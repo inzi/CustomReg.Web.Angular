@@ -11,7 +11,13 @@ import { AppUrlService } from '@shared/common/nav/app-url.service';
 import { AppSessionService } from '@shared/common/session/app-session.service';
 import { AppUiCustomizationService } from '@shared/common/ui/app-ui-customization.service';
 import { PrimengTableHelper } from 'shared/helpers/PrimengTableHelper';
-import { UiCustomizationSettingsDto } from '@shared/service-proxies/service-proxies';
+import { UiCustomizationSettingsDto, JournalEntryType, PaymentStatus } from '@shared/service-proxies/service-proxies';
+
+import { EventDto } from '@shared/service-proxies/service-proxies';
+import { EventDataService } from '@app/shared/common/event-data.service';
+import { TrackingService } from '@shared/common/tracking/tracking.service';
+import { Title } from '../../../node_modules/@angular/platform-browser';
+import * as moment from 'moment';
 
 export abstract class AppComponentBase {
 
@@ -29,6 +35,32 @@ export abstract class AppComponentBase {
     ui: AppUiCustomizationService;
     appUrlService: AppUrlService;
 
+    tracking: TrackingService;
+    titleService: Title;
+
+    eventDataService: EventDataService;
+    event: EventDto;
+
+
+    getPaymentStatus(balanceDue: number): PaymentStatus {
+        return balanceDue > 0 ?
+                PaymentStatus.BalanceOwed :
+                balanceDue < 0 ?
+                    PaymentStatus.RefundDue :
+                    PaymentStatus.PaidInFull;
+    }
+
+    isCreditCardTransaction(type: JournalEntryType): boolean {
+        return [
+            JournalEntryType.CreditCardPurchase,
+            JournalEntryType.CreditCardVoid,
+            JournalEntryType.CreditCardRefund,
+            JournalEntryType.CreditCardAuthorize,
+            JournalEntryType.CreditCardCapture
+        ].indexOf(type) >= 0;
+    }
+
+
     constructor(injector: Injector) {
         this.localization = injector.get(LocalizationService);
         this.permission = injector.get(PermissionCheckerService);
@@ -41,6 +73,16 @@ export abstract class AppComponentBase {
         this.ui = injector.get(AppUiCustomizationService);
         this.appUrlService = injector.get(AppUrlService);
         this.primengTableHelper = new PrimengTableHelper();
+
+        this.tracking = injector.get(TrackingService);
+        this.titleService = injector.get(Title);
+
+        this.eventDataService = injector.get(EventDataService);
+        this.eventDataService.$eventChanged.subscribe(e => this.event = e);
+        this.eventDataService.$eventChanged.subscribe(e => {
+            let title = e ? (e.name + ' | CustomReg') : 'CustomReg';
+            this.setTitle(title);
+        });
     }
 
     flattenDeep(array) {
@@ -100,5 +142,13 @@ export abstract class AppComponentBase {
 
     get currentTheme(): UiCustomizationSettingsDto {
         return this.appSession.theme;
+    }
+
+    setTitle(title: string): void {
+        this.titleService.setTitle(title);
+    }
+
+    toMoment(date: Date): moment.Moment {
+        return moment(date);
     }
 }

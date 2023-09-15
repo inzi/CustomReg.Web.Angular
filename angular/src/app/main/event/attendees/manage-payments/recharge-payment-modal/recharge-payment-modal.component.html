@@ -1,0 +1,38 @@
+<div bsModal #paymentModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="paymentModal"
+  aria-hidden="true" [config]="{backdrop: 'static'}">
+  <div class="modal-dialog">
+
+    <div class="modal-content" [busyIf]="saving">
+
+      <form *ngIf="active" #addingCreditCardForm="ngForm" (ngSubmit)="save()">
+
+        <div class="modal-header">
+          <h4 class="modal-title pull-left">{{l('Recharge')}}</h4>
+          <button type="button" class="close pull-right" aria-label="Close" (click)="paymentModal.hide()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+
+          <h4>Recharge Credit Card Used For:</h4>
+          <p>{{payment.description}}</p>
+
+          <div class="form-group">
+            <label>{{l("Amount")}}</label>
+            <input type="number" step="0.01" min="0.01" gte="0.01" class="form-control kt-input"
+              #rechargeAmount="ngModel" [(ngModel)]="payment.amount" name="amount" [placeholder]='l("Amount")' />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button [disabled]="saving" type="button" class="btn btn-secondary close-button"
+            (click)="close()">{{l("Cancel")}}</button>
+          <button type="submit" class="btn btn-success" [disabled]="addingCreditCardForm.invalid"><i
+              class="la la-repeat"></i> <span>{{l("Recharge")}}</span></button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

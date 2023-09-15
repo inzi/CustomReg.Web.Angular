@@ -1,0 +1,104 @@
+<div bsModal #editModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="editModal"
+    aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <form *ngIf="active" #productForm="ngForm" novalidate (ngSubmit)="save()">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{l("EditProduct")}} - {{productName}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close">
+                        <span aria-hidden="true">
+                            x
+                        </span>
+                    </button>
+                </div>
+
+                <div class="modal-body" [busyIf]="loading">
+
+                    <div class="row margin-top-40 margin-bottom-40" *ngIf="productSale">
+                        <div class="col-md-3">
+                            <div *ngIf="manualPricingEnabled; else salesPriceReadOnly"
+                                class="form-group form-md-line-input form-md-floating-label">
+                                <label for="salesPrice">Sales Price</label>
+                                <input type="number" class="form-control edited" #salesPriceInput id="salesPrice"
+                                    name="salesPrice" [(ngModel)]="productSale.salesPrice" min="0" step="0.01" required
+                                    pattern="^\d+\.?\d{0,2}$" [class.is-valid]="salesPriceInput.valid"
+                                    [class.is-invalid]="salesPriceInput.invalid" />
+                            </div>
+                            <ng-template #salesPriceReadOnly>
+                                <div class="form-group form-md-line-input">
+                                    <label for="salesPriceReadOnly">Sales Price</label>
+                                    <div id="salesPriceReadOnly" class="form-control form-control-static">
+                                        {{ productSale.salesPrice | currency: event.settings.currencyCode }}</div>
+                                </div>
+                            </ng-template>
+                        </div>
+                        <div class="col-md-2" *ngIf="hasQuantityDropdown">
+                            <div class="form-group form-md-line-input form-md-floating-label">
+                                <label for="quantity">Quantity</label>
+                                <select class="form-control edited" id="quantity" name="quantity"
+                                    [(ngModel)]="productSale.quantity">
+                                    <option *ngFor="let value of (1 | range : selection.quantityPerPersonAllowed)"
+                                        [value]="value">{{value}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div *ngIf="manualPricingEnabled; else discountAmountReadOnly"
+                                class="form-group form-md-line-input form-md-floating-label">
+                                <label for="discountAmount">Discount</label>
+                                <input type="number" class="form-control edited" #discountAmountInput
+                                    id="discountAmount" name="discountAmount" [(ngModel)]="productSale.discountAmount"
+                                    min="0" step="0.01" required pattern="^\d+\.?\d{0,2}$" 
+                                    [class.is-valid]="productSale.discountAmount && discountAmountInput.valid"
+                                    [class.is-invalid]="discountAmountInput.invalid" />
+                            </div>
+                            <ng-template #discountAmountReadOnly>
+                                <div class="form-group form-md-line-input">
+                                    <label for="discountAmountReadOnly">Discount</label>
+                                    <div id="discountAmountReadOnly" class="form-control form-control-static">
+                                        {{ productSale.discountAmount | currency: event.settings.currencyCode }}</div>
+                                </div>
+                            </ng-template>
+                        </div>
+                        <div class="col-md-offset-1 col-md-3">
+                            <div class="form-group form-md-line-input" [class.is-valid]="productForm.valid">
+                                <label for="total">Total Price</label>
+                                <div id="total" class="form-control form-control-static">{{ totalPrice | currency: event.settings.currencyCode }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div *ngIf="!canEditAnyFields" class="note note-info">You do not have permission to change any of
+                        these fields for this Package.</div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <ng-container *ngIf="!loading">
+                        <button type="button" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.ManualPricing')"
+                            class="btn default btn-outline" [class.active]="manualPricingEnabled" [buttonBusy]="saving"
+                            (click)="manualPricingEnabled = !manualPricingEnabled">
+                            Override Pricing
+                        </button>
+                        <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()"
+                            [buttonBusy]="saving">{{l("Cancel")}}</button>
+                        <button type="submit" *ngIf="canEditAnyFields" class="btn btn-primary blue"
+                            [disabled]="!productForm.form.valid" [buttonBusy]="saving"
+                            [busyText]="l('SavingWithThreeDot')">
+                            <i class="la la-save"></i>
+                            <span>{{l("Save")}}</span>
+                        </button>
+                    </ng-container>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

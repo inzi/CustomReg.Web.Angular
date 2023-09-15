@@ -1,0 +1,189 @@
+import { Component, OnInit, ViewChild, Injector } from '@angular/core';
+import { appModuleAnimation } from '@shared/animations/routerTransition';
+import { AppComponentBase } from '@shared/common/app-component-base';
+import { ReportsServiceProxy, SalesReportDto, TicketSalesReportDto, RegistrantStatus } from '@shared/service-proxies/service-proxies';
+
+import * as moment from 'moment';
+import * as _ from 'lodash';
+import { finalize } from 'rxjs/operators';
+
+class ProductRow {
+    name: string;
+    displayOrder: number;
+    quantity: number;
+    totalPrice: number;
+
+    pricePoints: ProductPricePointRow[];
+
+    constructor(name, displayOrder, items: SalesReportDto[]) {
+        this.name = name;
+        this.displayOrder = displayOrder;
+        this.quantity = _.sumBy(items, t => t.quantity);
+        this.totalPrice = _.sumBy(items, t => t.totalPrice);
+
+        let packagePricePointGrouping = _.groupBy(items, row => row.priceAfterDiscount);
+        this.pricePoints = _.map(packagePricePointGrouping, (value, key) => new ProductPricePointRow(key, value));
+        this.pricePoints = _.sortBy(this.pricePoints, (a) => a.pricePoint);
+    }
+}
+
+class ProductPricePointRow {
+    pricePoint: number;
+    quantity: number;
+    totalPrice: number;
+
+    constructor(pricePoint, items: SalesReportDto[]) {
+        this.pricePoint = pricePoint;
+        this.quantity = _.sumBy(items, t => t.quantity);
+        this.totalPrice = _.sumBy(items, t => t.totalPrice);
+    }
+}
+
+class TicketRow {
+    name: string;
+    quantity: number;
+
+    constructor(name, quantity) {
+        this.name = name;
+        this.quantity = quantity;
+    }
+}
+
+@Component({
+    selector: 'app-sales',
+    templateUrl: './sales.component.html',
+    styleUrls: ['./sales.component.css'],
+    animations: [appModuleAnimation()]
+})
+export class SalesComponent extends AppComponentBase implements OnInit {
+
+    loading = false;
+    data: SalesReportDto[] = [];
+
+    packages: ProductRow[] = [];
+    packagesTotalPrice: number;
+    packagesTotalQuantity: number;
+
+    packagesPricePoints: ProductPricePointRow[] = [];
+
+    selections: ProductRow[] = [];
+    selectionsTotalPrice: number;
+    selectionsTotalQuantity: number;
+
+    selectionsPricePoints: ProductPricePointRow[] = [];
+
+    loadingTickets = false;
+    tickets: TicketSalesReportDto[] = [];
+    ticketsFiltered: TicketRow[] = [];
+    ticketsCount = 0;
+
+    packagesPricePointsExpanded = false;
+    selectionsPricePointsExpanded = false;
+
+    // Filters
+    selectedDateRange: Array<Date> = undefined;
+
+    registrantTypes = this.event.registrantTypes;
+    registrantType = '';
+    status: RegistrantStatus;
+
+    constructor(
+        injector: Injector,
+        private reportsService: ReportsServiceProxy,
+    ) {
+        super(injector);
+    }
+
+    ngOnInit() {
+        this.loading = true;
+        this.reportsService.getSalesReport(this.event.id)
+            .pipe(finalize(() => this.loading = false))
+            .subscribe(result => {
+                this.data = result;
+                this.resetFilters();
+            });
+
+        this.loadingTickets = true;
+        this.reportsService.getTicketSalesReport(this.event.id)
+            .pipe(finalize(() => this.loadingTickets = false))
+            .subscribe(result => {
+                this.tickets = result;
+                this.ticketsCount = _.sumBy(result, t => t.quantity);
+                this.resetFilters();
+            });
+
+    }
+
+
+    resetFilters() {
+        this.selectedDateRange = undefined;
+        this.registrantType = '';
+        this.status = undefined;
+        this.filter();
+    }
+
+    filter() {
+        //products
+        let dataFiltered = this.data;
+
+        if (this.selectedDateRange) {
+            dataFiltered = dataFiltered.filter(x =>
+                x.creationTime.isBetween(
+                    moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
+                    moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
+            );
+        }
+
+        if (this.registrantType) {
+            dataFiltered = dataFiltered.filter(x => x.type === this.registrantType);
+        }
+        if (this.status) {
+            dataFiltered = dataFiltered.filter(x => x.status === this.status);
+        }
+
+        let packages = dataFiltered.filter(p => p.package).sort((a, b) =>
+            a.package.displayOrder ?
+                a.package.displayOrder - b.package.displayOrder :
+                a.package.name.localeCompare(b.package.name)
+        );
+        let packageGrouping = _.groupBy(packages, p => p.package.id)
+        this.packages = _.map(packageGrouping, (value, key) => new ProductRow(value[0].package.name, value[0].package.displayOrder, value));
+        this.packages = this.packages.sort((a,b) => a.displayOrder - b.displayOrder);
+        this.packagesTotalPrice = _.sumBy(this.packages, x => x.totalPrice);
+        this.packagesTotalQuantity = _.sumBy(this.packages, x => x.quantity);
+
+        let selections = dataFiltered.filter(p => p.selection).sort((a, b) =>
+            a.selection.displayOrder ?
+                a.selection.displayOrder - b.selection.displayOrder :
+                a.selection.name.localeCompare(b.selection.name)
+        );
+        let selectionGrouping = _.groupBy(selections, p => p.selection.id);
+        this.selections = _.map(selectionGrouping, (value, key) => new ProductRow(value[0].selection.name, value[0].selection.displayOrder, value));
+        this.selections = this.selections.sort((a,b) => a.displayOrder - b.displayOrder);
+        this.selectionsTotalPrice = _.sumBy(this.selections, x => x.totalPrice);
+        this.selectionsTotalQuantity = _.sumBy(this.selections, x => x.quantity);
+
+
+        //tickets
+        let ticketsDataFiltered = this.tickets;
+
+        if (this.registrantType) {
+            ticketsDataFiltered = ticketsDataFiltered.filter(x => x.type === this.registrantType);
+        }
+        if (this.status) {
+            ticketsDataFiltered = ticketsDataFiltered.filter(x => x.status === this.status);
+        }
+
+        if (this.selectedDateRange) {
+            ticketsDataFiltered = this.tickets.filter(x =>
+                x.creationTime.isBetween(
+                    moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
+                    moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
+            );
+        }
+
+        let ticketsByNameGrouping = _.groupBy(ticketsDataFiltered, x => x.name);
+        this.ticketsFiltered = _.map(ticketsByNameGrouping, (value, key) => new TicketRow(key, _.sumBy(value, t => t.quantity))).sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+}

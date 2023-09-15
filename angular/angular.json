@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "abp-zero-template": {
+    "customreg-web-client": {
       "root": "",
       "sourceRoot": "src",
       "projectType": "application",
@@ -21,6 +21,15 @@
               "src/assets",
               "src/metronic",
               "src/favicon.ico",
+              "src/android-chrome-192x192.png",
+              "src/android-chrome-256x256.png",
+              "src/apple-touch-icon.png",
+              "src/browserconfig.xml",
+              "src/favicon-16x16.png",
+              "src/favicon-32x32.png",
+              "src/mstile-150x150.png",
+              "src/safari-pinned-tab.svg",
+              "src/site.webmanifest",
               {
                 "glob": "abp.signalr-client.js",
                 "input": "node_modules/abp-web-resources/Abp/Framework/scripts/libs",
@@ -28,12 +37,13 @@
               }
             ],
             "styles": [
+              "node_modules/jsoneditor/dist/jsoneditor.min.css",
               "node_modules/animate.css/animate.min.css",
               "node_modules/quill/dist/quill.core.css",
               "node_modules/quill/dist/quill.snow.css",
               "node_modules/famfamfam-flags/dist/sprite/famfamfam-flags.css",
               "node_modules/primeng/resources/primeng.min.css",
-              "node_modules/primeng/resources/themes/nova-light/theme.css",
+              "src/assets/primeng/themes/customreg/theme.css",
               "node_modules/primeicons/primeicons.css",
               "node_modules/sweetalert2/dist/sweetalert2.css",
               "node_modules/cookieconsent/build/cookieconsent.min.css",
@@ -50,7 +60,16 @@
               "src/assets/ngx-bootstrap/bs-datepicker.css",
 
               "src/assets/metronic/vendors/global/vendors.bundle.css",
-              
+
+
+              "node_modules/intl-tel-input/build/css/intlTelInput.css",
+              "node_modules/froala-editor/css/froala_editor.pkgd.min.css",
+              "node_modules/froala-editor/css/froala_style.min.css",
+              "src/assets/froala/froala_style_override.css",
+              "node_modules/wijmo/styles/wijmo.css",
+              "node_modules/wijmo/styles/themes/wijmo.theme.cleanlight.css",
+              "node_modules/jqvmap/dist/jqvmap.min.css",
+
               "src/app/shared/core.less",
               "src/app/shared/layout/layout.less",
               "src/styles.css"
@@ -74,7 +93,11 @@
               "node_modules/abp-web-resources/Abp/Framework/scripts/libs/abp.moment.js",
 
               "src/assets/metronic/vendors/global/vendors.bundle.js",
-              "src/assets/metronic/common/js/scripts.bundle.js"
+              "src/assets/metronic/common/js/scripts.bundle.js",
+
+              "node_modules/jquery/dist/jquery.js",
+              "node_modules/froala-editor/js/froala_editor.pkgd.min.js",
+              "node_modules/jszip/dist/jszip.min.js"
             ]
           },
           "configurations": {
@@ -83,6 +106,23 @@
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.hmr.ts"
+                }
+              ]
+            },
+            "qa": {
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.qa.ts"
                 }
               ]
             },
@@ -108,21 +148,21 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "abp-zero-template:build"
+            "browserTarget": "customreg-web-client:build"
           },
           "configurations": {
             "hmr": {
-              "browserTarget": "abp-zero-template:build:hmr"
+              "browserTarget": "customreg-web-client:build:hmr"
             },
             "production": {
-              "browserTarget": "abp-zero-template:build:production"
+              "browserTarget": "customreg-web-client:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "abp-zero-template:build"
+            "browserTarget": "customreg-web-client:build"
           }
         },
         "test": {
@@ -137,7 +177,7 @@
               "node_modules/quill/dist/quill.core.css",
               "node_modules/quill/dist/quill.snow.css",
               "node_modules/famfamfam-flags/dist/sprite/famfamfam-flags.css",
-              "node_modules/primeng/resources/primeng.min.css",
+              "src/assets/primeng/themes/customreg/theme.css",
               "node_modules/primeng/resources/themes/nova-light/theme.css",
               "node_modules/primeicons/primeicons.css",
               "node_modules/sweetalert2/dist/sweetalert2.css",
@@ -155,7 +195,15 @@
               "src/assets/ngx-bootstrap/bs-datepicker.css",
 
               "src/assets/metronic/vendors/global/vendors.bundle.css",
-              
+
+              "node_modules/intl-tel-input/build/css/intlTelInput.css",
+              "node_modules/froala-editor/css/froala_editor.pkgd.min.css",
+              "node_modules/froala-editor/css/froala_style.min.css",
+              "src/assets/froala/froala_style_override.css",
+              "node_modules/wijmo/styles/wijmo.css",
+              "node_modules/wijmo/styles/themes/wijmo.theme.cleanlight.css",
+              "node_modules/jqvmap/dist/jqvmap.min.css",
+
               "src/app/shared/core.less",
               "src/app/shared/layout/layout.less",
               "src/styles.css"
@@ -178,7 +226,12 @@
               "node_modules/abp-web-resources/Abp/Framework/scripts/libs/abp.moment.js",
 
               "src/assets/metronic/vendors/global/vendors.bundle.js",
-              "src/assets/metronic/common/js/scripts.bundle.js"
+              "src/assets/metronic/common/js/scripts.bundle.js",
+
+              "node_modules/jquery/dist/jquery.js",
+              "src/assets/jQuery-Seat-Charts/jquery.seat-charts-1.1.5.min.js",
+              "node_modules/froala-editor/js/froala_editor.pkgd.min.js",
+              "node_modules/jszip/dist/jszip.min.js"
             ],
             "assets": [
               "src/assets",
@@ -202,7 +255,7 @@
         }
       }
     },
-    "abp-zero-template-e2e": {
+    "customreg-web-client-e2e": {
       "root": "",
       "sourceRoot": "",
       "projectType": "application",
@@ -211,7 +264,7 @@
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
             "protractorConfig": "./protractor.conf.js",
-            "devServerTarget": "abp-zero-template:serve"
+            "devServerTarget": "customreg-web-client:serve"
           }
         },
         "lint": {
@@ -226,7 +279,7 @@
       }
     }
   },
-  "defaultProject": "abp-zero-template",
+  "defaultProject": "customreg-web-client",
   "schematics": {
     "@schematics/angular:component": {
       "prefix": "app",
@@ -235,5 +288,8 @@
     "@schematics/angular:directive": {
       "prefix": "app"
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

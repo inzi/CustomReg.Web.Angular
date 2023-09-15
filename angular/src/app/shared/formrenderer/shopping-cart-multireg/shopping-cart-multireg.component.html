@@ -1,0 +1,39 @@
+<div class="group-registration-cart">
+
+    <div class="kt-portlet">
+        <div class="kt-portlet__head">
+            <div class="kt-portlet__head-label">
+                <div class="kt-portlet__head-label">
+                    <h3 class="kt-portlet__head-title">
+                        {{l("GroupRegistrationBasketHeader")}}
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="kt-portlet__body m-widget1__item">
+            <div class="row m-row--no-padding align-items-center mb-2"
+                *ngFor="let registrantBasket of shoppingCart.registrants; let i = index">
+
+                <button class="btn btn-secondary btn-sm btn-icon btn-clean" (click)="deleteRegistrant(registrantBasket)"
+                    [popover]="'ShoppingCartRemoveRegistrant' | localize" triggers="mouseenter:mouseleave" container="body">
+                    <i class="la la-trash"></i> </button>
+
+                <div class="col m-widget1__desc">
+                    {{ registrantBasket.fullName }}
+                    <span *ngIf="!registrantBasket.fullName">{{l('GroupRegistrationRegistrant')}} {{i+1}}</span>
+                </div>
+                <div class="col text-right">
+                    {{ registrantBasket.total | currency: shoppingCart.renderedForm.settings.currencyCode }} </div>
+            </div>
+
+            <div class="row m-row--no-padding align-items-center mt-5">
+                <div class="col m-widget1__desc"> {{l("GroupRegistrationSubtotal")}} </div>
+                <div class="col text-right">
+                    {{shoppingCart.grandSubTotal | currency: shoppingCart.renderedForm.settings.currencyCode }}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

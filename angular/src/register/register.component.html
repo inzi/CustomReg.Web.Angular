@@ -1,0 +1,47 @@
+<div class="registration-form-wrapper kt-content" id="cri-inc-form">
+
+    <div *ngIf="invalidFormMessage" class="container-fluid margin-top-40">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="note note-warning">
+                    <h1>{{invalidFormMessage.header}}</h1>
+                    <p>{{invalidFormMessage.body}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="kt-content" *ngIf="loading">
+        <div class="row">
+            <div class="col-lg-4 m-auto">
+                <!--begin::Portlet-->
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <span class="kt-portlet__head-icon">
+                                    <i class="flaticon-refresh"></i>
+                                </span>
+                                <h3 class="kt-portlet__head-title">
+                                    Loading... <small>Please Wait</small>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body" style="height:50vh;">
+                        <div class="loader m-auto"></div>
+                    </div>
+                </div>
+                <!--end::Portlet-->
+            </div>
+        </div>
+    </div>
+
+    <render-form *ngIf="formForRender" [form]="formForRender"></render-form>
+
+    <div class="copyright" id="copyright">
+        &copy; <a href="http://www.customreg.com" target="_blank" class="kt-link">Custom Registration, Inc.</a>
+        {{currentYear}}
+    </div>
+
+</div>

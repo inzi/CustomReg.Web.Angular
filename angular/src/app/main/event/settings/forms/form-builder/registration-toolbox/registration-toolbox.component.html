@@ -1,0 +1,26 @@
+<div class="kt-portlet kt-portlet--creative kt-portlet--bordered-semi">
+  <div class="kt-portlet__head">
+    <div class="kt-portlet__head-label">
+      <h3 class="kt-portlet__head-title">
+        Toolbox
+        <small>Drag and Drop into a registration step</small>
+      </h3>
+    </div>
+  </div>
+  <div class="kt-portlet__body">
+
+    <!-- Begin Basic Tools -->
+    <!--These can be used only once-->
+    <div class="tool-group basic-tools" [dragula]='"register-steps-bag"' id="singleFields" [(dragulaModel)]="singleFields">
+      <form-builder-tool *ngFor="let field of singleFields" [field]="field" [selectable]="false" [attr.data-unique]="field.unique"></form-builder-tool>
+    </div>
+    <!-- End Basic Tools -->
+    <!-- Begin Generic Tools -->
+    <!--These can be copied / duplicated more than once-->
+    <div class="tool-group" [dragula]='"register-steps-bag"' id="multipleFields" [(dragulaModel)]="multipleFields">
+      <form-builder-tool *ngFor="let field of multipleFields" [field]="field" [selectable]="false" [attr.data-unique]="field.unique"></form-builder-tool>
+    </div>
+    <!-- End Generic Tools -->
+
+  </div>
+</div>

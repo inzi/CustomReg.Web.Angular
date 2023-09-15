@@ -4,14 +4,14 @@
             <div class="kt-grid__item kt-grid__item--order-tablet-and-mobile-2 kt-grid kt-grid--hor kt-login__aside" *ngIf="!useFullWidthLayout()" style="background-image: url('/assets/metronic/common/images/bg/bg-4.jpg');">
                 <div class="kt-grid__item">
                     <a (click)="goToHome()" href="">
-                        <img *ngIf="!appSession.tenant || !appSession.tenant.logoId" [src]="appRootUrl() + 'assets/common/images/app-logo-on-dark.svg'" alt="logo" height="38" />
+                        <img *ngIf="!appSession.tenant || !appSession.tenant.logoId" [src]="appRootUrl() + 'assets/common/images/app-logo-on-dark.png'" alt="logo" height="38" />
                         <img *ngIf="appSession.tenant && appSession.tenant.logoId" [src]="remoteServiceBaseUrl + '/TenantCustomization/GetTenantLogo?skin=light&tenantId=' + appSession.tenant.id + '&id=' + appSession.tenant.logoId" alt="logo" height="38" />
                     </a>
                 </div>
                 <div class="kt-grid__item kt-grid__item--fluid kt-grid kt-grid--ver">
                     <div class="kt-grid__item kt-grid__item--middle">
-                        <h3 class="kt-login__title">AspNet Zero</h3>
-                        <h4 class="kt-login__subtitle">Base solution for your next web application.</h4>
+                        <h3 class="kt-login__title">CustomReg Backend</h3>
+                        <h4 class="kt-login__subtitle">Welcome Back</h4>
                     </div>
                 </div>
             </div>

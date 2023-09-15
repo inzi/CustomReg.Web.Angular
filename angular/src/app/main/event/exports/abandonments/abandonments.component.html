@@ -1,0 +1,70 @@
+<div [@routerTransition]>
+  <div class="kt-subheader kt-grid__item">
+    <div class="kt-subheader__main">
+      <h3 class="kt-subheader__title">
+        <span>{{"Abandonments" | localize}}</span>
+      </h3>
+      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+      <span class="kt-subheader__desc d-print-none">
+        {{flexGrid?.collectionView?.items?.length}}
+      </span>
+    </div>
+    <div class="kt-subheader__toolbar d-print-none">
+      <div class="kt-subheader__wrapper">
+        <button class="btn btn-outline-secondary" *ngIf="this.flexGrid?.selectedItems[0]"
+          (click)="delete(this.flexGrid.selectedItems[0].emailAddress)" [buttonBusy]="exporting"
+          [busyText]="l('SavingWithThreeDot')">
+          <i class="la la-trash"></i> {{l("Delete")}}</button>
+        <button class="btn btn-outline-success" *ngIf="this.flexGrid?.itemsSource.length" (click)="export()"
+          [disabled]="!data?.length" [buttonBusy]="exporting" [busyText]="l('SavingWithThreeDot')">
+          <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kt-content">
+
+    <div class="row">
+      <div class="col-lg-4" [busyIf]="loading || exporting">
+        <div class="kt-portlet kt-portlet--mobile">
+          <div class="kt-portlet__head">
+            <div class="kt-portlet__head-label">
+              <div class="kt-portlet__head-label">
+                <span class="kt-portlet__head-icon">
+                  <i class="la la-filter"></i>
+                </span>
+                <h3 class="kt-portlet__head-title">
+                  {{l("Filters")}}
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="kt-portlet__body">
+            <div class="alert alert-info" *ngIf="!loading && !forms.length">No Forms Yet</div>
+
+            <div class="form-group">
+              <select class="form-control" (change)="getAbandonments($event.target.value)">
+                <option value="">-- Select a Form --</option>
+                <option *ngFor="let form of forms" [value]="form.id">
+                  {{form.name}}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12" *ngIf="selectedFormId" [busyIf]="loading || exporting" [@fadeInOut]>
+        <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="max-height: 60vh" [selectionMode]="3">
+          <wj-flex-grid-filter #filter></wj-flex-grid-filter>
+          <wj-flex-grid-column *ngFor="let col of columns" [binding]="col.binding" [header]="col.header"
+            [dataType]="col.dataType" [format]="col.format">
+          </wj-flex-grid-column>
+        </wj-flex-grid>
+      </div>
+    </div>
+  </div>
+
+</div>

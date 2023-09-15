@@ -1,0 +1,167 @@
+<div [@routerTransition]>
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+                <span>{{"DemographicsReport" | localize}}</span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc d-print-none">
+
+            </span>
+        </div>
+        <div class="kt-subheader__toolbar d-print-none">
+            <div class="kt-subheader__wrapper">
+
+            </div>
+        </div>
+    </div>
+
+    <div class="kt-content" [busyIf]="loading">
+        <div class="row" *ngIf="!loading">
+            <div class="col-md-6">
+                <div class="kt-portlet kt-portlet--mobile">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <span class="kt-portlet__head-icon">
+                                    <i class="la la-filter"></i>
+                                </span>
+                                <h3 class="kt-portlet__head-title">
+                                    {{l("ReportFilters")}}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="kt-portlet__head-toolbar d-print-none">
+                            <div class="kt-portlet__head-group">
+                                <button type="button" class="btn btn-circle btn-secondary" (click)="resetFilters()">
+                                    <i class="la la-undo"></i> {{l("Reset")}}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">{{l("DateRange")}}</label>
+                            <div class="col-md-9">
+                                <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
+                                    (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">{{l("Type")}}</label>
+                            <div class="col-md-9" *ngIf="!loading">
+                                <select [(ngModel)]="registrantType" (ngModelChange)="filter()" class="form-control">
+                                    <option [value]="''">Any {{l("Type")}}</option>
+                                    <option [value]="type" *ngFor="let type of registrantTypes">{{type}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">{{l("Status")}}</label>
+                            <div class="col-md-9" *ngIf="!loading">
+                                <report-filter-status [(status)]="status" (statusChange)="filter()">
+                                </report-filter-status>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">Other Answers</label>
+                            <div class="col-9">
+                                <div class="kt-radio-list">
+                                    <label class="kt-radio">
+                                        <input type="radio" name="showOtherAnswers" [(ngModel)]="showOtherAnswers"
+                                            [value]="false"> Hide
+                                        <span></span>
+                                    </label>
+                                    <label class="kt-radio">
+                                        <input type="radio" name="showOtherAnswers" [(ngModel)]="showOtherAnswers"
+                                            [value]="true"> Show
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="kt-portlet kt-portlet--mobile">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <span class="kt-portlet__head-icon">
+                                    <i class="la la-list"></i>
+                                </span>
+                                <h3 class="kt-portlet__head-title">
+                                    Responses
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="kt-portlet__head-toolbar d-print-none">
+                            <div class="kt-portlet__head-group">
+                                <button type="button" class="btn btn-circle btn-secondary" (click)="collapseAll()"
+                                    tooltip="Collapse ALl">
+                                    <i class="la la-level-up"></i></button>
+                                <button type="button" class="btn btn-circle btn-secondary" (click)="expandAll()"
+                                    tooltip="Expand ALl">
+                                    <i class="la la-level-down"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+
+                        <div *ngIf="!loading && !questions?.length">
+                            No Demographic Answers
+                        </div>
+
+
+                        <div class="table-scrollable" *ngIf="questions?.length">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th> Question </th>
+                                        <th> Answer </th>
+                                        <th> Responses </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container *ngFor="let question of questions; let i = index">
+                                        <ng-container *ngFor="let answer of question.answers; let j = index">
+                                            <tr *ngIf="j===0" class="kt-font-bolder">
+                                                <td (click)="question.collapsed = !question.collapsed">
+                                                    <i class="la d-print-none"
+                                                        [class.la-chevron-right]="question.collapsed"
+                                                        [class.la-chevron-down]="!question.collapsed"></i>
+                                                    {{question.prompt}}
+                                                </td>
+                                                <td></td>
+                                                <td>{{question.total}}</td>
+                                            </tr>
+                                            <tr *ngIf="!question.collapsed && (showOtherAnswers || !answer.isOther)">
+                                                <td></td>
+                                                <td>{{answer.prompt}}
+                                                    <span *ngIf="answer.isOther">
+                                                        (Other)
+                                                    </span>
+                                                </td>
+                                                <td>{{answer.count}}</td>
+                                            </tr>
+                                        </ng-container>
+                                        <tr
+                                            *ngIf="!question.collapsed && (!showOtherAnswers && question.otherResponsesCount)">
+                                            <td></td>
+                                            <td>Other</td>
+                                            <td>{{question.otherResponsesCount}}</td>
+                                        </tr>
+                                    </ng-container>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

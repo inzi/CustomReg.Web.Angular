@@ -1,0 +1,81 @@
+<div bsModal #modal="bs-modal" (onShown)="onShown()" class="modal fade" tabindex="-1" role="dialog"
+  aria-labelledby="modal" aria-hidden="true" [config]="{backdrop: 'static'}">
+  <div class="modal-dialog" *ngIf="active">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">
+          <span>{{l("BulkPrint")}}</span>
+        </h4>
+        <button type="button" *ngIf="!printing" class="close" (click)="close()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h4>Print To </h4>
+        <div *ngIf="selectPrinter.selectedPrinter">
+          {{selectedPrinterName}}
+          <a class="ml-4 kt-link" (click)="selectPrinter.clearPrinter()">
+            <i class="la la-print"></i>
+            {{l("ChangePrinter")}}
+          </a>
+        </div>
+        <app-select-printer #selectPrinter [eventId]="event.id" [hidden]="selectPrinter.selectedPrinter">
+        </app-select-printer>
+
+        <h4 class="mt-5">Printer Queue <span class="badge badge-primary"></span></h4>
+        <div *ngIf="loadingBatches">loading...</div>
+        <div *ngIf="!loadingBatches && !bulkPrintingBatches">
+          Empty
+        </div>
+        <div *ngIf="!loadingBatches && bulkPrintingBatches">
+          <div *ngIf="printing">
+            <span class="badge badge-primary">{{bulkPrintingBatches}}</span> batches Printing...
+            <div class="alert alert-warning mt-3"><strong>Important:</strong>Do Not Close this Modal until the entire
+              print
+              job is done</div>
+            <button type="button" class="btn btn-warning" (click)="pause()">Pause</button>
+          </div>
+          <div *ngIf="!printing">
+            <span class="badge badge-primary">{{bulkPrintingBatches}}</span> batches ready to Print <br /><br />
+            <button type="button" class="btn btn-secondary" (click)="getNextPrintJob()">
+              Next Batch
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="startPolling()">
+              <i class="la la-refresh"></i>
+              Resume Bulk Printing
+            </button> <br /><br />
+            <button type="button" class="btn btn-danger" (click)="clearQueue()">Clear Queue</button>
+          </div>
+        </div>
+
+        <h4 class="mt-5">Confirmation Numbers</h4>
+        <div>
+          <wj-flex-grid #flexGrid [itemsSource]="data" class="bordered" style="max-height: 60vh" [allowAddNew]="true"
+            [allowDelete]="true" [allowSorting]="false" [isReadOnly]="printing">
+            <wj-flex-grid-column [binding]="'confirmationNumber'" [header]="l('ConfirmationNumber')"
+              [dataType]="'Number'" [format]="'D6'"></wj-flex-grid-column>
+          </wj-flex-grid>
+        </div>
+
+        <h4 class="mt-3">Options</h4>
+        <div class="kt-checkbox-list">
+          <label class="kt-checkbox">
+            <input type="checkbox" name="verify" [(ngModel)]="markAsVerified"> Mark as Verified
+            <span></span>
+          </label>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button [disabled]="printing" type="button" class="btn btn-default" (click)="close()">{{l("Cancel")}}</button>
+        <button type="button" class="btn btn-primary blue" [disabled]="!data.length" [buttonBusy]="printing"
+          [busyText]="'Printing...'" (click)="bulkPrint()">
+          <i class="la la-printer"></i>
+          <span>{{l("BulkPrint")}} <span *ngIf="data.length"
+              class="badge badge-secondary ml-2">{{data.length}}</span></span>
+        </button>
+      </div>
+      <div #tlPrintIFrameContainer style="display: none;"></div>
+    </div>
+  </div>
+</div>

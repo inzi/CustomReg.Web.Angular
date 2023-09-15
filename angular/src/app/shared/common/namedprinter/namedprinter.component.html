@@ -1,0 +1,249 @@
+<!-- <div class="alert alert-outline-info" *ngIf="namedPrinter">Selections Printing To:&nbsp;
+    <strong>{{namedPrinter.networkPrinter?.host || namedPrinter.windowsPrinter?.printerName || "Nowhere"}}</strong>
+</div>
+<div class="alert alert-outline-info" *ngIf="namedPrinter">
+    Badges Printing To:&nbsp;
+    <strong>{{namedPrinter.networkPrinter2?.host || namedPrinter.windowsPrinter?.printerName || "Nowhere"}}</strong>
+</div>-->
+<div class="row cri-named-printer">
+
+    <button type="button" class="btn btn-primary btn-md namedprinter-btn" (click)="openPrinterModal()" tooltip='{{ namedPrinter.namedPrinterName ? namedPrinter.namedPrinterName : "" }}' [disabled]="queued">
+        <i class="la la-print"></i>
+        <span [ngClass]="queued?'d-none':''">{{ namedPrinter.namedPrinterName ? l("Edit") : l("Add") }}&nbsp;</span>{{ namedPrinter.namedPrinterName ? truncateNamedPrinterName(namedPrinter.namedPrinterName,25) : "" }}
+    </button>
+
+    <button *ngIf="!queued" type="button" class="btn btn-danger btn-md" (click)="deleteNamedPrinter()">
+        Delete
+    </button>
+</div>
+
+<ng-template #namedPrinterModal>
+    <div class="modal-header">
+        <h4 class="modal-title pull-left">Change Printer</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="namedPrinterModalRef.hide()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+         <form [formGroup]="namedPrinterForm">
+                <input formControlName="id" type="hidden"/>
+                <input formControlName="eventId" type="hidden"/>
+            <div>
+                    <div class="row">
+                        <div class="form-group">
+                            <label class="form-control-label">Name of printer</label>
+                            <input formControlName="namedPrinterName" placeholder="Named Printer" title="Printer Name" [class.is-invalid]="namedPrinterName.invalid" (blur)="checkNameAvailable($event)" />
+                            <div class="form-control-feedback" *ngIf="namedPrinterName.invalid">
+                                Named printers must have a unique name
+                            </div>
+                        </div>
+                    </div>
+            </div>
+            <div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="form-control-label">Group Label</label>
+                        <input formControlName="namedPrinterGroup" placeholder="Named Printer Group" title="Group Name"/>
+                        <div class="form-control-feedback" *ngIf="namedPrinterGroup.invalid">
+                            This group name is invalid
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div>
+            <tabset>
+                <tab heading="Network Printer" id="tab1">
+                    <form [formGroup]="networkPrinterForm" (ngSubmit)="selectNetworkPrinter()">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label class="form-control-label">IP Address 1 (Selections):</label>
+                                    <input type="text" class="form-control" formControlName="host" title="host"
+                                           [class.is-invalid]="host.invalid" />
+                                    <div class="form-control-feedback" *ngIf="host.invalid">
+                                        Must be a valid IP Address
+                                        on your
+                                        local network
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label class="form-control-label">Port:</label>
+                                    <input type="text" class="form-control" formControlName="port" title="port"
+                                           [class.is-invalid]="port.invalid" />
+                                    <div class="form-control-feedback" *ngIf="port.invalid">
+                                        Must be a valid port number
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label class="form-control-label">IP Address 2 (Badges):</label>
+                                    <input type="text" class="form-control" formControlName="host2" title="host2"
+                                           [class.is-invalid]="host.invalid" />
+                                    <div class="form-control-feedback" *ngIf="host2.invalid">
+                                        Must be a valid IP Address
+                                        on your
+                                        local network
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label class="form-control-label">Port:</label>
+                                    <input type="text" class="form-control" formControlName="port2" title="port2"
+                                           [class.is-invalid]="port.invalid" />
+                                    <div class="form-control-feedback" *ngIf="port2.invalid">
+                                        Must be a valid port number
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <a href="javascript:;" class="offset-lg-6 col-lg-6 kt-link"
+                               (click)="advancedSettingsEnabled = !advancedSettingsEnabled">
+                                Toggle
+                                Advanced Settings
+                            </a>
+                            <div class="offset-lg-6 col-lg-6" *ngIf="advancedSettingsEnabled">
+                                <div class="form-group">
+                                    <label class="form-control-label">DPI:</label>
+                                    <input type="number" min="1" step="1.0" class="form-control" title="DPI"
+                                           formControlName="dpi" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label">Language:</label>
+                                    <select class="form-control" formControlName="language" title="Language">
+                                        <option value="ZPL" [tooltip]="'Zebra Programming Language'">ZPL</option>
+                                        <option value="EPL" [tooltip]="'Eltron Programming Language'">EPL</option>
+                                        <option value="ESCPOS" [tooltip]="'EPSON ESC/POS Language'">ESCPOS</option>
+                                        <option value="Fingerprint" [tooltip]="'Intermec Fingerprint Language'">Fingerprint</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label">Orientation:</label>
+                                    <select class="form-control" formControlName="orientation" title="Orientation">
+                                        <option value="Portrait">Portrait</option>
+                                        <option value="Portrait180">Portrait180</option>
+                                        <option value="Landscape90">Landscape90</option>
+                                        <option value="Landscape270">Landscape270</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <button type="submit" class="btn btn-primary" [disabled]="networkPrinterForm.invalid || namedPrinterForm.invalid">
+                                    <i class="la la-save"></i> <span>{{l("Save")}}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </tab>
+                <tab heading="Windows Printer">
+                    <form [formGroup]="windowsPrinterForm" (ngSubmit)="selectWindowsPrinter()">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group" [class.is-invalid]="printerName.invalid">
+                                    <label class="form-control-label">Printer Name:</label>
+                                    <input type="text" class="form-control" formControlName="printerName" title="Printer Name"/>
+                                    <div class="form-control-help" *ngIf="printerName.invalid">Name must match exactly
+                                    </div>
+                                    <div class="form-control-feedback" *ngIf="printerName.invalid">Required.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <a href="javascript:;" class="offset-lg-6 col-lg-6 kt-link"
+                                (click)="advancedSettingsEnabled = !advancedSettingsEnabled">Toggle
+                                Advanced Settings</a>
+                            <div class="offset-lg-6 col-lg-6" *ngIf="advancedSettingsEnabled">
+                                <div class="form-group">
+                                    <label class="form-control-label">DPI:</label>
+                                    <input type="number" min="1" step="1.0" class="form-control" title="Dpi"
+                                        formControlName="dpi" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label">Language:</label>
+                                    <select class="form-control" formControlName="language" title="Language">
+                                        <option value="ZPL" [tooltip]="'Zebra Programming Language'">ZPL</option>
+                                        <option value="EPL" [tooltip]="'Eltron Programming Language'">EPL</option>
+                                        <option value="ESCPOS" [tooltip]="'EPSON ESC/POS Language'">ESCPOS</option>
+                                        <option value="Fingerprint" [tooltip]="'Intermec Fingerprint Language'">Fingerprint</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-control-label">Orientation:</label>
+                                    <select class="form-control" formControlName="orientation" title="Orientation">
+                                        <option value="Portrait">Portrait</option>
+                                        <option value="Portrait180">Portrait180</option>
+                                        <option value="Landscape90">Landscape90</option>
+                                        <option value="Landscape270">Landscape270</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <button type="submit" class="btn btn-primary" [disabled]="windowsPrinterForm.invalid || namedPrinterForm.invalid"><i
+                                        class="la la-save"></i> <span>{{l("Save")}}</span></button>
+                            </div>
+                        </div>
+                    </form>
+                </tab>
+            </tabset>
+        </div>
+
+
+
+        <!-- <ul>
+                <li>Zebra ZPL/EPL compatible thermal printer OR</li>
+                <li>Honeywell-Intermec (Fingerprint) compatible thermal printer</li>
+            </ul> -->
+
+        <!-- <br />
+        <br />
+        <h3>Requirements</h3>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Windows 7 or Greater</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Required</h6>
+                <p class="card-text">with .NET Framework 4.7.2 or Greater</p>
+                <a rel="noopener" href="https://dotnet.microsoft.com/download/dotnet-framework" class="card-link" target="_blank">
+                    <i class="la la-download"></i>
+                    .NET Framework Download
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">ClientPrint Utility</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Required</h6>
+                <p class="card-text">Must be installed once on this machine</p>
+                <a [href]="tlClientPrintUrl" class="card-link">
+                    <i class="la la-download"></i>
+                    CustomRegClientPrint.exe
+                </a>
+            </div>
+        </div>
+
+        <br />
+        <br />
+        <dl>
+            <dt>Internet Explorer users</dt>
+            <dd>On first print, uncheck the "Always ask before opening this type of address" and click Allow</dd>
+            <dt>Firefox users</dt>
+            <dd>On first print, check the "Remember my choice for tlprint links" and click OK button</dd>
+            <dt>Chrome users</dt>
+            <dd>On first print, check the "Remember my choice for all links of this type." and click Launch
+                Application button.</dd>
+        </dl> -->
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-default" (click)="cancelPrinterModal()">{{l("Cancel")}}</button>
+    </div>
+</ng-template>

@@ -1,0 +1,126 @@
+<div [@routerTransition]>
+  <div class="kt-subheader kt-grid__item">
+    <div class="kt-subheader__main">
+      <a class="btn btn-outline-secondary" [routerLink]="['../emails']">
+          <span>
+              <i class="la la-undo"></i>
+              <span>Back to Email Settings</span>
+          </span>
+      </a>
+      <h3 class="kt-subheader__title">
+        <span>Product Summary Grid Settings</span>
+      </h3>
+      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+      <span class="kt-subheader__desc d-print-none">
+
+      </span>
+    </div>
+    <div class="kt-subheader__toolbar d-print-none" *ngIf="!readonly && !loadingPackages && !loadingSelections">
+      <div class="kt-subheader__wrapper">
+        <button role="button" class="btn btn-success" [buttonBusy]="loadingPackages" (click)="savePackages()">
+          <span>
+            <i class="la la-save"></i>
+            <span>{{l("Save")}} {{l("Packages")}}</span>
+          </span>
+        </button>
+        <button role="button" class="btn btn-success" [buttonBusy]="loadingSelections" (click)="saveSelections()">
+          <span>
+            <i class="la la-save"></i>
+            <span>{{l("Save")}} {{l("Selections")}}</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kt-content" [busyIf]="loadingPackages || loadingSelections">
+
+    <div class="kt-portlet">
+      <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+          <div class="kt-portlet__head-label">
+            <h3 class="kt-portlet__head-title">
+              {{l("Packages")}}
+            </h3>
+          </div>
+        </div>
+      </div>
+      <div class="kt-portlet__body">
+        <div class="kt-section">
+          <div class="kt-section__sub">
+          </div>
+          <div class="kt-section__content">
+            <form #packagesForm="ngForm" class="kt-form kt-form--state">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <tbody>
+                    <tr *ngFor="let package of packages">
+                      <td>
+                        <h4>{{package.name}}</h4>
+                        <div class="form-group">
+                          <label>Title in Email</label>
+                          <input class="form-control" type="text" name="emailTitle-{{package.id}}" [(ngModel)]="package.emailTitle" maxlength="500"
+                            [disabled]="readonly">
+                        </div>
+                        <div class="form-group">
+                          <label>Additional HTML Content in Email</label>
+                          <app-wysiwyg name="emailContent-{{package.id}}" [disabled]="readonly"
+                            [(ngModel)]="package.emailContent"></app-wysiwyg>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kt-portlet">
+      <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+          <div class="kt-portlet__head-label">
+            <h3 class="kt-portlet__head-title">
+              {{l("Selections")}}
+            </h3>
+          </div>
+        </div>
+      </div>
+      <div class="kt-portlet__body">
+        <div class="kt-section">
+          <div class="kt-section__sub">
+          </div>
+          <div class="kt-section__content">
+            <form #selectionsForm="ngForm" class="kt-form kt-form--state">
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <tbody>
+                    <tr *ngFor="let selection of selections">
+                      <td>
+                        <h4>{{selection.name}}</h4>
+                        <div class="form-group">
+                          <label>Title in Email</label>
+                          <input class="form-control" type="text" name="emailTitle-{{selection.id}}" [(ngModel)]="selection.emailTitle" maxlength="500"
+                            [disabled]="readonly">
+                        </div>
+                        <div class="form-group">
+                          <label>Additional HTML Content in Email</label>
+                          <app-wysiwyg name="emailContent-{{selection.id}}" [disabled]="readonly"
+                            [(ngModel)]="selection.emailContent"></app-wysiwyg>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>

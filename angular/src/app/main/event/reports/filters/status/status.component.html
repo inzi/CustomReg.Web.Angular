@@ -1,0 +1,29 @@
+<div>
+    <div class="btn-group" dropdown container="body">
+        <button dropdownToggle type="button" [class]="'btn dropdown-toggle ' + class" *ngIf="name">
+            <i *ngIf="icon" [class]="icon"></i> {{ name }}
+        </button>
+        <ul *dropdownMenu class="dropdown-menu" role="menu">
+            <li role="menuitem"><a class="dropdown-item" (click)="updateStatus(null)">Any Status</a></li>
+            <li class="divider dropdown-divider"></li>
+
+            <li role="menuitem"><a class="dropdown-item" (click)="updateStatus(statuses.Verified)">{{ l("StatusVerified")}}</a></li>                
+            <ng-container *ngIf="event.settings?.isQualificationEnabled; else nonQualification">
+                    <li role="menuitem"><a class="dropdown-item" (click)="updateStatus(statuses.Qualified)">{{ l("StatusQualified")}}</a></li>
+                    <li class="divider dropdown-divider"></li>
+                    <li role="menuitem"><a class="dropdown-item" (click)="updateStatus(statuses.InformationRequested)">{{ l("StatusInformationRequested")}}</a></li>
+                    <li class="divider dropdown-divider"></li>
+                    <li role="menuitem"><a class="dropdown-item" (click)="updateStatus(statuses.Unqualified)">{{ l("StatusUnqualified")}}</a></li>        
+            </ng-container>
+            <ng-template #nonQualification>
+                <li class="divider dropdown-divider"></li>                    
+                <li role="menuitem"><a class="dropdown-item" (click)="updateStatus(statuses.Registered)">{{ l("StatusRegistered")}}</a></li>
+                <li class="divider dropdown-divider"></li>                    
+            </ng-template>
+            
+            <li role="menuitem"><a class="dropdown-item" (click)="updateStatus(statuses.Canceled)">{{ l("StatusCanceled")}}</a></li>            
+            <li role="menuitem"><a class="dropdown-item" (click)="updateStatus(statuses.Blocked)">{{ l("StatusBlocked")}}</a></li>
+        </ul>
+    </div>
+</div>
+

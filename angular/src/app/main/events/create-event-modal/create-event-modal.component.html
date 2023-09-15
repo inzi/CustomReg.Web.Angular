@@ -1,0 +1,42 @@
+﻿<div bsModal #modal="bs-modal" (onShown)="onShown()" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modal"
+    aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form *ngIf="active" #eventForm="ngForm" novalidate (ngSubmit)="save()">
+                <div class="modal-header">
+                    <div class="modal-title">
+                        <span>{{l("CreateNewEvent")}}</span>
+                    </div>
+                    <button type="button" class="close" (click)="close()" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group form-md-line-input form-md-floating-label no-hint">
+                        <label>{{l("EventName")}}</label>
+                        <input #nameInput class="form-control" type="text" name="name" [(ngModel)]="name" required maxlength="128">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label">{{l("ShowDays")}}</label>
+                        <input type="text"
+                        class="form-control"
+                        #dateRangePicker="bsDaterangepicker"
+                        name="showDays"
+                        [(ngModel)]="selectedDateRange"
+                        bsDaterangepicker />
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-primary blue" [disabled]="!eventForm.form.valid" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
+                        <i class="la la-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

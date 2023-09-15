@@ -1,0 +1,18 @@
+<p-fileUpload #fubauto mode="basic" name="RegistrantUploadFileInput[]" [url]="uploadUrl" [disabled]="disabled" accept="image/*,.pdf"
+    [maxFileSize]="10 * 1024 * 1024" (onUpload)="onUpload($event)" (onBeforeSend)="onBeforeSend($event)" (onProgress)="onProgress($event)"
+    auto="true" chooseLabel="Upload File"></p-fileUpload>
+<div *ngIf="!progress">
+    Image or PDF (10MB or less)
+</div>
+<div *ngIf="progress">
+    <span>
+        <i *ngIf="done" class="la la-check my-3"></i>
+        {{progress}}%
+    </span>
+    <span *ngIf="done">
+        <img [src]="imageUrl" style="max-width: 100px; max-height: 100px;"  [popover]="popTemplate" triggers="mouseenter:mouseleave" container="body" />
+        <ng-template #popTemplate>        
+            <img [src]="imageUrl" style="max-width: 400px; max-height: 400px;" />
+        </ng-template>
+    </span>
+</div>

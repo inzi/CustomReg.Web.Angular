@@ -34,6 +34,12 @@ import { CookieConsentService } from '@shared/common/session/cookie-consent.serv
 import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bootstrap-datepicker-config.service';
 import { LocaleMappingService } from '@shared/locale-mapping.service';
 
+import { Angulartics2Module } from 'angulartics2';
+import { Angulartics2AppInsights } from 'angulartics2/appinsights';
+import { Angulartics2GoogleAnalytics } from 'angulartics2/ga';
+import { Angulartics2GoogleTagManager } from 'angulartics2/gtm';
+
+
 export function appInitializerFactory(
     injector: Injector,
     platformLocation: PlatformLocation) {
@@ -47,6 +53,7 @@ export function appInitializerFactory(
             AppPreBootstrap.run(appBaseUrl, () => {
                 handleLogoutRequest(injector.get(AppAuthService));
                 initializeLocalForage();
+                initializeApplicationInsights();
 
                 if (UrlHelper.isInstallUrl(location.href)) {
                     doConfigurationForInstallPage(injector);
@@ -152,7 +159,7 @@ function initializeTenantResources(injector: Injector) {
         //set og share image meta tag
         if (!appSessionService.tenant || !appSessionService.tenant.logoId) {
             let ui: AppUiCustomizationService = injector.get(AppUiCustomizationService);
-            metaImage.setAttribute('content', window.location.origin + '/assets/common/images/app-logo-on-' + abp.setting.get(appSessionService.theme.baseSettings.theme + '.' + 'App.UiManagement.Left.AsideSkin') + '.svg');
+            metaImage.setAttribute('content', window.location.origin + '/assets/common/images/app-logo-on-' + abp.setting.get(appSessionService.theme.baseSettings.theme + '.' + 'App.UiManagement.Left.AsideSkin') + '.png');
         } else {
             metaImage.setAttribute('content', AppConsts.remoteServiceBaseUrl + '/TenantCustomization/GetLogo?id=' + appSessionService.tenant.logoId);
         }
@@ -224,6 +231,14 @@ function handleLogoutRequest(authService: AppAuthService) {
     }
 }
 
+function initializeApplicationInsights() {
+    //note: I tried to get this working with a module import but ran into this know issue: https://github.com/Microsoft/ApplicationInsights-JS/issues/213
+    if (AppConsts.applicationInsights_instrumentationKey) {
+        let appInsights = require('applicationinsights-js');
+        appInsights.AppInsights.downloadAndSetup({ instrumentationKey: AppConsts.applicationInsights_instrumentationKey });
+    }
+}
+
 @NgModule({
     imports: [
         BrowserModule,
@@ -233,7 +248,9 @@ function handleLogoutRequest(authService: AppAuthService) {
         AbpModule,
         ServiceProxyModule,
         HttpClientModule,
-        RootRoutingModule
+        RootRoutingModule,
+
+        Angulartics2Module.forRoot()
     ],
     declarations: [
         RootComponent

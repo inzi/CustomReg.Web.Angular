@@ -1,0 +1,306 @@
+<div [@routerTransition]>
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+                <span>{{"SalesReport" | localize}}</span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc d-print-none">
+
+            </span>
+        </div>
+        <div class="kt-subheader__toolbar d-print-none">
+            <div class="kt-subheader__wrapper">
+
+            </div>
+        </div>
+    </div>
+
+    <div class="kt-content" [busyIf]="loading">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="kt-portlet kt-portlet--mobile">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <span class="kt-portlet__head-icon">
+                                    <i class="la la-filter"></i>
+                                </span>
+                                <h3 class="kt-portlet__head-title">
+                                    {{l("ReportFilters")}}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="kt-portlet__head-toolbar d-print-none">
+                            <div class="kt-portlet__head-group">
+                                <button type="button" class="btn btn-circle btn-secondary" (click)="resetFilters()">
+                                    <i class="la la-undo"></i> {{l("Reset")}}</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">{{l("DateRange")}}</label>
+                            <div class="col-md-9" *ngIf="!loading">
+                                <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
+                                    (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">{{l("Type")}}</label>
+                            <div class="col-md-9" *ngIf="!loading">
+                                <select [(ngModel)]="registrantType" (ngModelChange)="filter()" class="form-control">
+                                    <option [value]="''">Any {{l("Type")}}</option>
+                                    <option [value]="type" *ngFor="let type of registrantTypes">{{type}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">{{l("Status")}}</label>
+                            <div class="col-md-9" *ngIf="!loading">
+                                <report-filter-status [(status)]="status" (statusChange)="filter()">
+                                </report-filter-status>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" *ngIf="!loading">
+            <div class="col-md-6">
+                <div class="kt-portlet kt-portlet--mobile" *ngIf="packages?.length">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <h3 class="kt-portlet__head-title">
+                                    {{l("Packages")}}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="kt-portlet__head-toolbar d-print-none">
+                            <div class="kt-portlet__head-group">
+                                <button *ngIf="!packagesGroupedByRegistrantType" type="button"
+                                    class="btn btn-circle btn-secondary" [class.active]="packagesPricePointsExpanded"
+                                    (click)="packagesPricePointsExpanded = !packagesPricePointsExpanded"
+                                    [tooltip]="packagesPricePointsExpanded ? l('DrillUp') : l('DrillDown')"
+                                    container="body">
+                                    <i
+                                        [class]="packagesPricePointsExpanded ? 'la la-level-up' : 'la la-level-down'"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+
+                        <div class="table-responsive" *ngIf="packagesPricePointsExpanded; else noPackagePricePoints">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th> {{l("PackageName")}} </th>
+                                        <th> {{l("Price")}} </th>
+                                        <th> {{l("Quantity")}} </th>
+                                        <th> {{l("TotalSales")}}
+                                            <i class="la la-question-circle d-print-none"
+                                                [tooltip]="l('TotalSalesTooltip')" container="body"></i>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container *ngFor="let package of packages">
+                                        <ng-container *ngFor="let pricing of package.pricePoints; let i = index">
+                                            <tr>
+                                                <td *ngIf="i === 0"
+                                                    [attr.rowspan]="(package.pricePoints | keys).length">
+                                                    {{package.name}} </td>
+                                                <td>{{ pricing.pricePoint | currency: event.settings.currencyCode}}</td>
+                                                <td> {{pricing.quantity}} </td>
+                                                <td> {{pricing.totalPrice | currency: event.settings.currencyCode}} </td>
+                                            </tr>
+                                        </ng-container>
+                                        <tr class="font-weight-bold text-uppercase">
+                                            <td></td>
+                                            <td> {{l("Total")}} </td>
+                                            <td> {{package.quantity}} </td>
+                                            <td> {{package.totalPrice | currency: event.settings.currencyCode}} </td>
+                                        </tr>
+                                    </ng-container>
+                                    <tr class="font-weight-bold text-uppercase table-primary">
+                                        <td colspan="2">{{l("Total")}} </td>
+                                        <td> {{packagesTotalQuantity}} </td>
+                                        <td> {{packagesTotalPrice | currency: event.settings.currencyCode}} </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <ng-template #noPackagePricePoints>
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th> {{l("PackageName")}} </th>
+                                        <th> {{l("Quantity")}} </th>
+                                        <th> {{l("TotalSales")}}
+                                            <i class="la la-question-circle d-print-none"
+                                                [tooltip]="l('TotalSalesTooltip')" container="body"></i>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let row of packages">
+                                        <td> {{row.name}} </td>
+                                        <td> {{row.quantity}} </td>
+                                        <td> {{row.totalPrice | currency: event.settings.currencyCode}} </td>
+                                    </tr>
+                                    <tr class="font-weight-bold text-uppercase">
+                                        <td> {{l("Total")}} </td>
+                                        <td> {{packagesTotalQuantity}} </td>
+                                        <td> {{packagesTotalPrice | currency: event.settings.currencyCode}} </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </ng-template>
+
+                    </div>
+                </div>
+
+
+                <div class="kt-portlet" *ngIf="selections?.length">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <h3 class="kt-portlet__head-title">
+                                    {{l("Selections")}}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="kt-portlet__head-toolbar d-print-none">
+                            <div class="kt-portlet__head-group">
+                                <button type="button" class="btn btn-circle btn-secondary"
+                                    [class.active]="selectionsPricePointsExpanded"
+                                    (click)="selectionsPricePointsExpanded = !selectionsPricePointsExpanded"
+                                    [tooltip]="selectionsPricePointsExpanded ? l('DrillUp') : l('DrillDown')"
+                                    container="body">
+                                    <i
+                                        [class]="selectionsPricePointsExpanded ? 'la la-level-up' : 'la la-level-down'"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+
+                        <div class="table-responsive"
+                            *ngIf="selectionsPricePointsExpanded; else noSelectionPricePoints">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th> {{l("SelectionName")}} </th>
+                                        <th> {{l("Price")}} </th>
+                                        <th> {{l("Quantity")}} </th>
+                                        <th> {{l("TotalSales")}}
+                                            <i class="la la-question-circle d-print-none"
+                                                [tooltip]="l('TotalSalesTooltip')" container="body"></i>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container *ngFor="let selection of selections">
+                                        <ng-container *ngFor="let pricing of selection.pricePoints; let i = index">
+                                            <tr>
+                                                <td *ngIf="i === 0"
+                                                    [attr.rowspan]="(selection.pricePoints | keys).length">
+                                                    {{selection.name}} </td>
+                                                <td>{{ pricing.pricePoint | currency: event.settings.currencyCode}}</td>
+                                                <td> {{pricing.quantity}} </td>
+                                                <td> {{pricing.totalPrice | currency: event.settings.currencyCode}} </td>
+                                            </tr>
+                                        </ng-container>
+                                        <tr class="font-weight-bold text-uppercase">
+                                            <td></td>
+                                            <td> {{l("Total")}} </td>
+                                            <td> {{selection.quantity}} </td>
+                                            <td> {{selection.totalPrice | currency: event.settings.currencyCode}} </td>
+                                        </tr>
+                                    </ng-container>
+                                    <tr class="font-weight-bold text-uppercase table-primary">
+                                        <td colspan="2"> {{l("Total")}} </td>
+                                        <td> {{selectionsTotalQuantity}} </td>
+                                        <td> {{selectionsTotalPrice | currency: event.settings.currencyCode}} </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <ng-template #noSelectionPricePoints>
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th> {{l("SelectionName")}} </th>
+                                        <th> {{l("Quantity")}} </th>
+                                        <th> {{l("TotalSales")}}
+                                            <i class="la la-question-circle d-print-none"
+                                                [tooltip]="l('TotalSalesTooltip')" container="body"></i>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let row of selections">
+                                        <td> {{row.name}} </td>
+                                        <td> {{row.quantity}} </td>
+                                        <td> {{row.totalPrice | currency: event.settings.currencyCode}} </td>
+                                    </tr>
+                                    <tr class="font-weight-bold text-uppercase">
+                                        <td> {{l("Total")}} </td>
+                                        <td> {{selectionsTotalQuantity}} </td>
+                                        <td> {{selectionsTotalPrice | currency: event.settings.currencyCode}} </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </ng-template>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+                <div class="kt-portlet kt-portlet--mobile" *ngIf="event.tickets.length" [busyIf]="loadingTickets">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <span class="kt-portlet__head-icon">
+                                    <i class="la la-ticket"></i>
+                                </span>
+                                <h3 class="kt-portlet__head-title">
+                                    {{l("Tickets")}} <span class="badge badge-secondary">{{ticketsCount}}</span>
+
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th> {{l("Ticket")}} </th>
+                                        <th> {{l("Quantity")}} </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let row of ticketsFiltered">
+                                        <td> {{row.name}} </td>
+                                        <td> {{row.quantity}} </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

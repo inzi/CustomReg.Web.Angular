@@ -60,6 +60,13 @@ export class AppPreBootstrap {
             AppConsts.remoteServiceBaseUrlFormat = result.remoteServiceBaseUrl;
             AppConsts.localeMappings = result.localeMappings;
 
+            AppConsts.applicationInsights_instrumentationKey = result.applicationInsights_instrumentationKey;
+            AppConsts.spreedly_environment_key = result.spreedly_environment_key;
+            AppConsts.stripe_publishable_api_key = result.stripe_publishable_api_key;
+            AppConsts.stripe_client_id = result.stripe_client_id;
+            AppConsts.stripe_connected_url = result.stripe_connected_url;
+            AppConsts.printingBaseUrl = result.printingBaseUrl;
+
             if (tenancyName == null) {
                 AppConsts.appBaseUrl = result.appBaseUrl.replace(AppConsts.tenancyNamePlaceHolderInUrl + '.', '');
                 AppConsts.remoteServiceBaseUrl = result.remoteServiceBaseUrl.replace(AppConsts.tenancyNamePlaceHolderInUrl + '.', '');

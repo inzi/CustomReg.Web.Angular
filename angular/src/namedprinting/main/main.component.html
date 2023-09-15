@@ -1,0 +1,129 @@
+<div *ngIf="!setupMode">
+    <div class="row col-lg-12">
+        <div class="col-lg-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h3>Named Printers:</h3>
+                </div>
+                <div class="col-lg-4">
+                    <button class="btn btn-success btn-md cri-margin-bottom-two-px"
+                        (click)="addNamedPrinter()">{{l("AddNamedPrinter")}}</button>
+                </div>
+            </div>
+            <div class="kt-portlet kt-portlet--bordered cri-padding-tenpx">
+                <div>
+                    <div>
+                        <div *ngIf="namedprinters?.length > 0">
+                            <div *ngFor="let namedprinter of namedprinters; let npindex = index">
+                                <div class="row" [ngClass]="isqueued(npindex)?'d-none':''" >
+                                    <div class="col-lg-8">
+                                        <app-named-printer #namedPrinter [eventId]="eventId" [queued]="isqueued(npindex)"
+                                            [namedPrinter]="namedprinter" (delete)='deleteNamedPrinter(npindex)' (create)="setNamedPrinterid(npindex, $event)"
+                                            class=""></app-named-printer>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <button type="button" class="btn btn-success btn-md"
+                                            (click)="queueNamedPrinter(npindex)" [disabled]="isqueued(npindex)">
+                                            Queue
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-1"></div>
+        <div class="col-lg-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <span>Polling Interval (seconds): </span><input [(ngModel)]="printInterval" title="Interval" type="number" min="2" max="360"/>
+                </div>
+                <div class="col-lg-4">
+                    <button [ngClass]="printingEnabled?'btn-danger':'btn-success'" class="btn btn-success btn-md cri-margin-bottom-two-px" (click)="togglePrinting()" [disabled]="queuedprinters?.length < 1">{{printingEnabled?l("DisablePrinting"):l("EnablePrinting")}}</button>
+                </div>
+            </div>
+            <div class="kt-portlet kt-portlet--bordered cri-padding-tenpx" [ngClass]="printingEnabled?'cri-printing-enabled':''">
+                <div>
+                    <div>
+                        <div *ngIf="queuedprinters?.length > 0">
+                            <div *ngFor="let namedprinter of queuedprinters; let npindex = index">
+                                <div class="row">
+                                    <div class="col-lg-8">
+                                        <app-named-printer #namedPrinter [queued]="true" [eventId]="eventId"
+                                            [namedPrinter]="namedprinter" (delete)='dequeueNamedPrinter(npindex)'
+                                            class=""></app-named-printer>
+                                    </div>
+                                    <div class="col-lg-3" *ngIf="!printingEnabled">
+                                        <button type="button" class="btn btn-success btn-md"
+                                            (click)="dequeueNamedPrinter(npindex)" [disabled]="printingEnabled">
+                                            DeQueue
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+
+    <div style="position: fixed; bottom: 0; left: 0;">
+        <button type="button" title="Setup" class="btn btn-sm btn-secondary" *ngIf="!setupMode"
+            (click)="setupMode = true">
+            <i class="la la-gear"></i>
+        </button>
+    </div>
+
+    <div class="col-md-6 offset-md-3 col-lg-4 offset-lg-4" [hidden]="!setupMode" [busyIf]="loading">
+
+        <div class="kt-portlet">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <span class="kt-portlet__head-icon">
+                            <i class="flaticon-placeholder-2"></i>
+                        </span>
+                        <h3 class="kt-portlet__head-title">
+                            Named Printing
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <form role="form">
+                    <div class="form-body">
+                        <div class="form-group">
+                            <label for="form_control_1">Select Your Event</label>
+                            <select title="NamedPrintingSelectEventId" class="form-control" id="eventId" name="eventId"
+                                [(ngModel)]="eventId" (ngModelChange)="getCustomCss(); applyCustomCss()"
+                                [disabled]="loading">
+                                <option value=""></option>
+                                <option *ngFor="let event of events" [value]="event.id">{{event.name}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group" [hidden]="!eventId">
+                            <label>Custom CSS <button class="btn btn-sm btn-secondary"
+                                    (click)="customCss = defaultCss; applyCustomCss()">Reset</button></label>
+                            <textarea title="Custom CSS" rows="3" class="form-control" name="customCss"
+                                [(ngModel)]="customCss" (ngModelChange)="applyCustomCss()"></textarea>
+                        </div>
+                        <div class="form-group" [hidden]="!eventId">
+                            <button class="btn btn-success" (click)="completeSetup()">{{l("Go")}}</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<iframe #tlPrintIFrame width="20" height="20" style="visibility: inline"></iframe>
+
+<div #customCssWrapper></div>

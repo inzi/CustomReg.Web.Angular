@@ -1,0 +1,30 @@
+<div class="tool" [class.highlight]="selectedField === field">
+
+  <ng-template #noChildren>
+    <div (click)="selectField(field)">
+      <span class="required-indicator">{{isRequired ? '*' : '&nbsp;'}}</span>
+      <i class="{{field.iconClass}}"></i> <span [innerHtml]="name(field) || (field.html | safeHtml)"></span>
+    </div>
+  </ng-template>
+
+  <div class="card grouped-tool" *ngIf="field?.children?.length; else noChildren">
+
+    <div class="card-header" (click)="selectField(field)">
+      <div>
+        <span class="required-indicator">{{isRequired ? '*' : '&nbsp;'}}</span>
+        <span [innerHtml]="name(field) || (field.html | safeHtml)"></span>
+        <i class="la pull-right" [tooltip]="field.type" container="body" [class.la-caret-square-o-down]="field.type === 'products-dropdown'"
+          [class.la-dot-circle-o]="field.type === 'products-radio'" [class.la-check-square-o]="field.type === 'products-checkbox'"></i>
+      </div>
+    </div>
+
+    <div class="list-group">
+      <div class="list-group-item" *ngFor="let child of field.children" (click)="selectField(child)" [class.highlight]="selectedField === child">
+        {{name(child)}}
+        <span class="badge badge-secondary" *ngIf="name(child) !== productName(child)">{{productName(child)}}</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>

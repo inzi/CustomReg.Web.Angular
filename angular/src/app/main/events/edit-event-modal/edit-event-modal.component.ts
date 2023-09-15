@@ -1,0 +1,63 @@
+﻿import { Component, ViewChild, Injector, ElementRef, Output, EventEmitter, Input } from '@angular/core';
+import { ModalDirective } from 'ngx-bootstrap';
+import { EventServiceProxy, UpdateEventInput, EventDto, EventListDto } from '@shared/service-proxies/service-proxies';
+import { AppComponentBase } from '@shared/common/app-component-base';
+
+import * as moment from 'moment';
+import * as _ from 'lodash';
+import { finalize } from 'rxjs/operators';
+
+@Component({
+    selector: 'editEventModal',
+    templateUrl: './edit-event-modal.component.html',
+    styleUrls: ['./edit-event-modal.component.css']
+})
+export class EditEventModalComponent extends AppComponentBase {
+
+    @Output() modalSave = new EventEmitter<UpdateEventInput>();
+
+    @ViewChild('modal', {static: false}) modal: ModalDirective;
+    @ViewChild('nameInput', {static: false}) nameInput: ElementRef;
+
+    editEvent = new UpdateEventInput();
+
+    active = false;
+    saving = false;
+
+    selectedDateRange = [undefined, undefined];
+
+    constructor(
+        injector: Injector,
+        private _eventService: EventServiceProxy
+    ) {
+        super(injector);
+    }
+
+    show(event: EventListDto): void {
+        this.active = true;
+        this.editEvent = new UpdateEventInput(event);
+        this.selectedDateRange = [event.startDay && event.startDay.toDate(), event.endDay && event.endDay.toDate()];
+        this.modal.show();
+    }
+
+    onShown(): void {
+    }
+
+    save(): void {
+        this.saving = true;
+        this.editEvent.startDay = moment.utc(this.selectedDateRange[0]).startOf('day');
+        this.editEvent.endDay = moment.utc(this.selectedDateRange[1]).endOf('day');
+        this._eventService.updateEvent(this.editEvent)
+            .pipe(finalize(() => this.saving = false))
+            .subscribe(() => {
+                this.notify.info(this.l('SavedSuccessfully'));
+                this.close();
+                this.modalSave.emit(this.editEvent);
+            });
+    }
+
+    close(): void {
+        this.modal.hide();
+        this.active = false;
+    }
+}

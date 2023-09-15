@@ -30,6 +30,6 @@ export class Theme11LayoutComponent extends ThemesLayoutBaseComponent implements
 
     ngOnInit() {
         this.installationMode = UrlHelper.isInstallUrl(location.href);
-        this.defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-dark.svg';
+        this.defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-dark.png';
     }
 }

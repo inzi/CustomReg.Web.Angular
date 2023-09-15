@@ -1,0 +1,96 @@
+<div bsModal #editModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="editModal"
+     aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog">
+
+        <div class="modal-content" [busyIf]="loading">
+
+            <form *ngIf="active && !loading" #productForm="ngForm" novalidate (ngSubmit)="save()" class="form-horizontal">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{l("EditProducts")}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close">
+                        <span aria-hidden="true">
+                                ×
+                        </span>
+                    </button>
+                </div>
+
+                <div class="modal-body products-form">
+
+                    <div class="form-group" *ngIf="registrant && packages?.length && packageSale">
+                        <label>{{l("Package")}}</label>
+                        <div class="row" *ngFor="let package of packages">
+                            <div class="col-md-10">
+                                <label class="kt-radio">
+                                    <input type="radio"
+                                           name="package"
+                                           id="package-{{package.id}}"
+                                           [(ngModel)]="packageSale.productId"
+                                           [value]="package.id"
+                                           [class.kt-radio--state-primary]="packageSale?.productId === package.id"
+                                           (change)="packageSelected()">
+                                        {{package.name}} <ng-container *ngIf="package.maximumCapacityReached"> - {{l('SoldOut')}}</ng-container>
+                                        <span></span>
+                                </label>
+                            </div>
+                            <div class="col-md-2"
+                                 [class.bold]="packageSale?.productId == package.id"
+                                 [class.kt-font-metal]="package.maximumCapacityReached">
+                                {{package | productPrice: event.settings.currencyCode}}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" *ngIf="registrant && selections?.length">
+                        <label>{{l("Selections")}}</label>
+                        <div class="kt-checkbox-list">
+                            <div class="row selection-row" *ngFor="let selection of selections">
+                                <div class="col-md-7">
+                                    <label class="kt-checkbox">
+                                        <input type="checkbox" id="selection-{{selection.id}}"
+                                               [checked]="isSelected(selection.id)"
+                                               [class.kt-radio--state-primary]="isSelected(selection.id)"
+                                               (change)="toggleSelected(selection.id)">
+                                        {{selection.name}} <ng-container *ngIf="selection.maximumCapacityReached"> - {{l('SoldOut')}}</ng-container>
+                                        <span></span>
+                                    </label>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group form-md-line-input input-xsmall" *ngIf="isSelected(selection.id) && selection.quantityPerPersonAllowed > 1">
+                                        <select class="form-control" id="selection-quantity-{{selection.id}}" name="selection-quantity-{{selection.id}}"
+                                                [(ngModel)]="selectionSale(selection.id).quantity">
+                                            <option *ngFor="let value of (1 | range : selection.quantityPerPersonAllowed)" [value]="value">{{value}}</option>
+                                        </select>
+                                        <!--<label for="selection-quantity-{{selection.id}}">Quantity</label>-->
+                                    </div>
+                                </div>
+                                <div class="col-md-1 bold" *ngIf="isSelected(selection.id); else notSelected"
+                                     [class.kt-font-metal]="selection.maximumCapacityReached">{{ { currentPrice: selectionSale(selection.id)?.salesPrice, zeroPriceDisplayText: selection.zeroPriceDisplayText } | productPrice: event.settings.currencyCode : selectionSale(selection.id)?.quantity || 1}}</div>
+                                <ng-template #notSelected>
+                                    <div class="col-md-1"
+                                        [class.kt-font-metal]="selection.maximumCapacityReached">{{ selection | productPrice: event.settings.currencyCode }}</div>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+
+                    <blockquote class="pull-right lead" *ngIf="registrant.salesLedger">
+                        {{l("GrandTotal")}}: <span class="kt-font-bolder">{{totalPrice | currency: event.settings.currencyCode }}</span>
+                    </blockquote>
+
+                </div>
+
+                <div class="modal-footer">
+                    <ng-container *ngIf="!loading">
+                        <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()" [buttonBusy]="saving">{{l("Cancel")}}</button>
+                        <button type="submit" class="btn btn-primary blue" [disabled]="!productForm.form.valid" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="la la-save"></i> <span>{{l("Save")}}</span></button>
+                    </ng-container>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,154 @@
+<div id="summary-screen">
+    <div class="row">
+        <div class="col-md-6" *ngFor="let registrantBasket of registrants">
+            <div class="kt-portlet">
+                <div class="kt-portlet__head">
+                    <div class="kt-portlet__head-label">
+                        <span class="kt-portlet__head-icon">
+                            <i class="flaticon-user-ok"></i>
+                        </span>
+                        <h3 class="kt-portlet__head-title">
+                            {{registrantBasket.fullName}}
+                        </h3>
+                    </div>
+                    <!-- <div class="kt-portlet__head-toolbar">
+                        <button class="btn btn-secondary btn-sm btn-icon btn-clean"
+                            (click)="editRegistrant(registrantBasket)"
+                            [popover]="'ShoppingCartEditRegistrant' | localize"  triggers="mouseenter:mouseleave" container="body">
+                            <i class="la la-pencil"></i> </button>
+                    </div> -->
+                </div>
+                <div class="kt-portlet__body">
+                    <div class="mb-3" *ngIf="registrantBasket.registrant.companyName">{{registrantBasket.registrant.companyName}}</div>
+                    <app-address-display *ngIf="registrantBasket.registrant.address"
+                        [address]="registrantBasket.registrant.address"></app-address-display>
+                    <div *ngIf="registrantBasket.registrant.emailAddress"> {{registrantBasket.registrant.emailAddress}}
+                    </div>
+                    <div *ngIf="registrantBasket.registrant.phoneNumber">{{registrantBasket.registrant.phoneNumber}}
+                    </div>
+                    <div class="mt-3" *ngIf="registrantBasket.registrant.guests?.length">
+                        <div *ngFor="let guest of registrantBasket.registrant.guests">
+                            <i class="la la-user"></i> {{guest.firstName}} {{guest.lastName}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="shoppingCart.hasProducts">
+        <div class="col-md-12 col-sm-12">
+            <div class="kt-portlet">
+                <div class="kt-portlet__head">
+                    <div class="kt-portlet__head-label">
+                        <div class="kt-portlet__head-label">
+                            <span class="kt-portlet__head-icon">
+                                <i class="flaticon-cart"></i>
+                            </span>
+                            <h3 class="kt-portlet__head-title">
+                                {{l("RegistrationBasketHeader")}}
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="kt-portlet__body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered m-table m-table--head-no-border">
+                            <thead>
+                                <tr>
+                                    <th *ngIf="shoppingCart.registrants?.length > 1"></th>
+                                    <th> {{l("Product")}} </th>
+                                    <ng-container *ngIf="shoppingCart.hasBalance">
+                                        <th> {{l("Price")}} </th>
+                                        <th *ngIf="shoppingCart.anyProductQuantities"> {{l("Quantity")}} </th>
+                                        <th *ngIf="shoppingCart.anyProductDiscountApplied"> {{l("DiscountAmount")}}
+                                        </th>
+                                        <th
+                                            *ngIf="shoppingCart.anyProductQuantities || shoppingCart.anyProductDiscountApplied">
+                                            {{l("Total")}} </th>
+                                    </ng-container>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <ng-container *ngFor="let registrantBasket of shoppingCart.registrants">
+                                    <tr class="selection-summary-row"
+                                        *ngFor="let sale of registrantBasket.registrant.productSales">
+                                        <th *ngIf="shoppingCart.registrants?.length > 1" class="bold">
+                                            {{registrantBasket.firstLastName}}</th>
+                                        <td>
+                                            {{sale.saleName}}
+                                        </td>
+                                        <ng-container *ngIf="shoppingCart.hasBalance">
+                                            <td>
+                                                {{sale.salesPrice | currency: shoppingCart.renderedForm.settings.currencyCode }}
+                                            </td>
+                                            <td *ngIf="shoppingCart.anyProductQuantities">
+                                                {{sale.quantity}}
+                                            </td>
+                                            <td *ngIf="shoppingCart.anyProductDiscountApplied">
+                                                {{sale.discountAmount | currency: shoppingCart.renderedForm.settings.currencyCode }}
+                                            </td>
+                                            <td
+                                                *ngIf="shoppingCart.anyProductQuantities || shoppingCart.anyProductDiscountApplied">
+                                                {{registrantBasket.totalPrice(sale) | currency: shoppingCart.renderedForm.settings.currencyCode }}
+                                            </td>
+                                        </ng-container>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="shoppingCart.hasProducts && shoppingCart.hasBalance">
+        <div class="col-md-6 offset-md-6">
+            <div class="kt-portlet">
+                <div class="kt-portlet__body">
+                    <div *ngIf="shoppingCart.multiRegDiscount;">
+                        <div class="row static-info align-reverse">
+                            <div class="col-md-8 name"> {{l("GroupRegistrationSubtotal")}}: </div>
+                            <div class="col-md-3 value">
+                                {{ shoppingCart.grandSubTotal | currency: shoppingCart.renderedForm.settings.currencyCode }}
+                            </div>
+                        </div>
+                        <div class="row static-info align-reverse">
+                            <div class="col-md-8 name"> {{l("GroupRegistrationDiscount")}}: </div>
+                            <div class="col-md-3 value">
+                                {{ -shoppingCart.multiRegDiscount | currency: shoppingCart.renderedForm.settings.currencyCode }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row static-info align-reverse bold application-fee"
+                        *ngIf="this.shoppingCart.applicationFee">
+                        <div class="col-md-8 name"> {{this.shoppingCart.applicationFeeLabel}}: </div>
+                        <div class="col-md-3 value">
+                            {{ this.shoppingCart.applicationFee | currency: shoppingCart.renderedForm.settings.currencyCode }}
+                        </div>
+                    </div>
+                    <div class="row static-info align-reverse bold grand-total">
+                        <div class="col-md-8 name"> {{l("GroupRegistrationTotal")}}: </div>
+                        <div class="col-md-3 value">
+                            {{ shoppingCart.grandTotal | currency: shoppingCart.renderedForm.settings.currencyCode }}
+                        </div>
+                        <input type="hidden" id="grandTotalHidden" name="grandTotalHidden"
+                            [value]="shoppingCart.grandTotal"
+                            data-dev-description="This is here to make tracking revenue easier for pixels.  Don't say I didn't never not do anything for you." />
+                        <input type="hidden" id="emailHidden" name="emailHidden"
+                            [value]="shoppingCart.registrants[0].registrant.emailAddress" />
+                        <input type="hidden" id="firstLastNameHidden" name="firstLastNameHidden"
+                            [value]="shoppingCart.registrants[0].firstLastName" />
+                        <input type="hidden" id="firstNameHidden" name="emailHidden"
+                            [value]="shoppingCart.registrants[0].registrant.firstName" />
+                        <input type="hidden" id="lastNameHidden" name="lastNameHidden"
+                            [value]="shoppingCart.registrants[0].registrant.lastName" />
+                        <input type="hidden" id="companyNameHidden" name="companyNameHidden"
+                            [value]="shoppingCart.registrants[0].registrant.companyName" />
+                        <input type="hidden" id="titleHidden" name="emailHidden"
+                            [value]="shoppingCart.registrants[0].registrant.title" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

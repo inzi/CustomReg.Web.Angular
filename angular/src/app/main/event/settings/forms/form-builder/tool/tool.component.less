@@ -1,0 +1,29 @@
+@highlight-border: 2px solid green;
+
+
+.tool {
+    padding: 10px 20px;
+    cursor: move;
+
+    &.highlight {
+        border: @highlight-border;
+    }
+
+    .grouped-tool {
+        margin: 0;
+
+        .highlight {
+            border: @highlight-border;
+        }
+    }
+
+    i {
+        margin-right: 0.5rem;
+    }
+
+    .required-indicator {
+        display: inline-block;
+        width: 0.5rem;
+        margin-right: 0.5rem;
+    }
+}

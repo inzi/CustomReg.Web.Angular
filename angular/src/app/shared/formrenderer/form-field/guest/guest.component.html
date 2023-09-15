@@ -1,0 +1,16 @@
+<form [formGroup]="guest" class="kt-checkboxform kt-form--state">
+    <div [class.has-warning]="required && guest.touched && guest.invalid">
+        <input type="text" class="form-control" formControlName="firstName" placeholder="First Name"
+            [required]="required" (blur)="touch()" [ngClass]="{
+                'is-invalid': touched && (guest.invalid || field.control.invalid),
+                'is-valid': touched && guest.valid && field.control.valid }" />
+        <input type="text" class="form-control" formControlName="lastName" placeholder="Last Name" [required]="required"
+            (blur)="touch()" [ngClass]="{
+                'is-invalid': touched && (guest.invalid || field.control.invalid),
+                'is-valid': touched && guest.valid && field.control.valid }" />
+        <div class="form-control-feedback" *ngIf="guest.touched && guest.invalid">Both First Name and Last Name required
+            to
+            register
+            Guest. Leave blank if you do not have a guest.</div>
+    </div>
+</form>

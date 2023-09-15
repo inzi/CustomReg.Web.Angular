@@ -1,0 +1,46 @@
+<div [@routerTransition]>
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+                <span>{{"IntegrationSettings" | localize}}</span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc d-print-none">
+                {{l("IntegrationSettingsHeaderInfo")}}
+            </span>
+        </div>
+        <div class="kt-subheader__toolbar d-print-none">
+        </div>
+    </div>
+
+    <div class="kt-content">
+        <div class="row">
+            <div class="col-lg-12" *ngIf="event?.settings" [busyIf]="saving">
+                <div class="kt-portlet kt-portlet--mobile">
+                    <div class="kt-portlet__body">
+                        <div class="form-group">
+                            <label for="integrationType" class="col-sm-2 control-label">{{l("IntegrationType")}}</label>
+                            <select id="integrationType" class="form-control" [(ngModel)]="integrationType">
+                                <option [value]="0">{{l('NoIntegration')}}</option>
+                                <option [value]="1">{{l('InformaSalesForceIntegration')}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="integrationShowGroupName" class="col-sm-2 control-label">{{l("IntegrationShowGroupName")}}</label>
+                            <input id="integrationShowGroupName" type="text" class="form-control" [(ngModel)]="integrationShowGroupName" />
+                        </div>
+                        <div class="form-group">
+                            <label for="integrationJSON" class="col-sm-2 control-label">{{l("IntegrationSettingsJSON")}}</label>
+                            <json-editor [options]="editorOptions" [data]="integrationSettingsJSON"></json-editor>
+                        </div>
+                        <button type="button" class="btn btn-primary" style="margin-top:20px;" (click)="saveIntegrationSettings()">
+                            <i class="la la-save"></i> {{l("Save")}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+            </div>
+        </div>
+    </div>
+</div>

@@ -28,7 +28,7 @@ export class Theme9LayoutComponent extends ThemesLayoutBaseComponent implements 
     };
 
     remoteServiceBaseUrl: string = AppConsts.remoteServiceBaseUrl;
-    defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-' + this.currentTheme.baseSettings.menu.asideSkin + '.svg';
+    defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-' + this.currentTheme.baseSettings.menu.asideSkin + '.png';
 
     constructor(
         injector: Injector

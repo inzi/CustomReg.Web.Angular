@@ -1,0 +1,84 @@
+<div class="row py-0 my-lg-3" (mouseleave)="field.control.markAsTouched()">
+    <div class="col-lg-12">
+
+
+        <div class="form-group row margin-bottom-15">
+            <label class="col-xl-3 col-lg-3 col-form-label">
+                <ng-container *ngIf="field.control.hasError('required')" class="required">* </ng-container>
+                {{ field.description.label }}
+                <i *ngIf="field.description.tooltip" class="la la-question-circle" [popover]="popTemplate"
+                    triggers="mouseenter:mouseleave" container="body"></i>
+                <ng-template #popTemplate>
+                    <div [froalaView]="field.description.tooltip"></div>
+                </ng-template>
+
+                <i *ngIf="selectedChildDescription?.tooltip" class="la la-question-circle" [popover]="childPopTemplate"
+                    triggers="mouseenter:mouseleave" container="body"></i>
+                <ng-template #childPopTemplate>
+                    <div [froalaView]="selectedChildDescription.tooltip"></div>
+                </ng-template>
+
+            </label>
+            <div class="col-xl-9 col-lg-9">
+
+                <form [formGroup]="formGroup">
+                    <select class="form-control kt-input kt-input--air" formControlName="productId" [ngClass]="{
+                        'is-invalid': field.control.touched && field.control.invalid,
+                        'is-valid': field.control.touched && field.control.valid
+                      }">
+                        <option value="">{{field.description.placeholder}}</option>
+                        <ng-container *ngFor="let child of field.children">
+                            <option *ngIf="child.visible" [value]="renderedForm.productForField(child)?.id"
+                                [disabled]="child.disabled">
+                                <ng-container *ngIf="renderedForm.productForField(field)?.soldOut; else showPrice">
+                                    SOLD OUT
+                                </ng-container>
+                                <ng-template #showPrice>
+                                    {{ renderedForm.productForField(child) | 
+                                        productPrice: renderedForm.settings.currencyCode }}
+                                    <ng-container *ngIf="renderedForm.productForField(child)?.discountAmount">
+                                        &nbsp;&nbsp;(- {{renderedForm.productForField(child).discountAmount |
+                                        currency: renderedForm.settings.currencyCode : true : '1.0-2'}})
+                                    </ng-container>
+                                </ng-template>
+                                &nbsp;&nbsp;&nbsp;&nbsp; {{ child.description.label }}
+                            </option>
+                        </ng-container>
+                    </select>
+
+                    <div *ngIf="selectedChildDescription?.html" class="product-html"
+                        [froalaView]="selectedChildDescription?.html"></div>
+
+                    <div class="product-quantity"
+                        *ngIf="selectedChildDescription && renderedForm.product(productId.value)?.quantityPerPersonAllowed > 1">
+                        <div>Quantity:</div>
+                        <select class="form-control" formControlName="quantity">
+                            <option [value]="value"
+                                *ngFor="let value of (1 | range : renderedForm.product(productId.value).quantityPerPersonAllowed)">
+                                {{value}}</option>
+                        </select>
+                    </div>
+                </form>
+
+                <ng-container *ngFor="let fieldValidation of field.description.validations">
+                    <div class="form-control-feedback"
+                        *ngIf="field.control.touched && field.control.hasError(fieldValidation.type)">
+                        {{ fieldValidation.message }}
+                    </div>
+                </ng-container>
+
+                <div class="kt-checkboxform__help" *ngIf="field.description.afterText">{{field.description.afterText}}
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- BEGIN Common After Input Display Items -->
+        <div *ngIf="field.description.afterText"
+            style="padding-top: 5px; padding-bottom: 15px; color: gray; font-style: italic;">
+            {{field.description.afterText}}</div>
+        <!-- End Common After Input Display Items -->
+
+    </div>
+</div>

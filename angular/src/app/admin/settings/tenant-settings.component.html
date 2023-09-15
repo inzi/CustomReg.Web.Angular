@@ -26,7 +26,7 @@
                             </div>
                         </tab>
                         <tab *ngIf="true" heading="{{'Appearance' | localize}}" [active]="activeTabIndex == 1">
-                            <div class="row m-form">
+                            <div class="row kt-form">
                                 <div class="col-md-6">
                                     <h5>{{"ApplicationLogo" | localize}}</h5>
                                     <form #logoUploadForm>
@@ -192,7 +192,7 @@
                             </div>
                         </tab>
                         <tab heading="{{'EmailSmtp' | localize}}" *ngIf="!isMultiTenancyEnabled || appSession.application.allowTenantsToChangeEmailSettings">
-                            <div class="form-group m-form__group" *ngIf="isMultiTenancyEnabled">
+                            <div class="form-group" *ngIf="isMultiTenancyEnabled">
                                 <label for="Settings_UseHostDefaultEmailSettings" class="kt-checkbox">
                                     <input id="Settings_UseHostDefaultEmailSettings" type="checkbox" name="UseHostDefaultEmailSettings" [(ngModel)]="settings.email.useHostDefaultEmailSettings"> {{"UseHostDefaultEmailSettings" | localize}}
                                     <span></span>

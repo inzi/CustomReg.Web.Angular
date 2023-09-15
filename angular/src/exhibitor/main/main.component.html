@@ -1,0 +1,5 @@
+<h1>{{exhibitingCompanyDetails.exhibitingCompanyDetails?.companyName}}</h1>
+<div [busyIf]="loading">
+    <app-exhibiting-company-details #exhibitingCompanyDetails [exhibitingCompany]="exhibitingCompany" [showCompanyNameInHeader]="false"></app-exhibiting-company-details>
+    <app-exhibiting-company-members #exhibitingCompanyMembers [exhibitingCompany]="exhibitingCompany" [showCompanyNameInHeader]="false"></app-exhibiting-company-members>
+</div>

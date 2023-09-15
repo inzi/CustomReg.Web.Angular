@@ -1,0 +1,12 @@
+td.selection-product-price {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.mt-checkbox-disabled .form-control[disabled][type="checkbox"] {
+    opacity: 0; /* need to override a bootstrap style for mt-checkbox */
+}
+
+.form-control:disabled {
+  opacity: 0;
+}

@@ -1,0 +1,55 @@
+<div class="kt-portlet">
+  <div class="kt-portlet__head">
+    <div class="kt-portlet__head-label">
+      <div class="kt-portlet__head-label">
+        <span class="kt-portlet__head-icon">
+          <i class="flaticon-coins"></i>
+        </span>
+        <h3 class="kt-portlet__head-title">
+          {{l("PaymentSettings")}}
+        </h3>
+      </div>
+    </div>
+    <div class="kt-portlet__head-toolbar">
+      <div class="kt-portlet__head-group">
+        <button class="btn btn-sm btn-secondary" *ngIf="!editEnabled"
+          (click)="editEnabled = true;">{{l("Edit")}}</button>
+        <button class="btn btn-sm btn-secondary active" *ngIf="editEnabled"
+          (click)="editEnabled = false;">{{l("Cancel")}}</button>
+      </div>
+    </div>
+  </div>
+  <div class="kt-portlet__body" [busyIf]="saving">
+
+    <ng-template #readOnly>
+      <p *ngIf="form?.paymentSettings.acceptCC">
+        <i class="la la-credit-card"></i> {{l("CreditCard")}}
+      </p>
+      <p *ngIf="form?.paymentSettings.acceptPO">
+        <i class="la la-file-text"></i> {{l("PurchaseOrder")}}
+      </p>
+    </ng-template>
+
+    <div *ngIf="editEnabled; else readOnly">
+      <div class="kt-checkbox-list">
+        <label for="AcceptCC" class="kt-checkbox">
+          <input id="AcceptCC" type="checkbox" name="AcceptCC" [(ngModel)]="updateDto.acceptCC">
+          {{l("CreditCard")}}
+          <span></span>
+        </label>
+
+        <label for="AcceptPO" class="kt-checkbox">
+          <input id="AcceptPO" type="checkbox" name="AcceptPO" [(ngModel)]="updateDto.acceptPO">
+          {{l("PurchaseOrder")}}
+          <span></span>
+        </label>
+      </div>
+    </div>
+
+  </div>
+  <div class="kt-portlet__foot text-right" *ngIf="editEnabled">
+    <button class="btn btn-brand" type="button" (click)="save()">
+      {{l("Save")}}
+    </button>
+  </div>
+</div>

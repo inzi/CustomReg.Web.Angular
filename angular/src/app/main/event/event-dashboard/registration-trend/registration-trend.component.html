@@ -1,0 +1,21 @@
+<div class="kt-portlet kt-portlet--full-height">
+  <div class="kt-portlet__head">
+    <div class="kt-portlet__head-label">
+      <div class="kt-portlet__head-label">
+        <h3 class="kt-portlet__head-title">
+          Trend
+        </h3>
+      </div>
+    </div>
+  </div>
+  <div class="kt-portlet__body">
+    <div *ngIf="registrantsTrendData; else noRegistrants" style="height: 300px;">
+      <ngx-charts-area-chart [results]="registrantsTrendData" [showXAxisLabel]="true" showYAxisLabel="true"
+        [xAxis]="true" [yAxis]="false" [showGridLines]="false" [customColors]="registrantsTrendColors">
+      </ngx-charts-area-chart>
+    </div>
+    <ng-template #noRegistrants>
+      <div *ngIf="eventStatistics" class="alert alert-info">{{l('NoRegistrantsYet')}}</div>
+    </ng-template>
+  </div>
+</div>

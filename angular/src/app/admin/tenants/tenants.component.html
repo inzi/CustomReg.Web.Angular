@@ -111,6 +111,7 @@
                                         <p-sortIcon field="name"></p-sortIcon>
                                     </th>
                                     <th>{{'Edition' | localize}}</th>
+                                    <th>TenantId</th>
                                     <th pSortableColumn="subscriptionEndDateUtc">
                                         {{'SubscriptionEndDateUtc' | localize}}
                                         <p-sortIcon field="subscriptionEndDateUtc"></p-sortIcon>
@@ -171,6 +172,9 @@
                                     <td>
                                         <span class="ui-column-title">{{'Edition' | localize}}</span>
                                         {{record.editionDisplayName}}
+                                    </td>
+                                    <td>
+                                        {{record.id}}
                                     </td>
                                     <td>
                                         <span class="ui-column-title">{{'SubscriptionEndDateUtc' | localize}}</span>

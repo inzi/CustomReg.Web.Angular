@@ -1,0 +1,83 @@
+<div bsModal #paymentModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="paymentModal"
+  aria-hidden="true" [config]="{backdrop: 'static'}">
+  <div class="modal-dialog">
+
+    <ng-template #manualPayment>
+      <div class="modal-content">
+
+        <form *ngIf="active" #editPaymentForm="ngForm" (ngSubmit)="save()">
+
+          <div class="modal-header">
+            <h4 class="modal-title pull-left">{{l("Payment")}} - {{getPaymentTypeName(payment.type)}}</h4>
+            <button type="button" class="close pull-right" aria-label="Close" (click)="paymentModal.hide()">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <div class="form-group">
+              <label>{{l("Amount")}}</label>
+              <input type="number" step="0.01" min="0.01" gte="0.01" class="form-control kt-input"
+                #editPaymentAmountInput="ngModel" [(ngModel)]="payment.amount" name="amount"
+                [placeholder]='l("Amount")' />
+            </div>
+            <div class="form-group">
+              <label>{{l("Description")}}</label>
+              <textarea class="form-control kt-input" [(ngModel)]="payment.description" name="description"
+                [placeholder]='l("Description")'></textarea>
+            </div>
+            <div class="form-group">
+              <label>{{l("Date")}} Override</label>
+              <input id="transactionDate" class="form-control" type="text" name="transactionDate" class="form-control"
+                [(ngModel)]="payment.transactionDate"
+                [placeholder]="l('Date') + ' or leave blank for today'" bsDatepicker>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button [disabled]="saving" type="button" class="btn btn-secondary close-button"
+              (click)="close()">{{l("Cancel")}}</button>
+            <button type="submit" class="btn btn-primary save-button" [disabled]="!editPaymentForm.form.valid"
+              [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="la la-save"></i>
+              <span>{{l("Save")}}</span></button>
+          </div>
+
+        </form>
+
+      </div>
+    </ng-template>
+
+    <div class="modal-content" *ngIf="addingCreditCard; else manualPayment" [busyIf]="saving">
+
+      <form *ngIf="active" #addingCreditCardForm="ngForm" novalidate (ngSubmit)="showCreditCardModal()">
+
+        <div class="modal-header">
+          <h4 class="modal-title pull-left">{{getPaymentTypeName(payment.type)}}</h4>
+          <button type="button" class="close pull-right" aria-label="Close" (click)="paymentModal.hide()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="form-group">
+            <label>{{l("Amount")}}</label>
+            <input type="number" step="0.01" min="0.01" gte="0.01" class="form-control kt-input"
+              #editPaymentAmountInput="ngModel" [(ngModel)]="payment.amount" name="amount"
+              [placeholder]='l("Amount")' />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button [disabled]="saving" type="button" class="btn btn-secondary close-button"
+            (click)="close()">{{l("Cancel")}}</button>
+          <button type="submit" class="btn btn-success" [disabled]="!addingCreditCardForm.form.valid"
+            [buttonBusy]="creditCardModal.isVisible" [busyText]="l('LoadWithThreeDot')"><i
+              class="la la-credit-card"></i> <span>{{l("Pay")}}</span></button>
+        </div>
+
+      </form>
+
+      <creditCardModal #creditCardModal (modalSave)="creditCardPaymentSubmit($event)"></creditCardModal>
+    </div>
+  </div>
+</div>

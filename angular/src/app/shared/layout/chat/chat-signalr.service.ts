@@ -20,15 +20,28 @@ export class ChatSignalrService extends AppComponentBase {
         this.chatHub = connection;
 
         // Reconnect loop
+        let reconnectTime = 5000;
+        let tries = 1;
+        let maxTries = 8;
         function start() {
             return new Promise(function (resolve, reject) {
-                connection.start()
-                    .then(resolve)
-                    .catch(() => {
-                        setTimeout(() => {
-                            start().then(resolve);
-                        }, 5000);
-                    });
+                if (tries > maxTries) {
+                    reject();
+                } else {
+                    connection.start()
+                        .then(resolve)
+                        .then(() => {
+                            reconnectTime = 5000;
+                            tries = 1;
+                        })
+                        .catch(() => {
+                            setTimeout(() => {
+                                start().then(resolve);
+                            }, reconnectTime);
+                            reconnectTime *= 2;
+                            tries += 1;
+                        });
+                }
             });
         }
 
