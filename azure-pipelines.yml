@@ -14,7 +14,7 @@ variables:
   ng.configuration: 'development'
   REPO_ID: 'customreg.web.angular'
   BRANCH_ID: 'dev'
-  NODE_CACHE: 'angular/node_modules'
+  YARN_CACHE_FOLDER: $(Pipeline.Workspace)/node_modules
 
 jobs:
   - job: AngularDevbuild
@@ -36,9 +36,13 @@ jobs:
         checkLatest: true
 
     - task: Cache@2
+      displayName: 'Caching $(YARN_CACHE_FOLDER)'
       inputs:
-        key: '$(REPO_ID)'
-        path: '$(NODE_CACHE)'
+        key: '"yarn" | "$(Agent.OS)" | yarn.lock'
+        restoreKeys: |
+          "yarn" | "$(Agent.OS)"
+          "yarn"
+        path: $(YARN_CACHE_FOLDER)        
 
     - script: echo 'Running Yarn'
     - task: Yarn@2
