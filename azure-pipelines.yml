@@ -7,7 +7,7 @@ trigger:
 - release/dev
 
 pool:
-  vmImage: ubuntu-latest
+  name: Azure Pipelines
   demands: yarn
 
 variables:
