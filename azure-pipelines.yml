@@ -15,6 +15,7 @@ variables:
   REPO_ID: 'customreg.web.angular'
   BRANCH_ID: 'dev'
   YARN_CACHE_FOLDER: $(Pipeline.Workspace)/angular/node_modules
+  CACHE_KEY: '"yarn" | "$(Agent.OS)" | yarn.lock'
 
 jobs:
   - job: AngularDevbuild
@@ -35,6 +36,7 @@ jobs:
         versionSpec: '1.x'
         checkLatest: true
 
+    - script: echo 'CACHE_KEY $(CACHE_KEY)'
     - task: Cache@2
       displayName: 'Caching $(YARN_CACHE_FOLDER)'
       inputs:
