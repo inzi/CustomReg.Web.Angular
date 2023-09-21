@@ -14,7 +14,7 @@ variables:
   ng.configuration: 'development'
   REPO_ID: 'customreg.web.angular'
   BRANCH_ID: 'dev'
-  YARN_CACHE_FOLDER: $(Pipeline.Workspace)/node_modules
+  YARN_CACHE_FOLDER: $(Pipeline.Workspace)/angular/node_modules
 
 jobs:
   - job: AngularDevbuild
