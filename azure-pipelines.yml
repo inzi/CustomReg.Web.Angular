@@ -27,28 +27,24 @@ jobs:
         versionSpec: '18.x'
         checkLatest: true
 
-    - script: echo 'Installing Yarn'
     - task: YarnInstaller@3
       displayName: 'Installing Yarn'
       inputs:
         versionSpec: '1.x'
         checkLatest: true
 
-    - script: echo 'Running Yarn'
     - task: Yarn@2
       displayName: 'Running Yarn'
       inputs:
         ProjectDirectory: 'angular'
         Arguments: 
 
-    - script: echo 'Building'
     - task: Yarn@2
       displayName: 'Building'
       inputs:
         ProjectDirectory: 'angular'
         Arguments: 'run ng-high-mem build --configuration=$(ng.configuration)'
 
-    - script: echo 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
     - task: CopyFiles@2
       displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
       inputs:
@@ -56,7 +52,6 @@ jobs:
         Contents: '**'
         TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/angular/dist'
 
-    - script: echo 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
     - task: CopyFiles@2
       displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
       inputs:
@@ -67,5 +62,5 @@ jobs:
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Artifact: angular-dev'
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/dev'
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/angular-dev'
         ArtifactName: 'angular-dev'        
