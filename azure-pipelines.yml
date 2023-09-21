@@ -14,7 +14,7 @@ variables:
   ng.configuration: 'development'
   REPO_ID: 'customreg.web.angular'
   BRANCH_ID: 'dev'
-    NODE_CACHE: 'angular/node_modules'
+  NODE_CACHE: 'angular/node_modules'
 
 jobs:
   - job: AngularDevbuild
