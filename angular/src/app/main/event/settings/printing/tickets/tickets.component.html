@@ -1,0 +1,35 @@
+<ul class="nav nav-pills d-print-none" role="tablist">
+  <li class="nav-item">
+    <a class="nav-link" [class.active]="activeTab === 0" href="javascript:;"
+      *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
+      (click)="activeTab = 0">{{l('AssignTickets')}}</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" [class.active]="activeTab === 1" href="javascript:;"
+      *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Design')"
+      (click)="activeTab = 1">{{l('DesignTickets')}}</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" [class.active]="activeTab === 2" href="javascript:;"
+      *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Variables')" (click)="activeTab = 2">{{l('Variables')}}</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" [class.active]="activeTab === 3" href="javascript:;"
+      *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Variables')" (click)="activeTab = 3">{{l('Barcode')}}</a>
+  </li>
+</ul>
+
+<div>
+  <div *ngIf="activeTab === 0 && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
+    <app-assign-tickets></app-assign-tickets>
+  </div>
+  <div *ngIf="activeTab === 1">
+    <app-design-tickets></app-design-tickets>
+  </div>
+  <div *ngIf="activeTab === 2">
+    <printing-variables></printing-variables>
+  </div>
+  <div *ngIf="activeTab === 3">
+    <printing-barcode-settings></printing-barcode-settings>
+  </div>
+</div>

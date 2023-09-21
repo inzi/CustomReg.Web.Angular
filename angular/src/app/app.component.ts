@@ -48,9 +48,9 @@ export class AppComponent extends AppComponentBase implements OnInit {
 
         this.registerModalOpenEvents();
 
-        if (this.appSession.application) {
-            SignalRHelper.initSignalR(() => { this._chatSignalrService.init(); });
-        }
+        // if (this.appSession.application) {
+        //     SignalRHelper.initSignalR(() => { this._chatSignalrService.init(); });
+        // }
     }
 
     subscriptionStatusBarVisible(): boolean {

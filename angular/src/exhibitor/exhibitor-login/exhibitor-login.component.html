@@ -1,0 +1,114 @@
+<div *ngIf="done; else notDone" class="kt-checkboxgrid__item kt-grid__item--fluid kt-grid kt-grid--hor kt-login kt-login--signin kt-login--2 kt-login-2--skin-2"
+    id="m_login" style="background-image: url(./assets/metronic/src/media/app/img/bg/bg-3.jpg);">
+    <div class="kt-checkboxgrid__item kt-grid__item--fluid	m-login__wrapper">
+        <div class="kt-checkboxlogin__container mb-5">
+
+            <div class="kt-checkboxlogin__signin">
+                <div class="kt-checkboxlogin__head">
+                    <h1 class="kt-checkboxlogin__title"><i class="la la-check-circle fa-4x"></i></h1>
+                    <h2 class="kt-checkboxlogin__title mb-5">Welcome Email Sent to: {{email}}</h2>
+                    <h3 class="kt-checkboxlogin__title">Please check your email for a link to login</h3>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<ng-template #notDone>
+    <div class="kt-checkboxgrid__item kt-grid__item--fluid kt-grid kt-grid--hor kt-login kt-login--signin kt-login--2 kt-login-2--skin-2"
+        id="m_login" style="background-image: url(./assets/metronic/src/media/app/img/bg/bg-3.jpg);">
+        <div class="kt-checkboxgrid__item kt-grid__item--fluid	m-login__wrapper">
+            <div class="kt-checkboxlogin__container">
+                <div class="kt-checkboxlogin__logo">
+                    <a href="#">
+                        <!-- <img src="./assets/app/media/img/logos/logo-1.png">  	 -->
+                    </a>
+                </div>
+                <div class="kt-checkboxlogin__signin">
+                    <div class="kt-checkboxlogin__head">
+                        <h3 class="kt-checkboxlogin__title">Exhibitor Login</h3>
+                    </div>
+                    <form class="kt-checkboxlogin__form kt-form" #loginForm="ngForm" (ngSubmit)="login()">
+                        <div class="form-group">
+                            <input class="form-control kt-input" type="text" placeholder="Primary Contact Email" name="email"
+                                [(ngModel)]="email" required email>
+                        </div>
+                        <!-- <div class="form-group">
+						<input class="form-control kt-input kt-login__forkt-input--last" type="password" placeholder="Password" name="password" autocomplete="off" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAYAAABSO15qAAAAAXNSR0IArs4c6QAAAUBJREFUOBGVVE2ORUAQLvIS4gwzEysHkHgnkMiEc4zEJXCMNwtWTmDh3UGcYoaFhZUFCzFVnu4wIaiE+vvq6+6qTgthGH6O4/jA7x1OiCAIPwj7CoLgSXDxSjEVzAt9k01CBKdWfsFf/2WNuEwc2YqigKZpK9glAlVVwTTNbQJZlnlCkiTAZnF/mePB2biRdhwHdF2HJEmgaRrwPA+qqoI4jle5/8XkXzrCFoHg+/5ICdpm13UTho7Q9/0WnsfwiL/ouHwHrJgQR8WEwVG+oXpMPaDAkdzvd7AsC8qyhCiKJjiRnCKwbRsMw9hcQ5zv9maSBeu6hjRNYRgGFuKaCNwjkjzPoSiK1d1gDDecQobOBwswzabD/D3Np7AHOIrvNpHmPI+Kc2RZBm3bcp8wuwSIot7QQ0PznoR6wYSK0Xb/AGVLcWwc7Ng3AAAAAElFTkSuQmCC&quot;); background-repeat: no-repeat; background-attachment: scroll; background-size: 16px 18px; background-position: 98% 50%; cursor: auto;">
+					</div>
+					<div class="row kt-login__form-sub">
+						<div class="col kt--align-left kt-login__form-left">
+							<label class="kt-checkbox  kt-checkbox--focus">
+							<input type="checkbox" name="remember"> Remember me
+							<span></span>
+							</label>
+						</div>
+						<div class="col kt--align-right kt-login__form-right">
+							<a href="javascript:;" id="m_login_forget_password" class="kt-checkboxlink">Forget Password ?</a>
+						</div>
+					</div> -->
+                        <div class="kt-checkboxlogin__form-action">
+                            <button id="m_login_signin_submit" [disabled]="loginForm.invalid" class="btn btn-brand kt-btn kt-btn--pill kt-btn--custom kt-btn--air kt-login__btn kt-login__btn--primary">Resend
+                                Welcome Email</button>
+                        </div>
+                    </form>
+                </div>
+                <!-- <div class="kt-checkboxlogin__signup">
+				<div class="kt-checkboxlogin__head">
+					<h3 class="kt-checkboxlogin__title">Sign Up</h3>
+					<div class="kt-checkboxlogin__desc">Enter your details to create your account:</div>
+				</div>
+				<form class="kt-checkboxlogin__form kt-form" action="">
+					<div class="form-group">
+						<input class="form-control kt-input" type="text" placeholder="Fullname" name="fullname">
+					</div>
+					<div class="form-group">
+						<input class="form-control kt-input" type="text" placeholder="Email" name="email" autocomplete="off">
+					</div>
+					<div class="form-group">
+						<input class="form-control kt-input" type="password" placeholder="Password" name="password">
+					</div>
+					<div class="form-group">
+						<input class="form-control kt-input kt-login__forkt-input--last" type="password" placeholder="Confirm Password" name="rpassword">
+					</div>
+					<div class="row form-group kt-login__form-sub">
+						<div class="col kt--align-left">
+							<label class="kt-checkbox kt-checkbox--focus">
+							<input type="checkbox" name="agree">I Agree the <a href="#" class="kt-checkboxlink kt-link--focus">terms and conditions</a>.
+							<span></span>
+							</label>
+							<span class="kt-checkboxform__help"></span>
+						</div>
+					</div>
+					<div class="kt-checkboxlogin__form-action">
+						<button id="m_login_signup_submit" class="btn btn-brand kt-btn kt-btn--pill kt-btn--custom kt-btn--air  kt-login__btn">Sign Up</button>&nbsp;&nbsp;
+						<button id="m_login_signup_cancel" class="btn btn-outline-focus kt-btn kt-btn--pill kt-btn--custom  kt-login__btn">Cancel</button>
+					</div>
+				</form>
+			</div>
+			<div class="kt-checkboxlogin__forget-password">
+				<div class="kt-checkboxlogin__head">
+					<h3 class="kt-checkboxlogin__title">Forgotten Password ?</h3>
+					<div class="kt-checkboxlogin__desc">Enter your email to reset your password:</div>
+				</div>
+				<form class="kt-checkboxlogin__form kt-form" action="">
+					<div class="form-group">
+						<input class="form-control kt-input" type="text" placeholder="Email" name="email" id="m_email" autocomplete="off">
+					</div>
+					<div class="kt-checkboxlogin__form-action">
+						<button id="m_login_forget_password_submit" class="btn btn-brand kt-btn kt-btn--pill kt-btn--custom kt-btn--air  kt-login__btn kt-login__btn--primaryr">Request</button>&nbsp;&nbsp;
+						<button id="m_login_forget_password_cancel" class="btn btn-outline-focus kt-btn kt-btn--pill kt-btn--custom kt-login__btn">Cancel</button>
+					</div>
+				</form>
+			</div>
+			<div class="kt-checkboxlogin__account">
+				<span class="kt-checkboxlogin__account-msg">
+				Don't have an account yet ?
+				</span>&nbsp;&nbsp;
+				<a href="javascript:;" id="m_login_signup" class="kt-checkboxlink kt-link--light kt-login__account-link">Sign Up</a>
+			</div> -->
+            </div>
+        </div>
+    </div>
+</ng-template>

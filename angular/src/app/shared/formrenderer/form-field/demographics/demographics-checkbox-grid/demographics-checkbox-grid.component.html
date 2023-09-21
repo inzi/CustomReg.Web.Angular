@@ -1,0 +1,7 @@
+<div (mouseleave)="field.control.markAsTouched()">
+
+    <ng-container *ngFor="let child of field.children">
+        <demographic-checkbox *ngIf="child.visible" [field]="child" [formControl]="child.control" [prompt]="field.name()"></demographic-checkbox>
+    </ng-container>
+
+</div>

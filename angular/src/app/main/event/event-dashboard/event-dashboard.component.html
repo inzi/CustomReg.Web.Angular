@@ -1,0 +1,75 @@
+<div [@routerTransition]>
+
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+                <span>{{"Dashboard" | localize}}</span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc">
+                {{"DashboardHeaderInfo" | localize}}
+            </span>
+        </div>
+        <div class="kt-subheader__toolbar">
+            <div class="kt-subheader__wrapper">
+                <button name="RefreshButton"
+                    *ngIf="selectedDateRange[0] == defaultDateRange[0] && selectedDateRange[1] == defaultDateRange[1]"
+                    class="btn kt-subheader__btn-primary d-print-none" (click)="getEventStatistics(selectedDateRange)">
+                    <i class="la la-refresh"></i>{{l("Refresh")}}
+                </button>
+                <button name="resetSelectedDateRange"
+                    *ngIf="selectedDateRange[0] != defaultDateRange[0] && selectedDateRange[1] != defaultDateRange[1]"
+                    class="btn kt-subheader__btn-secondary d-print-none" (click)="reset()">
+                    <i class="la la-undo"></i>{{ "AllTime" | localize}}
+                </button>
+                <input type="text" class="btn kt-subheader__btn-primary date-range-filter"
+                    #dateRangePicker="bsDaterangepicker" [(ngModel)]="selectedDateRange"
+                    (ngModelChange)="getEventStatistics($event)" bsDaterangepicker
+                    [placeholder]="'AllTime' | localize" />
+            </div>
+        </div>
+    </div>
+
+    <div class="kt-content">
+
+        <!-- Onboarding Section -->
+        <div class="row" *ngIf="eventStatistics?.registrantsTotal === 0 && !selectedDateRange[0]">
+            <div class="col-lg-6 col-xs-12 col-sm-12">
+                <widget-event-onboarding></widget-event-onboarding>
+            </div>
+            <div class="col-lg-6 col-xs-12 col-sm-12" *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement')">
+                <widget-forms-summary></widget-forms-summary>
+            </div>
+        </div>
+
+        <widget-high-level [busyIf]="loading" [eventStatistics]="eventStatistics"></widget-high-level>
+
+        <div class="row">
+            <ng-container *ngIf="eventStatistics?.registrantsTotal > 0 || selectedDateRange[0]">
+                <div class="col-lg-12"
+                    *ngIf="isGranted('Pages.Tenant.Event.Dashboard.ViewRegistrantsTotal') && eventStatistics?.registrantsVerifiedByType?.length">
+                    <widget-verifieds-by-type [eventStatistics]="eventStatistics"></widget-verifieds-by-type>
+                </div>
+                <div class="col-lg-6 col-xs-12 col-sm-12"
+                    *ngIf="isGranted('Pages.Tenant.Event.Dashboard.ViewRegistrantsTotal')">
+                    <widget-registration-trend [eventStatistics]="eventStatistics"></widget-registration-trend>
+                </div>
+                <div class="col-lg-6 col-xs-12 col-sm-12"
+                    *ngIf="isGranted('Pages.Tenant.Event.Dashboard.ViewRegistrantsTotal')">
+                    <widget-registrant-types [eventStatistics]="eventStatistics"></widget-registrant-types>
+                </div>
+                <div class="col-lg-6 col-xs-12 col-sm-12" *ngIf="isGranted('Pages.Tenant.Event.Settings.PromoCodes')">
+                    <widget-top-promo-codes></widget-top-promo-codes>
+                </div>
+            </ng-container>
+
+
+            <!-- always want to show atleast this widget for temps -->
+            <div class="col-lg-6 col-xs-12 col-sm-12" *ngIf="isGranted('Pages.Tenant.Event.Attendees')">
+                <widget-top-registrations></widget-top-registrations>
+            </div>
+        </div>
+
+    </div>
+
+</div>

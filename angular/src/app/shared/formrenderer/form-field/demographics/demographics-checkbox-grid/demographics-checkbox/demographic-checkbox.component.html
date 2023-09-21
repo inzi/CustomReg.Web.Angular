@@ -1,0 +1,11 @@
+<form [formGroup]="formGroup">
+    <label class="kt-checkbox">
+        <input type="checkbox" class="form-control" [formControl]="selected" />
+        {{ field.description.text }}
+        <span></span>
+    </label>
+    <div class="other-input" *ngIf="showOtherTextbox">
+        <input type="text" class="form-control" [formControl]="otherAnswer" />
+        <div class="form-control-feedback" *ngIf="otherAnswer.touched && otherAnswer.hasError('required')">Required. </div>
+    </div>
+</form>

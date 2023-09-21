@@ -1,4 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
+
 .margin-left-5 {
     margin-left: 5px !important;
 }
@@ -105,5 +106,32 @@ body.swal2-height-auto {
 
 .glowing {
     animation: glowing 2s infinite;
+}
+
+/* Full size Modals */
+
+.modal-full {
+    min-width: 100%;
+    margin: 0;
+}
+
+    .modal-full .modal-content {
+        min-height: 100vh;
+    }
+
+/* Froala -- make z-index higher than modals */
+
+.fr-toolbar.fr-inline {
+    z-index: 1060;
+}
+
+/* Spreedly -- Super important styles !!! -- */
+
+.spreedly-modal-overlay {
+    z-index: 21000 !important;
+}
+
+#spreedly-wrapper {
+    top: 80px;
 }
 

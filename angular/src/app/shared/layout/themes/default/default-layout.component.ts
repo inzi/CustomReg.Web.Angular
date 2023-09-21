@@ -4,6 +4,7 @@ import { ThemesLayoutBaseComponent } from '@app/shared/layout/themes/themes-layo
 import { UrlHelper } from '@shared/helpers/UrlHelper';
 import { DOCUMENT } from '@angular/common';
 import { OffcanvasOptions } from '@metronic/app/core/_base/layout/directives/offcanvas.directive';
+import { EventDataService } from '@app/shared/common/event-data.service';
 
 @Component({
     templateUrl: './default-layout.component.html',
@@ -11,6 +12,8 @@ import { OffcanvasOptions } from '@metronic/app/core/_base/layout/directives/off
     animations: [appModuleAnimation()]
 })
 export class DefaultLayoutComponent extends ThemesLayoutBaseComponent implements OnInit {
+
+    title = '';
 
     menuCanvasOptions: OffcanvasOptions = {
         baseClass: 'kt-aside',
@@ -24,9 +27,15 @@ export class DefaultLayoutComponent extends ThemesLayoutBaseComponent implements
 
     constructor(
         injector: Injector,
-        @Inject(DOCUMENT) private document: Document
+        @Inject(DOCUMENT) private document: Document,
+        _eventDataService: EventDataService
     ) {
         super(injector);
+
+        this.eventDataService.$eventChanged
+            .subscribe(e => {
+                this.title = e && e.name;
+            });
     }
 
     ngOnInit() {

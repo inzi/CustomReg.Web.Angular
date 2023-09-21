@@ -7,7 +7,7 @@ import { RootModule } from '../root.module';
 import { AppComponent } from './app.component';
 
 export function getRemoteServiceBaseUrl(): string {
-    return 'http://localhost:22742';
+    return 'http://localhost:44340';
 }
 
 describe('App: CustomReg', () => {

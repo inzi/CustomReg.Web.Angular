@@ -1,0 +1,111 @@
+<div class="kt-portlet kt-portlet--mobile" [busyIf]="loading$ | async">
+
+    <div class="kt-portlet__body">
+
+        <app-exhibiting-companies-bulk-edit *ngIf="bulkEditEnabled; else readOnly" (onSave)="reset()"
+            (onCancel)="reset()"></app-exhibiting-companies-bulk-edit>
+        <ng-template #readOnly>
+            <div class="alert alert-info" *ngIf="!(loading$ | async) && exhibitingCompanies.length === 0">
+                {{l("NoExhibitingCompaniesYet")}}</div>
+            <div *ngIf="exhibitingCompanies.length">
+
+                <p-table #exhibitorsGrid [value]="exhibitingCompanies" selectionMode="single"
+                    [selection]="selectedCompany" (selectionChange)="selectCompany($event)"
+                    styleClass="table table-hover" sortField="CompanyName" [responsive]="true" [resizableColumns]="true" [paginator]="true" [rows]="20">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th pSortableColumn="companyName" style="width:50%">{{l("CompanyName")}}
+                                <p-sortIcon field="companyName"></p-sortIcon>
+                            </th>
+                            <th pSortableColumn="boothNumber" style="width:20%">{{l("BoothNumber")}}
+                                <p-sortIcon field="boothNumber"></p-sortIcon>
+                            </th>
+                            <th pSortableColumn="welcomeEmailCount" style="width:10%">{{l("WelcomeEmailSent")}}
+                                <p-sortIcon field="welcomeEmailCount"></p-sortIcon>
+                            </th>
+                            <th pSortableColumn="registrantsCount" style="width:10%">{{l("Registrants")}}
+                                <p-sortIcon field="registrantsCount"></p-sortIcon>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th>
+                                <div class="kt-input-icon kt-input-icon--right">
+                                    <input #companyNameFilter class="form-control kt-input" type="text"
+                                        (input)="exhibitorsGrid.filter($event.target.value, 'companyName', 'contains')">
+                                    <span *ngIf="companyNameFilter.value"
+                                        (click)="companyNameFilter.value = null; exhibitorsGrid.filter(null, 'companyName', 'contains')"
+                                        class="kt-input-icon__icon kt-input-icon__icon--right">
+                                        <span>
+                                            <i class="la la-close"></i>
+                                        </span>
+                                    </span>
+                                </div>
+                            </th>
+                            <th>
+                                <div class="kt-input-icon kt-input-icon--right">
+                                    <input #boothNumberFilter class="form-control kt-input" type="text"
+                                        (input)="exhibitorsGrid.filter($event.target.value, 'boothNumber', 'contains')">
+                                    <span *ngIf="boothNumberFilter.value"
+                                        (click)="boothNumberFilter.value = null; exhibitorsGrid.filter(null, 'boothNumber', 'contains')"
+                                        class="kt-input-icon__icon kt-input-icon__icon--right">
+                                        <span>
+                                            <i class="la la-close"></i>
+                                        </span>
+                                    </span>
+                                </div>
+                            </th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-exhibitingCompany let-columns="columns">
+                        <tr [pSelectableRow]="exhibitingCompany">
+                            <td>
+                                {{exhibitingCompany.companyName}}
+                            </td>
+                            <td>
+                                {{exhibitingCompany.boothNumber}}
+                            </td>
+                            <td>
+                                <span *ngIf="exhibitingCompany.welcomeEmailCount">
+                                    <i class="la la-envelope"></i>
+                                    {{exhibitingCompany.welcomeEmailCount > 1 ? exhibitingCompany.welcomeEmailCount : ''}}
+                                </span>
+                                <i class="la la-exclamation-circle" *ngIf="!exhibitingCompany.emailAddress"
+                                    [tooltip]="l('NoEmailAddressYet')"></i>
+                                <i class="la la-exclamation-triangle" *ngIf="!exhibitingCompany.allotmentsCount"
+                                    [tooltip]="l('ExhibitingCompanyPackageAllotmentsNotConfigured')"></i>
+                            </td>
+                            <td>
+                                {{exhibitingCompany.registrantsCount}}
+                            </td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+
+            </div>
+        </ng-template>
+
+
+        <div class="row" *ngIf="!bulkEditEnabled">
+            <div class="col-lg-12 actions">
+                <button type="button" class="btn btn-secondary mr-3"
+                    *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.BulkImport')"
+                    (click)="bulkEditEnabled = true; selectCompany(null);">{{l("BulkEdit")}}</button>
+                <button class="btn btn-dark" (click)="bulkSendWelcomeEmail()"
+                    *ngIf="exhibitingCompanies.length && permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.BulkSendWelcomeEmail')"
+                    [disabled]="!companiesReadyForWelcomeEmail">
+                    <i class="la la-send"></i> {{l("BulkSendWelcomeEmail")}} <span
+                        class="badge badge-secondary">{{companiesReadyForWelcomeEmail}}</span>
+                </button>
+            </div>
+            <!-- todo this is not working <div class="col-lg-6" *ngIf="!bulkEditEnabled">
+                <button type="button" class="btn btn-secondary" (click)="exhibitorsGrid.exportCSV()">
+                    <i class="la la-file-excel-o"></i>
+                    {{l('ExportToExcel')}}
+                </button>
+            </div> -->
+        </div>
+    </div>
+    <editExhibitingCompanyModal #editExhibitingCompanyModal (modalSave)="getExhibitingCompanies()">
+    </editExhibitingCompanyModal>

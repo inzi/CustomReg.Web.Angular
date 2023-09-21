@@ -1,0 +1,32 @@
+<div class="kt-portlet">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <div class="kt-portlet__head-label">
+                <span class="kt-portlet__head-icon">
+                    <i class="flaticon-interface-1"></i>
+                </span>
+                <h3 class="kt-portlet__head-title">
+                    {{l("Validation")}}
+                </h3>
+            </div>
+        </div>
+        <div class="kt-portlet__head-toolbar">
+            <div class="kt-portlet__head-group">
+            </div>
+        </div>
+    </div>
+    <div class="kt-portlet__body">
+        <div *ngFor="let validation of field?.validations">
+            <label class="kt-checkbox">
+                <input [name]="validation.type" class="md-check" type="checkbox" [(ngModel)]="validation.enabled"
+                    [checked]="validation.enabled"> {{validation.type | splitByCase}}
+                <span></span>
+            </label>
+            <div class="form-group">
+                <label>{{l("ErrorMessage")}}</label>
+                <input class="form-control" type="text" name="{{validation.type}}_message"
+                    [(ngModel)]="validation.message">
+            </div>
+        </div>
+    </div>
+</div>

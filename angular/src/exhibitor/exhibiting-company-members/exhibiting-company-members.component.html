@@ -1,0 +1,216 @@
+<div class="kt-portlet" [busyIf]="loading">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <div class="kt-portlet__head-label">
+                <span class="kt-portlet__head-icon">
+                    <i class="flaticon-users"></i>
+                </span>
+                <h3 class="kt-portlet__head-title">
+                    <span *ngIf="showCompanyNameInHeader; else simpleHeader">
+                        {{l("StaffMembersFor")}}
+                        <span>{{exhibitingCompany?.companyName}}</span>
+                    </span>
+                    <ng-template #simpleHeader>
+                        <span>{{l("StaffMembers")}}</span>
+                    </ng-template>
+                </h3>
+            </div>
+        </div>
+        <div class="kt-portlet__head-toolbar" *ngIf="exhibitingCompanyDetails">
+            <div class="kt-portlet__head-group">
+                <button class="btn btn-primary" (click)="addExhibitorModal.show(exhibitingCompanyDetails)">
+                    <i class="la la-plus">
+                    </i> {{l("AddStaffMember")}}
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="kt-portlet__body">
+        <div *ngIf="!exhibitingCompany" class="alert alert-info">
+            {{l("ClickExhibitingCompanyToSeeStaffMembersInstructions")}}
+        </div>
+
+        <div *ngIf="exhibitingCompanyDetails">
+
+            <div class="alert alert-secondary"
+                *ngIf="!loading && !exhibitingCompanyDetails.allotmentsWithRegistrants?.length">
+                <h4 class="block">{{l("NoStaff")}}</h4>
+                <p> {{l("NoStaffInstructions")}} </p>
+            </div>
+
+            <div *ngFor="let allotmentWithRegistrants of exhibitingCompanyDetails.allotmentsWithRegistrants">
+                <h3>{{allotmentWithRegistrants.exhibitingCompanyAllotment.name}}</h3>
+                <div *ngIf="allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.freeItems > 0">
+                    <progressbar *ngIf="allotmentWithRegistrants.freeRegistrantsCount; else noFreeProgress"
+                        class="progress progress-striped" [value]="allotmentWithRegistrants.freeRegistrantsCount"
+                        [max]="allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.freeItems" [type]="'info'">
+                        {{allotmentWithRegistrants.freeRegistrantsCount}} /
+                        {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.freeItems}}
+                        Free
+                    </progressbar>
+                    <ng-template #noFreeProgress>
+                        <div class="badge badge-secondary">
+                            {{allotmentWithRegistrants.freeRegistrantsCount}} /
+                            {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.freeItems}}
+                            Free
+                        </div>
+                    </ng-template>
+                </div>
+                <div *ngIf="allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum > 0">
+                    <progressbar *ngIf="allotmentWithRegistrants.paidRegistrantsCount; else noPaidProgress"
+                        class="progress progress-striped" [value]="allotmentWithRegistrants.paidRegistrantsCount"
+                        [max]="allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum"
+                        [type]="'success'">
+                        {{allotmentWithRegistrants.paidRegistrantsCount}} /
+                        {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum}}
+                        Purchased
+                    </progressbar>
+                    <ng-template #noPaidProgress>
+                        <div class="badge badge-secondary">
+                            {{allotmentWithRegistrants.paidRegistrantsCount}} /
+                            {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum}}
+                            Purchased
+                        </div>
+                    </ng-template>
+                </div>
+                <div class="badge"
+                    *ngIf="allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum === null"
+                    [class.badge-success]="allotmentWithRegistrants.paidRegistrantsCount"
+                    [class.badge-secondary]="!allotmentWithRegistrants.paidRegistrantsCount">
+                    <!-- unlimited purchase case -->
+                    {{allotmentWithRegistrants.paidRegistrantsCount}}
+                    Purchased
+                </div>
+
+
+                <div *ngIf="allotmentWithRegistrants.registrants.length === 0" class="alert alert-secondary">
+                    <h4 class="block">{{l("NoStaff")}}</h4>
+                    <p> {{l("NoStaffInstructions")}} </p>
+                </div>
+
+                <div *ngIf="allotmentWithRegistrants.registrants.length > 0">
+                    <p-table #registrantsGrid [value]="allotmentWithRegistrants.registrants" dataKey="id"
+                        styleClass="table table-hover" sortField="creationTime" sortOrder="-1"
+                        [globalFilterFields]="['firstName','lastName','companyName', 'confirmationNumber', 'email', 'clientId', 'memberId']"
+                        [responsive]="true">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th></th>
+                                <th pSortableColumn="firstName">{{l("FirstName")}}
+                                    <p-sortIcon field="firstName"></p-sortIcon>
+                                </th>
+                                <th pSortableColumn="lastName">{{l("LastName")}}
+                                    <p-sortIcon field="lastName"></p-sortIcon>
+                                </th>
+                                <th pSortableColumn="companyName" *ngIf="showCompanyName">{{l("CompanyName")}}
+                                    <p-sortIcon field="companyName"></p-sortIcon>
+                                </th>
+                                <th pSortableColumn="creationTime">{{l("DayRegistered")}}
+                                    <p-sortIcon field="creationTime"></p-sortIcon>
+                                </th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-registrant let-expanded="expanded">
+                            <tr [pSelectableRow]="registrant">
+                                <td [pRowToggler]="registrant">
+                                    <button class="btn btn-sm btn-secondary">
+                                        <i [ngClass]="expanded ? 'la la-chevron-up' : 'la la-chevron-right'"></i>
+                                        {{expanded ? 'Close' : 'Expand'}}
+                                    </button>
+                                </td>
+                                <ng-container *ngIf="isGranted('Pages.Tenant.Event.Attendees'); else noBackendLink">
+                                    <td>
+                                        <a [routerLink]="['/app/main/event/', exhibitingCompanyDetails.eventId, 'attendees', registrant.id]"
+                                            class="kt-link">{{registrant.firstName}}</a>
+                                    </td>
+                                    <td>
+                                        <a [routerLink]="['/app/main/event/', exhibitingCompanyDetails.eventId, 'attendees', registrant.id]"
+                                            class="kt-link">{{registrant.lastName}}</a>
+                                    </td>
+                                </ng-container>
+                                <ng-template #noBackendLink>
+                                    <td>
+                                        <span class="ui-column-title">{{l("FirstName")}}</span>
+                                        {{registrant.firstName}}
+                                    </td>
+                                    <td>
+                                        <span class="ui-column-title">{{l("LastName")}}</span>
+                                        {{registrant.lastName}}
+                                    </td>
+                                </ng-template>
+                                <td *ngIf="showCompanyName">
+                                    <span class="ui-column-title">{{l("CompanyName")}}</span>
+                                    {{registrant.companyName}}
+                                </td>
+                                <td [tooltip]="registrant.creationTime | momentFormat: 'llll'" container="body">
+                                    <span class="ui-column-title">{{l("DayRegistered")}}</span>
+                                    {{registrant.creationTime | momentFormat: 'l'}}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="rowexpansion" let-registrant>
+                            <tr>
+                                <td [attr.colspan]="showCompanyName ? 5 : 4">
+
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <dl>
+                                                <dt *ngIf="registrant.emailAddress">{{l("EmailAddress")}}</dt>
+                                                <dd *ngIf="registrant.emailAddress">{{ registrant.emailAddress }}</dd>
+                                                <dt *ngIf="registrant.emailCC">{{l("CCEmailAddress")}}</dt>
+                                                <dd *ngIf="registrant.emailCC">{{ registrant.emailCC }}</dd>
+                                            </dl>
+                                            <dl>
+                                                <dt *ngIf="registrant.clientId">{{l("Id")}}</dt>
+                                                <dd *ngIf="registrant.clientId">{{ registrant.clientId }}</dd>
+                                                <dt *ngIf="registrant.memberId">{{l("MemberNumber")}}</dt>
+                                                <dd *ngIf="registrant.memberId">{{ registrant.memberId }}</dd>
+                                                <dt *ngIf="registrant.confirmationNumber">{{l("ConfirmationNumber")}}
+                                                </dt>
+                                                <dd *ngIf="registrant.confirmationNumber">{{registrant.confirmationNumber
+                                                    }}</dd>
+                                            </dl>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <button type="button" class="btn btn-secondary m-2"
+                                                (click)="editRegistrantModal.show(registrant)">
+                                                <i class="la la-edit"></i> {{l("Edit")}}
+                                            </button>
+                                            <button type="button" class="btn btn-secondary m-2"
+                                                *ngIf="registrant.emailAddress"
+                                                (click)="sendConfirmationEmail(registrant)">
+                                                <i class="la la-send-o"></i> {{l("ResendConfirmationEmail")}}
+                                            </button>
+                                            <button type="button" (click)="delete(registrant)"
+                                                class="btn btn-secondary m-2">
+                                                <i class="la la-trash"></i> {{l("Delete")}}
+                                            </button>
+
+                                            <div class="kt-font-danger m-2"
+                                                *ngIf="registrant.paymentStatus == paymentStatuses.BalanceOwed">
+                                                {{l("PaymentStatusBalanceOwed")}}
+                                            </div>
+
+                                            <registrant-print-button class="m-2" [registrant]="registrant">
+                                            </registrant-print-button>
+
+                                        </div>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </ng-template>
+
+                    </p-table>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<add-exhibitor-modal #addExhibitorModal [eventId]="exhibitingCompanyDetails?.eventId"
+    [exhibitingCompany]="exhibitingCompanyDetails" (modalSave)="boothStaffAdded()"></add-exhibitor-modal>
+<app-edit-registrant-modal #editRegistrantModal [eventId]="exhibitingCompanyDetails?.eventId"
+    (modalSave)="getExhibitingCompanyDetails()" [title]="l('EditStaffMember')"></app-edit-registrant-modal>

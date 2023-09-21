@@ -1,0 +1,272 @@
+<div class="row">
+    <div class="col-md-9">
+        <div class="kt-portlet">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <h3 class="kt-portlet__head-title">
+                            {{l("Packages")}}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body" [busyIf]="loadingPackages">
+                <div class="kt-section">
+                    <div class="kt-section__sub">
+                        <!-- {{l("PackagesTagsDescription")}} -->
+                    </div>
+                    <div class="kt-section__content">
+                        <form #packagesForm="ngForm" class="kt-checkboxform kt-form--state">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                {{l("PackageName")}}
+                                            </th>
+                                            <th>
+                                                {{l("Tickets")}}
+                                            </th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let package of packages; let i = index ">
+                                            <td>
+                                                {{package.productName}}
+                                            </td>
+                                            <td *ngIf="!package.editEnabled; else editingPackage">
+                                                <span class="kt-badge kt-badge--primary kt-badge--inline"
+                                                    *ngFor="let ticket of package.tickets">{{ticket}}</span>
+                                            </td>
+                                            <ng-template #editingPackage>
+                                                <tag-input [name]="'packageTickets-' + package.productId"
+                                                    [(ngModel)]='package.tickets' [modelAsStrings]="true"
+                                                    [allowDupes]="true" [secondaryPlaceholder]="l('Tickets')"
+                                                    placeholder="+ {{l()}}" [separatorKeyCodes]="[9,13]"
+                                                    [onlyFromAutocomplete]="true">
+                                                    <tag-input-dropdown [showDropdownIfEmpty]="true"
+                                                        [autocompleteItems]="tickets">
+                                                    </tag-input-dropdown>
+                                                </tag-input>
+                                            </ng-template>
+                                            <td>
+                                                <button class="btn btn-secondary d-print-none"
+                                                    *ngIf="!package.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
+                                                    (click)="package.editEnabled = true">{{"Edit" | localize}}</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__foot text-right"
+                *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
+                <span *ngIf="packagesForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
+                <button role="button" class="btn btn-success" *ngIf="packagesForm.touched"
+                    [disabled]="packagesForm.invalid" [buttonBusy]="loadingPackages" (click)="savePackages()">
+                    <span>
+                        <i class="la la-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="kt-portlet">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <h3 class="kt-portlet__head-title">
+                            {{l("Guest")}}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body" [busyIf]="loadingGuestTickets">
+                <div class="kt-section">
+                    <div class="kt-section__sub">
+                        <!-- {{l("SelectionsTagsDescription")}} -->
+                    </div>
+                    <div class="kt-section__content">
+                        <form #guestTicketsForm="ngForm" class="kt-checkboxform kt-form--state">
+                            <div class="table-responsive">
+                                <table class="table table-hover" *ngIf="guestTickets">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                            </th>
+                                            <th>
+                                                {{l("Tickets")}}
+                                            </th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                {{l("Guest")}}
+                                            </td>
+                                            <td *ngIf="!guestTickets.editEnabled; else editingGuestTickets">
+                                                <span class="kt-badge kt-badge--primary kt-badge--inline"
+                                                    *ngFor="let ticket of guestTickets.tickets">{{ticket}}</span>
+                                            </td>
+                                            <ng-template #editingGuestTickets>
+                                                <tag-input [name]="'guestTickets'" [(ngModel)]='guestTickets.tickets'
+                                                    [modelAsStrings]="true" [allowDupes]="true"
+                                                    [disable]="!isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
+                                                    [secondaryPlaceholder]="l('Tickets')" placeholder="+ {{l()}}"
+                                                    [separatorKeyCodes]="[9,13]" [onlyFromAutocomplete]="true">
+                                                    <tag-input-dropdown [showDropdownIfEmpty]="true"
+                                                        [autocompleteItems]="tickets">
+                                                    </tag-input-dropdown>
+                                                </tag-input>
+                                            </ng-template>
+                                            <td>
+                                                <button class="btn btn-secondary d-print-none"
+                                                    *ngIf="!guestTickets.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
+                                                    (click)="guestTickets.editEnabled = true">{{"Edit" | localize}}</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__foot text-right"
+                *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
+                <span *ngIf="guestTicketsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
+                <button role="button" class="btn btn-success" *ngIf="guestTicketsForm.touched"
+                    [disabled]="guestTicketsForm.invalid" [buttonBusy]="loadingGuestTickets"
+                    (click)="saveGuestTickets()">
+                    <span>
+                        <i class="la la-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="kt-portlet">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <h3 class="kt-portlet__head-title">
+                            {{l("Selections")}}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body" [busyIf]="loadingSelections">
+                <div class="kt-section">
+                    <div class="kt-section__sub">
+                        <!-- {{l("SelectionsTagsDescription")}} -->
+                    </div>
+                    <div class="kt-section__content">
+                        <form #selectionsForm="ngForm" class="kt-checkboxform kt-form--state">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                {{l("SelectionName")}}
+                                            </th>
+                                            <th>
+                                                {{l("Tickets")}} (Per 1x Quantity)
+                                            </th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let selection of selections; let i = index ">
+                                            <td>
+                                                {{selection.productName}}
+                                            </td>
+
+                                            <td *ngIf="!selection.editEnabled; else editingSelection">
+                                                <span class="kt-badge kt-badge--primary kt-badge--inline"
+                                                    *ngFor="let ticket of selection.tickets">{{ticket}}</span>
+                                            </td>
+                                            <ng-template #editingSelection>
+                                                <tag-input [name]="'selectionTickets-' + selection.productId"
+                                                    [(ngModel)]='selection.tickets' [modelAsStrings]="true"
+                                                    [allowDupes]="true" [secondaryPlaceholder]="l('Tickets')"
+                                                    placeholder="+ {{l()}}" [separatorKeyCodes]="[9,13]"
+                                                    [onlyFromAutocomplete]="true">
+                                                    <tag-input-dropdown [showDropdownIfEmpty]="true"
+                                                        [autocompleteItems]="tickets">
+                                                    </tag-input-dropdown>
+                                                </tag-input>
+                                            </ng-template>
+                                            <td>
+                                                <button class="btn btn-secondary d-print-none"
+                                                    *ngIf="!selection.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
+                                                    (click)="selection.editEnabled = true">{{"Edit" | localize}}</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__foot text-right"
+                *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
+                <span *ngIf="selectionsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
+                <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched"
+                    [disabled]="selectionsForm.invalid" [buttonBusy]="loadingSelections" (click)="saveSelections()">
+                    <span>
+                        <i class="la la-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3"
+        *ngIf="event.tickets.length || isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Create')">
+        <div class="kt-portlet" [busyIf]="creatingTicket">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <span class="kt-portlet__head-icon">
+                            <i class="la la-ticket"></i>
+                        </span>
+                        <h3 class="kt-portlet__head-title">
+                            {{l("Tickets")}}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <div class="form-group">
+                    <div *ngFor="let ticket of event.tickets">
+                        <button class="btn btn-sm btn-secondary mr-2 d-print-none"
+                            *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Create')"
+                            (click)="deleteTicket(ticket)"><i class="la la-trash"></i></button>
+                        {{ticket.name}}
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__foot d-print-none" *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Create')">
+                <form (ngSubmit)="addTicket(createTicketName)">
+                    <div class="form-group">
+                        <label>{{l('CreateTicket')}}</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" [placeholder]="l('Name')" name="createTicketName"
+                                [(ngModel)]="createTicketName">
+                            <span class="input-group-btn">
+                                <button class="btn btn-primary" type="submit"><i class="la la-plus"></i></button>
+                            </span>
+                        </div>
+                        <!-- /input-group -->
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

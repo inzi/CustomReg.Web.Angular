@@ -1,0 +1,280 @@
+<div [@routerTransition]>
+  <div class="kt-subheader kt-grid__item">
+    <div class="kt-subheader__main">
+      <h3 class="kt-subheader__title">
+        <span>{{"PaymentSettings" | localize}}</span>
+      </h3>
+      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+      <span class="kt-subheader__desc d-print-none">
+
+      </span>
+    </div>
+    <div class="kt-subheader__toolbar d-print-none">
+      <div class="kt-subheader__wrapper">
+
+      </div>
+    </div>
+  </div>
+
+  <div class="kt-content" [busyIf]="saving">
+
+
+    <div class="row" *ngIf="!feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+      <div class="col-lg-4">
+        <div class="kt-portlet kt-portlet--mobile">
+          <div class="kt-portlet__body" [busyIf]="saving">
+
+            <div class="form-group">
+              <label>How would you like to be billed?</label>
+
+              <div class="kt-radio-list">
+                <label class="kt-radio">
+                  <input type="radio" name="chargeOption" [(ngModel)]="billMeApplicationFee" [value]="false">
+                  Charge my Registrants a {{stripeApplicationFeeLabel}}
+                  <span></span>
+                </label>
+                <label class="kt-radio">
+                  <input type="radio" name="chargeOption" [(ngModel)]="billMeApplicationFee" [value]="true">
+                  Send me an Invoice
+                  <span></span>
+                </label>
+              </div>
+
+            </div>
+
+          </div>
+          <div class="kt-portlet__foot">
+            <div class="row align-items-center">
+              <div class="col-lg-12">
+                <button class="btn btn-success" type="button" (click)="save()">
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4" *ngIf="billMeApplicationFee">
+        <div class="kt-portlet kt-portlet--mobile">
+          <div class="kt-portlet__body">
+
+            <form #billMeSettings="ngForm">
+              <div>
+
+                <div class="form-group">
+                  <label>{{stripeApplicationFeeLabel}} Per Attendee</label>
+                  <input type="number" min="0" step="0.01" class="form-control" name="serviceFee"
+                    [(ngModel)]="applicationFee"
+                    [disabled]="!isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')" />
+                </div>
+                <div class="form-group">
+                  <label>{{stripeApplicationFeeLabel}} Percentage</label>
+                  <input type="number" min="0" step="0.01" class="form-control" name="serviceFeePercentage"
+                    [(ngModel)]="applicationFeePercentage"
+                    [disabled]="!isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')" />
+                </div>
+
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+      <!-- <div class="col-lg-4" *ngIf="billMeApplicationFee">
+        <div class="kt-portlet kt-portlet--mobile">
+          <div class="kt-portlet__body">
+
+            <p>Current Charges</p>
+            <p>$someamount will be billed to your Card on somedate</p>
+
+          </div>
+        </div>
+      </div> -->
+      <div class="col-lg-4" *ngIf="!billMeApplicationFee && selectedUserWithStripeAccount">
+        <div class="kt-portlet kt-portlet--mobile">
+          <div class="kt-portlet__body">
+
+            <form #stripeSettings="ngForm">
+              <div>
+
+                <div class="form-group">
+                  <label>{{stripeApplicationFeeLabel}} Per Attendee</label>
+                  <input type="number" min="0" step="0.01" class="form-control" name="serviceFee"
+                    [(ngModel)]="stripeApplicationFee"
+                    [disabled]="!isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')" />
+                </div>
+                <div class="form-group">
+                  <label>{{stripeApplicationFeeLabel}} Percentage</label>
+                  <input type="number" min="0" step="0.01" class="form-control" name="serviceFeePercentage"
+                    [(ngModel)]="stripeApplicationFeePercentage"
+                    [disabled]="!isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')" />
+                </div>
+                <div class="form-group">
+                  <label>Service Fee Label</label>
+                  <input type="text" class="form-control" value="Service Fee" name="serviceFeeLabel"
+                    [(ngModel)]="stripeApplicationFeeLabel"
+                    [disabled]="!isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')" />
+                </div>
+
+              </div>
+            </form>
+
+          </div>
+          <div class="kt-portlet__foot">
+            <div class="row align-items-center">
+              <div class="col-lg-12">
+                <button class="btn btn-success" type="button" (click)="saveStripeSettings()"
+                  *ngIf="stripeSettings.touched">
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-9">
+        <div class="kt-portlet kt-portlet--mobile">
+          <div class="kt-portlet__head">
+            <div class="kt-portlet__head-label">
+              <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                  <i class="fab fa-stripe" style="font-size: 3rem;"></i>
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="kt-portlet__body" [busyIf]="saving || finalizingStripeConnection">
+
+            <p>CustomReg uses Stripe to get you paid quickly and keep your personal and payment information secure.
+              <br />
+              Thousands of companies around the world trust Stripe to process payments for their users. <br />
+              Set up a Stripe account to get paid with CustomReg.</p>
+
+            <div class="jumbotron jumbotron-fluid" *ngIf="selectedUserWithStripeAccount">
+              <div class="container">
+                <h1 class="display-4">
+                  Connected To Stripe
+                </h1>
+                <p class="lead">Account for {{selectedUserWithStripeAccount.name}}
+                  {{selectedUserWithStripeAccount.surname}} ({{selectedUserWithStripeAccount.emailAddress}})</p>
+              </div>
+            </div>
+
+            <div *ngIf="!selectedUserWithStripeAccount || usersWithStripeAccounts?.length > 1">
+              <button type="button" class="btn btn-primary" (click)="useStripeAccount(user)"
+                *ngFor="let user of usersWithStripeAccounts">
+                Use Stripe Account for {{user.name}} {{user.surname}} ({{user.emailAddress}})
+              </button>
+            </div>
+
+            <div class="form-group my-3" *ngIf="!saving">
+              <a href="https://connect.stripe.com/oauth/authorize?response_type=code&amp;client_id={{clientId}}&amp;scope=read_write&amp;redirect_uri={{stripeRedirectUrl}}&amp;state={{stripeStateParam}}"
+                class="btn" [class.btn-primary]="!usersWithStripeAccounts?.length"
+                [class.btn-secondary]="usersWithStripeAccounts?.length && !selectedUserWithStripeAccount">
+                <i class="fab fa-stripe mr-2"></i>
+                <span>{{connectWithStripeVerbiage}}</span>
+              </a>
+            </div>
+
+          </div>
+          <div class="kt-portlet__foot" *ngIf="selectedUserWithStripeAccount && isGranted('Pages.Tenant.Event.Settings.Payment.EditPaymentGateway')">
+            <div class="row align-items-center">
+              <div class="col-lg-12">
+                <button class="btn btn-secondary ml-5" (click)="selectedUserWithStripeAccount = null">
+                  Use a Payment Gateway Instead
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row"
+      *ngIf="!selectedUserWithStripeAccount && !finalizingStripeConnection && (isGranted('Pages.Tenant.Event.Settings.Payment.EditPaymentGateway') || billMeApplicationFee)">
+      <div class="col-lg-6">
+        <div class="kt-portlet kt-portlet--mobile">
+          <div class="kt-portlet__head">
+            <div class="kt-portlet__head-label">
+              <div class="kt-portlet__head-label">
+                <span class="kt-portlet__head-icon">
+                  <i class="la la-cc"></i>
+                </span>
+                <h3 class="kt-portlet__head-title">
+                  {{l("PaymentGateway")}}
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="kt-portlet__body" [busyIf]="saving">
+
+            <div class="form-group">
+              <div class="kt-radio-list">
+                <label class="kt-radio" *ngFor="let paymentGateway of paymentGateways">
+                  <input type="radio" name="selectedPaymentGateway" [(ngModel)]="selectedPaymentGatewayName"
+                    value="{{paymentGateway.name}}"> {{paymentGateway.description || paymentGateway.name}}
+                  <span></span>
+                </label>
+              </div>
+            </div>
+            <div class="form-group"
+              *ngFor="let credentialName of selectedPaymentGateway?.credentialNames; let i = index">
+              <label for="exampleInputPassword1">{{credentialName}}</label>
+              <div class="input-group">
+                <input type="text" class="form-control" [(ngModel)]="selectedPaymentGatewayCredentials[i]"
+                  placeholder="{{credentialName}}">
+              </div>
+            </div>
+
+          </div>
+          <div class="kt-portlet__foot">
+            <div class="row align-items-center">
+              <div class="col-lg-12">
+                <button class="btn btn-success" type="button" (click)="savePaymentGateway()" [buttonBusy]="saving"
+                  *ngIf="selectedPaymentGateway">
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3">
+        <div class="kt-portlet kt-portlet--mobile">
+          <div class="kt-portlet__head">
+            <div class="kt-portlet__head-label">
+              <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                  Currency
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div class="kt-portlet__body" [busyIf]="saving">
+
+            <div class="form-group">
+              <select class="form-control" name="currencyCode" [(ngModel)]="currencyCode" (change)="saveCurrencyCode()">
+                <option *ngFor="let code of currencyCodes" [value]="code">{{code}}</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <p>Displayed as</p>
+              <p><strong>{{199 | currency: event.settings.currencyCode}}</strong>
+              <p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+
+</div>

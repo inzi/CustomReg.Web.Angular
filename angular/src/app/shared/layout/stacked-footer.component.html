@@ -4,7 +4,7 @@
             <div class="kt-footer__wrapper">
                 <div class="kt-footer__logo">
                     <a routerLink="/" target="_blank" class="kt-brand__logo-wrapper">
-                        <img *ngIf="!appSession.tenant || !appSession.tenant.logoId" src="/assets/common/images/app-logo-on-dark-sm.svg" alt="logo" height="28" />
+                        <img *ngIf="!appSession.tenant || !appSession.tenant.logoId" src="/assets/common/images/app-logo-on-dark-sm.png" alt="logo" height="28" />
                         <img *ngIf="appSession.tenant && appSession.tenant.logoId" [src]="remoteServiceBaseUrl + '/TenantCustomization/GetTenantLogo?skin=' + currentTheme.baseSettings.menu.asideSkin + '&tenantId=' + appSession.tenant.id + '&id=' + appSession.tenant.logoId" alt="logo" height="38" />
                     </a>
                     <div class="kt-footer__copyright">

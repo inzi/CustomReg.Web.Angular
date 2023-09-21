@@ -1,0 +1,15 @@
+<div class="steps-container">
+  <div *ngFor="let step of registerSteps">
+    <registration-step [step]="step"
+                       [index]="registerSteps.indexOf(step)"
+                       [moveUpEnabled]="!step.isStatic && step !== registerSteps[0]"
+                       [moveDownEnabled]="!step.isStatic && step !== registerSteps[registerSteps.length - 1]"
+                       [deleteEnabled]="!step.isStatic"
+                       (moveUp)=moveUp($event)
+                       (moveDown)="moveDown($event)"
+                       (delete)="deleteStep($event)"></registration-step>
+  </div>
+</div>
+<div class="add-step m-5">
+  <button class="btn btn-block btn-primary" (click)="addStep()"><i class="la la-plus"></i> Add Step</button>
+</div>

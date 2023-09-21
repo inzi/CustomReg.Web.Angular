@@ -1,0 +1,319 @@
+<div class="render-form-wrapper" *ngIf="renderedForm">
+    <div class="render-form-header">
+        <!-- Content Placeholder with Override using ng-content.
+                        Works using a workaround for this issue: https://github.com/angular/angular/issues/12530 -->
+        <div #headerContentOverride>
+            <ng-content select="[content-key=headerContent]"></ng-content>
+        </div>
+        <div *ngIf="renderedForm.content?.headerContent && headerContentOverride?.children?.length == 0"
+            [froalaView]="renderedForm.content?.headerContent"></div>
+    </div>
+
+    <div class="render-form-body" [busyIf]="loading || paying || registering">
+        <div class="row">
+            <div class="col-xl-2">
+                <div #leftContentOverride>
+                    <ng-content select="[content-key=leftContent]"></ng-content>
+                </div>
+                <div class="portlet bordered"
+                    *ngIf="renderedForm.content?.leftContent && leftContentOverride?.children?.length == 0">
+                    <div class="portlet-body" [froalaView]="renderedForm.content?.leftContent">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-8" id="steps" *ngIf="!navigation.onSummary && !(navigation.done$ | async)">
+
+
+                <div class="kt-portlet" *ngIf="!renderedForm.active">
+                    <div class="kt-portlet__body kt-portlet__body--fit">
+                        <div class="kt-grid kt-wizard-v3 kt-wizard-v3--white">
+                            <div class="kt-grid__item kt-grid__item--fluid kt-wizard-v3__wrapper">
+                                <!--begin: Form Wizard Form-->
+                                <form class="kt-form" id="kt_form" novalidate="novalidate">
+                                    <!--begin: Form Wizard Step 1-->
+                                    <div class="kt-wizard-v3__content" data-ktwizard-type="step-content"
+                                        data-ktwizard-state="current">
+                                        <div class="kt-form__section">
+                                            <div class="kt-wizard-v3__form">
+                                                
+                                                <div [froalaView]="form.inactiveHtmlContent"></div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kt-portlet" *ngIf="renderedForm.active">
+                    <div class="kt-portlet__body kt-portlet__body--fit">
+                        <div class="kt-grid kt-wizard-v3 kt-wizard-v3--white">
+                            <div class="kt-grid__item">
+                                <form-navbar [hidden]="navigation.onSummary || (navigation.done$ | async)"
+                                    [steps]="renderedForm?.steps">
+                                </form-navbar>
+                            </div>
+                            <div class="kt-grid__item kt-grid__item--fluid kt-wizard-v3__wrapper">
+                                <!--begin: Form Wizard Form-->
+                                <form class="kt-form" id="kt_form" novalidate="novalidate">
+                                    <!--begin: Form Wizard Step 1-->
+                                    <div class="kt-wizard-v3__content" data-ktwizard-type="step-content"
+                                        data-ktwizard-state="current">
+                                        <div class="kt-form__section">
+                                            <div class="kt-wizard-v3__form">
+
+                                                <div class="step-fields-container" *ngIf="navigation.currentStep"
+                                                    id="step-{{navigation.indexOfCurrentStep + 1}}">
+                                                    <ng-container
+                                                        *ngFor="let field of navigation.currentStep.fields; let i = index">
+                                                        <div *ngIf="field.visible" [ngSwitch]="field.description.type"
+                                                            [@fadeInOut]>
+                                                            <html-content *ngSwitchCase="'html-content'"
+                                                                [field]="field"></html-content>
+                                                            <form-field *ngSwitchDefault [field]="field"></form-field>
+                                                            <products-dropdown *ngSwitchCase="'products-dropdown'"
+                                                                [field]="field" [formControl]="field.control">
+                                                            </products-dropdown>
+                                                            <products-radio-grid *ngSwitchCase="'products-radio'"
+                                                                [field]="field" [formControl]="field.control">
+                                                            </products-radio-grid>
+                                                            <products-checkbox-grid *ngSwitchCase="'products-checkbox'"
+                                                                [field]="field"></products-checkbox-grid>
+                                                        </div>
+                                                    </ng-container>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="kt-form__actions">
+                                        <div>
+                                            <button type="button" class="btn btn-secondary" (click)="goToPreviousStep()"
+                                                *ngIf="!navigation.isFirstStep">
+                                                {{renderedForm.verbiage.previousStep}}
+                                            </button>
+                                            <form-already-registered *ngIf="navigation.isFirstStep"
+                                                [eventId]="renderedForm.eventId"></form-already-registered>
+                                        </div>
+                                        <div class="text-right"
+                                            (mouseenter)="navigation.currentStep.showAllValidationErrors()">
+                                            <span *ngIf="!navigation.currentStep?.valid" class="step-valid-indicator"
+                                                [popover]="l('StepNotAllFieldsAreValid')"
+                                                triggers="mouseenter:mouseleave" container="body">
+                                                <i class="la la-warning"></i>
+                                            </span>
+                                            <span *ngIf="navigation.currentStep?.valid" class="step-valid-indicator">
+                                                <i class="la la-check-circle"></i>
+                                            </span>
+                                            <button type="button" class="btn btn-lg btn-success"
+                                                (click)="goToNextStep()" [disabled]="!navigation.canNavigateToNextStep"
+                                                *ngIf="!navigation.isLastStep; else checkoutNav">
+                                                {{renderedForm.verbiage.nextStep}}
+                                            </button>
+                                            <ng-template #checkoutNav>
+                                                <button type="button" *ngIf="canAddAnotherRegistrant"
+                                                    class="btn btn-dark" (click)="addAnotherRegistrant()"
+                                                    [disabled]="!navigation.canNavigateToNextStep">
+                                                    {{renderedForm.verbiage.addAnotherRegistrant}}
+                                                    <i class="la la-user-plus"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-lg btn-success"
+                                                    (click)="goToCheckout()"
+                                                    [disabled]="!navigation.canNavigateToNextStep">
+                                                    {{renderedForm.verbiage.checkout}}
+                                                    <i class="la la-shopping-cart"></i>
+                                                </button>
+                                            </ng-template>
+                                            <!-- Gleanin Integration -->
+                                            <div *ngIf="navigation.isFirstStep" data-webreg-me-buttons="true"></div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-xl-8" id="summary-page" *ngIf="navigation.onSummary">
+                <div class="kt-portlet">
+                    <div class="kt-portlet__body">
+                        <div [froalaView]="renderedForm.content.summaryPageContent"></div>
+                        <app-summary-screen></app-summary-screen>
+                    </div>
+                    <div class="kt-portlet__foot">
+                        <div class="kt-form__actions kt-form__actions--right">
+                            <form [formGroup]="renderedForm.summaryPageForm" (ngSubmit)="submit()">
+                                <div class="row">
+                                    <div class="col" *ngIf="!paying && !registering">
+                                        <button type="button" class="btn btn-secondary" (click)="goToPreviousStep()">
+                                            {{renderedForm.verbiage.previousStep}}
+                                        </button>
+                                        <button type="button" *ngIf="canAddAnotherRegistrant" class="btn btn-dark"
+                                            (click)="addAnotherRegistrant()">
+                                            {{renderedForm.verbiage.addAnotherRegistrant}}
+                                            <i class="la la-user-plus"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col text-right">
+
+                                        <div class="form-group" *ngIf="shoppingCart.registrants.length > 1"
+                                            [class.is-invalid]="renderedForm.groupReceiptEmailAddress.invalid"
+                                            [class.is-valid]="renderedForm.groupReceiptEmailAddress.valid">
+                                            <label for="GroupRegistrationEmailReceipt">
+                                                Send Group Registration Receipt to
+                                            </label>
+                                            <input id="GroupRegistrationEmailReceipt" type="text"
+                                                class="form-control form-control-lg"
+                                                formControlName="groupReceiptEmailAddress" required email maxlength="128"
+                                                placeholder="Email Address for Group Registration Receipt">
+
+                                            <div class="form-control-feedback"
+                                                *ngIf="renderedForm.groupReceiptEmailAddress.invalid">
+                                                Must provide a valid email address to continue
+                                            </div>
+                                        </div>
+
+                                        <ng-container *ngIf="shoppingCart.hasBalance; else noPaymentRequired">
+
+                                            <div class="form-group"
+                                                *ngIf="renderedForm.paymentSettings.acceptCC && !poEnabled">
+                                                <button type="submit" class="btn btn-lg"
+                                                    [class.btn-success]="renderedForm.summaryPageForm.valid"
+                                                    [disabled]="renderedForm.summaryPageForm.invalid"
+                                                    [buttonBusy]="creditCardModal.isVisible || paying"
+                                                    [busyText]="l('Paying...')">
+                                                    <i class="la la-credit-card"></i>
+                                                    <span>{{renderedForm.verbiage.pay}}
+                                                        {{renderedForm.paymentSettings.acceptPO ? 'with Credit Card' :
+                                                        ''}}
+                                                    </span>
+                                                </button>
+                                            </div>
+
+                                            <div class="form-group" *ngIf="renderedForm.paymentSettings.acceptPO">
+                                                <button type="button" *ngIf="!poEnabled" (click)="poEnabled = true"
+                                                    class="btn" [class.btn-success]="renderedForm.summaryPageForm.valid"
+                                                    [disabled]="renderedForm.summaryPageForm.invalid">
+                                                    <i class="la la-file-text"></i>
+                                                    <span>{{renderedForm.verbiage.pay}} with P.O.</span>
+                                                </button>
+
+                                                <div class="mb-4" *ngIf="poEnabled">
+                                                    <button type="button" class="btn btn-secondary"
+                                                        (click)="poEnabled = false">
+                                                        <i class="la la-undo"></i>
+                                                        <span>{{l("Cancel")}}</span>
+                                                    </button>
+                                                </div>
+                                                <div class="input-group purchase-order-input" *ngIf="poEnabled">
+                                                    <input type="text" class="form-control form-control-lg"
+                                                        name="purchaseOrderNumber"
+                                                        [formControl]="renderedForm.purchaseOrderNumber" required
+                                                        placeholder="P.O. Number">
+                                                    <div class="input-group-append">
+                                                        <button type="button" class="btn btn-lg"
+                                                            (click)="submitPOPayment()"
+                                                            [disabled]="renderedForm.summaryPageForm.invalid || renderedForm.purchaseOrderNumber.invalid"
+                                                            [buttonBusy]="paying || registering"
+                                                            [busyText]="l('Paying...')"
+                                                            [class.btn-success]="renderedForm.summaryPageForm.valid && renderedForm.purchaseOrderNumber.valid">
+                                                            <i></i>
+                                                            <span>{{renderedForm.verbiage.noPaymentRequired}}</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </ng-container>
+                                        <ng-template #noPaymentRequired>
+                                            <div class="form-group">
+                                                <button type="button" (click)="register()" class="btn btn-lg"
+                                                    [class.btn-success]="renderedForm.summaryPageForm.valid"
+                                                    [disabled]="renderedForm.summaryPageForm.invalid"
+                                                    [buttonBusy]="registering" [busyText]="l('Loading...')">
+                                                    <i class="la la-credit-card"></i>
+                                                    <span>{{renderedForm.verbiage.noPaymentRequired}}</span>
+                                                </button>
+                                            </div>
+                                        </ng-template>
+
+                                    </div>
+                                </div>
+
+                                <div class="row mt-5" *ngIf="shoppingCart.hasBalance && canRegisterWithoutPayment">
+                                    <div class="col text-right">
+                                        <span class="mr-3">(Visible for Backend Users Only)</span>
+                                        <button type="button" [disabled]="renderedForm.summaryPageForm.invalid"
+                                            [buttonBusy]="registering || paying" [busyText]="l('Loading...')"
+                                            (click)="register()" class="btn btn-secondary">
+                                            {{renderedForm.verbiage.noPaymentRequired}} without Payment
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="col-xl-8" *ngIf="(navigation.done$ | async)">
+                <div class="kt-portlet" id="confirmation-page">
+                    <div class="kt-portlet__body">
+                        <div [froalaView]="renderedForm.content.confirmationPageContent"></div>
+                        <div data-webreg-me-dashboard="true"></div>
+                        <input type="hidden" id="grandTotalHiddenOnConfirmation" name="grandTotalHiddenOnConfirmation"
+                            [value]="shoppingCart.grandTotal"
+                            data-dev-description="This is here to make tracking revenue easier for pixels.  Don't say I didn't never not do anything for you." />
+                        <input type="hidden" id="emailHiddenOnConfirmation" name="emailHiddenOnConfirmation"
+                            [value]="shoppingCart.registrants[0].registrant.emailAddress" />
+                        <input type="hidden" id="firstLastNameHiddenOnConfirmation"
+                            name="firstLastNameHiddenOnConfirmationOnConfirmation"
+                            [value]="shoppingCart.registrants[0].firstLastName" />
+                        <input type="hidden" id="firstNameHiddenOnConfirmation" name="emailHiddenOnConfirmation"
+                            [value]="shoppingCart.registrants[0].registrant.firstName" />
+                        <input type="hidden" id="lastNameHiddenOnConfirmation" name="lastNameHiddenOnConfirmation"
+                            [value]="shoppingCart.registrants[0].registrant.lastName" />
+                        <input type="hidden" id="companyNameHiddenOnConfirmation" name="companyNameHiddenOnConfirmation"
+                            [value]="shoppingCart.registrants[0].registrant.companyName" />
+                        <input type="hidden" id="titleHiddenOnConfirmation" name="emailHiddenOnConfirmation"
+                            [value]="shoppingCart.registrants[0].registrant.title" />
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-xl-2 shopping-cart-container" *ngIf="!(navigation.done$ | async)">
+                <app-shopping-cart *ngIf="!navigation.onSummary"></app-shopping-cart>
+                <app-shopping-cart-multireg *ngIf="shoppingCart.registrants.length > 1"></app-shopping-cart-multireg>
+
+                <div class="debug-mode" *ngIf="debugMode">
+                    <p>Step Valid: {{ navigation.currentStep.valid }}</p>
+                    <h4>Shopping Cart</h4>
+                    <pre [innerHtml]="shoppingCart.getSubmissionDto() | json"></pre>
+                    <h4>Raw Value</h4>
+                    <pre [innerHtml]="renderedForm.getRawValue() | json"></pre>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="render-form-footer">
+
+        <div #footerContentOverride>
+            <ng-content select="[content-key=footerContent]"></ng-content>
+        </div>
+        <div *ngIf="renderedForm.content?.footerContent && footerContentOverride?.children?.length == 0"
+            [froalaView]="renderedForm.content?.footerContent"></div>
+
+    </div>
+</div>
+
+<creditCardModal #creditCardModal *ngIf="renderedForm" (modalSave)="submitCreditCardPayment($event)"></creditCardModal>

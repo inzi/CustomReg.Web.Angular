@@ -20,6 +20,16 @@ import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
 import { FeatureCheckerPipe } from '@shared/common/pipes/feature-checker.pipe';
 
+import { SplitByCasePipe } from './split-by-case.pipe';
+import { KeysPipe } from './keys.pipe';
+import { RangePipe } from './range.pipe';
+import { SafeUrlPipe, SafeHtmlPipe, SafeScriptPipe } from './safe.pipes';
+
+import { CurrencyPipe } from '@angular/common';
+import { PriceOrTextPipe } from './price-or-text.pipe';
+import { ProductPricePipe } from './product-price.pipe';
+
+
 @NgModule({
     imports: [
         CommonModule
@@ -30,7 +40,8 @@ import { FeatureCheckerPipe } from '@shared/common/pipes/feature-checker.pipe';
         ScriptLoaderService,
         StyleLoaderService,
         ArrayToTreeConverterService,
-        TreeDataHelperService
+        TreeDataHelperService,
+        PriceOrTextPipe
     ],
     declarations: [
         EqualValidator,
@@ -45,7 +56,16 @@ import { FeatureCheckerPipe } from '@shared/common/pipes/feature-checker.pipe';
         NullDefaultValueDirective,
         LocalizePipe,
         PermissionPipe,
-        FeatureCheckerPipe
+        FeatureCheckerPipe,
+        
+        SplitByCasePipe,
+        KeysPipe,
+        RangePipe,
+        SafeUrlPipe,
+        SafeHtmlPipe,
+        SafeScriptPipe,
+        PriceOrTextPipe,
+        ProductPricePipe,
     ],
     exports: [
         EqualValidator,
@@ -60,7 +80,16 @@ import { FeatureCheckerPipe } from '@shared/common/pipes/feature-checker.pipe';
         NullDefaultValueDirective,
         LocalizePipe,
         PermissionPipe,
-        FeatureCheckerPipe
+        FeatureCheckerPipe,
+        
+        SplitByCasePipe,
+        KeysPipe,
+        RangePipe,
+        SafeUrlPipe,
+        SafeHtmlPipe,
+        SafeScriptPipe,
+        PriceOrTextPipe,
+        ProductPricePipe,
     ]
 })
 export class UtilsModule { }

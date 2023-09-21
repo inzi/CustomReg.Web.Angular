@@ -1,0 +1,40 @@
+<button type="button" class="btn btn-secondary" (click)="active = true" *ngIf="!active; else activeTemplate">
+  {{l("AlreadyRegistered?")}}
+</button>
+
+<ng-template #activeTemplate>
+  <div class="kt-portlet kt-portlet--bordered kt-portlet--rounded kt-portlet--unair">
+    <div class="kt-portlet__head">
+      <div class="kt-portlet__head-label">
+        <div class="kt-portlet__head-label">
+          <span class="kt-portlet__head-icon">
+            <i class="flaticon-user-ok"></i>
+          </span>
+          <h3 class="kt-portlet__head-title">
+            {{l("AlreadyRegistered?")}}
+          </h3>
+        </div>
+      </div>
+    </div>
+    <div class="kt-portlet__body">
+      <div class="form-group">
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Email Address"
+            [formControl]="alreadyRegisteredEmailLookup" required email
+            [class.is-invalid]="alreadyRegisteredEmailLookup.touched && alreadyRegisteredEmailLookup.invalid"
+            [class.is-valid]="alreadyRegisteredEmailLookup.valid">
+          <span class="input-group-btn">
+            <button class="btn btn-dark" type="button" [disabled]="!alreadyRegisteredEmailLookup.valid"
+              (click)="alreadyRegisteredLookup()">Go</button>
+          </span>
+        </div>
+        <span class="form-control-feedback"
+          *ngIf="alreadyRegisteredEmailLookup.touched && alreadyRegisteredEmailLookup.hasError('email')">
+          {{l("InvalidEmailAddress")}} </span>
+        <span class="form-control-feedback"
+          *ngIf="alreadyRegisteredEmailLookup.touched && alreadyRegisteredEmailLookup.hasError('emailNotRegistered')">
+          {{l("InvalidEmailAddressNotRegistered")}} </span>
+      </div>
+    </div>
+  </div>
+</ng-template>

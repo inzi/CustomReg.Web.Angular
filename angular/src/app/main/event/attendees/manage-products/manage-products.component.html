@@ -1,0 +1,131 @@
+<div class="kt-portlet kt-portlet--bordered kt-portlet--bordered-semi kt-portlet--rounded"
+    *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products')">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <div class="kt-portlet__head-label">
+                <span class="kt-portlet__head-icon">
+                    <i class="flaticon-cart"></i>
+                </span>
+                <h3 class="kt-portlet__head-title">
+                    {{l("Products")}}
+                </h3>
+            </div>
+        </div>
+        <div class="kt-portlet__head-toolbar d-print-none"
+            *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Add')">
+            <div class="kt-portlet__head-group">
+                <button class="btn btn-sm btn-clean" [tooltip]="'History' | localize" [class.active]="showHistory" (click)="showHistory = !showHistory">
+                    <i class="la la-history"></i>
+                </button>
+                <button class="btn btn-sm btn-icon btn-clean btn-icon-md" (click)="addProductsModal.show(registrant)">
+                    <i class="la la-edit"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="kt-portlet__body">
+
+        <ng-template #noProducts>
+            <p>{{l("RegistrantNoProductsYet")}}</p>
+        </ng-template>
+        <table class="table" *ngIf="registrant.salesLedger?.productSales?.length; else noProducts">
+            <thead>
+                <tr>
+                    <th> {{l("Product")}} </th>
+                    <th *ngIf="hasAnyQuantities"> {{l("Quantity")}} </th>
+                    <th class="text-right"> {{l("Total")}} </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let sale of registrant.salesLedger?.productSales">
+                    <ng-container *ngIf="!sale.isDeleted; else deletedSale">
+                        <td>
+                            <div dropdown container="body" (click)="false"
+                                class="dropdown dropdown-inline d-print-none">
+                                <a dropdownToggle
+                                    class="btn btn-hover-brand btn-elevate-hover btn-icon btn-sm btn-icon-md">
+                                    <i class="la la-ellipsis-v"></i>
+                                </a>
+                                <ul *dropdownMenu class="dropdown-menu" role="menu">
+                                    <li role="menuitem">
+                                        <a class="dropdown-item" href="#">
+                                            <span
+                                                class="badge badge-secondary">{{sale.creationTime | momentFormat:'lll'}}</span>
+                                        </a>
+                                    </li>
+                                    <ng-container *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Edit')">
+                                        <li class="divider dropdown-divider"></li>
+                                        <li role="menuitem">
+                                            <a class="dropdown-item"
+                                                (click)="editProductModal.show(registrant.id, sale)">
+                                                <i class="la la-pencil"></i> {{l("Edit")}}
+                                            </a>
+                                        </li>
+                                        <li role="menuitem">
+                                            <a class="dropdown-item"
+                                                (click)="deleteProduct(sale.package?.id, sale.selection?.id)">
+                                                <i class="la la-trash"></i> {{l("Delete")}}
+                                            </a>
+                                        </li>
+                                    </ng-container>
+                                </ul>
+                            </div>
+                            {{sale.name}} <span *ngIf="sale.productName !== sale.name">({{sale.productName}})</span>
+                        </td>
+                        <td *ngIf="hasAnyQuantities"> {{sale.quantity}} </td>
+                        <ng-template #noDiscount>
+                            <td class="amount text-right">
+                                {{sale.totalPrice | currency: event.settings.currencyCode }}
+                            </td>
+                        </ng-template>
+                        <td class="amount text-right" *ngIf="sale.discountAmount; else noDiscount"
+                            [popover]="productSaleDetails" triggers="mouseenter:mouseleave" container="body">
+                            <i class="la la-tag"></i>
+                            {{sale.totalPrice | currency: event.settings.currencyCode }}
+                        </td>
+                    </ng-container>                    
+                    <ng-template #deletedSale>
+                        <ng-container *ngIf="showHistory">
+                            <td>
+                                <del>
+                                    <i class="la la-times-circle ml-2 mr-3" [popover]="productSaleDetails" triggers="mouseenter:mouseleave"></i>
+                                    {{sale.name}} <span *ngIf="sale.productName !== sale.name">({{sale.productName}})</span>
+                                </del>
+                            </td>
+                            <td *ngIf="hasAnyQuantities"> <del>{{sale.quantity}}</del> </td>
+                            <ng-template #noDiscount>
+                                <td class="amount text-right">
+                                    <del>{{sale.totalPrice | currency: event.settings.currencyCode }}</del>
+                                </td>
+                            </ng-template>
+                            <td class="amount text-right" *ngIf="sale.discountAmount; else noDiscount"
+                                [popover]="productSaleDetails" triggers="mouseenter:mouseleave" container="body">
+                                <i class="la la-tag"></i>
+                                <del>{{sale.totalPrice | currency: event.settings.currencyCode }}</del>
+                            </td>
+                        </ng-container>
+                    </ng-template>
+                    <ng-template #productSaleDetails>
+                        <dl>
+                            <dt *ngIf="sale.isDeleted">{{l("Deleted")}}</dt>
+                            <dd *ngIf="sale.deletionTime">{{sale.deletionTime | momentFormat: 'L'}}</dd>
+                            <dt *ngIf="sale.promoCodeCode">{{l("PromoCode")}}</dt>
+                            <dd *ngIf="sale.promoCodeCode">{{sale.promoCodeCode}}</dd>
+                            <dd *ngIf="sale.promoCodeDescription">{{sale.promoCodeDescription}}</dd>
+                            <dt>{{l("Price")}}</dt>
+                            <dd>{{sale.salesPrice | currency: event.settings.currencyCode }}</dd>
+                            <dt>{{l("Discount")}}</dt>
+                            <dd>{{sale.discountAmount | currency: event.settings.currencyCode }}</dd>
+                        </dl>
+                    </ng-template>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="kt-portlet__foot text-right lead">
+        {{l("GrandTotal")}}: {{registrant?.salesLedger?.productSalesTotalPrice | currency: event.settings.currencyCode}}
+    </div>
+</div>
+
+<registrant-edit-product-modal #editProductModal (modalSave)="saleModified($event)"></registrant-edit-product-modal>
+<registrant-add-products #addProductsModal (modalSave)="salesChanged.emit(null)"></registrant-add-products>

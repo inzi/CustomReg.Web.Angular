@@ -1,0 +1,368 @@
+<div bsModal #modal="bs-modal" (onShown)="onShown()" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="modal" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #registrantForm="ngForm" novalidate (ngSubmit)="save()"
+                class="kt-form kt-form--label-align-right">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{title}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close">
+                        <span aria-hidden="true">
+                            x
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body" [busyIf]="saving">
+
+                    <tabset>
+                        <tab>
+                            <ng-template tabHeading>
+                                <span><i class="la la-user"></i> {{l('ContactInformation')}}</span>
+                            </ng-template>
+
+                            <div class="form-body">
+
+                                <div class="row form-group">
+
+                                    <div class="col-lg-6">
+
+                                        <div class="row form-group">
+                                            <label class="col-lg-5 control-label">{{l("FirstName")}}</label>
+                                            <div class="col-lg-7">
+                                                <input type="text" #firstNameInput class="form-control" name="firstName"
+                                                    [(ngModel)]="registrant.firstName" maxlength="50">
+                                                <!--<span class="form-control-feedback"> A block of help text. </span>-->
+                                            </div>
+                                        </div>
+                                        <div class="row form-group">
+                                            <label class="col-lg-5 col-form-label">{{l("LastName")}}</label>
+                                            <div class="col-lg-7">
+                                                <input type="text" class="form-control" name="lastName"
+                                                    [(ngModel)]="registrant.lastName" maxlength="50">
+                                                <span class="form-control-feedback">
+                                                    <a href="javascript:;" class="text-muted"
+                                                        (click)="otherNameFieldsCollaped = !otherNameFieldsCollaped">{{otherNameFieldsCollaped
+                                                        ? l("Show") : l("Hide") }} {{l("Prefix")}} /
+                                                        {{l("Credentials")}}
+                                                        / {{l("Title")}}</a>
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div [collapse]="otherNameFieldsCollaped">
+                                            <div class="row form-group">
+                                                <label class="col-lg-5 col-form-label">{{l("Prefix")}}</label>
+                                                <div class="col-lg-7">
+                                                    <input type="text" class="form-control" name="prefix"
+                                                        [(ngModel)]="registrant.prefix" maxlength="8">
+                                                    <!--<span class="form-control-feedback"> A block of help text. </span>-->
+                                                </div>
+                                            </div>
+                                            <div class="row form-group">
+                                                <label class="col-lg-5 col-form-label">{{l("Credentials")}}</label>
+                                                <div class="col-lg-7">
+                                                    <input type="text" class="form-control" name="credentials"
+                                                        [(ngModel)]="registrant.credentials" maxlength="50">
+                                                    <!--<span class="form-control-feedback"> A block of help text. </span>-->
+                                                </div>
+                                            </div>
+                                            <div class="row form-group">
+                                                <label class="col-lg-5 col-form-label">{{l("Title")}}</label>
+                                                <div class="col-lg-7">
+                                                    <input type="text" class="form-control" name="title"
+                                                        [(ngModel)]="registrant.title" maxlength="128">
+                                                    <!--<span class="form-control-feedback"> A block of help text. </span>-->
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="row form-group"
+                                            *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                                            <label class="col-lg-5 col-form-label">First Name on Badge</label>
+                                            <div class="col-lg-7">
+                                                <input type="text" class="form-control" name="firstNameAlias"
+                                                    [(ngModel)]="registrant.firstNameAlias" maxlength="50">
+                                                <!--<span class="form-control-feedback"> A block of help text. </span>-->
+                                            </div>
+                                        </div>
+                                        <div class="row form-group"
+                                            *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                                            <label class="col-lg-5 col-form-label">Last Name on Badge</label>
+                                            <div class="col-lg-7">
+                                                <input type="text" class="form-control" name="lastNameAlias"
+                                                    [(ngModel)]="registrant.lastNameAlias" maxlength="50">
+                                                <!--<span class="form-control-feedback"> A block of help text. </span>-->
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="row form-group"
+                                    *ngIf="parentRegistrantId && isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
+                                    <div class="col-lg-6">
+                                        <div class="row form-group">
+                                            <label class="col-lg-5 col-form-label">Relationship To Parent
+                                                Registrant</label>
+                                            <div class="col-lg-7">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend"><span class="input-group-text"><i
+                                                                class="la la-user-plus"></i></span></div>
+                                                    <input class="form-control kt-input" type="text"
+                                                        name="relationshipToParentRegistrant"
+                                                        [(ngModel)]="relationshipToParentRegistrant" maxlength="128" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                    </div>
+                                </div>
+
+                                <div class="row form-group">
+                                    <div class="col-lg-6">
+                                        <div class="row form-group"
+                                            *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
+                                            <label class="col-lg-5 col-form-label">{{l("CompanyName")}}</label>
+                                            <div class="col-lg-7">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend"><span class="input-group-text"><i
+                                                                class="la la-suitcase"></i></span></div>
+                                                    <input class="form-control kt-input" type="text" name="companyName"
+                                                        [(ngModel)]="registrant.companyName" maxlength="128" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="row form-group"
+                                            *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails') && feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                                            <label class="col-lg-5 col-form-label">{{l("ExhibitingCompany")}}</label>
+                                            <div class="col-lg-7" *ngIf="!editExhibitingCompanyEnabled">
+                                                {{exhibitingCompanyCompanyName}}
+                                                <button type="button" class="btn btn-secondary"
+                                                    (click)="editExhibitingCompanyEnabled = true">
+                                                    <i class="la la-edit"></i>
+                                                    {{l('Assign')}}
+                                                </button>
+                                            </div>
+                                            <div class="col-lg-7" *ngIf="editExhibitingCompanyEnabled">
+                                                <input name="exhibitingCompanySearch" [(ngModel)]="typeaheadSearch"
+                                                    [typeaheadAsync]="true" [typeahead]="typeaheadDataSource"
+                                                    (typeaheadLoading)="typeaheadLoading = $event"
+                                                    (typeaheadOnSelect)="typeaheadOnSelect($event)"
+                                                    [typeaheadOptionsLimit]="20" typeaheadOptionField="companyName"
+                                                    [placeholder]="l('ExhibitingCompany')" typeaheadWaitMs="1000"
+                                                    class="form-control">
+                                                <div *ngIf="typeaheadLoading">{{l("Loading...")}}</div>
+                                                <button type="button" class="btn btn-secondary"
+                                                    (click)="clearExhibitingCompany()">
+                                                    <i class="la la-trash"></i>
+                                                    {{l('Clear')}}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row form-group">
+                                    <div class="col-lg-6">
+                                        <div class="row form-group" [class.is-invalid]="emailAddress.invalid">
+                                            <label class="col-lg-5 col-form-label">{{l("EmailAddress")}}</label>
+                                            <div class="col-lg-7">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend"><span class="input-group-text"><i
+                                                                class="la la-envelope"></i></span></div>
+                                                    <input class="form-control kt-input" type="text" name="emailAddress"
+                                                        #emailAddress="ngModel" [(ngModel)]="registrant.emailAddress"
+                                                        email maxlength="128" />
+                                                </div>
+                                                <span class="form-control-feedback"
+                                                    *ngIf="emailAddress.hasError('email')">{{l("InvalidEmailAddress")}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="row form-group"
+                                            *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')"
+                                            [class.is-invalid]="emailAddress.invalid">
+                                            <label class="col-lg-5 col-form-label">{{l("CCEmailAddress")}}</label>
+                                            <div class="col-lg-7">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend"><span class="input-group-text"><i
+                                                                class="la la-envelope"></i></span></div>
+                                                    <input class="form-control kt-input" type="text"
+                                                        name="ccEmailAddress" #ccEmailAddress="ngModel"
+                                                        [(ngModel)]="registrant.emailCC" email maxlength="128" />
+                                                </div>
+                                                <span class="form-control-feedback"
+                                                    *ngIf="ccEmailAddress.hasError('email')">{{l("InvalidEmailAddress")}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row form-group">
+                                <div class="col-lg-6">
+                                    <div class="form-group row" [class.is-invalid]="phone.invalid">
+                                        <label class="col-lg-5 col-form-label">{{l("PhoneNumber")}}</label>
+                                        <div class="col-lg-7">
+                                            <app-phone-input name="phone" #phone="ngModel"
+                                                [(ngModel)]="registrant.phoneNumber"></app-phone-input>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group row"
+                                        *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails') && feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                                        <label class="col-lg-5 col-form-label">Photo</label>
+                                        <div class="col-lg-7">
+                                            <img [src]="'data:image/jpeg;base64,' + photoBase64" class="img-fluid"
+                                                *ngIf="photoBase64" />
+                                            <button type="button" (click)="editPhotoModal.show()"
+                                                class="btn btn-secondary">
+                                                <i class="la la-upload"></i> Upload Photo</button>
+                                            <edit-registrant-photo-modal #editPhotoModal name="photo"
+                                                [(ngModel)]="registrant.photoId" (ngModelChange)="save()">
+                                            </edit-registrant-photo-modal>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-lg-12">
+                                    <app-address-input name="address" [(ngModel)]="registrant.address"
+                                        allowIncompleteAddress="true" horizontalLayout="true" [title]="l('Address')">
+                                    </app-address-input>
+                                </div>
+                            </div>
+                        </tab>
+                        <ng-container *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
+                            <tab>
+                                <ng-template tabHeading>
+                                    <span><i class="la la-intersex"></i> {{l('Demographics')}}</span>
+                                </ng-template>
+
+                                <app-edit-demographics #editDemographics name="demographics"
+                                    [(ngModel)]="registrant.demographicAnswers" [formId]="registrationFormId">
+                                </app-edit-demographics>
+                            </tab>
+                        </ng-container>
+                        <ng-container *ngIf="registrant.otherFields?.length">
+                            <tab>
+                                <ng-template tabHeading>
+                                    <span><i class="la la-intersex"></i> {{l('OtherFields')}}</span>
+                                </ng-template>
+                                <ng-container *ngFor="let field of registrant.otherFields; let i = index">
+                                    <ng-container [ngSwitch]="field.type">
+
+                                        <div class="form-group row" *ngSwitchCase="'text-field'">
+                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
+                                            <div class="col-lg-6">
+                                                <input type="text" class="form-control" name="otherField-{{i}}"
+                                                    [(ngModel)]="field.value" maxlength="1200" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group row" *ngSwitchCase="'text-area'">
+                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
+                                            <div class="col-lg-6">
+                                                <textarea class="form-control" name="otherField-{{i}}"
+                                                    [(ngModel)]="field.value" maxlength="1200"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row" *ngSwitchCase="'hidden-field'">
+                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
+                                            <div class="col-lg-6">
+                                                <input type="text" class="form-control" name="otherField-{{i}}"
+                                                    [(ngModel)]="field.value" maxlength="1200" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group row" *ngSwitchCase="'checkbox'">
+                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
+                                            <div class="col-lg-6">
+                                                <label class="mt-checkbox mt-checkbox-outline">
+                                                    <input type="checkbox" name="otherField-{{i}}"
+                                                        [(ngModel)]="field.value">
+                                                    <span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </ng-container>
+                            </tab>
+                        </ng-container>
+                        <ng-container *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
+                            <tab>
+                                <ng-template tabHeading>
+                                    <span><i class="la la-sticky-note"></i> {{l('Notes')}}</span>
+                                </ng-template>
+                                <div class="form-group row">
+                                    <label class="col-lg-3 control-label">{{l("ADARequirements")}}</label>
+                                    <div class="col-lg-6">
+                                        <textarea class="form-control" name="adaRequirements"
+                                            [(ngModel)]="registrant.adaRequirements" maxlength="256"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-lg-3 control-label">{{l("DietaryRestrictions")}}</label>
+                                    <div class="col-lg-6">
+                                        <textarea class="form-control" name="dietaryRestrictions"
+                                            [(ngModel)]="registrant.dietaryRestrictions" maxlength="256"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row"
+                                    *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                                    <label class="col-lg-3 control-label">{{l("PrintBadgeMessage")}}</label>
+                                    <div class="col-lg-6">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend"><span class="input-group-text"><i
+                                                        class="la la-exclamation-triangle"></i></span></div>
+                                            <input class="form-control kt-input"
+                                                placeholder='{{l("PrintBadgeMessage")}}' type="text"
+                                                name="printBadgeMessage" [(ngModel)]="registrant.printBadgeMessage"
+                                                maxlength="1200">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label>{{l("Notes")}}</label>
+                                    <textarea name="notes" class="form-control" [class.edited]="registrant.notes"
+                                        [(ngModel)]="registrant.notes" maxlength="1200"></textarea>
+                                </div>
+                                <div class="form-group row">
+                                    <label>{{l("NotesLevel2")}}</label>
+                                    <textarea name="notes2" class="form-control" [class.edited]="registrant.notes2"
+                                        [(ngModel)]="registrant.notes2" maxlength="1200"></textarea>
+                                </div>
+                                <div class="form-group row">
+                                    <label>{{l("NotesLevel3")}}</label>
+                                    <textarea name="notes3" class="form-control" [class.edited]="registrant.notes3"
+                                        [(ngModel)]="registrant.notes3" maxlength="1200"></textarea>
+                                </div>
+                            </tab>
+                        </ng-container>
+                    </tabset>
+
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-default"
+                        (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-primary blue" [disabled]="registrantForm.form.invalid"
+                        [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
+                        <i class="la la-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

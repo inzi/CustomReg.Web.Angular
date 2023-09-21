@@ -1,0 +1,74 @@
+<div [@routerTransition]>
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+                <span>{{"PromoCodesSettings" | localize}}</span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc d-print-none">
+                {{ "PromoCodesSettingsHeaderInfo" | localize }}
+            </span>
+        </div>
+        <div class="kt-subheader__toolbar d-print-none">
+            <div class="kt-subheader__wrapper">
+                <button class="btn btn-lg btn-success" (click)="saveFromEdit()" [buttonBusy]="saving"
+                    [busyText]="l('ProcessingWithThreeDot')"
+                    *ngIf="!validationErrors?.length">{{l("Save")}}</button>
+                <button type="button" *ngIf="editing" class="kt-btn btn btn-secondary" (click)="cancelEdit()"><i
+                        class="la la-undo"></i>
+                    {{l("Cancel")}}
+                </button>
+
+                <ng-container *ngIf="!editing && !isReadOnly">
+                    <div class="btn-group show" dropdown>
+                        <button id="products" dropdownToggle type="button" class="btn btn-secondary dropdown-toggle">
+                            Product Columns <span class="caret"></span>
+                        </button>
+                        <div class="dropdown-menu" *dropdownMenu role="menu" aria-labelledby="products">
+                            <a class="dropdown-item" (click)="filterProductColumn(null)">Show All Products</a>
+                            <a class="dropdown-item" (click)="filterProductColumn(package.id)"
+                                *ngFor="let package of event.packages">{{package.name}}</a>
+                            <a class="dropdown-item" (click)="filterProductColumn(selection.id)"
+                                *ngFor="let selection of event.selections">{{selection.name}}</a>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" (click)="exportExcelFile()">
+                        <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}</button>
+                    <button class="btn kt-subheader__btn-primary" (click)="editPromoCodeModal.show()" [disabled]="loading">
+                        <i class="la la-plus"></i> Add or Edit Code
+                    </button>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+
+    <div class="kt-content">
+
+        <div class="kt-portlet kt-portlet--mobile" [busyIf]="loading || saving">
+            <div class="kt-portlet__body">
+                <ng-container>
+
+                    <wj-flex-grid #flexGrid [itemsSource]="data" [frozenColumns]="1"
+                        [isReadOnly]="isReadOnly" [allowDragging]="0"
+                        (rowEditStarted)="editing = true" class="bordered" style="max-height: 60vh" [allowAddNew]="true"
+                        [allowDelete]="true" (deletedRow)="editing = true">
+                        <wj-flex-grid-filter #filter></wj-flex-grid-filter>
+                        <wj-flex-grid-column *ngFor="let col of visibleColumns" [binding]="col.binding"
+                            [header]="col.header" [dataType]="col.dataType" [isReadOnly]="col.readOnly" [isRequired]="false"
+                            [dataMap]="col.dataMap"></wj-flex-grid-column>
+                    </wj-flex-grid>
+
+                    <div class="row" *ngIf="editing">
+                        <div class="col-md-6">
+                        </div>
+                        <div class="col-md-6">
+                            <div class="alert alert-danger" *ngFor="let error of validationErrors">{{error}}</div>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+
+    </div>
+</div>
+<app-edit-promo-code-modal #editPromoCodeModal (modalSave)="reset()" [promoCodes]="promoCodes"></app-edit-promo-code-modal>

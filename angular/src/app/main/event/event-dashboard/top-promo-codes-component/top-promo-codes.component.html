@@ -1,0 +1,44 @@
+<div class="kt-portlet kt-portlet--full-height">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <div class="kt-portlet__head-label">
+                <h3 class="kt-portlet__head-title">
+                    {{l("TopTenPromoCodes")}}
+                </h3>
+            </div>
+        </div>
+    </div>
+    <div class="kt-portlet__body">
+        <div id="promoCodes_statistics_content">
+            <div class="table-responsive">
+
+                <table class="table" *ngIf="promoCodes?.length; else noPromoCodesUsed">
+                    <thead>
+                        <tr class="uppercase">
+                            <th>
+                                {{l("PromoCode")}}
+                            </th>
+                            <th>
+                                {{l("PromoCodesUsed")}}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let promoCode of promoCodes">
+                            <td class="bold">
+                                {{promoCode.code}}
+                            </td>
+                            <td>
+                                {{promoCode.uses}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <ng-template #noPromoCodesUsed>
+                    <div *ngIf="!loading" class="note note-info">{{l('PromoCodesNoneUsedYet')}}</div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

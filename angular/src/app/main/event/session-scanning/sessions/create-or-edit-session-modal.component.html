@@ -1,0 +1,61 @@
+<div bsModal #createOrEditModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="createOrEditModal"
+    aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #sessionForm="ngForm" novalidate (ngSubmit)="save()" autocomplete="off">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span *ngIf="session.id">{{l("EditSession")}}</span>
+                        <span *ngIf="!session.id">{{l("CreateNewSession")}}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" *ngIf="session">
+
+                    <div class="form-group">
+                        <label for="Session_Name">{{l("Name")}}</label>
+                        <input type="text" id="Session_Name" class="form-control" [(ngModel)]="session.name" name="Name" required/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Session_Location">{{l("Location")}}</label>
+                        <input type="text" id="Session_Location" class="form-control" [(ngModel)]="session.location" name="Location" />
+                    </div>
+
+                    <br/>
+                    <div class="kt-checkbox-list">
+                        <label for="Session_RestrictAccess" class="kt-checkbox">
+                            <input id="Session_RestrictAccess" type="checkbox" name="RestrictAccess" [(ngModel)]="session.restrictAccess"> {{l("RestrictAccess")}}
+                            <span></span>
+                        </label>
+                    </div>
+
+                    <br/>
+                    <div class="kt-checkbox-list" *ngIf="session.restrictAccess">
+                        <label class="kt-checkbox" *ngFor="let package of event.packages">
+                            <input type="checkbox" name="RestrictAccess-{{package.id}}" [checked]="packageSelected(package.id)" (change)="togglePackage(package.id)"> {{package.name}}
+                            <span></span>
+                        </label>
+                        <br/>
+                        <label class="kt-checkbox" *ngFor="let selection of event.selections">
+                            <input type="checkbox" name="RestrictAccess-{{selection.id}}" [checked]="selectionSelected(selection.id)" (change)="toggleSelection(selection.id)"> {{selection.name}}
+                            <span></span>
+                        </label>
+                    </div>
+
+
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-primary blue" [disabled]="!sessionForm.form.valid" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
+                        <i class="la la-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>

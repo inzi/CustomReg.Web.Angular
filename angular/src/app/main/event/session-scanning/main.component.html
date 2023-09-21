@@ -1,0 +1,19 @@
+<div [@routerTransition]>
+  <div class="kt-content">
+
+    <div class="row">
+      <div class="col-lg-6">
+        <app-sessions #sessions></app-sessions>
+      </div>
+      <div class="col-lg-6">
+
+        <app-session-settings *ngIf="sessions.selectedSession" [session]="sessions.selectedSession"></app-session-settings>
+
+        <app-session-roster *ngIf="sessions.selectedSession" [session]="sessions.selectedSession"></app-session-roster>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>

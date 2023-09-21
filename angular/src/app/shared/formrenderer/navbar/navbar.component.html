@@ -1,0 +1,16 @@
+<div class="kt-wizard-v3__nav">
+    <div class="kt-wizard-v3__nav-items">
+        <a class="kt-wizard-v3__nav-item" href="javascript:;" data-ktwizard-type="step"
+            *ngFor="let step of steps; let thisNavIndex = index" (click)="navigateToStep(step)"
+            [class.clickable]="canNavigateToStep(step)"
+            [attr.data-ktwizard-state]="thisNavIndex === activeStepIndex ? 'current' : 'pending'"
+            [ngStyle]="flexFix">
+            <div class="kt-wizard-v3__nav-body">
+                <div class="kt-wizard-v3__nav-label">
+                    <span>{{thisNavIndex + 1}}</span> {{step.description.name}}
+                </div>
+                <div class="kt-wizard-v3__nav-bar"></div>
+            </div>
+        </a>
+    </div>
+</div>

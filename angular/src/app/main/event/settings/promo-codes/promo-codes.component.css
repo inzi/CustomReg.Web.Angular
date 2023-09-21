@@ -1,0 +1,12 @@
+.table .discount-rule
+{
+  width: 80px;
+}
+
+/* set default grid height and some shadow */
+.wj-flexsheet {
+  height: 400px;
+  background-color: white;
+  box-shadow: 4px 4px 10px 0px rgba(50, 50, 50, 0.75);
+  margin-bottom: 12px;
+}

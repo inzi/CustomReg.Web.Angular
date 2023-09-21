@@ -1,0 +1,3 @@
+<input type="text" class="form-control" name="datetimepicker" bsDatepicker [bsConfig]="config" [ngModel]="value"
+  (ngModelChange)="valueChanged($event)" [placeholder]="placeholder" [isDisabled]="isDisabled" (onHidden)="touch()" />
+<span class="form-text text-muted">{{clientTimeDisplayed}}</span>

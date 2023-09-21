@@ -1,0 +1,10 @@
+<div class="row">
+  <div class="col-md-6">
+    <textarea class="form-control" [rows]="rows" wrap="off" spellcheck="false" name="definition" [formControl]="definition"
+      (change)="touch()"></textarea>
+    <p>See <a href="https://pdfmake.github.io/docs/" target="_blank" class="kt-link">PDFMake Documentation</a> for more information.</p>
+  </div>
+  <div class="col-md-6">
+    <app-pdf-viewer [definition]="viewerDefinition"></app-pdf-viewer>
+  </div>
+</div>

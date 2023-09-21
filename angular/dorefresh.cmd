@@ -1,0 +1,3 @@
+cd .\nswag
+.\refresh
+cd ..

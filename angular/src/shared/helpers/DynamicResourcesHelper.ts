@@ -39,6 +39,7 @@ export class DynamicResourcesHelper {
 
         let styleUrls = [
             AppConsts.appBaseUrl + '/assets/metronic/themes/' + theme + '/css/style.bundle' + cssPostfix.replace('-', '.') + '.css',
+            AppConsts.appBaseUrl + '/assets/metronic/themes/' + theme + '/css/pages/general/wizard/wizard-3' + cssPostfix.replace('-', '.') + '.css', //important for CustomReg forms layout
             AppConsts.appBaseUrl + '/assets/primeng/datatable/css/primeng.datatable' + cssPostfix + '.css',
             //AppConsts.appBaseUrl + '/assets/common/styles/themes/' + theme + '/primeng.datatable' + cssPostfix + '.css',
             AppConsts.appBaseUrl + '/assets/common/styles/metronic-customize.css',

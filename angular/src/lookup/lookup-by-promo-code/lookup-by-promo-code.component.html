@@ -1,0 +1,37 @@
+<div class="row" [busyIf]="loading">
+    <div class="col-md-6 offset-md-3 col-lg-4 offset-lg-4">
+
+        <div class="kt-portlet">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <span class="kt-portlet__head-icon">
+                            <i class="la la-tag"></i>
+                        </span>
+                        <h3 class="kt-portlet__head-title">
+                            {{code}}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body" [busyIf]="loading">
+
+                <ul class="list-group list-group-flush">
+                    <li *ngFor="let registrant of registrants" class="list-group-item d-flex justify-content-between align-items-center">
+                        {{registrant.creationTime | momentFormat:'L'}}
+                        <span>
+                            <i class="la la-user"></i>
+                            {{registrant.firstName}} {{registrant.lastName}}
+                        </span>
+                        <small>{{registrant.companyName}}</small>
+                        <span *ngIf="registrant.verified" class="badge badge-primary badge-pill">Verified</span>
+                    </li>
+                </ul>
+
+                <ng-template #noRegistrants>
+                    <div *ngIf="!loading">No Attendees registered yet with this code</div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

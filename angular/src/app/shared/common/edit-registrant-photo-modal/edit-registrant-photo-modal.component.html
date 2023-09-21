@@ -1,0 +1,75 @@
+<div bsModal #changePhotoModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #changePhotoModalForm="ngForm" (ngSubmit)="save()">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <span *ngIf="!cropping">Upload Photo</span>
+                        <span *ngIf="cropping">Crop Photo</span>
+                    </h5>
+                    <button type="button" class="close" [attr.aria-label]="l('Close')" (click)="close()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <ng-container *ngIf="!cropping; else croppingTemplate">   
+                    <ng-container *ngIf="!showWebcam; else webcamTemplate">
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <input type="file" (change)="fileChangeEvent($event)" class="btn btn-primary" />
+                                <span class="help-block ml-5">{{"ProfilePicture_Change_Info" | localize:maxProfilPictureBytesUserFriendlyValue}}</span>
+                            </div>
+                            <div class="form-group">
+                                OR
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-primary" (click)="toggleWebcam()"><i class="la la-camera"></i> Take Photo Using Webcam</button>
+                            </div>
+                        </div>    
+                    </ng-container>                 
+                    <ng-template #webcamTemplate>
+                        <div class="modal-body text-center">
+
+                            <webcam [height]="300" [width]="300" [trigger]="triggerObservable" (imageCapture)="handleImage($event)"
+                            [allowCameraSwitch]="allowCameraSwitch && multipleWebcamsAvailable" [switchCamera]="nextWebcamObservable"
+                            [videoOptions]="videoOptions"
+                            imageType="image/png"
+                            [imageQuality]="0.25"
+                            (cameraSwitched)="cameraWasSwitched($event)"
+                            (initError)="handleInitError($event)"></webcam>
+                            
+                            <div class="alert alert-warning" *ngIf="errors.length > 0">
+                                Error loading webcam
+                                <ul *ngFor="let error of errors">
+                                    <li>{{error.message}}</li>
+                                </ul>    
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" (click)="showNextWebcam(true);" [disabled]="!multipleWebcamsAvailable">Next Webcam</button>
+                            <button type="button" class="btn btn-secondary" (click)="reset()" [disabled]="saving"><i class="la la-undo"></i> {{"Reset" | localize}}</button>
+                            <button class="btn btn-primary" (click)="triggerSnapshot();"><i class="la la-camera"></i> Take Photo</button>
+                        </div>    
+                    </ng-template>
+                </ng-container>
+                <ng-template #croppingTemplate>
+                    <div class="modal-body">
+                        <image-cropper
+                        [imageChangedEvent]="imageChangedEvent"
+                        [maintainAspectRatio]="true"
+                        [aspectRatio]="4 / 4"
+                        [resizeToWidth]="300"
+                        [imageBase64]="webcamImage.imageAsDataUrl"
+                        format="png"
+                        (imageCroppedFile)="imageCroppedFile($event)"
+                    ></image-cropper>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" (click)="reset()" [disabled]="saving"><i class="la la-undo"></i> {{"Reset" | localize}}</button>
+                        <button type="submit" class="btn btn-primary" [disabled]="!changePhotoModalForm.form.valid || saving"><i class="fa fa-save"></i> <span>{{"Save" | localize}}</span></button>
+                    </div>
+                </ng-template>
+            </form>
+        </div>
+    </div>
+</div>

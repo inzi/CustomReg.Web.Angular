@@ -32,6 +32,7 @@ import { StripeUpdateSubscriptionComponent } from './payment/stripe/stripe-updat
                     { path: '', redirectTo: 'login' },
                     { path: 'login', component: LoginComponent, canActivate: [AccountRouteGuard] },
                     { path: 'register', component: RegisterComponent, canActivate: [AccountRouteGuard] },
+                    { path: 'resume', component: RegisterComponent, canActivate: [AccountRouteGuard] },
                     { path: 'register-tenant', component: RegisterTenantComponent, canActivate: [AccountRouteGuard] },
                     { path: 'register-tenant-result', component: RegisterTenantResultComponent, canActivate: [AccountRouteGuard] },
                     { path: 'forgot-password', component: ForgotPasswordComponent, canActivate: [AccountRouteGuard] },

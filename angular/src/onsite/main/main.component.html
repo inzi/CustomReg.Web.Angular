@@ -1,0 +1,175 @@
+<div class="row" *ngIf="!setupMode">
+    <div class="col-md-5" *ngIf="scannerEnabled">
+        <div class="kt-portlet">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <h3 class="kt-portlet__head-title">
+                            Scan Barcode
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <img src="/assets/common/images/qrscan.png" class="img-fluid" />
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2" *ngIf="scannerEnabled">
+        <h2 class="text-center">OR</h2>
+    </div>
+    <div [class.col-md-5]="scannerEnabled" [class.col-md-4]="!scannerEnabled" [class.offset-md-4]="!scannerEnabled">
+
+        <div class="kt-portlet" *ngIf="nameLookupEnabled">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <h3 class="kt-portlet__head-title">
+                            Enter Name
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <form (ngSubmit)="lookup(firstName.value, lastName.value)">
+                    <div class="form-body">
+                        <div class="form-group">
+                            <label for="Name">First Name</label>
+                            <input type="text" #firstNameInput [formControl]="firstName"
+                                   class="form-control form-control-lg" placeholder="First Name">
+                            <span class="form-control-feedback"
+                                  *ngIf="name.touched && firstName.hasError('required')">{{l("Required")}}</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="Name">Last Name</label>
+                            <input type="text" #lastNameInput [formControl]="lastName" class="form-control form-control-lg"
+                                   placeholder="Last Name">
+                            <span class="form-control-feedback"
+                                  *ngIf="name.touched && lastName.hasError('required')">{{l("Required")}}</span>
+                        </div>
+
+                    </div>
+                    <div class="form-actions noborder">
+                        <button type="submit" class="btn btn-success" [disabled]="name.invalid" [buttonBusy]="loading">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <h2 class="text-center font-grey-mint" *ngIf="nameLookupEnabled">OR</h2>
+
+        <div class="kt-portlet">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <h3 class="kt-portlet__head-title">
+                            Enter Confirmation Number
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <form (ngSubmit)="printBadge(confirmationNumber.value)">
+                    <div class="form-body">
+                        <div class="form-group">
+                            <input type="text" [formControl]="confirmationNumber" class="form-control form-control-lg"
+                                   placeholder="123456">
+                            <span class="form-control-feedback"
+                                  *ngIf="confirmationNumber.touched && confirmationNumber.hasError('required')">{{l("Required")}}</span>
+                        </div>
+                    </div>
+                    <div class="form-actions noborder">
+                        <button type="submit" class="btn btn-success"
+                                [disabled]="confirmationNumber.invalid" [buttonBusy]="loading">
+                            Submit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="row">
+
+    <div style="position: fixed; bottom: 0; left: 0;">
+        <button type="button" class="btn btn-sm btn-secondary" *ngIf="!setupMode" (click)="setupMode = true">
+            <i class="la la-gear"></i>
+        </button>
+    </div>
+
+    <div class="col-md-6 offset-md-3 col-lg-4 offset-lg-4" [hidden]="!setupMode" [busyIf]="loading">
+
+        <div class="kt-portlet">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <span class="kt-portlet__head-icon">
+                            <i class="flaticon-placeholder-2"></i>
+                        </span>
+                        <h3 class="kt-portlet__head-title">
+                            Setup Self Check In
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <form role="form">
+                    <div class="form-body">
+                        <div class="form-group">
+                            <label for="form_control_1">Select Your Event</label>
+                            <select class="form-control" id="eventId" name="eventId" [(ngModel)]="eventId"
+                                    (ngModelChange)="getCustomCss(); applyCustomCss()" [disabled]="loading">
+                                <option value=""></option>
+                                <option *ngFor="let event of events" [value]="event.id">{{event.name}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group" [hidden]="!eventId">
+                            <app-select-printer #selectPrinter [eventId]="eventId"></app-select-printer>
+                        </div>
+                        <div class="form-group">
+                            <div class="kt-checkbox-list" [hidden]="!eventId">
+                                <label class="kt-checkbox">
+                                    <input type="checkbox" name="scannerEnabled" [(ngModel)]="scannerEnabled"> Scanner
+                                    <span></span>
+                                </label>
+                            </div>
+                            <div class="kt-checkbox-list" [hidden]="!eventId">
+                                <label class="kt-checkbox">
+                                    <input type="checkbox" name="nameLookupEnabled" [(ngModel)]="nameLookupEnabled">
+                                    Name Lookup
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group" [hidden]="!eventId">
+                            <label>Success Message</label>
+                            <input type="text" class="form-control" name="successMessage" [(ngModel)]="successMessage" />
+                        </div>
+                        <div class="form-group" [hidden]="!eventId">
+                            <label>
+                                Custom CSS <button class="btn btn-sm btn-secondary"
+                                                   (click)="customCss = defaultCss; applyCustomCss()">
+                                    Reset
+                                </button>
+                            </label>
+                            <textarea rows="3" class="form-control" name="customCss" [(ngModel)]="customCss"
+                                      (ngModelChange)="applyCustomCss()"></textarea>
+                        </div>
+                        <div class="form-group" [hidden]="!eventId">
+                            <button class="btn btn-success" [disabled]="!selectPrinter.selectedPrinter"
+                                    (click)="completeSetup()">
+                                {{l("Go")}}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<iframe #tlPrintIFrame width="1" height="1" style="visibility: hidden"></iframe>
+
+<div #customCssWrapper></div>

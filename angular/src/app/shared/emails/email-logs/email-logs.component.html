@@ -1,0 +1,19 @@
+<div class="card">
+    <div class="card-header" (click)="isCollapsed = !isCollapsed" style="cursor: pointer;">
+        <i class="la la-envelope"></i>
+        {{l("EmailLogs")}}
+        <span class="badge badge-secondary" *ngIf="logs.length">{{logs.length}}</span>
+    </div>
+    <ul class="list-group list-group-flush" [collapse]="isCollapsed">
+        <li class="list-group-item" *ngIf="!logs?.length">{{l("NoEmailsSent")}}</li>
+        <li class="list-group-item" *ngFor="let email of logs" [tooltip]="email.dateSent | momentFormat: 'lll'" container="body">
+            <a (click)="emailViewer.show(email)" class="kt-link">
+                {{ emailTypeString(email) }}
+                <span class="badge badge-secondary" *ngIf="logs.length && logs.indexOf(email) == 0">{{l("EmailLogsFirst")}}</span>
+                <span class="badge badge-primary" *ngIf="logs.length > 1 && logs.length === logs.indexOf(email)+1">{{l("EmailLogsLatest")}}</span>
+            </a>
+        </li>
+    </ul>
+</div>
+
+<email-viewer-modal #emailViewer></email-viewer-modal>

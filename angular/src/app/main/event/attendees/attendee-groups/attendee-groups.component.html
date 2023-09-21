@@ -1,0 +1,151 @@
+<div [@routerTransition]>
+
+  <div class="kt-subheader kt-grid__item">
+    <div class="kt-subheader__main">
+      <h3 class="kt-subheader__title">
+        <span>{{"AttendeeGroups" | localize}}</span>
+      </h3>
+      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+      <span class="kt-subheader__desc d-print-none" *ngIf="totalRecords ">
+        {{totalRecords}}
+      </span>
+    </div>
+    <div class="kt-subheader__toolbar d-print-none">
+      <div class="kt-subheader__wrapper">
+
+        <div class="btn-group" dropdown *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')">
+          <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle" data-toggle="dropdown"
+            aria-haspopup="true" aria-expanded="false">
+            <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
+          </button>
+          <div class="dropdown-menu dropdown-menu-right dropdown-excel-operations" *dropdownMenu>
+            <a class="dropdown-item" id="ExportGroupsToExcelButton" (click)="exportToExcel()"
+                          href="javascript:;">
+                          <i class="fa fa-download" style="font-size: 1rem;"></i>
+                          {{'ExportToExcel' | localize}}
+                      </a>
+            <!--<a href="javascript:;" *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')" class="no-padding">
+              <span class="fileinput-button">
+                <p-fileUpload customUpload="true" name="ExcelFileUpload" #ExcelFileUpload maxFileSize="10000000"
+                  auto="auto" accept=".csv,.xls,.xlsx" (uploadHandler)="uploadExcel($event)"
+                  (onError)="onUploadExcelError()" chooseLabel="{{'ImportFromExcel' | localize}}">
+                </p-fileUpload>
+              </span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <span class="dropdown-item-text text-muted pl-3" href="#">
+              <small
+                [innerHTML]="l('ImportToExcelSampleFileDownloadInfo', '<a href=/assets/sampleFiles/ImportRegistrantsSampleFile.xlsx>' + l('ClickHere') + '</a>')"></small>
+            </span>-->
+          </div>
+        </div>
+
+        <button class="kt-btn btn btn-secondary" type="button" [tooltip]="l('ResetSearch')" container="body"
+          *ngIf="lazyRefreshEvent" (click)="reset()">
+          <i class="la la-refresh"></i>
+        </button>
+        <button class="btn btn-primary" (click)="addGroup()"><i class="la la-plus"></i> Add New Group</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kt-content">
+
+    <div class="row">
+      <div class="col-lg-8 d-print-none">
+        <div class="kt-portlet kt-portlet--mobile">
+          <div class="kt-portlet__body">
+
+            <p-table #groupsGrid [value]="groups" selectionMode="single" [selection]="selectedGroup"
+              (selectionChange)="selectedGroupChange($event)" styleClass="table table-hover" sortField="groupName"
+              sortOrder="1" [lazy]="true" (onLazyLoad)="getgroupsLazy($event)" [paginator]="true" [responsive]="true"
+              [filterDelay]="600" (onFilter)="selectedGroup = null" [rows]="rows" [totalRecords]="totalRecords"
+              [loading]="(loading$ | async) || loadingRegistrant">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th pSortableColumn="groupName">
+                    {{l("GroupName")}}
+                    <p-sortIcon field="groupName"></p-sortIcon>
+                  </th>
+                  <th pSortableColumn="emailAddress">
+                    {{l("EmailAddress")}}
+                    <p-sortIcon field="emailAddress"></p-sortIcon>
+                  </th>
+                  <th> <!-- need this filter on backend to make this work correctly RegistrantAllocations.Where(x => x.IsRemoved == false) -->
+                  <!-- <th pSortableColumn="RegistrantAllocations.Count" style="width: 15%"> -->
+                    {{l("Registrants")}}
+                    <p-sortIcon field="registrantsCount"></p-sortIcon>
+                  </th>
+                </tr>
+                <tr>
+                  <th>
+                    <div class="kt-input-icon kt-input-icon--right">
+                      <input #groupNameFilter class="form-control kt-input" type="text"
+                        (input)="groupsGrid.filter($event.target.value, 'groupName', 'startsWith')">
+                      <span *ngIf="groupNameFilter.value"
+                        (click)="groupNameFilter.value = null; groupsGrid.filter(null, 'groupName', 'startsWith')"
+                        class="kt-input-icon__icon kt-input-icon__icon--right">
+                        <span>
+                          <i class="la la-close"></i>
+                        </span>
+                      </span>
+                    </div>
+                  </th>
+                  <th>
+                    <div class="kt-input-icon kt-input-icon--right">
+                      <input #emailFilter class="form-control kt-input" type="text"
+                        (input)="groupsGrid.filter($event.target.value, 'emailAddress', 'startsWith')">
+                      <span *ngIf="emailFilter.value"
+                        (click)="emailFilter.value = null; groupsGrid.filter(null, 'emailAddress', 'startsWith')"
+                        class="kt-input-icon__icon kt-input-icon__icon--right">
+                        <span>
+                          <i class="la la-close"></i>
+                        </span>
+                      </span>
+                    </div>
+                  </th>
+                  <th>
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-group>
+                <tr [pSelectableRow]="group">
+                  <td>
+                    <span class="ui-column-title">{{l("GroupName")}}</span>
+                    {{group.groupName}}
+                  </td>
+                  <td>
+                    <span class="ui-column-title">{{l("EmailAddress")}}</span>
+                    {{group.emailAddress}}
+                  </td>
+                  <td class="text-right">
+                    <span class="ui-column-title">{{l("Registrants")}}</span>
+                    {{group.registrantsCount}}
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage" let-columns>
+                <tr *ngIf="!(loading$ | async)">
+                  <td colspan="4">
+                    <div class="alert alert-info">
+                      <h4>No Attendee Groups Found</h4>
+                    </div>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+
+          </div>
+        </div>
+        
+        <app-attendee-group-form (onSave)="reset()"></app-attendee-group-form>
+      </div>
+      <div class="col-lg-4">
+        <app-group-details #groupDetails *ngIf="selectedGroup?.id" [groupRegistrationId]="selectedGroup?.id"
+          [expanded]="true" (onModified)="modified($event)"></app-group-details>
+      </div>
+    </div>
+
+  </div>
+
+</div>

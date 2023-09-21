@@ -19,14 +19,14 @@
                                 {{editionWithFeatures.edition.displayName}}
                             </span>
 
-                            <h2 class="kt-pricing-1__subtitle" *ngIf="isFree(editionWithFeatures.edition)">
+                            <!-- <h2 class="kt-pricing-1__subtitle" *ngIf="isFree(editionWithFeatures.edition)">
                                 {{"Free" | localize}}
-                            </h2>
+                            </h2> -->
 
-                            <h2 class="kt-pricing-1__subtitle" *ngIf="!isFree(editionWithFeatures.edition)">
+                            <!-- <h2 class="kt-pricing-1__subtitle" *ngIf="!isFree(editionWithFeatures.edition)">
                                 <span class="kt-pricing-1__label">{{appSession.application.currencySign}}</span>{{editionWithFeatures.edition.monthlyPrice}} {{"PerMonth" | localize}} /
                                 <span class="kt-pricing-1__label">{{appSession.application.currencySign}}</span>{{editionWithFeatures.edition.annualPrice}} {{"PerYear" | localize}}
-                            </h2>
+                            </h2> -->
 
                             <span class="kt-pricing-1__description">
 
@@ -42,7 +42,7 @@
                                     <ng-container *ngIf="!isTrueFalseFeature(feature)">
                                         <i class="la la-check kt-font-success"></i>
                                     </ng-container>
-                                    <ng-container *ngIf="!isTrueFalseFeature(feature)">{{feature.displayName}}:{{getFeatureValueForEdition(feature,editionWithFeatures)}}</ng-container>
+                                    <ng-container *ngIf="!isTrueFalseFeature(feature)">{{feature.displayName}}: {{getFeatureValueForEdition(feature,editionWithFeatures)}}</ng-container>
                                     <!--Not Checbox Feature-->
                                     <br />
                                 </ng-container>

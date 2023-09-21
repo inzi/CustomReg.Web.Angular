@@ -1,0 +1,147 @@
+<div class="row py-0 my-lg-3">
+    <label class="col-xl-3 col-lg-3 col-form-label">
+        <ng-container *ngIf="field.description.label || field.description.tooltip">
+            <!-- we don't want to render a blank * if there is no label (Eg. for checkboxes) -->
+            <ng-container *ngIf="field.control.hasError('required')" class="required">* </ng-container>
+            {{ field.description.label }}
+            <i *ngIf="field.description.tooltip" class="la la-question-circle" [popover]="htmlPopoverTemplate"
+                triggers="mouseenter:mouseleave" container="body"></i>
+        </ng-container>
+    </label>
+    <div class="col-xl-9 col-lg-9">
+
+        <!-- BEGIN ngSwitch -->
+        <ng-container [ngSwitch]="field.description.type">
+
+            <ng-container *ngSwitchCase="'text-field'">
+                <!-- Typeahead -->
+                <!--docs: https://valor-software.com/ngx-bootstrap/#/typeahead -->
+                <input *ngIf="field.description.typeaheadData?.length; else noTypeAhead" type="text"
+                    class="form-control" [formControl]="field.control" [typeahead]="field.description.typeaheadData"
+                    [typeaheadOptionsLimit]="7" [typeaheadMinLength]="3"
+                    [placeholder]="field.description.placeholder || ''" [ngClass]="{
+                        'is-invalid': field.control.touched && field.control.invalid,
+                        'is-valid': field.control.touched && field.control.valid }" />
+                <ng-template #noTypeAhead>
+                    <!-- Input Mask -->
+                    <!-- docs: https://www.primefaces.org/primeng/#/inputmask -->
+                    <p-inputMask *ngIf="field.description.mask; else noMask" styleClass="form-control"
+                        [formControl]="field.control" [placeholder]="field.description.placeholder || ''"
+                        [mask]="field.description.mask" [ngClass]="{
+                            'is-invalid': field.control.touched && field.control.invalid,
+                            'is-valid': field.control.touched && field.control.valid }"></p-inputMask>
+                    <!-- Regular Text Field -->
+                    <ng-template #noMask>
+                        <input type="text" class="form-control" [formControl]="field.control"
+                            [id]="field.description.unique ? field.description.name : randomId"
+                            [placeholder]="field.description.placeholder || ''" [ngClass]="{
+                                'is-invalid': field.control.touched && field.control.invalid,
+                                'is-valid': field.control.touched && field.control.valid }" />
+                    </ng-template>
+                </ng-template>
+            </ng-container>
+
+            <div *ngSwitchCase="'photo'">
+                <button type="button" (click)="editPhotoModal.show()" class="btn btn-secondary"
+                [disabled]="field.control.disabled"
+                 [ngClass]="{
+                    'btn-outline-danger': field.control.touched && field.control.invalid,
+                    'btn-outline-success': field.control.touched && field.control.valid }">
+                <i class="la la-upload"></i> Upload Photo</button>
+                <edit-registrant-photo-modal #editPhotoModal [formControl]="field.control"></edit-registrant-photo-modal>
+                <i class="la la-check kt-font-success" *ngIf="field.control.touched && field.control.valid"></i>
+            </div>
+            
+            <div *ngSwitchCase="'seat-selection'">
+                <button type="button" (click)="editSeatsModal.show()" class="btn btn-secondary"
+                [disabled]="field.control.disabled"
+                 [ngClass]="{
+                    'btn-outline-danger': field.control.touched && field.control.invalid,
+                    'btn-outline-success': field.control.touched && field.control.valid }">
+                <i class="la la-chair"></i> Choose Seat</button>
+                <edit-registrant-seats-modal #editSeatsModal [formControl]="field.control"
+                                                            [title]="field.description.label"
+                                                            [body]="field.description.html"
+                                                            [eventId]="renderedForm.eventId"
+                                                            [quantityAllowed]="quantityAllowed || 1"
+                                                            [sectionName]="field.description.seatSectionName"
+                                                            [seatMap]="field.description.seatMap"></edit-registrant-seats-modal>
+                <i class="la la-check kt-font-success" *ngIf="field.control.touched && field.control.valid"></i>
+            </div>
+
+            <app-phone-input *ngSwitchCase="'phone'" [formControl]="field.control"></app-phone-input>
+            
+            <app-address-input *ngSwitchCase="'address'" [(ngModel)]="field.description.address" [horizontalLayout]="true" [formControl]="field.control" [placeholder]="field.description.placeholder"></app-address-input>
+
+            <textarea *ngSwitchCase="'text-area'" class="form-control" [formControl]="field.control"
+                [placeholder]="field.description.placeholder || ''" [ngClass]="{
+                    'is-invalid': field.control.touched && field.control.invalid,
+                    'is-valid': field.control.touched && field.control.valid }"></textarea>
+
+            <input *ngSwitchCase="'hidden-field'" type="hidden" [formControl]="field.control" [name]="field.description.text" />
+
+            <demographics-radio-grid *ngSwitchCase="'demographics-radio'" [field]="field" [formControl]="field.control">
+            </demographics-radio-grid>
+            <demographics-dropdown *ngSwitchCase="'demographics-dropdown'" [field]="field"
+                [formControl]="field.control"></demographics-dropdown>
+            <demographics-checkbox-grid *ngSwitchCase="'demographics-checkbox'" [field]="field">
+            </demographics-checkbox-grid>
+
+            <form-file-upload *ngSwitchCase="'file-upload'" [formControl]="field.control"></form-file-upload>
+            <form-guest *ngSwitchCase="'guest'" [field]="field" [formControl]="field.control"></form-guest>
+
+            <label *ngSwitchCase="'checkbox'" class="kt-checkbox" (mouseleave)="field.control.markAsTouched()">
+                <input type="checkbox" class="form-control" [formControl]="field.control" />
+                <ng-container *ngIf="field.control.hasError('required')" class="required">* </ng-container>
+                {{ field.description.text }}
+                <span></span>
+            </label>
+
+            <!-- Can be removed after March 2021 -->
+            <div *ngSwitchCase="'nameOnBadgePreview'" class="card text-center">
+                <div class="card-header" *ngIf="field.description.text">
+                    {{ field.description.text }}
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{shoppingCart.currentRegistrant.fullName}}</h5>
+                    <p class="card-text"></p>
+                </div>
+            </div>
+
+
+        </ng-container>
+        <!-- END ngSwitch -->
+
+        <ng-container *ngIf="field.control.touched && field.control.invalid">
+            <div class="form-control-feedback">
+                <ng-container *ngFor="let fieldValidation of field.description.validations">
+                    <em *ngIf="field.control.hasError(fieldValidation.type)">{{ fieldValidation.message }}</em>
+                    <!-- One-off validation messages -->
+                    <em *ngIf="field.control.hasError('promoCodeInvalid')"> {{ fieldValidation.message }}</em>
+                    <em *ngIf="field.control.hasError('memberNumberInvalid')"> {{ fieldValidation.message }} </em>
+                </ng-container>
+                <!-- One-off validation messages -->
+                <em *ngIf="field.control.hasError('promoCodeInactive')"> Not Active Yet. Please enter a valid code to
+                    continue.</em>
+                <em *ngIf="field.control.hasError('promoCodeExpired')"> Expired. Please enter a valid code to continue.
+                </em>
+                <em *ngIf="field.control.hasError('promoCodeMaximumCapacityReached')"> This code has reached Maximum
+                    Capacity
+                    cannot be used anymore. Please enter a valid code to continue.</em>
+                <em *ngIf="field.control.hasError('memberNumberInactive')"> Found but is Not Active.</em>
+                <em *ngIf="field.control.hasError('emailUniquePerEvent')">
+                    <button class="btn btn-outline-dark" type="button" [disabled]="confirmationSending || confirmationSent" (click)="alreadyRegisteredLookup()">Resend My Confirmation Email</button>
+                </em>
+                <em *ngIf="field.control.hasError('emailUniquePerForm')"> This email has already been used. Emails must be unique per-person.
+                </em>
+            </div>
+        </ng-container>
+
+        <div class="kt-form__help" *ngIf="field.description.afterText">{{field.description.afterText}}</div>
+
+    </div>
+</div>
+
+<ng-template #htmlPopoverTemplate>
+    <div [froalaView]="field.description.tooltip"></div>
+</ng-template>

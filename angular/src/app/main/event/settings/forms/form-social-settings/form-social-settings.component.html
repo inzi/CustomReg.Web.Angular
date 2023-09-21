@@ -1,0 +1,61 @@
+<div class="kt-portlet">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <div class="kt-portlet__head-label">
+                <span class="kt-portlet__head-icon">
+                    <i class="flaticon-analytics"></i>
+                </span>
+                <h3 class="kt-portlet__head-title">
+                    Social Media
+                </h3>
+            </div>
+        </div>
+        <div class="kt-portlet__head-toolbar">
+            <div class="kt-portlet__head-group">
+                <button class="btn btn-sm btn-secondary" *ngIf="!editEnabled"
+                    (click)="editEnabled = true;">{{l("Edit")}}</button>
+                <button class="btn btn-sm btn-secondary active" *ngIf="editEnabled"
+                    (click)="editEnabled = false;">{{l("Cancel")}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="kt-portlet__body" [busyIf]="saving">
+
+
+        <ng-template #readOnly>
+            <p *ngIf="!gleaninEventToken">
+                Not Set
+            </p>
+            <div class="card" *ngIf="gleaninEventToken">
+                <div class="card-body">
+                    <h5 class="card-title">Gleanin</h5>
+                    <p class="card-text">Event Token: {{gleaninEventToken}}</p>
+                </div>
+            </div>
+        </ng-template>
+
+        <div *ngIf="editEnabled; else readOnly">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Gleanin</h5>
+                    <label>Event Token:</label>
+                    <input type="text" class="form-control" placeholder="6f52d3d05ce3" name="gleaninEventToken"
+                        [(ngModel)]="gleaninEventToken" />
+                    <p>
+                        CustomReg will insert necessary code snippets for you using this Event Token
+                    </p>
+                    <p>
+                        For more information, see
+                        <a target="_blank" href="https://app.webreg.me">Gleanin Homepage</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="kt-portlet__foot text-right" *ngIf="editEnabled">
+        <button class="btn btn-brand" type="button" (click)="save()">
+            Save Social Media Settings
+        </button>
+    </div>
+</div>

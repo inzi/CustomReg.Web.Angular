@@ -1,0 +1,86 @@
+<div class="kt-portlet">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <div class="kt-portlet__head-label">
+                <span class="kt-portlet__head-icon">
+                    <i class="flaticon-analytics"></i>
+                </span>
+                <h3 class="kt-portlet__head-title">
+                    {{l("AnalyticsSettings")}}
+                </h3>
+            </div>
+        </div>
+        <div class="kt-portlet__head-toolbar">
+            <div class="kt-portlet__head-group">
+                <button class="btn btn-sm btn-secondary" *ngIf="!editEnabled"
+                    (click)="editEnabled = true;">{{l("Edit")}}</button>
+                <button class="btn btn-sm btn-secondary active" *ngIf="editEnabled"
+                    (click)="editEnabled = false;">{{l("Cancel")}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="kt-portlet__body" [busyIf]="saving">
+
+
+        <ng-template #readOnly>
+            <p *ngIf="!updateDto.googleAnalyticsTrackingId && !updateDto.googleTagManagerContainerId">
+                Not Set
+            </p>
+            <div class="card" *ngIf="updateDto.googleAnalyticsTrackingId">
+                <div class="card-body">
+                    <h5 class="card-title">Google Analytics</h5>
+                    <p class="card-text">tracking ID: {{updateDto.googleAnalyticsTrackingId}}</p>
+                </div>
+            </div>
+            <div class="card" *ngIf="updateDto.googleTagManagerContainerId">
+                <div class="card-body">
+                    <h5 class="card-title">Google Tag Manager</h5>
+                    <p class="card-text">container ID: {{updateDto.googleTagManagerContainerId}}</p>
+                </div>
+            </div>
+        </ng-template>
+
+        <div *ngIf="editEnabled; else readOnly">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Google Analytics</h5>
+                    <label>tracking ID:</label>
+                    <input type="text" class="form-control" placeholder="UA-XXXXX-Y" name="googleAnalyticsTrackingId"
+                        [(ngModel)]="updateDto.googleAnalyticsTrackingId" />
+                    <p>
+                        CustomReg will insert the Google Analytics code snippet for you using this tracking ID
+                    </p>
+                    <p>
+                        For more information, see
+                        <a target="_blank"
+                            href="https://support.google.com/analytics/answer/1008080?visit_id=1-636595734921440254-347826062&rd=1">Google
+                            Analytics Documentation</a>
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Google Tag Manager</h5>
+                    <label>container ID:</label>
+                    <input type="text" class="form-control" placeholder="GTM-XXXX" name="googleTagManagerContainerId"
+                        [(ngModel)]="updateDto.googleTagManagerContainerId" />
+                    <p>
+                        CustomReg will insert the Google Tag Manager code snippet for you using this container ID
+                    </p>
+                    <p>
+                        For more information, see
+                        <a target="_blank"
+                            href="https://support.google.com/tagmanager/answer/6102821?hl=en&ref_topic=3441530">Google
+                            Tag Manager Documentation</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="kt-portlet__foot text-right" *ngIf="editEnabled">
+        <button class="btn btn-brand" type="button" (click)="save()">
+            Save Analytics
+        </button>
+    </div>
+</div>

@@ -12,6 +12,14 @@ export class AppConsts {
 
     static localeMappings: any = [];
 
+    static applicationInsights_instrumentationKey: string;
+    static spreedly_environment_key: string;
+    static stripe_publishable_api_key: string;
+    static stripe_client_id: string;
+    static stripe_connected_url: string;
+
+    static printingBaseUrl: string;
+
     static readonly userManagement = {
         defaultAdminUserName: 'admin'
     };

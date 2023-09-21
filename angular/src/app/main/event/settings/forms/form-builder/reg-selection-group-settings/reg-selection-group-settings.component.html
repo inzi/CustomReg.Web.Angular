@@ -1,0 +1,111 @@
+<div *ngIf="field && field.name === 'selection-group'">
+
+  <div class="kt-portlet" [busyIf]="loadingSelections">
+    <div class="kt-portlet__head">
+      <div class="kt-portlet__head-label">
+        <div class="kt-portlet__head-label">
+          <span class="kt-portlet__head-icon">
+            <i class="la la-object-group"></i>
+          </span>
+          <h3 class="kt-portlet__head-title">
+            {{l("Selections")}}
+          </h3>
+        </div>
+      </div>
+      <div class="kt-portlet__head-toolbar">
+        <div class="kt-portlet__head-group">
+        </div>
+      </div>
+    </div>
+    <div class="kt-portlet__body">
+
+      <div *ngIf="loadingSelections">
+        {{l("Loading...")}}
+      </div>
+
+      <ng-template #noSelections>
+        <div class="alert alert-info">No selections have been added for this event.</div>
+      </ng-template>
+
+      <div *ngIf="!loadingSelections && selections?.length; else noSelections">
+
+        <div *ngFor="let selection of selectedSelections">
+
+          <div class="form-group clearfix">
+            <div class="float-left">
+              <button class="btn btn-sm btn-secondary mr-2" (click)="unSelectSelection(selection)">
+                <i class="la la-check-square-o"></i>
+              </button>
+              <span>{{selection.name}}</span>
+            </div>
+            <div class="actions float-right">
+              <button class="btn btn-sm btn-secondary" (click)="moveUp(selection)" [tooltip]="l('MoveUp')"
+                container="body">
+                <i class="la la-arrow-up"></i>
+              </button>
+              <button class="btn btn-sm btn-secondary" (click)="moveDown(selection)" [tooltip]="l('MoveDown')"
+                container="body">
+                <i class="la la-arrow-down"></i>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <div *ngFor="let selection of unSelectedSelections">
+
+          <div class="form-group">
+            <button class="btn btn-sm btn-secondary mr-2" (click)="selectSelection(selection)">
+              <i class="la la-square-o"></i>
+            </button>
+            <span>{{selection.name}}</span>
+          </div>
+
+        </div>
+
+
+
+        <div class="group-type-settings">
+          <div class="form-group">
+            <label class="control-label">
+              {{l("SingleSelect")}}:
+            </label>
+            <div class="btn-group">
+              <label class="btn btn-secondary" name="type" [(ngModel)]="field.type" btnRadio="products-dropdown"><i
+                  class="la la-caret-square-o-down"></i> {{l("Dropdown")}}
+              </label>
+              <label class="btn btn-secondary" name="type" [(ngModel)]="field.type" btnRadio="products-radio"><i
+                  class="la la-dot-circle-o"> </i>{{l("RadioList")}}
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="control-label">
+              {{l("MultipleSelect")}}:
+            </label>
+            <div class="btn-group">
+              <label class="btn btn-secondary" name="type" [(ngModel)]="field.type" btnRadio="products-checkbox"><i
+                  class="la la-check-square-o"></i> {{l("CheckboxList")}}</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="price-display-options" *ngIf="field.type == 'products-radio'">
+          <label>{{l("FuturePastPricesDescription")}}</label>
+          <div class="kt-checkbox-list">
+            <label class="kt-checkbox">
+              <input type="checkbox" [(ngModel)]="field.showFuturePrices" name="showFuturePrices"> {{l("FuturePrices")}}
+              <span></span>
+            </label>
+            <label class="kt-checkbox">
+              <input type="checkbox" [(ngModel)]="field.showPastPrices" name="showPastPrices"> {{l("PastPrices")}}
+              <span></span>
+            </label>
+          </div>
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>

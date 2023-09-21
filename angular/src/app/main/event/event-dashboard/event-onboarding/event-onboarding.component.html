@@ -1,0 +1,96 @@
+<div class="kt-portlet kt-portlet--height-fluid">
+  <div class="kt-portlet__head">
+    <div class="kt-portlet__head-label">
+      <div class="kt-portlet__head-label">
+        <h3 class="kt-portlet__head-title">
+          Getting Started
+        </h3>
+      </div>
+    </div>
+  </div>
+  <div class="kt-portlet__body">
+    <div class="tab-content">
+      <div class="tab-pane active" id="kt_widget2_tab1_content">
+        <div class="kt-widget2">
+          <div class="kt-widget2__item" [class.kt-widget2__item--success]="products" [class.kt-widget2__item--warning]="!products">
+            <div class="kt-widget2__checkbox">
+              <label class="kt-checkbox kt-checkbox--single kt-checkbox--disabled" [class.kt-checkbox--success]="products">
+                <input type="checkbox" [checked]="products" disabled>
+                <span></span>
+              </label>
+            </div>
+            <div class="kt-widget2__info">
+              <div class="kt-widget2__title">
+                Set Products and Pricing
+              </div>
+              <a [routerLink]="['../settings', 'products']" class="kt-link kt-widget2__username" *ngIf="isGranted('Pages.Tenant.Event.Settings.Products')">
+                on the Products Page
+              </a>
+            </div>
+            <div class="kt-widget2__actions">
+            </div>
+          </div>
+
+          <div class="kt-widget2__item" [class.kt-widget2__item--success]="demographics" [class.kt-widget2__item--warning]="!demographics">
+            <div class="kt-widget2__checkbox">
+              <label class="kt-checkbox kt-checkbox--single kt-checkbox--disabled" [class.kt-checkbox--success]="demographics">
+                <input type="checkbox" name="demographics" [ngModel]="demographics" disabled>
+                <span></span>
+              </label>
+            </div>
+            <div class="kt-widget2__info">
+              <div class="kt-widget2__title">
+                Set Demographic Questions
+              </div>
+              <a [routerLink]="['../settings', 'demographics']" class="kt-link kt-widget2__username" *ngIf="isGranted('Pages.Tenant.Event.Settings.Demographics')">
+                on the Demographics Page
+              </a>
+            </div>
+            <div class="kt-widget2__actions">
+            </div>
+          </div>
+
+          <div class="kt-widget2__item" [class.kt-widget2__item--success]="payment" [class.kt-widget2__item--warning]="!payment">
+            <div class="kt-widget2__checkbox">
+              <label class="kt-checkbox kt-checkbox--single kt-checkbox--disabled" [class.kt-checkbox--success]="payment">
+                <input type="checkbox" name="payment" [ngModel]="payment" disabled>
+                <span></span>
+              </label>
+            </div>
+            <div class="kt-widget2__info">
+              <div class="kt-widget2__title">
+                Set Payment Gateway
+              </div>
+              <a [routerLink]="['../settings', 'payment']" class="kt-link kt-widget2__username" *ngIf="isGranted('Pages.Tenant.Event.Settings.Payment')">
+                on the Payment Page
+              </a>
+            </div>
+            <div class="kt-widget2__actions">
+            </div>
+          </div>
+
+          <div class="kt-widget2__item" [class.kt-widget2__item--success]="activeForms" [class.kt-widget2__item--warning]="!activeForms">
+            <div class="kt-widget2__checkbox">
+              <label class="kt-checkbox kt-checkbox--single kt-checkbox--disabled" [class.kt-checkbox--success]="activeForms">
+                <input type="checkbox" name="activeForms" [ngModel]="activeForms" disabled>
+                <span></span>
+              </label>
+            </div>
+            <div class="kt-widget2__info">
+              <div class="kt-widget2__title">
+                Preview Your Forms and Go Live!
+              </div>
+              <a [routerLink]="['../settings', 'forms']" class="kt-link kt-widget2__username" *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement')">
+                on the Forms Page
+              </a>
+            </div>
+            <div class="kt-widget2__actions">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

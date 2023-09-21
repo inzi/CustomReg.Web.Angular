@@ -1,0 +1,130 @@
+<div class="row py-0 my-lg-3">
+  <div class="col-lg-12" (mouseleave)="field.control.markAsTouched()" [ngClass]="{
+      'is-invalid': field.control.touched && field.control.invalid,
+      'is-valid': field.control.touched && field.control.valid
+    }">
+
+    <form [formGroup]="formGroup">
+      <div class="table-responsive">
+        <table class="table table-hover m-table m-table--head-no-border products-table pricing-period-table">
+          <thead>
+            <tr class="">
+              <th>
+                <label>
+                  <ng-container *ngIf="field.control.hasError('required')" class="required">* </ng-container>
+                  {{ field.description.label }}
+                  <i *ngIf="field.description.tooltip" class="la la-question-circle" [popover]="popTemplate" triggers="mouseenter:mouseleave"
+                    container="body"></i>
+                  <ng-template #popTemplate>
+                    <div [froalaView]="field.description.tooltip"></div>
+                  </ng-template>
+                  <ng-container id="form-control-feedback" class="ml-3" *ngFor="let fieldValidation of field.description.validations">
+                    <em class="ml-3" *ngIf="field.control.hasError(fieldValidation.type) && fieldValidation.message" class="control-label small">
+                      {{ fieldValidation.message }} </em>
+                    </ng-container>
+                </label>
+                <div *ngIf="field.description.text" class="control-label">{{field.description.text}}</div>
+              </th>
+              <ng-container *ngIf="showPricingPeriodLayout; else noPricingPeriodsHeader">
+                <ng-container *ngFor="let pricingPeriod of allPricingPeriods">
+                  <th *ngIf="pricingPeriod.isCurrentPricingPeriod; else notCurrent" class="bg-secondary text-right">
+                    <div *ngIf="field.description.header" class="kt-checkboxbadge m-badge--metal m-badge--wide">
+                      <div class="ribbon-sub ribbon-clip" [style.background-color]="renderedForm.colors.primary"></div>
+                      {{field.description.header}}
+                    </div>
+                    <div class="ribbon-content pricing-period" *ngIf="allPricingPeriods?.length > 1">{{pricingPeriod.description}}</div>
+                  </th>
+                  <ng-template #notCurrent>
+                    <th class="text-right">
+                      {{pricingPeriod.description}}
+                    </th>
+                  </ng-template>
+                </ng-container>
+              </ng-container>
+              <ng-template #noPricingPeriodsHeader>
+                <th class="text-right" *ngIf="field.description.header; else noHeaderText">
+                  <div *ngIf="field.description.header" class="kt-checkboxbadge m-badge--metal m-badge--wide">
+                    <div class="ribbon-sub ribbon-clip"></div> {{field.description.header}}
+                  </div>
+                </th>
+                <ng-template #noHeaderText>
+                  <th class="text-right"></th>
+                </ng-template>
+              </ng-template>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let child of field.children">
+              <ng-container *ngIf="child.visible && renderedForm.productForField(child)">
+
+                <td>
+                  <label class="kt-radio" [class.kt-radio--disabled]="child.control.disabled">
+                    {{ child.description.label }}
+                    <i *ngIf="child.description.tooltip" class="la la-question-circle" [popover]="popTemplate" triggers="mouseenter:mouseleave"
+                      container="body"></i>
+                    <ng-template #popTemplate>
+                      <div [froalaView]="child.description.tooltip"></div>
+                    </ng-template>
+                    <input type="radio" formControlName="productId" [value]="renderedForm.productForField(child).id"
+                      [attr.disabled]="child.control.disabled ? true : null" />
+                    <!-- attr.disabled is needed until this issue is resolved: https://github.com/angular/angular/issues/11763 -->
+                    <span></span>
+                  </label>
+                  <div *ngIf="child.description.html" class="product-html" [froalaView]="child.description.html"></div>
+                  <div class="product-quantity" *ngIf="productId.value === renderedForm.productForField(child).id && renderedForm.productForField(child).quantityPerPersonAllowed > 1">
+                    <div>Quantity:</div>
+                    <select class="form-control" formControlName="quantity">
+                      <option [value]="value" *ngFor="let value of (1 | range : renderedForm.productForField(child).quantityPerPersonAllowed)">{{value}}</option>
+                    </select>
+                  </div>
+                </td>
+                <ng-container *ngIf="allPricingPeriods?.length; else noPricingPeriods">
+                  <td *ngFor="let pricingPeriod of allPricingPeriods" class="product-price text-right" [ngClass]="{
+                                  'bg-secondary': pricingPeriod.id === currentPricingPeriodId,
+                                  'border': pricingPeriod.id === currentPricingPeriodId && field.control.value === renderedForm.productForField(child).id,                              
+                                  'border-success': pricingPeriod.id === currentPricingPeriodId && field.control.value === renderedForm.productForField(child).id     
+                                }">
+
+
+                    <span class="product-priceactive" *ngIf="renderedForm.productForField(field)?.soldOut; else showPrice">
+                      <span class="text-muted">
+                        SOLD OUT
+                      </span>
+                    </span>
+                    <ng-template #showPrice>
+                      <div>
+                          {{ productPrice(renderedForm.productForField(child), pricingPeriod) | 
+                            priceOrText: renderedForm.settings.currencyCode: 
+                            renderedForm.productForField(child).zeroPriceDisplayText }}      
+                      </div>
+                      <div *ngIf="renderedForm.productForField(child).discountAmount && pricingPeriod.isCurrentPricingPeriod" class="text-success">
+                        (- {{renderedForm.productForField(child).discountAmount | currency: renderedForm.settings.currencyCode }})
+                      </div>
+                    </ng-template>
+                  </td>
+                </ng-container>
+                <ng-template #noPricingPeriods>
+                  <td class="product-price text-right">
+                    <div>
+                        {{ renderedForm.productForField(child) | productPrice: renderedForm.settings.currencyCode }}
+                    </div>
+                    <div *ngIf="renderedForm.productForField(child).discountAmount" class="text-success">
+                      (- {{renderedForm.productForField(child).discountAmount | currency: renderedForm.settings.currencyCode }})
+                    </div>
+                  </td>
+                </ng-template>
+
+              </ng-container>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </form>
+
+
+    <!-- BEGIN Common After Input Display Items -->
+    <div *ngIf="field.description.afterText" style="padding-top: 5px; padding-bottom: 15px; color: gray; font-style: italic;">{{field.description.afterText}}</div>
+    <!-- End Common After Input Display Items -->
+
+  </div>
+</div>

@@ -1,0 +1,11 @@
+
+/* I don't want grey borders on tables by default, */
+.fr-view table td,
+.fr-view table th {
+  border: inherit;
+}
+
+/* I don't like the artifact left after file uploads */
+.fr-view .fr-file::after {
+  content: "";
+}

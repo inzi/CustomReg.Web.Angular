@@ -1,0 +1,56 @@
+<div [@routerTransition]>
+
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+                <span>{{"Exhibitors" | localize}}</span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc d-print-none" *ngIf="exhibitingCompanies?.exhibitingCompanies.length > 0">
+                {{exhibitingCompanies?.exhibitingCompanies.length}}
+            </span>
+        </div>
+        <div class="kt-subheader__toolbar d-print-none">
+            <div class="kt-subheader__wrapper">
+                <button name="RefreshButton" class="btn kt-subheader__btn-primary"
+                    (click)="exhibitingCompanies.reset()">
+                    <i class="la la-refresh"></i>{{l("Refresh")}}
+                </button>
+                <button *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.Create')"
+                    (click)="exhibitingCompanies.add()" class="btn btn-primary">
+                    <i class="la la-plus"></i> {{l("AddExhibitingCompany")}}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="kt-content">
+        <div class="row">
+            <div [ngClass]="{
+                'col-lg-6': !exhibitingCompanies.bulkEditEnabled,
+                'col-lg-12': exhibitingCompanies.bulkEditEnabled
+            }">
+                <app-exhibiting-companies #exhibitingCompanies></app-exhibiting-companies>
+                <div class="card">
+                    <div class="card-body">
+                        <a [routerLink]="['/exhibitor', event.id]" target="_blank" class="kt-link h3">Exhibitor
+                            Portal
+                            Login Page <i class="la la-external-link"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" *ngIf="!exhibitingCompanies.bulkEditEnabled">
+                <app-exhibiting-company-details #exhibitingCompanyDetails
+                    *ngIf="exhibitingCompanies?.exhibitingCompanies.length"
+                    [exhibitingCompany]="exhibitingCompanies.selectedCompany"
+                    (onModified)="exhibitingCompanyMembers.getExhibitingCompanyDetails()"
+                    (onDeleted)="exhibitingCompanies.getExhibitingCompanies()"></app-exhibiting-company-details>
+                <app-exhibiting-company-members #exhibitingCompanyMembers
+                    *ngIf="exhibitingCompanies?.exhibitingCompanies.length"
+                    [exhibitingCompany]="exhibitingCompanies.selectedCompany"
+                    (onModified)="exhibitingCompanies.getExhibitingCompanies()"
+                    (onDeleted)="exhibitingCompanies.getExhibitingCompanies()"></app-exhibiting-company-members>
+            </div>
+        </div>
+    </div>
+</div>

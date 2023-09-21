@@ -1,0 +1,13 @@
+<div class="kt-content" [busyIf]="loading">
+    <div *ngIf="settings?.topContent" [froalaView]="settings?.topContent"></div>
+
+    <div *ngIf="id">
+            <attendee-basic-details [id]="id" #details></attendee-basic-details>
+        
+            <attendee-edit-products [id]="id" [name]="details.registrant?.name"></attendee-edit-products>
+        
+            <attendee-documents [id]="id"></attendee-documents>
+    </div>
+
+    <div *ngIf="settings?.bottomContent" [froalaView]="settings?.bottomContent"></div>
+</div>

@@ -17,6 +17,8 @@ import { TreeNode, MenuItem } from 'primeng/api';
 import { ArrayToTreeConverterService } from '@shared/utils/array-to-tree-converter.service';
 import { TreeDataHelperService } from '@shared/utils/tree-data-helper.service';
 import { EntityTypeHistoryModalComponent } from '@app/shared/common/entityHistory/entity-type-history-modal.component';
+import { IEventsWithOrganizationUnit } from './events-with-organization-unit';
+import { IEventWithOrganizationUnit } from './event-with-organization-unit';
 
 export interface IOrganizationUnitOnTree extends IBasicOrganizationUnitInfo {
     id: number;
@@ -122,11 +124,11 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
                         }
                     }, {
                         target: 'expandedIcon',
-                        value: 'fa fa-folder-open m--font-warning'
+                        value: 'fa fa-folder-open kt-font-warning'
                     },
                     {
                         target: 'collapsedIcon',
-                        value: 'fa fa-folder m--font-warning'
+                        value: 'fa fa-folder kt-font-warning'
                     },
                     {
                         target: 'selectable',
@@ -142,6 +144,12 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
                         target: 'roleCount',
                         targetFunction(item) {
                             return item.roleCount;
+                        }
+                    },
+                    {
+                        target: 'eventCount',
+                        targetFunction(item) {
+                            return item.eventCount;
                         }
                     }
                 ]);
@@ -228,8 +236,8 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
 
             unit.children.push({
                 label: ou.displayName,
-                expandedIcon: 'fa fa-folder-open m--font-warning',
-                collapsedIcon: 'fa fa-folder m--font-warning',
+                expandedIcon: 'fa fa-folder-open kt-font-warning',
+                collapsedIcon: 'fa fa-folder kt-font-warning',
                 selected: true,
                 children: [],
                 data: ou,
@@ -239,8 +247,8 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
         } else {
             this.treeData.push({
                 label: ou.displayName,
-                expandedIcon: 'fa fa-folder-open m--font-warning',
-                collapsedIcon: 'fa fa-folder m--font-warning',
+                expandedIcon: 'fa fa-folder-open kt-font-warning',
+                collapsedIcon: 'fa fa-folder kt-font-warning',
                 selected: true,
                 children: [],
                 data: ou,
@@ -316,5 +324,19 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
         let item = this._treeDataHelperService.findNode(this.treeData, { data: { id: ouId } });
         item.data.roleCount += incrementAmount;
         item.roleCount = item.data.roleCount;
+    }
+
+    eventAdded(data: IEventsWithOrganizationUnit): void {
+        this.incrementEventCount(data.ouId, data.eventIds.length);
+    }
+
+    eventRemoved(data: IEventWithOrganizationUnit): void {
+        this.incrementEventCount(data.ouId, -1);
+    }
+
+    incrementEventCount(ouId: number, incrementAmount: number): void {
+        let item = this._treeDataHelperService.findNode(this.treeData, { data: { id: ouId } });
+        item.data.eventCount += incrementAmount;
+        item.eventCount = item.data.eventCount;
     }
 }

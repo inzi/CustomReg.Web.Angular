@@ -14,6 +14,7 @@ export class OrganizationUnitsComponent extends AppComponentBase {
 
     @ViewChild('ouMembers', {static: true}) ouMembers: OrganizationUnitMembersComponent;
     @ViewChild('ouRoles', {static: true}) ouRoles: OrganizationUnitRolesComponent;
+    @ViewChild('ouEvents', {static: true}) ouEvents: OrganizationUnitRolesComponent;
     @ViewChild('ouTree', {static: true}) ouTree: OrganizationTreeComponent;
     organizationUnit: IBasicOrganizationUnitInfo = null;
 
@@ -26,6 +27,7 @@ export class OrganizationUnitsComponent extends AppComponentBase {
     ouSelected(event: any): void {
         this.organizationUnit = event;
         this.ouMembers.organizationUnit = event;
-        this.ouRoles.organizationUnit = event;
+        //this.ouRoles.organizationUnit = event;
+        this.ouEvents.organizationUnit = event;
     }
 }

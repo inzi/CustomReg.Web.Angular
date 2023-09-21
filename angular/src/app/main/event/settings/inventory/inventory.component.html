@@ -1,0 +1,348 @@
+<div [@routerTransition]>
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+                <span>{{"Inventory" | localize}}</span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc d-print-none">
+                {{l("InventoryHeaderInfo")}}
+            </span>
+        </div>
+        <div class="kt-subheader__toolbar d-print-none">
+
+        </div>
+    </div>
+
+    <div class="kt-content">
+        <div class="kt-portlet" [busyIf]="loadingPackages || savingPackages">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <h3 class="kt-portlet__head-title">
+                            {{l("Packages")}}
+                        </h3>
+                    </div>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-group"
+                        *ngIf="isGranted('Pages.Tenant.Event.Settings.Inventory.EditMaximums')">
+                        <button type="button" class="btn btn-primary"
+                            *ngIf="!editPackagesEnabled; else cancelPackagesEdit" (click)="editPackagesEnabled = true">
+                            <span>
+                                <i class="la la-edit"></i>
+                                <span>{{l("Edit")}}</span>
+                            </span>
+                        </button>
+                        <ng-template #cancelPackagesEdit>
+                            <button type="button" class="btn btn-secondary"
+                                (click)="editPackagesEnabled = false; getPackages();">
+                                <span>
+                                    <i class="la la-undo"></i>
+                                    <span>{{l("Cancel")}}</span>
+                                </span>
+                            </button>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <form #packagesForm="ngForm" class="kt-form kt-form--state">
+                    <div class="table-responsive">
+                        <table class="table" [class.table-hover]="!editPackagesEnabled">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        {{l("PackageName")}}
+                                    </th>
+                                    <th>{{l("InventoryUsed")}}</th>
+                                    <th>{{l("MaximumCapacity")}}</th>
+                                </tr>
+                            </thead>
+                            <ng-template #packagesReadOnly>
+                                <tbody>
+                                    <tr *ngFor="let inventoryItem of packages"
+                                        [class.bg-warning]="inventoryItem.maximumCapacity != null && inventoryItem.productsCount >= inventoryItem.maximumCapacity">
+                                        <td>
+                                            <div *ngFor="let p of inventoryItem.products">
+                                                <span>{{p.name}}</span>
+                                            </div>
+                                        </td>
+                                        <td>{{inventoryItem.productsCount}}</td>
+                                        <td>{{inventoryItem.maximumCapacity}}</td>
+                                    </tr>
+                                </tbody>
+                            </ng-template>
+                            <tbody *ngIf="editPackagesEnabled; else packagesReadOnly">
+                                <tr *ngFor="let inventoryItem of packages; let i = index">
+                                    <td [class.border]="inventoryItem.editingSharedMax">
+                                        <div *ngFor="let p of inventoryItem.products">
+                                            <span
+                                                *ngIf="inventoryItem.editingSharedMax && inventoryItem.products.length > 1">
+                                                <button class="btn btn-sm btn-secondary"
+                                                    [tooltip]="l('RemoveFromSharedMaxGroup')" container="body"
+                                                    (click)="packagesUnshareMax(inventoryItem, p)">
+                                                    <i class="la la-unlink"></i>
+                                                </button>
+                                            </span>
+                                            <span>{{p.name}}</span>
+                                        </div>
+                                        <div *ngIf="editingSharedMax(packages); else notEditingSharedMaxForAnyItem">
+                                            <div class="shared-max-container"
+                                                *ngIf="inventoryItem.editingSharedMax; else notEditingSharedMaxForThisItem">
+                                                <button class="btn btn-success btn-lg"
+                                                    (click)="inventoryItem.editingSharedMax = false">
+                                                    <i class="la la-check"></i>{{l("Done")}}</button>
+                                            </div>
+                                            <ng-template #notEditingSharedMaxForThisItem>
+                                                <button class="btn btn-info margin-top-10"
+                                                    (click)="packagesShareMax(packages, inventoryItem)">
+                                                    <i class="la la-plus"></i> {{l("WithThis")}} </button>
+                                            </ng-template>
+                                        </div>
+                                        <ng-template #notEditingSharedMaxForAnyItem>
+                                            <button class="btn btn-secondary btn-sm margin-top-10"
+                                                (click)="inventoryItem.editingSharedMax = true">
+                                                <i
+                                                    class="la la-link"></i>{{ inventoryItem.products.length > 1 ? l('EditSharedMax') : l('ShareMax') }}
+                                            </button>
+                                        </ng-template>
+                                    </td>
+                                    <td>
+                                        <span *ngIf="!editingSharedMax(packages)" [@fadeInOut]>
+                                            {{inventoryItem.productsCount}}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="row" *ngIf="!editingSharedMax(packages)">
+                                            <div class="col-lg-6">
+                                                <div class="input-group" [@fadeInOut]>
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">
+                                                            <label class="kt-radio kt-radio--single kt-radio--state"
+                                                                [class.kt-radio--state-success]="inventoryItem.maximumCapacity != null">
+                                                                <input type="checkbox"
+                                                                    [checked]="inventoryItem.maximumCapacity != null"
+                                                                    (click)="inventoryItem.maximumCapacity = inventoryItem.maximumCapacity === null ? '' : null">
+                                                                <span></span>
+                                                            </label>
+                                                        </span>
+                                                    </div>
+                                                    <input type="number" required step="1.0" min="0"
+                                                        *ngIf="inventoryItem.maximumCapacity != null"
+                                                        name="maximumCapacity-{{i}}"
+                                                        [(ngModel)]="inventoryItem.maximumCapacity"
+                                                        class="form-control" />
+                                                </div>
+
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div *ngIf="inventoryItem.maximumCapacity" [@fadeInOut]>
+                                                    <p>{{ inventoryItem.products.length > 1 ? l("WhatToDoOnSharedMaximumCapacityReached")
+                                                        : l("WhatToDoOnMaximumCapacityReached")}}</p>
+                                                    <div class="kt-radio-list">
+                                                        <label class="kt-radio">
+                                                            <input type="radio" required
+                                                                name="WhatToDoOnMaximumCapacityReached-{{i}}"
+                                                                [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
+                                                                [value]="1"> {{l("Hide")}}
+                                                            <span></span>
+                                                        </label>
+                                                        <label class="kt-radio" [tooltip]="l('DisableTooltip')"
+                                                            container="body">
+                                                            <input type="radio" required
+                                                                name="WhatToDoOnMaximumCapacityReached-{{i}}"
+                                                                [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
+                                                                [value]="2"> {{l("Disable")}}
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+            <div class="kt-portlet__foot text-right"
+                *ngIf="editPackagesEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
+                <span *ngIf="packagesForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
+                <button role="button" class="btn btn-success" *ngIf="packagesForm.touched" [@fadeInOut]
+                    [disabled]="packagesForm.invalid" [buttonBusy]="loadingPackages" (click)="savePackages()">
+                    <span>
+                        <i class="la la-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="kt-portlet" [busyIf]="loadingSelections || savingSelections">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <h3 class="kt-portlet__head-title">
+                            {{l("Selections")}}
+                        </h3>
+                    </div>
+                </div>
+                <div class="kt-portlet__head-toolbar">
+                    <div class="kt-portlet__head-group"
+                        *ngIf="isGranted('Pages.Tenant.Event.Settings.Inventory.EditMaximums')">
+                        <button type="button" class="btn btn-primary"
+                            *ngIf="!editSelectionsEnabled; else cancelSelectionsEdit"
+                            (click)="editSelectionsEnabled = true">
+                            <span>
+                                <i class="la la-edit"></i>
+                                <span>{{l("Edit")}}</span>
+                            </span>
+                        </button>
+                        <ng-template #cancelSelectionsEdit>
+                            <button type="button" class="btn btn-secondary"
+                                (click)="editSelectionsEnabled = false; getSelections();">
+                                <span>
+                                    <i class="la la-undo"></i>
+                                    <span>{{l("Cancel")}}</span>
+                                </span>
+                            </button>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <form #selectionsForm="ngForm" class="kt-form kt-form--state">
+                    <div class="table-responsive">
+                        <table class="table" [class.table-hover]="!editSelectionsEnabled">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        {{l("SelectionName")}}
+                                    </th>
+                                    <th>{{l("InventoryUsed")}}</th>
+                                    <th>{{l("MaximumCapacity")}}</th>
+                                </tr>
+                            </thead>
+                            <ng-template #selectionsReadOnly>
+                                <tbody>
+                                    <tr *ngFor="let inventoryItem of selections"
+                                        [class.bg-warning]="inventoryItem.maximumCapacity != null && inventoryItem.productsCount >= inventoryItem.maximumCapacity">
+                                        <td>
+                                            <div *ngFor="let p of inventoryItem.products">
+                                                <span>{{p.name}}</span>
+                                            </div>
+                                        </td>
+                                        <td>{{inventoryItem.productsCount}}</td>
+                                        <td>{{inventoryItem.maximumCapacity}}</td>
+                                    </tr>
+                                </tbody>
+                            </ng-template>
+                            <tbody *ngIf="editSelectionsEnabled; else selectionsReadOnly">
+                                <tr *ngFor="let inventoryItem of selections; let i = index">
+                                    <td [class.border]="inventoryItem.editingSharedMax">
+                                        <div *ngFor="let p of inventoryItem.products">
+                                            <span
+                                                *ngIf="inventoryItem.editingSharedMax && inventoryItem.products.length > 1">
+                                                <button class="btn btn-sm btn-secondary"
+                                                    [tooltip]="l('RemoveFromSharedMaxGroup')" container="body"
+                                                    (click)="selectionsUnshareMax(inventoryItem, p)">
+                                                    <i class="la la-unlink"></i>
+                                                </button>
+                                            </span>
+                                            <span>{{p.name}}</span>
+                                        </div>
+                                        <div *ngIf="editingSharedMax(selections); else notEditingSharedMaxForAnyItem">
+                                            <div class="shared-max-container"
+                                                *ngIf="inventoryItem.editingSharedMax; else notEditingSharedMaxForThisItem">
+                                                <button class="btn btn-success btn-lg"
+                                                    (click)="inventoryItem.editingSharedMax = false">
+                                                    <i class="la la-check"></i>{{l("Done")}}</button>
+                                            </div>
+                                            <ng-template #notEditingSharedMaxForThisItem>
+                                                <button class="btn btn-info margin-top-10"
+                                                    (click)="selectionsShareMax(selections, inventoryItem)">
+                                                    <i class="la la-plus"></i> {{l("WithThis")}} </button>
+                                            </ng-template>
+                                        </div>
+                                        <ng-template #notEditingSharedMaxForAnyItem>
+                                            <button class="btn btn-secondary btn-sm margin-top-10"
+                                                (click)="inventoryItem.editingSharedMax = true">
+                                                <i
+                                                    class="la la-link"></i>{{ inventoryItem.products.length > 1 ? l('EditSharedMax') : l('ShareMax') }}
+                                            </button>
+                                        </ng-template>
+                                    </td>
+                                    <td>
+                                        <span *ngIf="!editingSharedMax(selections)" [@fadeInOut]>
+                                            {{inventoryItem.productsCount}}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="row" *ngIf="!editingSharedMax(selections)">
+                                            <div class="col-lg-6">
+                                                <div class="input-group" [@fadeInOut]>
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">
+                                                            <label class="kt-radio kt-radio--single kt-radio--state"
+                                                                [class.kt-radio--state-success]="inventoryItem.maximumCapacity != null">
+                                                                <input type="checkbox"
+                                                                    [checked]="inventoryItem.maximumCapacity != null"
+                                                                    (click)="inventoryItem.maximumCapacity = inventoryItem.maximumCapacity === null ? '' : null">
+                                                                <span></span>
+                                                            </label>
+                                                        </span>
+                                                    </div>
+                                                    <input type="number" required step="1.0" min="0"
+                                                        *ngIf="inventoryItem.maximumCapacity != null"
+                                                        name="maximumCapacity-{{i}}"
+                                                        [(ngModel)]="inventoryItem.maximumCapacity"
+                                                        class="form-control" />
+                                                </div>
+
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <div *ngIf="inventoryItem.maximumCapacity" [@fadeInOut]>
+                                                    <p>{{ inventoryItem.products.length > 1 ? l("WhatToDoOnSharedMaximumCapacityReached")
+                                                        : l("WhatToDoOnMaximumCapacityReached")}}</p>
+                                                    <div class="kt-radio-list">
+                                                        <label class="kt-radio">
+                                                            <input type="radio" required
+                                                                name="WhatToDoOnMaximumCapacityReached-{{i}}"
+                                                                [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
+                                                                [value]="1"> {{l("Hide")}}
+                                                            <span></span>
+                                                        </label>
+                                                        <label class="kt-radio" [tooltip]="l('DisableTooltip')"
+                                                            container="body">
+                                                            <input type="radio" required
+                                                                name="WhatToDoOnMaximumCapacityReached-{{i}}"
+                                                                [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
+                                                                [value]="2"> {{l("Disable")}}
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </form>
+            </div>
+            <div class="kt-portlet__foot text-right"
+                *ngIf="editSelectionsEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
+                <span *ngIf="selectionsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
+                <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched" [@fadeInOut]
+                    [disabled]="selectionsForm.invalid" [buttonBusy]="loadingSelections" (click)="saveSelections()">
+                    <span>
+                        <i class="la la-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

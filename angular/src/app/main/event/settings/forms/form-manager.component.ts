@@ -1,0 +1,168 @@
+import { Component, Injector, OnInit } from '@angular/core';
+import { appModuleAnimation } from '@shared/animations/routerTransition';
+import { AppComponentBase } from '@shared/common/app-component-base';
+
+import { EventServiceProxy, FormListDto, FormEditDetailsDto, FormType } from '@shared/service-proxies/service-proxies';
+
+import * as _ from 'lodash';
+import { finalize } from 'rxjs/operators';
+import * as moment from 'moment';
+
+@Component({
+    selector: 'form-manager',
+    templateUrl: './form-manager.component.html',
+    styleUrls: ['./form-manager.component.less'],
+    animations: [appModuleAnimation()]
+})
+export class FormManagerComponent extends AppComponentBase implements OnInit {
+
+    forms: FormListDto[];
+    formTypes = FormType;
+
+    loading = true;
+    saving = false;
+    editingDetailsFor: FormListDto;
+    modelToSave: {
+        type: FormType | undefined,
+        name: string | undefined,
+        description: string | undefined,
+        isActive: boolean | undefined,
+        activeUntil: Date | undefined,
+        inactiveHtmlContent: string | undefined
+    };
+
+    swapEnabled = false;
+    swappingForm1: FormListDto;
+
+    constructor(
+        private _eventService: EventServiceProxy,
+        injector: Injector
+    ) {
+        super(injector);
+
+    }
+
+    ngOnInit() {
+        this.getForms();
+    }
+
+    getForms(): void {
+        this.loading = true;
+        this._eventService.getForms(this.event.id)
+            .pipe(finalize(() => this.loading = false))
+            .subscribe(result => {
+                this.forms = result.items;
+            });
+    }
+
+    getFormTypeName(number: FormType) {
+        switch (number) {
+            case FormType.CreateAttendee:
+                return this.l('CreateAttendee');
+            case FormType.CreateExhibitor:
+                return this.l('CreateExhibitor');
+            default:
+                return 'Public';
+        }
+    }
+
+    editDetails(form: FormListDto) {
+        this.editingDetailsFor = form;
+        this.modelToSave = {
+            type: form.type,
+            name: form.name,
+            description: form.description,
+            isActive: form.isActive,
+            activeUntil: form.activeUntil && form.activeUntil.toDate(),
+            inactiveHtmlContent: form.inactiveHtmlContent
+        };
+    }
+
+
+    save() {
+        this.saving = true;
+
+        let dto = new FormEditDetailsDto({
+            type: this.modelToSave.type,
+            name: this.modelToSave.name,
+            description: this.modelToSave.description,
+            isActive: this.modelToSave.isActive,
+            activeUntil: this.modelToSave.activeUntil ? moment(this.modelToSave.activeUntil) : undefined,
+            inactiveHtmlContent: this.modelToSave.inactiveHtmlContent
+        });
+
+        this._eventService.putFormDetails(this.event.id, this.editingDetailsFor.id, dto)
+            .pipe(finalize(() => this.saving = false))
+            .subscribe(() => {
+                Object.assign(this.editingDetailsFor, this.modelToSave);
+                this.editingDetailsFor = null;
+                this.eventDataService.refresh();
+                this.notify.success(this.l('SavedSuccessfully'));
+                this.getForms();
+            });
+    }
+
+    addForm() {
+        this.saving = true;
+        this._eventService.createForm(this.event.id, FormEditDetailsDto.fromJS({ name: 'New Form', isActive: false }))
+            .pipe(finalize(() => this.saving = false))
+            .subscribe(() => {
+                this.getForms();
+                this.editingDetailsFor = null;
+                this.notify.success(this.l('AddedSuccessfully'));
+            });
+    }
+
+    copy() {
+        this.saving = true;
+        this._eventService.copyForm(this.event.id, this.editingDetailsFor.id)
+            .pipe(finalize(() => this.saving = false))
+            .subscribe(() => {
+                this.getForms();
+                this.editingDetailsFor = null;
+                this.notify.success(this.l('CopiedSuccessfully'));
+            });
+    }
+
+    swap(form: FormListDto): void {
+        this.swapEnabled = true;
+        this.swappingForm1 = form;
+    }
+    saveSwap(formToSwap: FormListDto): void {
+        this.message.confirm(
+            '',
+            isConfirmed => {
+                if (isConfirmed) {
+                    this._eventService.swapForms(this.event.id, this.swappingForm1.id, formToSwap.id)
+                        .pipe(finalize(() => this.saving = false))
+                        .subscribe(() => {
+                            this.notify.success(this.l('SavedSuccessfully'));
+                        });
+                }
+            }
+        );
+    }
+    cancelSwap(): void {
+        this.swapEnabled = false;
+        this.swappingForm1 = null;
+    }
+
+    delete(): void {
+        this.message.confirm(
+            '',
+            isConfirmed => {
+                if (isConfirmed) {
+                    this.saving = true;
+                    this._eventService.deleteForm(this.event.id, this.editingDetailsFor.id)
+                        .pipe(finalize(() => this.saving = false))
+                        .subscribe(() => {
+                            this.getForms();
+                            this.editingDetailsFor = null;
+                            this.notify.success(this.l('DeletedSuccessfully'));
+                        });
+                }
+            }
+        );
+    }
+
+}

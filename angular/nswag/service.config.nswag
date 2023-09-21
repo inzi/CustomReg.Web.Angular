@@ -3,7 +3,7 @@
   "defaultVariables": null,
   "swaggerGenerator": {
     "fromSwagger": {
-      "url": "http://localhost:22742/swagger/v1/swagger.json",
+      "url": "http://localhost:44340/swagger/v1/swagger.json",
       "output": null
     }
   },

@@ -1,0 +1,252 @@
+<div class="kt-portlet kt-portlet--bordered kt-portlet--bordered-semi kt-portlet--rounded" [busyIf]="saving">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <div class="kt-portlet__head-label">
+                <span class="kt-portlet__head-icon">
+                    <i class="flaticon-coins"></i>
+                </span>
+                <h3 class="kt-portlet__head-title">
+                    {{l("Payment")}}
+                </h3>
+            </div>
+        </div>
+    </div>
+    <div class="kt-portlet__body">
+        <ng-template #noPayments>
+            <p>{{l("NoPaymentsYet")}}</p>
+        </ng-template>
+        <table class="table" *ngIf="payments?.length; else noPayments">
+            <thead>
+                <tr>
+                    <th> {{l("Payment")}} </th>
+                    <th class="text-right"> {{l("Amount")}} </th>
+                </tr>
+            </thead>
+            <tbody>
+                <ng-container *ngFor="let entry of payments">
+                    <ng-template #popTemplate>
+                        <p>{{entry.description}}</p>
+                        <dl *ngIf="entry.applicationFee">
+                            <dt>Gross Amount</dt>
+                            <dd>{{entry.grossAmount | currency: entry.currencyCode }}</dd>
+                            <dt>{{event.settings.stripeApplicationFeeLabel}}</dt>
+                            <dd>{{entry.applicationFee | currency: entry.currencyCode }}</dd>
+                            <dt>Net Amount</dt>
+                            <dd>{{entry.amount | currency: entry.currencyCode }}</dd>
+                        </dl>
+                    </ng-template>
+                    <tr [popover]="popTemplate"
+                        [popoverTitle]="(entry.transactionDate || entry.creationTime) | momentFormat:'lll'"
+                        triggers="mouseenter:mouseleave" container="body">
+                        <td>
+                            <div dropdown container="body" (click)="false"
+                                class="dropdown dropdown-inline d-print-none">
+                                <ng-container
+                                    *ngIf="isCreditCardTransaction(entry.type); else manualPayment">
+                                    <ng-container [ngSwitch]="entry.type">
+                                        <ng-container *ngSwitchCase="journalEntryTypes.CreditCardPurchase">
+                                            <a dropdownToggle
+                                                class="btn btn-hover-brand btn-elevate-hover btn-icon btn-sm btn-icon-md">
+                                                <i class="la la-ellipsis-v"></i>
+                                            </a>
+                                            <ul *dropdownMenu class="dropdown-menu" role="menu">
+                                                <li *ngIf="onVoid">
+                                                    <a (click)="void(entry)">
+                                                        <i class="la la-undo"></i>
+                                                        {{l("Void")}}
+                                                    </a>
+                                                </li>
+                                                <li *ngIf="onRefund">
+                                                    <a (click)="refundFull(entry)">
+                                                        <i class="la la-fast-backward"></i>
+                                                        {{l("RefundFullAmount")}}
+                                                    </a>
+                                                </li>
+                                                <li *ngIf="onRefundPartial">
+                                                    <a (click)="refundPartial(entry, partialRefundModal)">
+                                                        <i class="la la-balance-scale"></i>
+                                                        {{l("RefundPartialAmount")}}
+                                                    </a>
+                                                </li>
+                                                <li *ngIf="onAdd && entry.paymentMethodToken">
+                                                    <a (click)="rechargeModal.recharge(entry, defaultPaymentAmount)">
+                                                        <i class="la la-repeat"></i>
+                                                        {{l("Recharge")}}
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </ng-container>
+                                        <ng-container *ngSwitchCase="journalEntryTypes.CreditCardCapture">
+                                            <a dropdownToggle
+                                                class="btn btn-hover-brand btn-elevate-hover btn-icon btn-sm btn-icon-md">
+                                                <i class="la la-ellipsis-v"></i>
+                                            </a>
+                                            <ul *dropdownMenu class="dropdown-menu" role="menu">
+                                                <li *ngIf="onVoid">
+                                                    <a (click)="void(entry)">
+                                                        <i class="la la-undo"></i>
+                                                        {{l("Void")}}
+                                                    </a>
+                                                </li>
+                                                <li *ngIf="onRefund">
+                                                    <a (click)="refundFull(entry)">
+                                                        <i class="la la-fast-backward"></i>
+                                                        {{l("RefundFullAmount")}}
+                                                    </a>
+                                                </li>
+                                                <li *ngIf="onRefundPartial">
+                                                    <a (click)="refundPartial(entry, partialRefundModal)">
+                                                        <i class="la la-balance-scale"></i>
+                                                        {{l("RefundPartialAmount")}}
+                                                    </a>
+                                                </li>
+                                                <li *ngIf="onAdd && entry.paymentMethodToken">
+                                                    <a (click)="rechargeModal.recharge(entry, defaultPaymentAmount)">
+                                                        <i class="la la-repeat"></i>
+                                                        {{l("Recharge")}}
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </ng-container>
+                                        <ng-container *ngSwitchCase="journalEntryTypes.CreditCardAuthorize">
+                                            <a dropdownToggle
+                                                class="btn btn-hover-brand btn-elevate-hover btn-icon btn-sm btn-icon-md">
+                                                <i class="la la-ellipsis-v"></i>
+                                            </a>
+                                            <ul *dropdownMenu class="dropdown-menu" role="menu">
+                                                <li *ngIf="onCaptureAuthorization">
+                                                    <a (click)="captureAuthorization(entry)">
+                                                        <i class="la la-fast-forward"></i>
+                                                        {{l("Capture")}}
+                                                    </a>
+                                                </li>
+                                                <li *ngIf="onVoid">
+                                                    <a (click)="void(entry)">
+                                                        <i class="la la-undo"></i>
+                                                        {{l("Void")}}
+                                                    </a>
+                                                </li>
+                                                <li *ngIf="onAdd && entry.paymentMethodToken">
+                                                    <a (click)="rechargeModal.recharge(entry, defaultPaymentAmount)">
+                                                        <i class="la la-repeat"></i>
+                                                        {{l("Recharge")}}
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </ng-container>
+                                        <ng-container *ngSwitchDefault>
+                                            <a dropdownToggle
+                                                class="disabled btn btn-hover-brand btn-elevate-hover btn-icon btn-sm btn-icon-md">
+                                                <i class="la la-ellipsis-v"></i>
+                                            </a>
+                                        </ng-container>
+                                    </ng-container>
+                                </ng-container>
+                                <ng-template #manualPayment>
+                                    <a dropdownToggle
+                                        class="btn btn-hover-brand btn-elevate-hover btn-icon btn-sm btn-icon-md"
+                                        [class.disabled]="entry.type === journalEntryTypes.GroupPaymentAllocation">
+                                        <i class="la la-ellipsis-v"></i>
+                                    </a>
+                                    <ul *dropdownMenu class="dropdown-menu" role="menu">
+                                        <li *ngIf="onEdit">
+                                            <a (click)="editPayment(entry)">
+                                                <i class="la la-pencil"></i> {{l("Edit")}}
+                                            </a>
+                                        </li>
+                                        <li *ngIf="onDelete">
+                                            <a (click)="deletePayment(entry)">
+                                                <i class="la la-trash"></i> {{l("Delete")}}
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </ng-template>
+                            </div>
+                            {{getPaymentTypeName(entry.type)}}
+                        </td>
+
+                        <td class="amount text-right" [class.text-muted]="entry.amountAuthorized">
+                            {{(entry.amount || entry.amountAuthorized) | currency: entry.currencyCode}}
+                        </td>
+
+                    </tr>
+                </ng-container>
+            </tbody>
+        </table>
+    </div>
+    <div class="kt-portlet__foot">
+        <div class="row align-items-center">
+            <div class="col-lg-6 d-print-none">
+
+                <div class="btn-group" dropdown [dropup]="true" *ngIf="onAdd">
+                    <button dropdownToggle type="button" class="btn btn-primary">
+                        {{l("Pay")}}
+                    </button>
+                    <ul *dropdownMenu class="dropdown-menu" role="menu">
+                        <li>
+                            <a (click)="addPayment(journalEntryTypes.CreditCardPurchase)">
+                                <i class="la la-credit-card"></i> with {{l("CreditCard")}}
+                            </a>
+                        </li>
+                        <li>
+                            <a (click)="addPayment(journalEntryTypes.Cash)">
+                                <i class="la la-money"></i> with {{l("JournalEntryTypeCash")}}
+                            </a>
+                        </li>
+                        <li>
+                            <a (click)="addPayment(journalEntryTypes.Check)">
+                                <i class="la la-pencil-square-o"></i> with {{l("JournalEntryTypeCheck")}}
+                            </a>
+                        </li>
+                        <li>
+                            <a (click)="addPayment(journalEntryTypes.PurchaseOrder)" *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                                <i class="la la-bank"></i> with {{l("JournalEntryTypePurchaseOrder")}}
+                            </a>
+                        </li>
+                        <li>
+                            <a (click)="addPayment(journalEntryTypes.Other)">
+                                <i class="la la-square-o"></i> with {{l("JournalEntryTypeOther")}}
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6 text-right lead">
+                {{l("TotalPaid")}}: {{totalPaid | currency: event.settings.currencyCode }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #partialRefundModal>
+    <div class="modal-header">
+        <h4 class="modal-title pull-left">{{l("RefundPartialAmount")}}</h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="partialRefundModalRef.hide()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="form">
+            <div class="form-body">
+                <div class="form-group">
+                    <label>{{l("Amount")}}</label>
+                    <input type="number" step="0.01" min="0.01" gte="0.01" class="form-control"
+                    #refundThisPartialAmountInput="ngModel" [(ngModel)]="refundThisPartialAmount"
+                    [placeholder]='l("Amount")' />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button [disabled]="saving" type="button" class="btn btn-secondary close-button"
+            (click)="partialRefundModalRef.hide()">{{l("Cancel")}}</button>
+        <button type="button" (click)="refundPartialSubmit()" class="btn btn-primary save-button"
+            [disabled]="refundThisPartialAmountInput.invalid" [buttonBusy]="saving"
+            [busyText]="l('SavingWithThreeDot')"><i class="la la-save"></i> <span>{{l("Refund")}}</span></button>
+    </div>
+</ng-template>
+
+<app-add-or-edit-payment-modal #addOrEditPaymentModal [name]="name" [address]="address" (onAdd)="addPaymentSubmit($event)"
+    (onEdit)="editPaymentSubmit($event)"></app-add-or-edit-payment-modal>
+
+<app-recharge-payment-modal #rechargeModal (onRecharge)="addPaymentSubmit($event)"></app-recharge-payment-modal>

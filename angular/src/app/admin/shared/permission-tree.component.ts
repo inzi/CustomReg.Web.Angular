@@ -41,11 +41,11 @@ export class PermissionTreeComponent extends AppComponentBase {
                 source: 'displayName'
             }, {
                 target: 'expandedIcon',
-                value: 'fa fa-folder-open m--font-warning'
+                value: 'fa fa-folder-open kt-font-warning'
             },
             {
                 target: 'collapsedIcon',
-                value: 'fa fa-folder m--font-warning'
+                value: 'fa fa-folder kt-font-warning'
             },
             {
                 target: 'expanded',

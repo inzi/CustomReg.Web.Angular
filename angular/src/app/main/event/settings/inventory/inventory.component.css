@@ -1,0 +1,11 @@
+.shared-max-container {
+  margin: 15px 0;
+}
+
+  .shared-max-container.active {
+    border: 1px solid #efefef;
+  }
+
+  .shared-max-container .shared-max-details {
+    padding: 15px 0;
+  }

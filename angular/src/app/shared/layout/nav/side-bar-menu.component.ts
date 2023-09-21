@@ -1,5 +1,5 @@
 import { PermissionCheckerService } from '@abp/auth/permission-checker.service';
-import { Injector, ElementRef, Component, OnInit, ViewEncapsulation, Inject, HostBinding, ChangeDetectionStrategy } from '@angular/core';
+import { Injector, ElementRef, Component, OnInit, ViewEncapsulation, Inject, HostBinding, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AppMenu } from './app-menu';
 import { AppNavigationService } from './app-navigation.service';
@@ -51,18 +51,25 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit {
         private router: Router,
         public permission: PermissionCheckerService,
         private _appNavigationService: AppNavigationService,
+        private changeDetector: ChangeDetectorRef,
         @Inject(DOCUMENT) private document: Document) {
         super(injector);
     }
 
     ngOnInit() {
-        this.menu = this._appNavigationService.getMenu();
+        this.menu = this._appNavigationService.getMenu(null);
 
         this.currentRouteUrl = this.router.url.split(/[?#]/)[0];
 
         this.router.events
             .pipe(filter(event => event instanceof NavigationEnd))
             .subscribe(event => this.currentRouteUrl = this.router.url.split(/[?#]/)[0]);
+
+        this.eventDataService.$eventChanged
+            .subscribe(e => {
+                this.menu = this._appNavigationService.getMenu(e);
+                this.changeDetector.detectChanges(); //fixes a display bug when moving in between events.  Menu was not updating until you mouse over it
+            });
     }
 
     showMenuItem(menuItem): boolean {

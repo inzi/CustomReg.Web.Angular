@@ -1,0 +1,27 @@
+<ng-container *ngFor="let question of questions; let i = index">
+    <ng-container [ngSwitch]="question.demographicItem.type">
+
+        <div class="form-group row" *ngSwitchCase="'demographics-radio'">
+            <label class="col-lg-3 control-label">{{ question.demographicItem.prompt }}</label>
+            <div class="col-lg-6">
+                <edit-demographics-radio-grid [demographicItem]="question.demographicItem" [formControl]="question.control"></edit-demographics-radio-grid>
+            </div>
+        </div>
+        <div class="form-group row" *ngSwitchCase="'demographics-dropdown'">
+            <label class="col-lg-3 control-label">{{ question.demographicItem.prompt }}</label>
+            <div class="col-lg-6">
+                <edit-demographics-dropdown [demographicItem]="question.demographicItem" [formControl]="question.control"></edit-demographics-dropdown>
+            </div>
+        </div>
+        <div class="form-group row" *ngSwitchCase="'demographics-checkbox'">
+            <label class="col-lg-3 control-label">{{ question.demographicItem.prompt }}</label>
+            <div class="col-lg-6">
+                <edit-demographic-checkbox *ngFor="let child of question.children" [demographicItem]="child.demographicItem"
+                    [demographicItemOption]="child.demographicItemOption" [formControl]="child.control">
+                </edit-demographic-checkbox>
+            </div>
+        </div>
+    </ng-container>
+</ng-container>
+
+<div *ngIf="!questions?.length">No demographic questions.</div>

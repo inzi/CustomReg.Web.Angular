@@ -1,0 +1,213 @@
+<div [@routerTransition]>
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+
+            <button class="btn btn-secondary" routerLink="../../manage">
+                <i class="flaticon-app"></i> {{l("RegistrationFormManage")}}
+            </button>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <h3 class="kt-subheader__title">
+                <span>{{formName}}</span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc">
+                <i class="la la-wrench"></i>
+                {{l("RegistrationFormBuild")}}
+            </span>
+            <button class="btn btn-secondary"
+                *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Design')"
+                [routerLink]="['../../design', formId]">
+                <i class="la la-magic"></i> {{l("RegistrationFormDesign")}}
+            </button>
+            <button class="btn btn-secondary"
+                *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Preview')"
+                [routerLink]="['../../preview', formId]">
+                <i class="la la-eye"></i> {{l("RegistrationFormPreview")}}
+            </button>
+        </div>
+        <div class="kt-subheader__toolbar">
+            <div class="kt-subheader__wrapper">
+                <button class="btn btn-lg btn-primary" [buttonBusy]="saving" (click)="saveFormDefinition()">
+                    <i class="la la-save"></i> {{l("Save")}}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="kt-content">
+        <div class="alert alert-info d-block d-lg-none">
+            {{l("PleaseUseDesktopForThisPage")}}
+        </div>
+
+        <div class="builder-container d-none d-lg-block">
+
+            <div class="toolbox-container">
+                <registration-toolbox [toolboxFields]="toolboxFields"></registration-toolbox>
+            </div>
+
+            <div class="workspace-container">
+
+                <!-- Begin Steps -->
+                <registration-step-list [registerSteps]="formDefinition?.steps" (onDelete)="resetToolbox()"
+                    (onChange)="isDirty = true"></registration-step-list>
+                <!-- End Steps -->
+
+
+                <div class="kt-portlet light bg-inverse" *ngIf="formDefinition">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <h3 class="kt-portlet__head-title">
+                                    Summary Page
+                                    <small>
+                                        Example
+                                    </small>
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-group">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body form">
+                        <app-wysiwyg name="summaryPageContent" [(ngModel)]="formDefinition.content.summaryPageContent">
+                        </app-wysiwyg>
+
+                        <div id="summary-screen-preview">
+                            <div class="row">
+                                <div class="col-md-6 col-sm-12">
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 col-sm-12">
+                                    <div class="kt-portlet grey solid">
+                                        <div class="kt-portlet__head">
+                                            <div class="kt-portlet__head-label">
+                                                <div class="kt-portlet__head-label">
+                                                    <h3 class="kt-portlet__head-title">
+                                                        Shopping Cart
+                                                        <small>
+                                                            Example
+                                                        </small>
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="kt-portlet__body">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover table-bordered table-striped">
+                                                    <thead>
+                                                        <tr>
+
+                                                            <th> Product </th>
+                                                            <th> Price </th>
+                                                            <th> Quantity </th>
+
+
+                                                            <th> Total </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="package-summary-row">
+
+                                                            <td>
+                                                                Example Product
+                                                            </td>
+                                                            <td>
+                                                                $100
+                                                            </td>
+                                                            <td> 1 </td>
+
+                                                            <td>
+                                                                $100
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6"> </div>
+                                <div class="col-md-6">
+
+                                    <div class="well">
+                                        <div class="row static-info align-reverse total">
+                                            <div class="col-md-8 name"> Grand Total: </div>
+                                            <div class="col-md-3 value"> $100 </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kt-portlet box blue-oleo">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <h3 class="kt-portlet__head-title">
+                                    {{l("Payment")}}
+                                    <small>
+                                        Example
+                                    </small>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kt-portlet light bg-inverse" *ngIf="formDefinition">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <h3 class="kt-portlet__head-title">
+                                    Confirmation Page
+                                    <small>
+                                        Example
+                                    </small>
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <div class="kt-portlet__head-group">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body form">
+                        <app-wysiwyg name="confirmationPageContent"
+                            [(ngModel)]="formDefinition.content.confirmationPageContent"></app-wysiwyg>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="settings-container">
+                <div *ngIf="currentSelectedField; else nothingSelected" [@fadeInOut]>
+                    <reg-package-group-settings [field]="currentSelectedField">
+                    </reg-package-group-settings>
+                    <reg-selection-group-settings [field]="currentSelectedField">
+                    </reg-selection-group-settings>
+                    <reg-settings [field]="currentSelectedField"></reg-settings>
+                    <reg-validations [field]="currentSelectedField">
+                    </reg-validations>
+                    <reg-visibility [field]="currentSelectedField">
+                    </reg-visibility>
+                </div>
+                <ng-template #nothingSelected>
+                    <div class="note note-info" [@fadeInOut]>{{l("SelectAFieldNote")}}</div>
+                </ng-template>
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>

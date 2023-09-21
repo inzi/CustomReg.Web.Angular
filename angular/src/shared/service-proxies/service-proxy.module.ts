@@ -40,6 +40,16 @@ import * as ApiServiceProxies from './service-proxies';
         ApiServiceProxies.UiCustomizationSettingsServiceProxy,
         ApiServiceProxies.PayPalPaymentServiceProxy,
         ApiServiceProxies.StripePaymentServiceProxy,
+        ApiServiceProxies.EventServiceProxy,
+        ApiServiceProxies.EmailingServiceProxy,
+        ApiServiceProxies.MembershipServiceProxy,
+        ApiServiceProxies.RegistrantServiceProxy,
+        ApiServiceProxies.ExhibitingCompanyServiceProxy,
+        ApiServiceProxies.GroupRegistrationServiceProxy,
+        ApiServiceProxies.SessionScanningServiceProxy,
+        ApiServiceProxies.ReportsServiceProxy,
+        ApiServiceProxies.SeatingServiceProxy,
+        ApiServiceProxies.NamedPrintingServiceProxy,
         { provide: HTTP_INTERCEPTORS, useClass: AbpHttpInterceptor, multi: true }
     ]
 })

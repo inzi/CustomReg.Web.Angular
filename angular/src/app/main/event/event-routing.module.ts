@@ -1,0 +1,51 @@
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { EventDashboardComponent } from './event-dashboard/event-dashboard.component';
+import { AttendeesComponent } from './attendees/attendees.component';
+import { ExhibitorsComponent } from './exhibitors/exhibitors.component';
+import { MarketingComponent } from './marketing/marketing.component';
+import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-groups.component';
+
+
+@NgModule({
+    imports: [
+        RouterModule.forChild([
+            {
+                path: '',
+                children: [
+                    { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+                    { path: 'dashboard', component: EventDashboardComponent, data: { permission: 'Pages.Tenant.Event.Dashboard' } },
+                    { path: 'attendees/:registrantId', component: AttendeesComponent, data: { permission: 'Pages.Tenant.Event.Attendees' } },
+                    { path: 'attendees', component: AttendeesComponent, data: { permission: 'Pages.Tenant.Event.Attendees' } },
+                    { path: 'attendee-groups/:groupId', component: AttendeeGroupsComponent, data: { permission: 'Pages.Tenant.Event.AttendeeGroups' } },
+                    { path: 'attendee-groups', component: AttendeeGroupsComponent, data: { permission: 'Pages.Tenant.Event.AttendeeGroups' } },
+                    { path: 'exhibitors/:exhibitingCompanyId', component: ExhibitorsComponent, data: { permission: 'Pages.Tenant.Event.Exhibitors' } },
+                    { path: 'exhibitors', component: ExhibitorsComponent, data: { permission: 'Pages.Tenant.Event.Exhibitors' } },
+                    {
+                        path: 'reports',
+                        loadChildren: () => import('./reports/reports.module').then(m => m.ReportsModule), //Lazy load
+                        data: { preload: true, permission: 'Pages.Tenant.Event.Reports' }
+                    },
+                    {
+                        path: 'exports',
+                        loadChildren: () => import('./exports/exports.module').then(m => m.ExportsModule), //Lazy load
+                        data: { preload: true, permission: 'Pages.Tenant.Event.Exports' }
+                    },
+                    { path: 'marketing', component: MarketingComponent, data: { permission: 'Pages.Tenant.Event.Marketing' } },
+                    {
+                        path: 'settings',
+                        loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule), //Lazy load
+                        data: { preload: true, permission: 'Pages.Tenant.Event.Settings' }
+                    },
+                    {
+                        path: 'session-scanning',
+                        loadChildren: () => import('./session-scanning/session-scanning.module').then(m => m.SessionScanningModule), //Lazy load
+                        data: { preload: false, permission: 'Pages.Tenant.Event.Settings.SessionScanning' }
+                    }
+                ]
+            }
+        ])
+    ],
+    exports: [RouterModule]
+})
+export class EventRoutingModule { }

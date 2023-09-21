@@ -5,6 +5,8 @@ import { Injectable } from '@angular/core';
 import { AppMenu } from './app-menu';
 import { AppMenuItem } from './app-menu-item';
 
+import { EventDto } from '@shared/service-proxies/service-proxies';
+
 @Injectable()
 export class AppNavigationService {
 
@@ -15,25 +17,92 @@ export class AppNavigationService {
 
     }
 
-    getMenu(): AppMenu {
+    getMenu(event: EventDto): AppMenu {
+        return event ? this.eventMenu(event) : this.tenantMenu();
+    }
+
+    private adminMenu = () => {
+        return new AppMenuItem('Administration', '', 'flaticon-interface-8', '', [
+            new AppMenuItem('OrganizationUnits', 'Pages.Administration.OrganizationUnits', 'flaticon-map', '/app/admin/organization-units'),
+            new AppMenuItem('Roles', 'Pages.Administration.Roles', 'flaticon-suitcase', '/app/admin/roles'),
+            new AppMenuItem('Users', 'Pages.Administration.Users', 'flaticon-users', '/app/admin/users'),
+            new AppMenuItem('Languages', 'Pages.Administration.Languages', 'flaticon-tabs', '/app/admin/languages'),
+            new AppMenuItem('AuditLogs', 'Pages.Administration.AuditLogs', 'flaticon-folder-1', '/app/admin/auditLogs'),
+            new AppMenuItem('Maintenance', 'Pages.Administration.Host.Maintenance', 'flaticon-lock', '/app/admin/maintenance'),
+            new AppMenuItem('Subscription', 'Pages.Administration.Tenant.SubscriptionManagement', 'flaticon-refresh', '/app/admin/subscription-management'),
+            new AppMenuItem('VisualSettings', 'Pages.Administration.UiCustomization', 'flaticon-medical', '/app/admin/ui-customization'),
+            new AppMenuItem('Settings', 'Pages.Administration.Host.Settings', 'flaticon-settings', '/app/admin/hostSettings'),
+            new AppMenuItem('Settings', 'Pages.Administration.Tenant.Settings', 'flaticon-settings', '/app/admin/tenantSettings')
+        ]);
+    }
+
+    private tenantMenu = () => {
         return new AppMenu('MainMenu', 'MainMenu', [
             new AppMenuItem('Dashboard', 'Pages.Administration.Host.Dashboard', 'flaticon-line-graph', '/app/admin/hostDashboard'),
             new AppMenuItem('Dashboard', 'Pages.Tenant.Dashboard', 'flaticon-line-graph', '/app/main/dashboard'),
             new AppMenuItem('Tenants', 'Pages.Tenants', 'flaticon-list-3', '/app/admin/tenants'),
             new AppMenuItem('Editions', 'Pages.Editions', 'flaticon-app', '/app/admin/editions'),
-            new AppMenuItem('Administration', '', 'flaticon-interface-8', '', [
-                new AppMenuItem('OrganizationUnits', 'Pages.Administration.OrganizationUnits', 'flaticon-map', '/app/admin/organization-units'),
-                new AppMenuItem('Roles', 'Pages.Administration.Roles', 'flaticon-suitcase', '/app/admin/roles'),
-                new AppMenuItem('Users', 'Pages.Administration.Users', 'flaticon-users', '/app/admin/users'),
-                new AppMenuItem('Languages', 'Pages.Administration.Languages', 'flaticon-tabs', '/app/admin/languages'),
-                new AppMenuItem('AuditLogs', 'Pages.Administration.AuditLogs', 'flaticon-folder-1', '/app/admin/auditLogs'),
-                new AppMenuItem('Maintenance', 'Pages.Administration.Host.Maintenance', 'flaticon-lock', '/app/admin/maintenance'),
-                new AppMenuItem('Subscription', 'Pages.Administration.Tenant.SubscriptionManagement', 'flaticon-refresh', '/app/admin/subscription-management'),
-                new AppMenuItem('VisualSettings', 'Pages.Administration.UiCustomization', 'flaticon-medical', '/app/admin/ui-customization'),
-                new AppMenuItem('Settings', 'Pages.Administration.Host.Settings', 'flaticon-settings', '/app/admin/hostSettings'),
-                new AppMenuItem('Settings', 'Pages.Administration.Tenant.Settings', 'flaticon-settings', '/app/admin/tenantSettings')
-            ]),
+            new AppMenuItem('Events', 'Pages.Tenant.Events', 'flaticon-calendar', '/app/main/events'),
+            new AppMenuItem('CopyEventsAcrossTenants', 'Pages.Events.CopyEventsAcrossTenants', 'flaticon-rocket', '/app/admin/events/copy-event'),
+            this.adminMenu(),
             new AppMenuItem('DemoUiComponents', 'Pages.DemoUiComponents', 'flaticon-shapes', '/app/admin/demo-ui-components')
+        ]);
+    }
+
+    private eventMenu = (event: EventDto) => {
+
+        var reportsMenu = new AppMenuItem('Reports', 'Pages.Tenant.Event.Reports', 'flaticon-graphic', '', [
+            new AppMenuItem('Sales', 'Pages.Tenant.Event.Reports.Sales', 'la la-bar-chart', '/app/main/event/' + event.id + '/reports/sales'),
+            new AppMenuItem('Revenue', 'Pages.Tenant.Event.Reports.Revenue', 'la la-money', '/app/main/event/' + event.id + '/reports/revenue'),
+            new AppMenuItem('PromoCodes', 'Pages.Tenant.Event.Reports.PromoCodes', 'la la-tags', '/app/main/event/' + event.id + '/reports/promo-codes'),
+            new AppMenuItem('Geographic', 'Pages.Tenant.Event.Reports.Geographic', 'la la-globe', '/app/main/event/' + event.id + '/reports/geographic'),
+            new AppMenuItem('Demographics', 'Pages.Tenant.Event.Reports.Demographics', 'la la-venus-mars', '/app/main/event/' + event.id + '/reports/demographics'),
+        ]);
+
+        if(event.settings.powerBIWorkspaceId) {
+            reportsMenu.items.push(
+                new AppMenuItem('Advanced', 'Pages.Tenant.Event.Reports', 'la la-star', '/app/main/event/' + event.id + '/reports/advanced')
+            );
+        }
+
+        //When in the context of a single event //TODO ALL THESE PERMISSIONS
+        return new AppMenu('EventMenu', 'EventMenu', [
+            new AppMenuItem('Dashboard', 'Pages.Tenant.Dashboard', 'flaticon-line-graph', '/app/main/dashboard'),
+            new AppMenuItem('Events', 'Pages.Tenant.Events', 'flaticon-calendar', '/app/main/events'),
+            new AppMenuItem(event.name, '', 'flaticon-calendar-1', '/app/main/event/' + event.id, [
+                new AppMenuItem('Dashboard', 'Pages.Tenant.Event.Dashboard', 'flaticon-dashboard', '/app/main/event/' + event.id + '/dashboard'),
+                new AppMenuItem('Attendees', 'Pages.Tenant.Event.Attendees', 'flaticon-user', '/app/main/event/' + event.id + '/attendees'),
+                new AppMenuItem('AttendeeGroups', 'Pages.Tenant.Event.AttendeeGroups', 'flaticon-users', '/app/main/event/' + event.id + '/attendee-groups'),
+                new AppMenuItem('Exhibitors', 'Pages.Tenant.Event.Exhibitors', 'flaticon-suitcase', '/app/main/event/' + event.id + '/exhibitors'),
+                reportsMenu,
+                new AppMenuItem('Exports', 'Pages.Tenant.Event.Exports', 'flaticon-folder-2', '', [
+                    new AppMenuItem('ExportsBySelection', 'Pages.Tenant.Event.Exports.BySelection', 'flaticon-file-1', '/app/main/event/' + event.id + '/exports/selection'),
+                    new AppMenuItem('FullExport', 'Pages.Tenant.Event.Exports.Full', 'flaticon-file-2', '/app/main/event/' + event.id + '/exports/full'),
+                    new AppMenuItem('Revenue', 'Pages.Tenant.Event.Exports.Revenue', 'flaticon-clipboard', '/app/main/event/' + event.id + '/exports/revenue'),
+                    new AppMenuItem('Cancellations', 'Pages.Tenant.Event.Exports.Cancellations', 'flaticon-file-2', '/app/main/event/' + event.id + '/exports/cancellations'),
+                    new AppMenuItem('Abandonments', 'Pages.Tenant.Event.Exports.Abandonments', 'flaticon-file', '/app/main/event/' + event.id + '/exports/abandonments'),
+                ]),
+                new AppMenuItem('Marketing', 'Pages.Tenant.Event.Marketing', 'flaticon-rocket', '/app/main/event/' + event.id + '/marketing'),
+                new AppMenuItem('EventSettings', '', 'flaticon-cogwheel', '', [
+                    new AppMenuItem('GeneralSettings', 'Pages.Tenant.Event.Settings.General', 'flaticon-tool-1', '/app/main/event/' + event.id + '/settings/general'),
+                    new AppMenuItem('PaymentSettings', 'Pages.Tenant.Event.Settings.Payment', 'la la-credit-card', '/app/main/event/' + event.id + '/settings/payment'),
+                    new AppMenuItem('ProductsSettings', 'Pages.Tenant.Event.Settings.Products', 'flaticon-cart', '/app/main/event/' + event.id + '/settings/products'),
+                    new AppMenuItem('PricingSettings', 'Pages.Tenant.Event.Settings.Pricing', 'la la-dollar', '/app/main/event/' + event.id + '/settings/pricing'),
+                    new AppMenuItem('InventorySettings', 'Pages.Tenant.Event.Settings.Inventory', 'flaticon-interface-1', '/app/main/event/' + event.id + '/settings/inventory'),
+                    new AppMenuItem('PromoCodesSettings', 'Pages.Tenant.Event.Settings.PromoCodes', 'la la-tags', '/app/main/event/' + event.id + '/settings/promo-codes'),
+                    new AppMenuItem('MembershipSettings', 'Pages.Tenant.Event.Settings.Membership', 'la la-share-alt', '/app/main/event/' + event.id + '/settings/membership'),
+                    new AppMenuItem('DemographicsSettings', 'Pages.Tenant.Event.Settings.Demographics', 'la la-intersex', '/app/main/event/' + event.id + '/settings/demographics'),
+                    new AppMenuItem('FormsSettings', 'Pages.Tenant.Event.Settings.FormManagement', 'flaticon-app', '/app/main/event/' + event.id + '/settings/forms'),
+                    new AppMenuItem('EmailSettings', 'Pages.Tenant.Event.Settings.Emails', 'la la-envelope', '/app/main/event/' + event.id + '/settings/emails'),
+                    new AppMenuItem('PrintingSettings', 'Pages.Tenant.Event.Settings.Printing', 'la la-print', '/app/main/event/' + event.id + '/settings/printing'),
+                    new AppMenuItem('IntegrationSettings', 'Pages.Tenant.Event.Settings.General', 'la la-print', '/app/main/event/' + event.id + '/settings/integration'),
+                ]),
+                new AppMenuItem('SessionScanningSettings', 'Pages.Tenant.Event.Settings.SessionScanning', 'flaticon-map-location', '', [
+                    new AppMenuItem('Sessions', 'Pages.Tenant.Event.Settings.SessionScanning', 'flaticon-placeholder-1', '/app/main/event/' + event.id + '/session-scanning'),
+                    new AppMenuItem('ScannerSettings', 'Pages.Tenant.Event.Settings.SessionScanning.ConfigureScanningApp', 'flaticon-settings', '/app/main/event/' + event.id + '/session-scanning/scanner-settings')
+                ])
+            ]),
+            this.adminMenu()
         ]);
     }
 

@@ -5,6 +5,7 @@ import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { AddMemberModalComponent } from 'app/admin/organization-units/add-member-modal.component';
 import { AddRoleModalComponent } from 'app/admin/organization-units/add-role-modal.component';
+import { AddEventModalComponent } from 'app/admin/organization-units/add-event-modal.component';
 import { FileUploadModule } from 'ng2-file-upload';
 import { ModalModule, PopoverModule, TabsModule, TooltipModule, BsDropdownModule } from 'ngx-bootstrap';
 import { BsDatepickerModule, BsDatepickerConfig, BsDaterangepickerConfig, BsLocaleService } from 'ngx-bootstrap/datepicker';
@@ -38,6 +39,7 @@ import { CreateOrEditUnitModalComponent } from './organization-units/create-or-e
 import { OrganizationTreeComponent } from './organization-units/organization-tree.component';
 import { OrganizationUnitMembersComponent } from './organization-units/organization-unit-members.component';
 import { OrganizationUnitRolesComponent } from './organization-units/organization-unit-roles.component';
+import { OrganizationUnitEventsComponent } from './organization-units/organization-unit-events.component';
 import { OrganizationUnitsComponent } from './organization-units/organization-units.component';
 import { CreateOrEditRoleModalComponent } from './roles/create-or-edit-role-modal.component';
 import { RolesComponent } from './roles/roles.component';
@@ -77,6 +79,7 @@ import { CountoModule } from 'angular2-counto';
 import { TextMaskModule } from 'angular2-text-mask';
 import { ImageCropperModule } from 'ngx-image-cropper';
 import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bootstrap-datepicker-config.service';
+import { CopyEventComponent } from './events/copy-event/copy-event.component';
 
 @NgModule({
     imports: [
@@ -140,6 +143,7 @@ import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bo
         OrganizationTreeComponent,
         OrganizationUnitMembersComponent,
         OrganizationUnitRolesComponent,
+        OrganizationUnitEventsComponent,
         CreateOrEditUnitModalComponent,
         TenantSettingsComponent,
         HostDashboardComponent,
@@ -148,6 +152,7 @@ import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bo
         SubscriptionManagementComponent,
         AddMemberModalComponent,
         AddRoleModalComponent,
+        AddEventModalComponent,
         DemoUiComponentsComponent,
         DemoUiDateTimeComponent,
         DemoUiSelectionComponent,
@@ -166,7 +171,9 @@ import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bo
         Theme9ThemeUiSettingsComponent,
         Theme10ThemeUiSettingsComponent,
         Theme12ThemeUiSettingsComponent,
-        Theme11ThemeUiSettingsComponent
+        Theme11ThemeUiSettingsComponent,
+
+        CopyEventComponent
     ],
     exports: [
         AddMemberModalComponent,

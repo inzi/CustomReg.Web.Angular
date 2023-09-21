@@ -1,0 +1,42 @@
+<div class="kt-portlet kt-portlet--mobile" [busyIf]="loading">
+  <div class="kt-portlet__head">
+    <div class="kt-portlet__head-label">
+      <div class="kt-portlet__head-label">
+        <span class="kt-portlet__head-icon">
+          <i class="flaticon-settings"></i>
+        </span>
+        <h3 class="kt-portlet__head-title">
+          {{session?.name}} Settings
+        </h3>
+      </div>
+    </div>
+    <div class="kt-portlet__head-toolbar">
+      <div class="kt-portlet__head-group">
+        <button class="btn btn-secondary" *ngIf="isGranted('Pages.Tenant.Event.Settings.SessionScanning.Sessions.Edit')"
+          (click)="createOrEditSessionModal.show(session, config)">
+          <i class="la la-edit"></i> {{l('Edit')}}
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="kt-portlet__body">
+
+    <dl class="row" *ngIf="config">
+      <dt class="col-sm-3">{{l("SessionLocation")}}</dt>
+      <dd class="col-sm-9">{{config.location}}</dd>
+
+      <dt class="col-sm-3">{{l("RestrictAccess")}}</dt>
+      <dd class="col-sm-9">{{config.restrictAccess ? l("Yes") : l("No")}}</dd>
+
+      <ng-container *ngIf="config.restrictAccess">
+        <dt class="col-sm-3">Restricted To</dt>
+        <dd class="col-sm-9">
+          <p *ngFor="let package of config.allowedPackages">{{package.name}}</p>
+          <p *ngFor="let selection of config.allowedSelections">{{selection.name}}</p>
+        </dd>
+      </ng-container>
+    </dl>
+
+  </div>
+</div>
+<createOrEditSessionModal #createOrEditSessionModal (modalSave)="getConfig()"></createOrEditSessionModal>

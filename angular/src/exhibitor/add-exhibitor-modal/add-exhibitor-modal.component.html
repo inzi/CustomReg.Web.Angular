@@ -1,0 +1,23 @@
+<div bsModal #addModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="addModal" aria-hidden="true"
+    [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-full">
+
+        <div class="modal-content" *ngIf="active">
+            <div class="modal-header">
+                <h4 class="modal-title"></h4>
+                <button type="button" class="close" (click)="close()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" [busyIf]="loading">
+                <render-form #addExhibitorForm [formId]="formId" [exhibitingCompany]="exhibitingCompany" (formCompleted)="modalSave.emit()"></render-form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="reset()">{{l("Reset")}}
+                    <i class="la la-undo"></i>
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="close()">{{l("Close")}}
+                    <i class="la la-close"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

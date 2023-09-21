@@ -18,6 +18,8 @@ import { TenantsComponent } from './tenants/tenants.component';
 import { UiCustomizationComponent } from './ui-customization/ui-customization.component';
 import { UsersComponent } from './users/users.component';
 
+import { CopyEventComponent } from './events/copy-event/copy-event.component';
+
 @NgModule({
     imports: [
         RouterModule.forChild([
@@ -40,7 +42,8 @@ import { UsersComponent } from './users/users.component';
                     { path: 'hostDashboard', component: HostDashboardComponent, data: { permission: 'Pages.Administration.Host.Dashboard' } },
                     { path: 'demo-ui-components', component: DemoUiComponentsComponent, data: { permission: 'Pages.DemoUiComponents' } },
                     { path: 'install', component: InstallComponent },
-                    { path: 'ui-customization', component: UiCustomizationComponent }
+                    { path: 'ui-customization', component: UiCustomizationComponent },
+                    { path: 'events/copy-event', component: CopyEventComponent, data: { permission: 'Pages.Events.CopyEventsAcrossTenants' } },
                 ]
             }
         ])

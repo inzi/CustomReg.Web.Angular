@@ -1,0 +1,5 @@
+<div class="row" *ngIf="documents.length">
+  <div class="col-md-6" *ngFor="let document of documents">
+      <app-pdf-viewer [definition]="document.definition" [title]="document.title" [description]="document.description"></app-pdf-viewer>
+  </div>
+</div>

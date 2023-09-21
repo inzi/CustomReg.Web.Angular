@@ -41,6 +41,9 @@ export class UserNotificationHelper extends AppComponentBase {
             case 'App.DownloadInvalidImportUsers':
                 return AppConsts.remoteServiceBaseUrl + '/File/DownloadTempFile?fileToken=' + userNotification.notification.data.properties.fileToken + '&fileType=' + userNotification.notification.data.properties.fileType + '&fileName=' + userNotification.notification.data.properties.fileName;
             //Add your custom notification names to navigate to a URL when user clicks to a notification.
+            case 'App.DownloadInvalidImportRegistrants':
+                return AppConsts.remoteServiceBaseUrl + '/File/DownloadTempFile?fileToken=' + userNotification.notification.data.properties.fileToken + '&fileType=' + userNotification.notification.data.properties.fileType + '&fileName=' + userNotification.notification.data.properties.fileName;
+
         }
 
         //No url for this notification
@@ -101,7 +104,7 @@ export class UserNotificationHelper extends AppComponentBase {
         //Desktop notification
         Push.default.create('CustomReg', {
             body: this.format(userNotification).text,
-            icon: abp.appPath + 'assets/common/images/app-logo-on-dark-sm.svg',
+            icon: abp.appPath + 'assets/common/images/app-logo-on-dark-sm.png',
             timeout: 6000,
             onClick: function () {
                 window.focus();

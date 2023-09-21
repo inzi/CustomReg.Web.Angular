@@ -14,6 +14,14 @@ import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bo
 
 NgxBootstrapDatePickerConfigService.registerNgxBootstrapDatePickerLocales();
 
+import { EventsComponent } from './events/events.component';
+import { CreateEventModalComponent } from './events/create-event-modal/create-event-modal.component';
+import { EditEventModalComponent } from './events/edit-event-modal/edit-event-modal.component';
+import { EventResolver } from './event/event-resolver';
+import { CanDeactivateEvent } from './event/CanDeactivateEvent';
+import { TableModule } from 'primeng/table';
+import { GlobalAttendeeSearchComponent } from './dashboard/global-attendee-search/global-attendee-search.component';
+
 @NgModule({
     imports: [
         CommonModule,
@@ -28,15 +36,23 @@ NgxBootstrapDatePickerConfigService.registerNgxBootstrapDatePickerLocales();
         NgxChartsModule,
         BsDatepickerModule.forRoot(),
         BsDropdownModule.forRoot(),
-        PopoverModule.forRoot()
+        PopoverModule.forRoot(),
+        TableModule
     ],
     declarations: [
-        DashboardComponent
+        DashboardComponent,
+
+        EventsComponent,
+        CreateEventModalComponent,
+        EditEventModalComponent,
+        GlobalAttendeeSearchComponent,
     ],
     providers: [
         { provide: BsDatepickerConfig, useFactory: NgxBootstrapDatePickerConfigService.getDatepickerConfig },
         { provide: BsDaterangepickerConfig, useFactory: NgxBootstrapDatePickerConfigService.getDaterangepickerConfig },
-        { provide: BsLocaleService, useFactory: NgxBootstrapDatePickerConfigService.getDatepickerLocale }
+        { provide: BsLocaleService, useFactory: NgxBootstrapDatePickerConfigService.getDatepickerLocale },
+        EventResolver,
+        CanDeactivateEvent
     ]
 })
 export class MainModule { }

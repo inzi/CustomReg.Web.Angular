@@ -1,0 +1,37 @@
+<div bsModal #modal="bs-modal" (onShown)="onShown()" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modal"
+  aria-hidden="true" [config]="{backdrop: 'static'}">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content" *ngIf="email">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">
+          {{title}}
+        </h5>
+        <button aria-label="Close" class="close" (click)="close()" type="button">
+          <span aria-hidden="true">
+            ×
+          </span>
+        </button>
+      </div>
+      <div class="modal-header">
+        <span>
+          {{l("To")}}
+          <strong>{{email.to}}</strong>
+        </span>
+        {{l("On")}} {{ email.dateSent | momentFormat: 'lll'}}
+      </div>
+      <div class="modal-header" *ngIf="email.cc">
+        <span>
+          {{l("CCEmailAddress")}}
+          <strong>{{email.cc}}</strong>
+        </span>
+      </div>
+      <div class="modal-body" [busyIf]="loading">
+        <div *ngIf="body" [innerHtml]="body | safeHtml"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="close()" type="button">
+          {{l("Close")}}
+        </button>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,29 @@
+<div class="kt-portlet kt-portlet--full-height">
+  <div class="kt-portlet__head">
+    <div class="kt-portlet__head-label">
+      <div class="kt-portlet__head-label">
+        <h3 class="kt-portlet__head-title">
+          {{l("Forms")}}
+        </h3>
+      </div>
+    </div>
+  </div>
+  <div class="kt-portlet__body">
+    <div class="card" *ngFor="let form of forms">
+      <div class="card-body">
+        <h5 class="card-title">{{form.name}}
+            <span class="badge badge-roundless kt-font-success" *ngIf="form.active">{{l("Active")}}</span>
+            <span class="" *ngIf="form.activeUntil?.isValid()">
+                <i class="la la-calendar"></i> {{l("ActiveUntil")}}: {{form.activeUntil | momentFormat: 'llll'}}
+            </span>
+        </h5>
+        <h6 class="card-subtitle mb-2 text-muted" *ngIf="form.active">
+          <a class="kt-link" target="_blank" [href]="form.url">{{form.url}} <i class="la la-external-link"></i></a>
+        </h6>
+        <p class="card-text">{{form.description}}</p>
+        <a class="card-link kt-link" *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement.Preview')"
+          [routerLink]="['/app/main/event', event.id, 'settings', 'forms', 'preview', form.id]">Preview</a>
+      </div>
+    </div>
+  </div>
+</div>

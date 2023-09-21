@@ -1,0 +1,109 @@
+<div class="kt-portlet kt-portlet--tabs">
+  <div class="kt-portlet__head">
+    <div class="kt-portlet__head-label">
+      <div class="kt-portlet__head-label">
+        <h3 class="kt-portlet__head-title">
+          {{name}}
+        </h3>
+      </div>
+    </div>
+    <div class="kt-portlet__head-toolbar">
+      <ul class="nav nav-tabs kt-tabs kt-tabs-line  kt-tabs-line--right kt-tabs-line-danger" role="tablist">
+        <li class="nav-item kt-tabs__item">
+          <a class="nav-link kt-tabs__link" [class.active]="tabActive === 0" [class.show]="tabActive === 0" (click)="tab(0)"
+            href="javascript:;" role="tab">
+            None
+          </a>
+        </li>
+        <li class="nav-item kt-tabs__item">
+          <a class="nav-link kt-tabs__link" [class.active]="tabActive === 1" [class.show]="tabActive === 1" (click)="tab(1)"
+            href="javascript:;" role="tab">
+            Package
+          </a>
+        </li>
+        <li class="nav-item kt-tabs__item">
+          <a class="nav-link kt-tabs__link" [class.active]="tabActive === 2" [class.show]="tabActive === 2" (click)="tab(2)"
+            href="javascript:;" role="tab">
+            Selection
+          </a>
+        </li>
+        <li class="nav-item kt-tabs__item">
+          <a class="nav-link kt-tabs__link" [class.active]="tabActive === 3" [class.show]="tabActive === 3" (click)="tab(3)"
+            href="javascript:;" role="tab">
+            Demographic
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="kt-portlet__body" *ngIf="tabActive > 0">
+    <div class="tab-content">
+      <div class="tab-pane" [class.active]="tabActive === 1" [class.show]="tabActive === 1" id="m_portlet_tab_1_1">
+        <div class="row mb-4" *ngFor="let rule of condition.packages">
+          <div class="col-md-3">
+            <input type="text" [(ngModel)]="rule.text" class="form-control" />
+          </div>
+          <div class="col-md-1 mt-2">IF</div>
+          <div class="col-md-4">
+            <select [(ngModel)]="rule.packageId" class="form-control">
+              <option [value]="undefined">-- Package --</option>
+              <option [value]="package.id" *ngFor="let package of packages">{{package.name}}</option>
+            </select>
+          </div>
+          <div class="col-md-1"><button type="button" class="btn btn-secondary" (click)="deletePackage(rule)"><i class="la la-trash" [tooltip]="l('Delete')"></i></button></div>
+        </div>
+        <div class="row">
+          <div class="col-md-5">
+            <button type="button" class="btn btn-primary" (click)="addPackage()"><i class="la la-plus"></i> Add Package Rule</button>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane" [class.active]="tabActive === 2" [class.show]="tabActive === 2" id="m_portlet_tab_1_2">
+          <div class="row mb-4" *ngFor="let rule of condition.selections">
+              <div class="col-md-3">
+                <input type="text" [(ngModel)]="rule.text" class="form-control" />
+              </div>
+              <div class="col-md-1 mt-2">IF</div>
+              <div class="col-md-4">
+                <select [(ngModel)]="rule.selectionId" class="form-control">
+                  <option [value]="undefined">-- Selection --</option>
+                  <option [value]="selection.id" *ngFor="let selection of selections">{{selection.name}}</option>
+                </select>
+              </div>
+              <div class="col-md-1"><button type="button" class="btn btn-secondary" (click)="deleteSelection(rule)"><i class="la la-trash" [tooltip]="l('Delete')"></i></button></div>
+            </div>
+            <div class="row">
+              <div class="col-md-5">
+                <button type="button" class="btn btn-primary" (click)="addSelection()"><i class="la la-plus"></i> Add Selection Rule</button>
+              </div>
+            </div>    
+      </div>
+      <div class="tab-pane" [class.active]="tabActive === 3" [class.show]="tabActive === 3" id="m_portlet_tab_1_3">
+          <div class="row mb-4" *ngFor="let rule of condition.demographics">
+            <div class="col-md-3">
+              <input type="text" [(ngModel)]="rule.text" class="form-control" />
+            </div>
+            <div class="col-md-1 mt-2">IF</div>
+              <div class="col-md-3">
+                <select [(ngModel)]="rule.demographicItemId" class="form-control">
+                  <option [value]="undefined">-- Demographic --</option>
+                  <option [value]="demographic.id" *ngFor="let demographic of demographics">{{demographic.prompt}}</option>
+                </select>
+              </div>
+              <div class="col-md-1 mt-2">
+                Has Answer
+              </div>
+              <div class="col-md-3">
+                <input type="text" [(ngModel)]="rule.value" class="form-control" />
+              </div>
+              <div class="col-md-1"><button type="button" class="btn btn-secondary" (click)="deleteDemographic(rule)"><i class="la la-trash" [tooltip]="l('Delete')"></i></button></div>
+            </div>
+            <div class="row">
+              <div class="col-md-5">
+                <button type="button" class="btn btn-primary" (click)="addDemographic()"><i class="la la-plus"></i> Add Demographic Rule</button>
+              </div>
+            </div>    
+      </div>
+    </div>
+  </div>
+</div>

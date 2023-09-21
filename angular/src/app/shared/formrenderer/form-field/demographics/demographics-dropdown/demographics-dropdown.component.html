@@ -1,0 +1,18 @@
+<form [formGroup]="formGroup" (mouseleave)="field.control.markAsTouched()">
+    <select class="form-control kt-input kt-input--air" formControlName="demographicAnswer" [ngClass]="{
+        'is-invalid': field.control.touched && field.control.invalid,
+        'is-valid': field.control.touched && field.control.valid }">
+        <option value="">{{field.description.placeholder}}</option>
+        <ng-container *ngFor="let child of field.children">
+            <option *ngIf="child.visible" [value]="child.name()" [disabled]="child.disabled">
+                {{child.name()}}
+            </option>
+        </ng-container>
+    </select>
+
+    <div class="other-input" *ngIf="showOtherTextbox">
+        <input type="text" class="form-control" [formControl]="otherAnswer" />
+        <div class="form-control-feedback" *ngIf="otherAnswer.touched && otherAnswer.hasError('required')">Required.
+        </div>
+    </div>
+</form>
