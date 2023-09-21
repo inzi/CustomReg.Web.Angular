@@ -19,10 +19,10 @@ variables:
 steps:
 - script: echo 'Setting up node 18.x'
 - task: NodeTool@0
-  displayName: 'Node 18.x'
+  displayName: 'Node 16.x'
   inputs:
     versionSource: 'spec'
-    versionSpec: '18.x'
+    versionSpec: '16.x'
     checkLatest: true
 
 - script: echo 'Installing Yarn 1.x'
