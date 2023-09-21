@@ -8,7 +8,6 @@ trigger:
 
 pool:
   name: Azure Pipelines
-  demands: yarn
 
 variables:
   ASPNETCORE_ENVIRONMENT: 'Production'
@@ -32,6 +31,7 @@ steps:
   inputs:
     versionSpec: '1.x'
     checkLatest: true
+    
 - script: echo 'Building'
 - task: Yarn@2
   displayName: 'Build'
