@@ -1,0 +1,7 @@
+{
+    "/api": {
+      "target": "https://customreg-api-test.azurewebsites.net/",
+      "secure": false
+    }
+  }
+  
