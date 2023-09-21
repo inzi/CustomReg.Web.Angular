@@ -62,5 +62,5 @@ jobs:
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Artifact: angular-dev'
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/angular-dev'
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/angular/dist'
         ArtifactName: 'angular-dev'        
