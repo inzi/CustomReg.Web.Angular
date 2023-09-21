@@ -50,17 +50,17 @@ jobs:
       inputs:
         SourceFolder: 'angular/dist'
         Contents: '**'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/angular/dist'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(REPO_ID)/$(BRANCH_ID)'
 
     - task: CopyFiles@2
       displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
       inputs:
         SourceFolder: 'angular'
         Contents: 'web.config'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/angular/dist'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(REPO_ID)/$(BRANCH_ID)'
 
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Artifact: angular-dev'
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/angular/dist'
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(REPO_ID)/$(BRANCH_ID)'
         ArtifactName: 'angular-dev'        
