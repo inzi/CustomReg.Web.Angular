@@ -30,7 +30,13 @@ steps:
   inputs:
     versionSpec: '1.x'
     checkLatest: true
-    
+
+- script: echo 'Running Yarn'
+- task: Yarn@2
+  inputs:
+    ProjectDirectory: 'angular'
+    Arguments: 
+
 - script: echo 'Building'
 - task: Yarn@2
   displayName: 'Build'
