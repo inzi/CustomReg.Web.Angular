@@ -21,7 +21,7 @@ steps:
   displayName: 'Setting up node'
   inputs:
     versionSource: 'spec'
-    versionSpec: '16.x'
+    versionSpec: '18.x'
     checkLatest: true
 
 - script: echo 'Installing Yarn'
