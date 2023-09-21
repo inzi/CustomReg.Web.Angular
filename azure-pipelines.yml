@@ -16,7 +16,7 @@ variables:
   BRANCH_ID: 'dev'
 
 jobs:
-  - job: Angular Dev build
+  - job: AngularDevbuild
     displayName: 'Angular dev build'
     steps:
     - script: echo 'Setting up node'
