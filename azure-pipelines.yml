@@ -2,6 +2,7 @@
 # Build a general Node.js project with npm.
 # Add steps that analyze code, save build artifacts, deploy, and more:
 # https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+displayName: 'Angular dev build'
 
 trigger:
 - release/dev
@@ -14,6 +15,9 @@ variables:
   ng.configuration: 'development'
   REPO_ID: 'customreg.web.angular'
   BRANCH_ID: 'dev'
+
+
+
 
 steps:
 - script: echo 'Setting up node'
