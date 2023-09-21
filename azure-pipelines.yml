@@ -7,23 +7,21 @@ trigger:
 - release/dev
 
 pool:
-  vmImage: ubuntu-latest
-  demands: yarn
+  name: Azure Pipelines
 
 variables:
   ASPNETCORE_ENVIRONMENT: 'Production'
   ng.configuration: 'development'
-  NODE_OPTIONS: '--openssl-legacy-provider'
   REPO_ID: 'customreg.web.angular'
   BRANCH_ID: 'dev'
 
 steps:
 - script: echo 'Setting up node 18.x'
 - task: NodeTool@0
-  displayName: 'Node 18.x'
+  displayName: 'Node 16.x'
   inputs:
     versionSource: 'spec'
-    versionSpec: '18.x'
+    versionSpec: '16.x'
     checkLatest: true
 
 - script: echo 'Installing Yarn 1.x'
@@ -32,6 +30,7 @@ steps:
   inputs:
     versionSpec: '1.x'
     checkLatest: true
+    
 - script: echo 'Building'
 - task: Yarn@2
   displayName: 'Build'
@@ -54,5 +53,3 @@ steps:
     SourceFolder: 'angular'
     Contents: 'web.config'
     TargetFolder: '$(BUILD_ARTIFACTSTAGINGDIRECTORY)/$(REPO_ID)/angular/dist'
-
-
