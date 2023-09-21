@@ -12,7 +12,6 @@ pool:
 variables:
   ASPNETCORE_ENVIRONMENT: 'Production'
   ng.configuration: 'development'
-  NODE_OPTIONS: '--openssl-legacy-provider'
   REPO_ID: 'customreg.web.angular'
   BRANCH_ID: 'dev'
 
