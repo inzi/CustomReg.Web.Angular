@@ -15,51 +15,51 @@ variables:
   REPO_ID: 'customreg.web.angular'
   BRANCH_ID: 'dev'
 
+jobs:
+  - job: Angular Dev build
+    displayName: 'Angular dev build'
+    steps:
+    - script: echo 'Setting up node'
+    - task: NodeTool@0
+      displayName: 'Setting up node'
+      inputs:
+        versionSource: 'spec'
+        versionSpec: '18.x'
+        checkLatest: true
 
-- job: Angular Dev build
-  displayName: 'Angular dev build'
-  steps:
-  - script: echo 'Setting up node'
-  - task: NodeTool@0
-    displayName: 'Setting up node'
-    inputs:
-      versionSource: 'spec'
-      versionSpec: '18.x'
-      checkLatest: true
+    - script: echo 'Installing Yarn'
+    - task: YarnInstaller@3
+      displayName: 'Installing Yarn'
+      inputs:
+        versionSpec: '1.x'
+        checkLatest: true
 
-  - script: echo 'Installing Yarn'
-  - task: YarnInstaller@3
-    displayName: 'Installing Yarn'
-    inputs:
-      versionSpec: '1.x'
-      checkLatest: true
+    - script: echo 'Running Yarn'
+    - task: Yarn@2
+      displayName: 'Running Yarn'
+      inputs:
+        ProjectDirectory: 'angular'
+        Arguments: 
 
-  - script: echo 'Running Yarn'
-  - task: Yarn@2
-    displayName: 'Running Yarn'
-    inputs:
-      ProjectDirectory: 'angular'
-      Arguments: 
+    - script: echo 'Building'
+    - task: Yarn@2
+      displayName: 'Building'
+      inputs:
+        ProjectDirectory: 'angular'
+        Arguments: 'run ng-high-mem build --configuration=$(ng.configuration)'
 
-  - script: echo 'Building'
-  - task: Yarn@2
-    displayName: 'Building'
-    inputs:
-      ProjectDirectory: 'angular'
-      Arguments: 'run ng-high-mem build --configuration=$(ng.configuration)'
+    - script: echo 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+    - task: CopyFiles@2
+      displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+      inputs:
+        SourceFolder: 'angular/dist'
+        Contents: '**'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/angular/dist'
 
-  - script: echo 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
-  - task: CopyFiles@2
-    displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
-    inputs:
-      SourceFolder: 'angular/dist'
-      Contents: '**'
-      TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/angular/dist'
-
-  - script: echo 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
-  - task: CopyFiles@2
-    displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
-    inputs:
-      SourceFolder: 'angular'
-      Contents: 'web.config'
-      TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/angular/dist'
+    - script: echo 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+    - task: CopyFiles@2
+      displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+      inputs:
+        SourceFolder: 'angular'
+        Contents: 'web.config'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/angular/dist'
