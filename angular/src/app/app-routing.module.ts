@@ -47,6 +47,7 @@ export class AppRoutingModule {
         router.events.subscribe((event) => {
             if (event instanceof NavigationStart) {
                 spinnerService.show();
+                
             }
 
             if (event instanceof NavigationEnd) {
