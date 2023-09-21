@@ -63,3 +63,9 @@ jobs:
         SourceFolder: 'angular'
         Contents: 'web.config'
         TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/angular/dist'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Artifact: angular-dev'
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/dev'
+        ArtifactName: 'angular-dev'        
