@@ -5,15 +5,17 @@ pool:
   name: Azure Pipelines
 
 variables:
-  ARTIFACT_NAME: 'angular-client'
-  REPO_ID: 'customreg.web.angular'
+  - name: ARTIFACT_NAME
+    value: 'angular-client'
+  - name: REPO_ID
+    value: 'customreg.web.angular'
   - name: ng.configuration
       ${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/dev') }}dev
-        value: 'dev'
+      value: 'dev'
       ${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/qa') }}qa
-        value: 'qa'
+      value: 'qa'
       ${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/production') }}
-        value: 'prod'
+      value: 'prod'
 
 jobs:
   - job: AngularDevbuild
