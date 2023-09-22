@@ -7,16 +7,11 @@ pool:
 variables:
   ARTIFACT_NAME: 'angular-client'
   REPO_ID: 'customreg.web.angular'
-  ${{ if eq(variables['Build.SourceBranchName'], 'release/dev') }}: 
-    ng.configuration: 'dev'
-    BRANCH_ID: 'dev'
-  ${{ if eq(variables['Build.SourceBranchName'], 'release/qa') }}: 
-    ng.configuration: 'qa'
-    BRANCH_ID: 'qa'
-  ${{ if eq(variables['Build.SourceBranchName'], 'release/production') }}: 
-    ng.configuration: 'prod'
-    BRANCH_ID: 'prod'
-  
+  - name: ng.configuration
+    value: |
+      ${{ if eq(variables['Build.SourceBranchName'], 'release/dev') }}dev|
+      ${{ if eq(variables['Build.SourceBranchName'], 'release/qa') }}qa|
+      ${{ if eq(variables['Build.SourceBranchName'], 'release/production') }}prod
 
 jobs:
   - job: AngularDevbuild
@@ -62,21 +57,21 @@ jobs:
           Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
 
     - task: CopyFiles@2
-      displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+      displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
       inputs:
         SourceFolder: 'angular/dist'
         Contents: '**'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
 
     - task: CopyFiles@2
-      displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+      displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
       inputs:
         SourceFolder: 'angular'
         Contents: 'web.config'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
 
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Artifact: $(ARTIFACT_NAME)'
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
         ArtifactName: '$(ARTIFACT_NAME)'        
