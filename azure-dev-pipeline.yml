@@ -14,9 +14,12 @@ variables:
 
 jobs:
   - job: AngularDevbuild
-    displayName: 'Angular build - $env:Build.SourceBranchName'
+    displayName: 'Angular build'
     steps:
+    - script: echo $(Build.SourceBranchName)
+    
     - script: echo 'Setting up node'
+    
     - task: NodeTool@0
       displayName: 'Setting up node'
       inputs:
