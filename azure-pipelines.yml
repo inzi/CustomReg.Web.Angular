@@ -13,6 +13,7 @@ variables:
   ng.configuration: 'development'
   REPO_ID: 'customreg.web.angular'
   BRANCH_ID: 'dev'
+  ARTIFACT_NAME: 'angular-dev'
 
 jobs:
   - job: AngularDevbuild
@@ -72,7 +73,7 @@ jobs:
         TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
 
     - task: PublishBuildArtifacts@1
-      displayName: 'Publish Artifact: angular-dev'
+      displayName: 'Publish Artifact: $(ARTIFACT_NAME)'
       inputs:
         PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
-        ArtifactName: 'angular-dev'        
+        ArtifactName: '$(ARTIFACT_NAME)'        
