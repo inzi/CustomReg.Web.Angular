@@ -58,8 +58,15 @@ jobs:
         Contents: 'web.config'
         TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
 
-    - script: 'move /Y $(Build.ArtifactStagingDirectory)\assets\appconfig.$(ng.configuration).json $(Build.ArtifactStagingDirectory)\angular\qa\assets\appconfig.json'
+    - task: CopyFiles@2
       displayName: 'Update appconfig for environment $(ng.configuration)'
+      inputs:
+        SourceFolder: 'angular'
+        Contents: 'web.config'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+
+    - script: 'Move-Item -Path $(Build.ArtifactStagingDirectory)\assets\appconfig.$(ng.configuration).json -Destination $(Build.ArtifactStagingDirectory)\angular\qa\assets\appconfig.json -Force'
+      displayName: 'Update appconfig.json from appconfig.$(ng.configuration).json'
     
     - script: 'remove-item $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)/appconfig.*.json'
       displayName: 'There can be only one... configuration'
