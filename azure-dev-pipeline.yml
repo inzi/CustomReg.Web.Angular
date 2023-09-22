@@ -10,7 +10,7 @@ variables:
   - name: REPO_ID
     value: 'customreg.web.angular'
   - name: ng.configuration
-    value: ${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/dev') }}'dev'${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/qa') }}'qa'${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/production') }}'prod'
+    value: ${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/dev') }}'dev'${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/qa') }}'qa'${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/production') }}'prod'${{ else }}Unknown
 
 jobs:
   - job: AngularDevbuild
