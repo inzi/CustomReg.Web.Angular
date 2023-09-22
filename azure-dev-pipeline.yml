@@ -8,10 +8,12 @@ variables:
   ARTIFACT_NAME: 'angular-client'
   REPO_ID: 'customreg.web.angular'
   - name: ng.configuration
-    value: |
-      ${{ if eq(variables['Build.SourceBranchName'], 'release/dev') }}dev|
-      ${{ if eq(variables['Build.SourceBranchName'], 'release/qa') }}qa|
-      ${{ if eq(variables['Build.SourceBranchName'], 'release/production') }}prod
+      ${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/dev') }}dev
+        value: 'dev'
+      ${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/qa') }}qa
+        value: 'qa'
+      ${{ if eq(${env:BUILD_SOURCEBRANCH}, 'release/production') }}
+        value: 'prod'
 
 jobs:
   - job: AngularDevbuild
