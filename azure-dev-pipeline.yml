@@ -17,7 +17,7 @@ variables:
 
 jobs:
   - job: AngularDevbuild
-    displayName: 'Angular dev build'
+    displayName: 'Angular build - ${env:BUILD_SOURCEBRANCH}'
     steps:
     - script: echo 'Setting up node'
     - task: NodeTool@0
