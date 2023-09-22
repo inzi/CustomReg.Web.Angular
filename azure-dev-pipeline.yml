@@ -1,14 +1,22 @@
 trigger:
-- release/dev
+- release/*
 
 pool:
   name: Azure Pipelines
 
 variables:
-  ng.configuration: 'development'
+  ARTIFACT_NAME: 'angular-client'
   REPO_ID: 'customreg.web.angular'
-  BRANCH_ID: 'dev'
-  ARTIFACT_NAME: 'angular-dev'
+  ${{ if eq(variables['Build.SourceBranchName'], 'release/dev') }}: 
+    ng.configuration: 'dev'
+    BRANCH_ID: 'dev'
+  ${{ if eq(variables['Build.SourceBranchName'], 'release/qa') }}: 
+    ng.configuration: 'qa'
+    BRANCH_ID: 'qa'
+  ${{ if eq(variables['Build.SourceBranchName'], 'release/production') }}: 
+    ng.configuration: 'prod'
+    BRANCH_ID: 'prod'
+  
 
 jobs:
   - job: AngularDevbuild
