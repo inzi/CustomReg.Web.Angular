@@ -44,14 +44,6 @@ jobs:
         ProjectDirectory: 'angular'
         Arguments: 'run ng-high-mem build --configuration=$(ng.configuration)'
 
-    - task: CopyFiles@2
-      inputs:
-        displayName: 'Update appconfig for environment $(ng.configuration)'
-        SourceFolder: 'angular/assets'
-        Contents: 'settings.*.json'
-        TargetFolder: 'dist'
-        OverWrite: true
-
     - task: PowerShell@2
       displayName: 'Update appconfig for environment $(ng.configuration)'
       inputs:
