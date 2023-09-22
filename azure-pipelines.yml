@@ -10,7 +10,6 @@ pool:
   name: Azure Pipelines
 
 variables:
-  ASPNETCORE_ENVIRONMENT: 'Production'
   ng.configuration: 'development'
   REPO_ID: 'customreg.web.angular'
   BRANCH_ID: 'dev'
@@ -50,17 +49,23 @@ jobs:
       inputs:
         SourceFolder: 'angular/dist'
         Contents: '**'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(REPO_ID)/$(BRANCH_ID)'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
 
     - task: CopyFiles@2
       displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
       inputs:
         SourceFolder: 'angular'
         Contents: 'web.config'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(REPO_ID)/$(BRANCH_ID)'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
+
+    - script: 'move /Y $(Build.ArtifactStagingDirectory)\assets\appconfig.$(ng.configuration).json $(Build.ArtifactStagingDirectory)\angular\qa\assets\appconfig.json'
+      displayName: 'Update appconfig for environment $(ng.configuration)'
+    
+    - script: 'remove-item $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)/appconfig.*.json'
+      displayName: 'There can be only one... configuration'
 
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Artifact: angular-dev'
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(REPO_ID)/$(BRANCH_ID)'
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
         ArtifactName: 'angular-dev'        
