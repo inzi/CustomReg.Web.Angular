@@ -10,7 +10,7 @@ variables:
   - name: REPO_ID
     value: 'customreg.web.angular'
   - name: ng.configuration
-    value: 'dev'
+    value: $(Build.SourceBranchName)
 
 jobs:
   - job: AngularDevbuild
@@ -19,7 +19,7 @@ jobs:
     - script: echo $(Build.SourceBranchName)
     
     - script: echo 'Setting up node'
-    
+
     - task: NodeTool@0
       displayName: 'Setting up node'
       inputs:
