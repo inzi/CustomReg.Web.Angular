@@ -45,6 +45,26 @@ jobs:
         Arguments: 'run ng-high-mem build --configuration=$(ng.configuration)'
 
     - task: CopyFiles@2
+      inputs:
+        displayName: 'Update appconfig for environment $(ng.configuration)'
+        SourceFolder: 'angular/assets'
+        Contents: 'settings.*.json'
+        TargetFolder: 'dist'
+        OverWrite: true
+
+    - task: PowerShell@2
+      displayName: 'Update appconfig for environment $(ng.configuration)'
+      inputs:
+        targetType: inline
+        script: Move-Item -Path 'angular/assets/appconfig.$(ng.configuration).json' -Destination 'angular/assets/appconfig.json' -Force
+
+    - task: PowerShell@2
+      displayName: 'There can be only one... configuration'
+      inputs:
+        targetType: inline
+        script: Remove-Item -Path 'angular/assets/appconfig.*.json' -Force
+
+    - task: CopyFiles@2
       displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
       inputs:
         SourceFolder: 'angular/dist'
@@ -54,22 +74,10 @@ jobs:
     - task: CopyFiles@2
       displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
       inputs:
-        SourceFolder: 'angular'
+        SourceFolder: '$(Build.ArtifactStagingDirectory)\assets\'
         Contents: 'web.config'
         TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
 
-    - task: CopyFiles@2
-      displayName: 'Update appconfig for environment $(ng.configuration)'
-      inputs:
-        SourceFolder: 'angular'
-        Contents: 'web.config'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
-
-    - script: 'Move-Item -Path $(Build.ArtifactStagingDirectory)\assets\appconfig.$(ng.configuration).json -Destination $(Build.ArtifactStagingDirectory)\angular\qa\assets\appconfig.json -Force'
-      displayName: 'Update appconfig.json from appconfig.$(ng.configuration).json'
-    
-    - script: 'remove-item $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)/appconfig.*.json'
-      displayName: 'There can be only one... configuration'
 
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Artifact: angular-dev'
