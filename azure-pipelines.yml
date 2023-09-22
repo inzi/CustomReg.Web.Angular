@@ -56,13 +56,13 @@ jobs:
       displayName: 'Update appconfig for environment $(ng.configuration)'
       inputs:
         targetType: inline
-        script: Move-Item -Path 'angular/assets/appconfig.$(ng.configuration).json' -Destination 'angular/assets/appconfig.json' -Force
+        script: Move-Item -Path 'angular/dist/assets/appconfig.$(ng.configuration).json' -Destination 'angular/dist/assets/appconfig.json' -Force
 
     - task: PowerShell@2
       displayName: 'There can be only one... configuration'
       inputs:
         targetType: inline
-        script: Remove-Item -Path 'angular/assets/appconfig.*.json' -Force
+        script: Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
 
     - task: CopyFiles@2
       displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(BRANCH_ID)'
