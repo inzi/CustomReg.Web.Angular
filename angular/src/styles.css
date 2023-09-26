@@ -1,4 +1,22 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'assets/metronic/themes/default/css/style.bundle.css';
+/* @import 'assets/metronic/themes/theme2/css/style.bundle.css'; */
+/* @import 'assets/metronic/themes/theme3/css/style.bundle.css';
+@import 'assets/metronic/themes/theme4/css/style.bundle.css';
+@import 'assets/metronic/themes/theme5/css/style.bundle.css';
+@import 'assets/metronic/themes/theme6/css/style.bundle.css';
+@import 'assets/metronic/themes/theme7/css/style.bundle.css';
+@import 'assets/metronic/themes/theme8/css/style.bundle.css';
+@import 'assets/metronic/themes/theme9/css/style.bundle.css';
+@import 'assets/metronic/themes/theme10/css/style.bundle.css';
+@import 'assets/metronic/themes/theme11/css/style.bundle.css';
+@import 'assets/metronic/themes/theme12/css/style.bundle.css';
+@import 'assets/metronic/themes/theme13/css/style.bundle.css'; */
+
+
+
+
+
 .margin-left-5 {
     margin-left: 5px !important;
 }
@@ -148,13 +166,14 @@ body.swal2-height-auto {
     -webkit-animation: fa-spin 1s infinite linear;
     animation: fa-spin 1s infinite linear;
 }
+
 ngx-spinner .loading-text {
     font-weight: bold;
     color: white;
     font-size: 1.3em;
 }
 
-bs-days-calendar-view + bs-days-calendar-view {
+bs-days-calendar-view+bs-days-calendar-view {
     margin-left: 10px;
 }
 

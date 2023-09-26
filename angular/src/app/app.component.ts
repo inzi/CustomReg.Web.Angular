@@ -32,10 +32,10 @@ export class AppComponent extends AppComponentBase implements OnInit {
     @ViewChild('userDelegationsModal', { static: true }) userDelegationsModal: UserDelegationsModalComponent;
     @ViewChild('changePasswordModal', { static: true }) changePasswordModal: ChangePasswordModalComponent;
     @ViewChild('changeProfilePictureModal', { static: true })
-        changeProfilePictureModal: ChangeProfilePictureModalComponent;
+    changeProfilePictureModal: ChangeProfilePictureModalComponent;
     @ViewChild('mySettingsModal', { static: true }) mySettingsModal: MySettingsModalComponent;
     @ViewChild('notificationSettingsModal', { static: true })
-        notificationSettingsModal: NotificationSettingsModalComponent;
+    notificationSettingsModal: NotificationSettingsModalComponent;
     @ViewChild('chatBarComponent') chatBarComponent;
 
     subscriptionStartType = SubscriptionStartType;
@@ -57,6 +57,7 @@ export class AppComponent extends AppComponentBase implements OnInit {
     ngOnInit(): void {
         this._userNotificationHelper.settingsModal = this.notificationSettingsModal;
         this.theme = abp.setting.get('App.UiManagement.Theme').toLocaleLowerCase();
+
         this.installationMode = UrlHelper.isInstallUrl(location.href);
 
         this.registerModalOpenEvents();
@@ -68,6 +69,7 @@ export class AppComponent extends AppComponentBase implements OnInit {
         }
 
         this.pluginsInitialization();
+
     }
 
     pluginsInitialized(): boolean {
