@@ -28,27 +28,8 @@ export class AppRouteGuard implements CanActivate, CanActivateChild, CanLoad {
         }
 
         if (!this._sessionService.user) {
-            let sessionObservable = new Subject<any>();
-
-            this._refreshTokenService.tryAuthWithRefreshToken().subscribe(
-                (autResult: boolean) => {
-                    if (autResult) {
-                        sessionObservable.next(true);
-                        sessionObservable.complete();
-                        location.reload();
-                    } else {
-                        sessionObservable.next(false);
-                        sessionObservable.complete();
-                        this._router.navigate(['/account/login']);
-                    }
-                },
-                (error) => {
-                    sessionObservable.next(false);
-                    sessionObservable.complete();
-                    this._router.navigate(['/account/login']);
-                }
-            );
-            return sessionObservable;
+            this._router.navigate(['/account/login']);
+            return of(false);
         }
 
         if (!data || !data['permission']) {
