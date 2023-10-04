@@ -17,7 +17,7 @@
     "create-dynamic-bundles": "gulp buildDev",
     "nswag": "cd nswag/ && refresh.bat"
   },
-  "private": true,
+  "private": false,
   "dependencies": {
     "@angular-eslint/eslint-plugin": "^14.0.2",
     "@angular/animations": "^14.1.1",
