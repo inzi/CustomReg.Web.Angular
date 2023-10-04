@@ -6,6 +6,7 @@
   "scripts": {
     "ng": "ng",
     "publish": "gulp build && ng build --configuration production",
+    "azuredev": "gulp build && ng build --configuration azuredev",
     "lint": "eslint -c .eslintrc.js --ext .ts src",
     "post-publish": "shx cp -r ./wwwroot/dist/. ./wwwroot/",
     "publish-k8s": "gulp build && ng build --configuration k8s --verbose",
@@ -17,7 +18,7 @@
     "create-dynamic-bundles": "gulp buildDev",
     "nswag": "cd nswag/ && refresh.bat"
   },
-  "private": false,
+  "private": true,
   "dependencies": {
     "@angular-eslint/eslint-plugin": "^14.0.2",
     "@angular/animations": "^14.1.1",
