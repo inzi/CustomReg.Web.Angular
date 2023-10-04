@@ -1,5 +1,5 @@
 trigger:
-- main
+- release/dev
 
 pool:
   name: Azure Pipelines
@@ -43,7 +43,7 @@ jobs:
       displayName: 'Building'
       inputs:
         ProjectDirectory: 'angular'
-        Arguments: 'run build --configuration=$(ng.configuration)'
+        Arguments: 'run azuredev --configuration=$(ng.configuration)'
 
     - task: PowerShell@2
       displayName: 'Update appconfig for environment $(ng.configuration)'
