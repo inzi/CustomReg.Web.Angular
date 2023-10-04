@@ -6,7 +6,7 @@ export class CustomRegPage {
     }
 
     async getUsername() {
-        return await element(by.css('.m-topbar__username')).getText();
+        return (await element(by.css('.topbar-username')).getText()).replace('\n', '');
     }
 
     async getTenancyName() {
@@ -26,7 +26,7 @@ export class CustomRegPage {
 
         await username.sendKeys('admin');
         await password.sendKeys('123qwe');
-        await element(by.className('m-login__form')).submit();
+        await element(by.className('form')).submit();
     }
 
     async loginAsTenantAdmin() {
@@ -40,8 +40,11 @@ export class CustomRegPage {
         await this.waitForItemToBeVisible(tenantChangeBox);
         await tenantChangeBox.element(by.tagName('a')).click();
 
+        await browser.sleep(1000);
+
         // select default Tenant
-        let tenancyName = element(by.name('TenancyName'));
+        await tenantChangeBox.element(by.className('switch')).click();
+        let tenancyName = element(by.id('tenancyNameInput'));
         await this.waitForItemToBeVisible(tenancyName);
         await tenancyName.sendKeys('Default');
         await tenantChangeBox.element(by.css('.save-button')).click();
@@ -53,6 +56,6 @@ export class CustomRegPage {
 
         await username.sendKeys('admin');
         await password.sendKeys('123qwe');
-        await element(by.className('m-login__form')).submit();
+        await element(by.className('form')).submit();
     }
 }

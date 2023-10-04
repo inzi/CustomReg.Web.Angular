@@ -1,5 +1,4 @@
-import { AbpModule } from '@abp/abp.module';
-import * as ngCommon from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { ModuleWithProviders, NgModule } from '@angular/core';
 import { AppUrlService } from './nav/app-url.service';
 import { AppUiCustomizationService } from './ui/app-ui-customization.service';
@@ -11,25 +10,13 @@ import { SpreedlyExpressService } from '@shared/common/spreedly/spreedly-express
 
 
 @NgModule({
-    imports: [
-        ngCommon.CommonModule,
-        AbpModule
-    ]
+    imports: [CommonModule],
 })
-export class CommonModule {
-    static forRoot(): ModuleWithProviders {
+export class CustomRegCommonModule {
+    static forRoot(): ModuleWithProviders<CommonModule> {
         return {
             ngModule: CommonModule,
-            providers: [
-                AppUiCustomizationService,
-                CookieConsentService,
-                AppSessionService,
-                AppUrlService,
-
-                TrackingService,
-                SpreedlyExpressService,
-
-            ]
+            providers: [AppUiCustomizationService, CookieConsentService, AppSessionService, AppUrlService],
         };
     }
 }

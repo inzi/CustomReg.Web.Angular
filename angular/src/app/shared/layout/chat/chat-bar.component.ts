@@ -1,4 +1,18 @@
-import { AfterViewInit, Component, EventEmitter, Injector, OnInit, Input, Output, ViewChild, ViewEncapsulation, NgZone, HostBinding, ElementRef } from '@angular/core';
+import {
+    AfterViewInit,
+    Component,
+    EventEmitter,
+    Injector,
+    OnInit,
+    Input,
+    Output,
+    ViewChild,
+    ViewEncapsulation,
+    NgZone,
+    HostBinding,
+    ElementRef,
+    HostListener,
+} from '@angular/core';
 import { CommonLookupModalComponent } from '@app/shared/common/lookup/common-lookup-modal.component';
 import { AppConsts } from '@shared/AppConsts';
 import { AppComponentBase } from '@shared/common/app-component-base';
@@ -6,7 +20,6 @@ import { DomHelper } from '@shared/helpers/DomHelper';
 import { HttpClient } from '@angular/common/http';
 import { FileUpload } from 'primeng/fileupload';
 import { finalize } from 'rxjs/operators';
-
 import {
     BlockUserInput,
     ChatSide,
@@ -23,51 +36,44 @@ import {
     ProfileServiceProxy,
     UnblockUserInput,
     UserLoginInfoDto,
-    ChatMessageReadState
+    ChatMessageReadState,
+    ChatMessageDto,
 } from '@shared/service-proxies/service-proxies';
 import { LocalStorageService } from '@shared/utils/local-storage.service';
-import * as _ from 'lodash';
-import * as moment from 'moment';
+import { filter as _filter, map as _map, forEach as _forEach, min as _min, reduce as _reduce } from 'lodash-es';
+import { DateTime } from 'luxon';
 import { ChatFriendDto } from './ChatFriendDto';
 import { ChatSignalrService } from './chat-signalr.service';
+import { DateTimeService } from '@app/shared/common/timing/date-time.service';
+import { DrawerComponent, ScrollComponent } from '@metronic/app/kt/components';
 
 @Component({
     templateUrl: './chat-bar.component.html',
     selector: 'chat-bar',
     styleUrls: ['./chat-bar.component.less'],
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
 })
 export class ChatBarComponent extends AppComponentBase implements OnInit, AfterViewInit {
-
     @Output() onProgress: EventEmitter<any> = new EventEmitter();
     @Input() userLookupModal: CommonLookupModalComponent;
+    @HostBinding('attr.ktOffcanvas')
+    @HostBinding('style.overflow')
+    @ViewChild('ChatMessage', { static: true })
+    chatMessageInput: ElementRef;
+    @ViewChild('chatScrollBar', { static: true }) chatScrollBar;
+    @ViewChild('chatImageUpload', { static: false }) chatImageUpload: FileUpload;
+    @ViewChild('chatFileUpload', { static: false }) chatFileUpload: FileUpload;
 
     public progress = 0;
+    styleOverflow: any = 'hidden';
+    friendDtoState: typeof FriendshipState = FriendshipState;
     uploadUrl: string;
     isFileSelected = false;
-
-    @HostBinding('id') id = 'kt_quick_sidebar';
-    @HostBinding('class')
-    classes = 'kt-quick-panel';
-    @HostBinding('attr.mQuickSidebarOffcanvas')
-
-    @HostBinding('style.overflow') styleOverflow: any = 'hidden';
-
-    mQuickSidebarOffcanvas: any;
-
-    @ViewChild('ChatMessage', {static: true}) chatMessageInput: ElementRef;
-    @ViewChild('chatScrollBar', {static: true}) chatScrollBar;
-
-    @ViewChild('chatImageUpload', {static: true}) chatImageUpload: FileUpload;
-    @ViewChild('chatFileUpload', {static: true}) chatFileUpload: FileUpload;
-
-    friendDtoState: typeof FriendshipState = FriendshipState;
-
     friends: ChatFriendDto[];
     currentUser: UserLoginInfoDto = this.appSession.user;
     profilePicture = AppConsts.appBaseUrl + '/assets/common/images/default-profile-picture.png';
     chatMessage = '';
-
+    chatDrawer: DrawerComponent;
     tenantToTenantChatAllowed = false;
     tenantToHostChatAllowed = false;
     interTenantChatAllowed = false;
@@ -79,11 +85,43 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
     appChatSide: typeof ChatSide = ChatSide;
     appChatMessageReadState: typeof ChatMessageReadState = ChatMessageReadState;
 
+    _isOpen: boolean;
+    _pinned = false;
+    _selectedUser: ChatFriendDto = new ChatFriendDto();
+
+    constructor(
+        private el: ElementRef,
+        injector: Injector,
+        private _friendshipService: FriendshipServiceProxy,
+        private _chatService: ChatServiceProxy,
+        private _commonLookupService: CommonLookupServiceProxy,
+        private _localStorageService: LocalStorageService,
+        private _chatSignalrService: ChatSignalrService,
+        private _profileService: ProfileServiceProxy,
+        private _httpClient: HttpClient,
+        private _dateTimeService: DateTimeService,
+        public _zone: NgZone
+    ) {
+        super(injector);
+        this.uploadUrl = AppConsts.remoteServiceBaseUrl + '/Chat/UploadFile';
+    }
+
     get chatUserSearchHint(): string {
         return this.l('ChatUserSearch_Hint');
     }
 
-    _isOpen: boolean;
+    get selectedUser(): ChatFriendDto {
+        return this._selectedUser;
+    }
+
+    get isOpen(): boolean {
+        return this._isOpen;
+    }
+
+    get pinned(): boolean {
+        return this._pinned;
+    }
+
     set isOpen(newValue: boolean) {
         if (newValue === this._isOpen) {
             return;
@@ -97,11 +135,6 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
         }
     }
 
-    get isOpen(): boolean {
-        return this._isOpen;
-    }
-
-    _pinned = false;
     set pinned(newValue: boolean) {
         if (newValue === this._pinned) {
             return;
@@ -110,11 +143,7 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
         this._pinned = newValue;
         this._localStorageService.setItem('app.chat.pinned', newValue);
     }
-    get pinned(): boolean {
-        return this._pinned;
-    }
 
-    _selectedUser: ChatFriendDto = new ChatFriendDto();
     set selectedUser(newValue: ChatFriendDto) {
         if (newValue === this._selectedUser) {
             return;
@@ -129,23 +158,11 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
         }
         this._localStorageService.setItem('app.chat.selectedUser', newValue);
     }
-    get selectedUser(): ChatFriendDto {
-        return this._selectedUser;
-    }
 
-    constructor(
-        private el: ElementRef,
-        injector: Injector,
-        private _friendshipService: FriendshipServiceProxy,
-        private _chatService: ChatServiceProxy,
-        private _commonLookupService: CommonLookupServiceProxy,
-        private _localStorageService: LocalStorageService,
-        private _chatSignalrService: ChatSignalrService,
-        private _profileService: ProfileServiceProxy,
-        private _httpClient: HttpClient,
-        public _zone: NgZone) {
-        super(injector);
-        this.uploadUrl = AppConsts.remoteServiceBaseUrl + '/Chat/UploadFile';
+    @HostListener('mouseleave') mouseleave() {
+        if (!this.pinned && this.chatDrawer) {
+            this.chatDrawer.hide();
+        }
     }
 
     shareCurrentLink() {
@@ -161,8 +178,15 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
         this._httpClient
             .post<any>(this.uploadUrl, formData)
             .pipe(finalize(() => this.chatImageUpload.clear()))
-            .subscribe(response => {
-                this.chatMessage = '[image]{"id":"' + response.result.id + '", "name":"' + response.result.name + '", "contentType":"' + response.result.contentType + '"}';
+            .subscribe((response) => {
+                this.chatMessage =
+                    '[image]{"id":"' +
+                    response.result.id +
+                    '", "name":"' +
+                    response.result.name +
+                    '", "contentType":"' +
+                    response.result.contentType +
+                    '"}';
                 this.sendMessage();
 
                 this.isFileSelected = false;
@@ -178,8 +202,15 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
         this._httpClient
             .post<any>(this.uploadUrl, formData)
             .pipe(finalize(() => this.chatFileUpload.clear()))
-            .subscribe(response => {
-                this.chatMessage = '[file]{"id":"' + response.result.id + '", "name":"' + response.result.name + '", "contentType":"' + response.result.contentType + '"}';
+            .subscribe((response) => {
+                this.chatMessage =
+                    '[file]{"id":"' +
+                    response.result.id +
+                    '", "name":"' +
+                    response.result.name +
+                    '", "contentType":"' +
+                    response.result.contentType +
+                    '"}';
                 this.sendMessage();
 
                 this.isFileSelected = false;
@@ -189,13 +220,17 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
 
     onBeforeSend(event): void {
         this.isFileSelected = true;
-        event.xhr.upload.addEventListener('progress', (e: ProgressEvent) => {
-            if (e.lengthComputable) {
-                this.progress = Math.round((e.loaded * 100) / e.total);
-            }
+        event.xhr.upload.addEventListener(
+            'progress',
+            (e: ProgressEvent) => {
+                if (e.lengthComputable) {
+                    this.progress = Math.round((e.loaded * 100) / e.total);
+                }
 
-            this.onProgress.emit({ originalEvent: e, progress: this.progress });
-        }, false);
+                this.onProgress.emit({ originalEvent: e, progress: this.progress });
+            },
+            false
+        );
     }
 
     ngOnInit(): void {
@@ -211,7 +246,7 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
     }
 
     getProfilePicture(): void {
-        this._profileService.getProfilePicture().subscribe(result => {
+        this._profileService.getProfilePicture().subscribe((result) => {
             if (result && result.profilePicture) {
                 this.profilePicture = 'data:image/jpeg;base64,' + result.profilePicture;
             }
@@ -238,13 +273,37 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
         });
     }
 
+    removeFriendUI(user: FriendDto): void {
+        this.friends = this.friends.filter((item) => {
+            if (item.friendUserId === user.friendUserId && item.friendTenantId === user.friendTenantId) {
+                return false;
+            }
+            return true;
+        });
+
+        this.quickSideBarBackClick();
+    }
+
+    remove(user: FriendDto): void {
+        this.message.confirm(this.l('AreYouSureToRemoveFromFriends'), null, (isConfirmed) => {
+            if (isConfirmed) {
+                this._friendshipService
+                    .removeFriend(user.friendUserId, user.friendTenantId ? user.friendTenantId : undefined)
+                    .subscribe(() => {
+                        this.removeFriendUI(user);
+                        this.notify.info(this.l('FriendRemoved'));
+                    });
+            }
+        });
+    }
+
     markAllUnreadMessagesOfUserAsRead(user: ChatFriendDto): void {
         if (!user || !this.isOpen) {
             return;
         }
 
-        const unreadMessages = _.filter(user.messages, m => m.readState === ChatMessageReadState.Unread);
-        const unreadMessageIds = _.map(unreadMessages, 'id');
+        const unreadMessages = _filter(user.messages, (m) => m.readState === ChatMessageReadState.Unread);
+        const unreadMessageIds = _map(unreadMessages, 'id');
 
         if (!unreadMessageIds.length) {
             return;
@@ -255,7 +314,7 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
         input.userId = user.friendUserId;
 
         this._chatService.markAllUnreadMessagesOfUserAsRead(input).subscribe(() => {
-            _.forEach(user.messages, message => {
+            _forEach(user.messages, (message) => {
                 if (unreadMessageIds.indexOf(message.id) >= 0) {
                     message.readState = ChatMessageReadState.Read;
                 }
@@ -274,11 +333,12 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
 
         let minMessageId;
         if (user.messages && user.messages.length) {
-            minMessageId = _.min(_.map(user.messages, m => m.id));
+            minMessageId = _min(_map(user.messages, (m) => m.id));
         }
 
-        this._chatService.getUserChatMessages(user.friendTenantId ? user.friendTenantId : undefined, user.friendUserId, minMessageId)
-            .subscribe(result => {
+        this._chatService
+            .getUserChatMessages(user.friendTenantId ? user.friendTenantId : undefined, user.friendUserId, minMessageId)
+            .subscribe((result) => {
                 if (!user.messages) {
                     user.messages = [];
                 }
@@ -336,7 +396,10 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
     }
 
     getFriendOrNull(userId: number, tenantId?: number): ChatFriendDto {
-        const friends = _.filter(this.friends, friend => friend.friendUserId === userId && friend.friendTenantId === tenantId);
+        const friends = _filter(
+            this.friends,
+            (friend) => friend.friendUserId === userId && friend.friendTenantId === tenantId
+        );
         if (friends.length) {
             return friends[0];
         }
@@ -345,32 +408,41 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
     }
 
     getFilteredFriends(state: FriendshipState, userNameFilter: string): FriendDto[] {
-        const foundFriends = _.filter(this.friends, friend => friend.state === state &&
-            this.getShownUserName(friend.friendTenancyName, friend.friendUserName)
-                .toLocaleLowerCase()
-                .indexOf(userNameFilter.toLocaleLowerCase()) >= 0);
+        const foundFriends = _filter(
+            this.friends,
+            (friend) =>
+                friend.state === state &&
+                this.getShownUserName(friend.friendTenancyName, friend.friendUserName)
+                    .toLocaleLowerCase()
+                    .indexOf(userNameFilter.toLocaleLowerCase()) >= 0
+        );
 
         return foundFriends;
     }
 
     getFilteredFriendsCount(state: FriendshipState): number {
-        return _.filter(this.friends, friend => friend.state === state).length;
+        return _filter(this.friends, (friend) => friend.state === state).length;
     }
 
     getUserNameByChatSide(chatSide: ChatSide): string {
-        return chatSide === ChatSide.Sender ?
-            this.currentUser.userName :
-            this.selectedUser.friendUserName;
+        return chatSide === ChatSide.Sender ? this.currentUser.userName : this.selectedUser.friendUserName;
     }
 
-    getFixedMessageTime(messageTime: moment.Moment): string {
-        return moment(messageTime).add(-1 * this.serverClientTimeDifference, 'seconds').format('YYYY-MM-DDTHH:mm:ssZ');
+    getFixedMessageTime(messageTime: DateTime): DateTime {
+        if (typeof messageTime === 'string') {
+            messageTime = this._dateTimeService.fromISODateString(messageTime);
+        }
+
+        return this._dateTimeService.plusSeconds(messageTime, -1 * this.serverClientTimeDifference);
     }
 
     getFriendsAndSettings(callback: any): void {
-        this._chatService.getUserChatFriendsWithSettings().subscribe(result => {
-            this.friends = (result.friends as ChatFriendDto[]);
-            this.serverClientTimeDifference = moment(abp.clock.now()).diff(result.serverTime, 'seconds');
+        this._chatService.getUserChatFriendsWithSettings().subscribe((result) => {
+            this.friends = result.friends as ChatFriendDto[];
+            this.serverClientTimeDifference = this._dateTimeService.getDiffInSeconds(
+                this._dateTimeService.getDate(),
+                result.serverTime
+            );
 
             this.triggerUnreadMessageCountChangeEvent();
             callback();
@@ -379,13 +451,16 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
 
     scrollToBottom(): void {
         setTimeout(() => {
-            this.chatScrollBar.directiveRef.scrollToBottom();
+            let height = ScrollComponent.getInstance(
+                document.querySelector('#kt_drawer_chat_messenger_body')
+            ).getHeight();
+            let heightInt = parseInt(height.replace('px', ''));
+            document.getElementById('kt_drawer_chat_messenger_body').scrollTop = heightInt;
         });
     }
 
     loadLastState(): void {
         const self = this;
-
         self._localStorageService.getItem('app.chat.isOpen', (err, isOpen) => {
             self.isOpen = isOpen;
 
@@ -394,7 +469,7 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
             });
 
             if (isOpen) {
-                this.mQuickSidebarOffcanvas.show();
+                this.chatDrawer.show();
                 self._localStorageService.getItem('app.chat.selectedUser', (err, selectedUser) => {
                     if (selectedUser && selectedUser.friendUserId) {
                         self.selectFriend(selectedUser);
@@ -417,30 +492,14 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
         if (!chatUser.messagesLoaded) {
             this.loadMessages(chatUser, () => {
                 chatUser.messagesLoaded = true;
-                this.adjustChatScrollbarHeight();
                 this.scrollToBottom();
-                this.chatMessageInput.nativeElement.focus();
             });
         } else {
             this.markAllUnreadMessagesOfUserAsRead(this.selectedUser);
-            this.adjustChatScrollbarHeight();
             this.scrollToBottom();
-            this.chatMessageInput.nativeElement.focus();
-        }
-    }
-
-    adjustChatScrollbarHeight(): void {
-        if (!this.selectedUser.friendUserId) {
-            return;
         }
 
-        let height =
-            document.getElementById('kt_quick_sidebar').clientHeight -
-            document.getElementsByClassName('kt-messenger-conversation')[0].getElementsByClassName('kt-portlet__head')[0].clientHeight -
-            document.getElementsByClassName('kt-messenger-conversation')[0].getElementsByClassName('kt-portlet__foot')[0].clientHeight -
-            75;
-
-        this.chatScrollBar.directiveRef.elementRef.nativeElement.parentElement.style.height = height + 'px';
+        window.dispatchEvent(new Event('resize'));
     }
 
     sendMessage(event?: any): void {
@@ -455,17 +514,20 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
 
         this.sendingMessage = true;
         const tenancyName = this.appSession.tenant ? this.appSession.tenant.tenancyName : null;
-        this._chatSignalrService.sendMessage({
-            tenantId: this.selectedUser.friendTenantId,
-            userId: this.selectedUser.friendUserId,
-            message: this.chatMessage,
-            tenancyName: tenancyName,
-            userName: this.appSession.user.userName,
-            profilePictureId: this.appSession.user.profilePictureId
-        }, () => {
-            this.chatMessage = '';
-            this.sendingMessage = false;
-        });
+        this._chatSignalrService.sendMessage(
+            {
+                tenantId: this.selectedUser.friendTenantId,
+                userId: this.selectedUser.friendUserId,
+                message: this.chatMessage,
+                tenancyName: tenancyName,
+                userName: this.appSession.user.userName,
+                profilePictureId: this.appSession.user.profilePictureId,
+            },
+            () => {
+                this.chatMessage = '';
+                this.sendingMessage = false;
+            }
+        );
     }
 
     reversePinned(): void {
@@ -477,39 +539,34 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
     }
 
     ngAfterViewInit(): void {
-        this.mQuickSidebarOffcanvas = new KTOffcanvas(this.el.nativeElement, {
+        this.chatDrawer = new DrawerComponent(document.getElementById('kt_drawer_chat'), {
             overlay: true,
-            baseClass: 'kt-quick-panel',
-            closeBy: 'kt_quick_sidebar_close',
-            toggleBy: 'kt_quick_sidebar_toggle'
+            baseClass: 'drawer',
+            overlayClass: 'drawer-overlay',
+            direction: 'end',
         });
 
-        this.mQuickSidebarOffcanvas.events.push({
-            name: 'afterHide',
-            handler: () => {
-                if (this._pinned) {
-                    this.mQuickSidebarOffcanvas.show();
-                } else {
-                    this.isOpen = false;
-                }
-            }
-        }, {
-                name: 'afterShow',
-                handler: () => {
-                    this.isOpen = true;
-                }
+        setTimeout(() => {
+            this.chatDrawer.on('kt.drawer.after.hidden', (e: Event) => {
+                this.isOpen = false;
             });
+        }, 100);
+
+        this.chatDrawer.on('kt.drawer.shown', (e: Event) => {
+            this.isOpen = true;
+        });
 
         this.userLookupModal.configure({
             title: this.l('SelectAUser'),
-            dataSource: (skipCount: number, maxResultCount: number, filter: string, tenantId?: number) => {
+            dataSource: (skipCount: number, maxResultCount: number, filter: string, tenantId?: number, excludeCurrentUser?: boolean) => {
                 const input = new FindUsersInput();
                 input.filter = filter;
                 input.maxResultCount = maxResultCount;
                 input.skipCount = skipCount;
                 input.tenantId = tenantId;
+                input.excludeCurrentUser = excludeCurrentUser;
                 return this._commonLookupService.findUsers(input);
-            }
+            },
         });
     }
 
@@ -517,7 +574,7 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
         let totalUnreadMessageCount = 0;
 
         if (this.friends) {
-            totalUnreadMessageCount = _.reduce(this.friends, (memo, friend) => memo + friend.unreadMessageCount, 0);
+            totalUnreadMessageCount = _reduce(this.friends, (memo, friend) => memo + friend.unreadMessageCount, 0);
         }
 
         abp.event.trigger('app.chat.unreadMessageCountChanged', totalUnreadMessageCount);
@@ -540,30 +597,40 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
                 message.readState = ChatMessageReadState.Unread;
                 self.triggerUnreadMessageCountChangeEvent();
 
-                if (self.isOpen && self.selectedUser !== null && user.friendTenantId === self.selectedUser.friendTenantId && user.friendUserId === self.selectedUser.friendUserId) {
+                if (
+                    self.isOpen &&
+                    self.selectedUser !== null &&
+                    user.friendTenantId === self.selectedUser.friendTenantId &&
+                    user.friendUserId === self.selectedUser.friendUserId
+                ) {
                     self.markAllUnreadMessagesOfUserAsRead(user);
                 } else {
                     self.notify.info(
-                        abp.utils.formatString('{0}: {1}', user.friendUserName, abp.utils.truncateString(message.message, 100)),
+                        abp.utils.formatString(
+                            '{0}: {1}',
+                            user.friendUserName,
+                            abp.utils.truncateString(message.message, 100)
+                        ),
                         null,
                         {
                             onclick() {
-                                if (document.body.className.indexOf('kt-quick-panel--on') < 0) {
+                                if (document.body.className.indexOf('offcanvas-on') < 0) {
                                     self.showChatPanel();
                                     self.isOpen = true;
                                 }
 
                                 self.selectFriend(user);
                                 self.pinned = true;
-                            }
-                        });
+                            },
+                        }
+                    );
                 }
             }
 
             self.scrollToBottom();
         }
 
-        abp.event.on('app.chat.messageReceived', message => {
+        this.subscribeToEvent('app.chat.messageReceived', (message) => {
             self._zone.run(() => {
                 onMessageReceived(message);
             });
@@ -574,12 +641,17 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
                 abp.notify.info(self.l('UserSendYouAFriendshipRequest', data.friendUserName));
             }
 
-            if (!_.filter(self.friends, f => f.friendUserId === data.friendUserId && f.friendTenantId === data.friendTenantId).length) {
+            if (
+                !_filter(
+                    self.friends,
+                    (f) => f.friendUserId === data.friendUserId && f.friendTenantId === data.friendTenantId
+                ).length
+            ) {
                 self.friends.push(data);
             }
         }
 
-        abp.event.on('app.chat.friendshipRequestReceived', (data, isOwnRequest) => {
+        this.subscribeToEvent('app.chat.friendshipRequestReceived', (data, isOwnRequest) => {
             self._zone.run(() => {
                 onFriendshipRequestReceived(data, isOwnRequest);
             });
@@ -594,7 +666,7 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
             user.isOnline = data.isConnected;
         }
 
-        abp.event.on('app.chat.userConnectionStateChanged', data => {
+        this.subscribeToEvent('app.chat.userConnectionStateChanged', (data) => {
             self._zone.run(() => {
                 onUserConnectionStateChanged(data);
             });
@@ -609,7 +681,7 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
             user.state = data.state;
         }
 
-        abp.event.on('app.chat.userStateChanged', data => {
+        this.subscribeToEvent('app.chat.userStateChanged', (data) => {
             self._zone.run(() => {
                 onUserStateChanged(data);
             });
@@ -625,7 +697,7 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
             self.triggerUnreadMessageCountChangeEvent();
         }
 
-        abp.event.on('app.chat.allUnreadMessagesOfUserRead', data => {
+        this.subscribeToEvent('app.chat.allUnreadMessagesOfUserRead', (data) => {
             self._zone.run(() => {
                 onAllUnreadMessagesOfUserRead(data);
             });
@@ -637,12 +709,12 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
                 return;
             }
 
-            _.forEach(user.messages, message => {
+            _forEach(user.messages, (message) => {
                 message.receiverReadState = ChatMessageReadState.Read;
             });
         }
 
-        abp.event.on('app.chat.readStateChange', data => {
+        this.subscribeToEvent('app.chat.readStateChange', (data) => {
             self._zone.run(() => {
                 onReadStateChange(data);
             });
@@ -650,26 +722,30 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
 
         function onConnected() {
             self.getFriendsAndSettings(() => {
-                DomHelper.waitUntilElementIsReady('#kt_quick_sidebar', () => {
+                DomHelper.waitUntilElementIsReady('#kt_drawer_chat', () => {
                     self.loadLastState();
                 });
             });
         }
 
-        abp.event.on('app.chat.connected', () => {
+        this.subscribeToEvent('app.chat.connected', () => {
             self._zone.run(() => {
                 onConnected();
             });
         });
     }
 
-    showChatPanel(): void {
-        document.body.className += ' kt-quick-panel--on';
-        document.getElementById('kt_quick_sidebar').className += ' kt-quick-panel--on';
+    getReadStateHtml(message: ChatMessageDto): string {
+        let readStateClass = message.receiverReadState === ChatMessageReadState.Read ? ' text-primary' : ' text-muted';
+        return message.side === ChatSide.Sender
+            ? '<i class="read-state-check fa fa-check' + readStateClass + '" aria-hidden="true"></i>'
+            : '';
     }
 
-    onWindowResize(event): void {
-        this.adjustChatScrollbarHeight();
+    showChatPanel(): void {
+        document.body.setAttribute('data-kt-drawer-chat', 'on');
+        document.body.setAttribute('data-kt-drawer', 'on');
+        document.getElementById('kt_drawer_chat').className += ' drawer-on';
     }
 
     init(): void {
@@ -678,6 +754,9 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
 
         this.tenantToTenantChatAllowed = this.feature.isEnabled('App.ChatFeature.TenantToTenant');
         this.tenantToHostChatAllowed = this.feature.isEnabled('App.ChatFeature.TenantToHost');
-        this.interTenantChatAllowed = this.feature.isEnabled('App.ChatFeature.TenantToTenant') || this.feature.isEnabled('App.ChatFeature.TenantToHost') || !this.appSession.tenant;
+        this.interTenantChatAllowed =
+            this.feature.isEnabled('App.ChatFeature.TenantToTenant') ||
+            this.feature.isEnabled('App.ChatFeature.TenantToHost') ||
+            !this.appSession.tenant;
     }
 }

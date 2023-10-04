@@ -3,5 +3,5 @@
 export const environment = {
     production: true,
     hmr: false,
-    appConfig: 'appconfig.prod.json'
+    appConfig: 'appconfig.production.json',
 };

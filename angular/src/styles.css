@@ -1,4 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'assets/metronic/themes/default/css/style.bundle.css';
+/* @import 'assets/metronic/themes/theme2/css/style.bundle.css'; */
+/* @import 'assets/metronic/themes/theme3/css/style.bundle.css';
+@import 'assets/metronic/themes/theme4/css/style.bundle.css';
+@import 'assets/metronic/themes/theme5/css/style.bundle.css';
+@import 'assets/metronic/themes/theme6/css/style.bundle.css';
+@import 'assets/metronic/themes/theme7/css/style.bundle.css';
+@import 'assets/metronic/themes/theme8/css/style.bundle.css';
+@import 'assets/metronic/themes/theme9/css/style.bundle.css';
+@import 'assets/metronic/themes/theme10/css/style.bundle.css';
+@import 'assets/metronic/themes/theme11/css/style.bundle.css';
+@import 'assets/metronic/themes/theme12/css/style.bundle.css';
+@import 'assets/metronic/themes/theme13/css/style.bundle.css'; */
+
+
+
+
 
 .margin-left-5 {
     margin-left: 5px !important;
@@ -78,21 +95,36 @@
 
 /* Sweet alert */
 
-.swal2-title {
-    display: inline-block !important;
-}
-
 body.swal2-height-auto {
     height: inherit !important;
 }
 
 .swal2-popup.swal2-toast {
-    padding: 12px 10px 12px 0px !important;
+    padding: 10px 12px !important;
+    display: block !important;
+}
+
+.swal2-popup.swal2-toast .swal2-header,
+.swal2-popup.swal2-toast .swal2-title,
+.swal2-popup.swal2-toast .swal2-content {
+    text-align: left !important;
+    margin: 0 !important;
+}
+
+.swal2-popup.swal2-toast .swal2-title {
+    margin-bottom: 4px !important;
+}
+
+.swal2-icon.swal2-info::before,
+.swal2-icon.swal2-warning::before,
+.swal2-icon.swal2-success::before,
+.swal2-icon.swal2-error::before {
+    content: "";
 }
 
 @keyframes glowing {
     0% {
-        opacity: .3;
+        opacity: 0.3;
     }
 
     50% {
@@ -100,7 +132,7 @@ body.swal2-height-auto {
     }
 
     100% {
-        opacity: .3;
+        opacity: 0.3;
     }
 }
 
@@ -108,30 +140,51 @@ body.swal2-height-auto {
     animation: glowing 2s infinite;
 }
 
-/* Full size Modals */
-
-.modal-full {
-    min-width: 100%;
-    margin: 0;
+.root-initial-loader .overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(51, 51, 51, 0.8);
+    z-index: 99999 !important;
+    width: 100%;
+    height: 100%;
 }
 
-    .modal-full .modal-content {
-        min-height: 100vh;
+.root-initial-loader i {
+    position: absolute;
+    color: rgb(91, 167, 234);
+    z-index: 100000 !important;
+    top: 50%;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+
+.root-initial-loader .fa-spin-2x {
+    -webkit-animation: fa-spin 1s infinite linear;
+    animation: fa-spin 1s infinite linear;
+}
+
+ngx-spinner .loading-text {
+    font-weight: bold;
+    color: white;
+    font-size: 1.3em;
+}
+
+bs-days-calendar-view+bs-days-calendar-view {
+    margin-left: 10px;
+}
+
+bs-days-calendar-view {
+    display: inline-block;
+    border-radius: 4px 0 0 4px;
+}
+
+@media (max-width: 768px) {
+    .btn-md-icon {
+        margin-right: 0 !important;
+        padding-right: 0 !important;
     }
-
-/* Froala -- make z-index higher than modals */
-
-.fr-toolbar.fr-inline {
-    z-index: 1060;
 }
-
-/* Spreedly -- Super important styles !!! -- */
-
-.spreedly-modal-overlay {
-    z-index: 21000 !important;
-}
-
-#spreedly-wrapper {
-    top: 80px;
-}
-

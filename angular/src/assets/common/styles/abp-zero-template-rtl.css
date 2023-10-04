@@ -33,7 +33,11 @@ nav.m-menu__submenu--right span.m-menu__arrow {
 }
 
 .page-quick-sidebar-pinner {
-    right: 400px !important;
+    right: 390px !important;
+}
+
+.kt-quick-panel__close{
+    right: 360px !important;
 }
 
 .selected-chat-user div.actions {
@@ -48,3 +52,9 @@ nav.m-menu__submenu--right span.m-menu__arrow {
 .ui-tree .ui-treenode-children {
     padding-right: 20px !important;
 }
+
+.kt-header__topbar div.dropdown-menu{
+    left:0px !important;
+    right: auto !important;
+}
+

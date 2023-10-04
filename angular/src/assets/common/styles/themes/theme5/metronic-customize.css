@@ -1,26 +1,35 @@
-.kt-header-mobile .kt-header__brand-logo-default {
-  height: 52px !important;
-  padding-top: 10px;
-  padding-bottom: 10px;
+theme5-layout {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
 }
-.cc-window {
-  background-color: #282a3a;
+
+#kt_wrapper > ng-component {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
 }
-.cc-btn {
-  background-color: #5867dd;
-  border-color: #5867dd;
-  color: #ffffff;
+
+.unread-notification-count {
+    position: absolute;
+    top: 2px;
+    left: 19px;
 }
-.cc-message {
-  color: #fefefe;
+
+.unread-chat-message-count {
+    position: absolute;
+    top: -6px;
+    left: 13px;
 }
-.kt-header__topbar-user span.kt-header__topbar-username {
-  display: none !important;
+
+p-autoComplete{
+    padding: 10px;
 }
-body ul.kt-menu__nav li.kt-menu__item--here .kt-menu__hor-arrow,
-body ul.kt-menu__nav li:not(.kt-menu__item--active):hover .kt-menu__hor-arrow {
-    color: #3d94fb !important;
+
+.menuSearchBarContainer{
+    width: calc(100% - 20px);
 }
-body .mobile-subscription-warning {
-  background-color: transparent !important;
-}
+
+#kt_chat_contacts_header {
+    padding: 0 1rem !important;
+  }

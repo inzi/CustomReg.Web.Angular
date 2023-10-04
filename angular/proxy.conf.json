@@ -1,0 +1,7 @@
+{
+  "/AbpUserConfiguration/*": {
+    "target": "https://customreg-api-test.azurewebsites.net",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

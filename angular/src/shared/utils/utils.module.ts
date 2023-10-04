@@ -6,8 +6,8 @@ import { ButtonBusyDirective } from './button-busy.directive';
 import { FileDownloadService } from './file-download.service';
 import { FriendProfilePictureComponent } from './friend-profile-picture.component';
 import { LocalStorageService } from './local-storage.service';
-import { MomentFormatPipe } from './moment-format.pipe';
-import { MomentFromNowPipe } from './moment-from-now.pipe';
+import { LuxonFormatPipe } from './luxon-format.pipe';
+import { LuxonFromNowPipe } from './luxon-from-now.pipe';
 import { ValidationMessagesComponent } from './validation-messages.component';
 import { EqualValidator } from './validation/equal-validator.directive';
 import { PasswordComplexityValidator } from './validation/password-complexity-validator.directive';
@@ -18,7 +18,12 @@ import { ArrayToTreeConverterService } from './array-to-tree-converter.service';
 import { TreeDataHelperService } from './tree-data-helper.service';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import { PermissionPipe } from '@shared/common/pipes/permission.pipe';
+import { PermissionAnyPipe } from '@shared/common/pipes/permission-any.pipe';
+import { PermissionAllPipe } from '@shared/common/pipes/permission-all.pipe';
 import { FeatureCheckerPipe } from '@shared/common/pipes/feature-checker.pipe';
+import { DatePickerLuxonModifierDirective } from './date-time/date-picker-luxon-modifier.directive';
+import { DateRangePickerLuxonModifierDirective } from './date-time/date-range-picker-luxon-modifier.directive';
+import { GuidGeneratorService } from './guid-generator.service';
 
 import { SplitByCasePipe } from './split-by-case.pipe';
 import { KeysPipe } from './keys.pipe';
@@ -31,9 +36,7 @@ import { ProductPricePipe } from './product-price.pipe';
 
 
 @NgModule({
-    imports: [
-        CommonModule
-    ],
+    imports: [CommonModule],
     providers: [
         FileDownloadService,
         LocalStorageService,
@@ -41,7 +44,7 @@ import { ProductPricePipe } from './product-price.pipe';
         StyleLoaderService,
         ArrayToTreeConverterService,
         TreeDataHelperService,
-        PriceOrTextPipe
+        GuidGeneratorService
     ],
     declarations: [
         EqualValidator,
@@ -50,22 +53,17 @@ import { ProductPricePipe } from './product-price.pipe';
         AutoFocusDirective,
         BusyIfDirective,
         FriendProfilePictureComponent,
-        MomentFormatPipe,
-        MomentFromNowPipe,
+        LuxonFormatPipe,
+        LuxonFromNowPipe,
         ValidationMessagesComponent,
         NullDefaultValueDirective,
         LocalizePipe,
         PermissionPipe,
+        PermissionAnyPipe,
         FeatureCheckerPipe,
-        
-        SplitByCasePipe,
-        KeysPipe,
-        RangePipe,
-        SafeUrlPipe,
-        SafeHtmlPipe,
-        SafeScriptPipe,
-        PriceOrTextPipe,
-        ProductPricePipe,
+        DatePickerLuxonModifierDirective,
+        DateRangePickerLuxonModifierDirective,
+        PermissionAllPipe,
     ],
     exports: [
         EqualValidator,
@@ -74,22 +72,17 @@ import { ProductPricePipe } from './product-price.pipe';
         AutoFocusDirective,
         BusyIfDirective,
         FriendProfilePictureComponent,
-        MomentFormatPipe,
-        MomentFromNowPipe,
+        LuxonFormatPipe,
+        LuxonFromNowPipe,
         ValidationMessagesComponent,
         NullDefaultValueDirective,
         LocalizePipe,
         PermissionPipe,
+        PermissionAnyPipe,
         FeatureCheckerPipe,
-        
-        SplitByCasePipe,
-        KeysPipe,
-        RangePipe,
-        SafeUrlPipe,
-        SafeHtmlPipe,
-        SafeScriptPipe,
-        PriceOrTextPipe,
-        ProductPricePipe,
-    ]
+        DatePickerLuxonModifierDirective,
+        DateRangePickerLuxonModifierDirective,
+        PermissionAllPipe,
+    ],
 })
 export class UtilsModule { }

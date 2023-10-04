@@ -1,9 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { DashboardComponent } from './dashboard/dashboard.component';
-import { EventsComponent } from './events/events.component';
-import { EventResolver } from './event/event-resolver';
-import { CanDeactivateEvent } from './event/CanDeactivateEvent';
 
 @NgModule({
     imports: [
@@ -11,23 +7,17 @@ import { CanDeactivateEvent } from './event/CanDeactivateEvent';
             {
                 path: '',
                 children: [
-                    { path: 'dashboard', component: DashboardComponent, },
-                    { path: 'events', component: EventsComponent, data: { permission: 'Pages.Tenant.Events' } },
                     {
-                        path: 'event/:eventId',
-                        loadChildren: () => import('./event/event.module').then(m => m.EventModule), //Lazy load
-                        data: { preload: true },
-                        resolve: {
-                            event: EventResolver
-                        },
-                        canDeactivate: [CanDeactivateEvent]
+                        path: 'dashboard',
+                        loadChildren: () => import('./dashboard/dashboard.module').then((m) => m.DashboardModule),
+                        data: { permission: 'Pages.Tenant.Dashboard' },
                     },
-                ]
-            }
-        ])
+                    { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+                    { path: '**', redirectTo: 'dashboard' },
+                ],
+            },
+        ]),
     ],
-    exports: [
-        RouterModule
-    ]
+    exports: [RouterModule],
 })
-export class MainRoutingModule { }
+export class MainRoutingModule {}
