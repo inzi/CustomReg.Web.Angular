@@ -1,6 +1,6 @@
 {
-  "remoteServiceBaseUrl": "https://customreg-api-test.azurewebsites.net",
-  "appBaseUrl": "https://customreg-test.azurewebsites.net",
+  "remoteServiceBaseUrl": "http://localhost:44340",
+  "appBaseUrl": "http://localhost:4200",
   "applicationInsights_instrumentationKey": "de8846e6-7384-4997-9778-653252035808",
   "spreedly_environment_key": "VXk4aggImtQrxd5ZNfQkFGeI2OL",
   "stripe_publishable_api_key": "pk_test_Az74frhD4h1hSBYR0bRteuol",
