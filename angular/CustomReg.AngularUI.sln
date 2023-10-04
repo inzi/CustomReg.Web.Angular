@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.26228.4
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34024.191
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomReg.AngularUI", "CustomReg.AngularUI.csproj", "{897DB66C-0334-456F-89E7-12F6BA03C4BC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CustomReg.AngularUI", "CustomReg.AngularUI.csproj", "{897DB66C-0334-456F-89E7-12F6BA03C4BC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -18,5 +18,8 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7388C792-339B-455A-9887-3899973CF496}
 	EndGlobalSection
 EndGlobal
