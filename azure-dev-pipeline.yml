@@ -43,7 +43,7 @@ jobs:
       displayName: 'Building'
       inputs:
         ProjectDirectory: 'angular'
-        Arguments: 'run ng-high-mem build --configuration=$(ng.configuration)'
+        Arguments: 'run build --configuration=$(ng.configuration)'
 
     - task: PowerShell@2
       displayName: 'Update appconfig for environment $(ng.configuration)'
