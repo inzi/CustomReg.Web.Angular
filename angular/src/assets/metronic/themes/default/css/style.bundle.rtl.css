@@ -46032,7 +46032,7 @@ body,
     background-color: var(--kt-app-aside-base-bg-color-mobile);
     box-shadow: var(--kt-app-aside-base-box-shadow-mobile);
     border-right: var(--kt-app-aside-base-border-start-mobile);
-    order-left: var(--kt-app-aside-base-border-end-mobile);
+    border-left: var(--kt-app-aside-base-border-end-mobile);
     margin-right: 0px;
     margin-left: 0px;
     margin-top: 0px;
