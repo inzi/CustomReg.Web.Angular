@@ -1,5 +1,5 @@
 {
-  "remoteServiceBaseUrl": "http://localhost:44340",
+  "remoteServiceBaseUrl": "https://customreg-dev-api.azurewebsites.net/",
   "appBaseUrl": "http://localhost:4200",
   "applicationInsights_instrumentationKey": "de8846e6-7384-4997-9778-653252035808",
   "spreedly_environment_key": "VXk4aggImtQrxd5ZNfQkFGeI2OL",

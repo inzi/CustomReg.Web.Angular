@@ -40,12 +40,12 @@ import { KeyValueListManagerComponent } from './key-value-list-manager/key-value
 import * as wjcCore from 'wijmo/wijmo';
 wjcCore.setLicenseKey('Adam.Nagle,919212422526378#B0t22U68WN0ZmZkdWVSljY8oWYRhmUWhldQVVeFBneGlGNsN4ZhdVdxJnTMFDawhHa4AVZZdWe73CO6QmSihzYFNEMPB5dhV6SGpkTGlXMIlUUSh6QHdlcz4Wa8MzTWZVWu3Cd9JUMDRVdPRHM5pnRNVkcHdFW0hENJNETw2WWHNzS5p6d6Nzc4ATYxtSerMUMWhzapRmaFR6U9E5TSNVNhVVVPZGc7RnWphGVHlHO7lHORpWSCZETiBjUqhmdLRFNSZ7dDdFM6wWZPx4cWljdBlHRYV6QoNWOQ54Mvh5TxNXeFpUcqlENPZVe7lmYYFEe9x4Sq9WcqlnWOZGWBhkb5Nle9pmbCBXRPd5LPVEN9tmQ036aCRUZaJ4aHRjYTNTRQpFR9h7UrIlNxJmRCVjY5sCbUVmWGJjZwIHRZFzchFkbXZlS6l5RzxGVZhXeQhWayFnb8MHTIpmI0IyUiwiIxQDO5YUQzUjI0ICSiwCNxQTO8ETN9kTM0IicfJye#4Xfd5nIJBjMSJiOiMkIsIibvl6cuVGd8VEIgQXZlh6U8VGbGBybtpWaXJiOi8kI1xSfiUTSOFlI0IyQiwiIu3Waz9WZ4hXRgAicldXZpZFdy3GclJFIv5mapdlI0IiTisHL3JyS7gDSiojIDJCLi86bpNnblRHeFBCI73mUpRHb55EIv5mapdlI0IiTisHL3JCNGZDRiojIDJCLi86bpNnblRHeFBCIQFETPBCIv5mapdlI0IiTisHL3JyMDBjQiojIDJCLiUmcvNEIv5mapdlI0IiTisHL3JSV8cTQiojIDJCLi86bpNnblRHeFBCI4JXYoNEbhl6YuFmbpZEIv5mapdlI0IiTis7W0ICZyBlIsISMzcDM8ADI8EjNwgTMwIjI0ICdyNkIsISZsdWYOBSbhRWQiojIh94QiwiI8czM6ITNyIDNyEjM9ETOiojIklkIs4nIxYHOxAjMiojIyVmdiwSZzxWYmpjIyNHZisnOiwmbBJye0ICRIwII');
 
-import { FileUploadModule } from 'primeng/primeng';
+// import { FileUploadModule } from 'primeng/primeng';
 
 import { EventDataService } from './event-data.service';
 import { DatetimePickerComponent } from './datetime-picker/datetime-picker.component';
-import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
-import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bootstrap-datepicker-config.service';
+// import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+// import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bootstrap-datepicker-config.service';
 import { CreditCardModalComponent } from './credit-card-modal/credit-card-modal.component';
 import { CurrencyPipe } from '@angular/common';
 import { AddressDisplayComponent } from './address/address-display/address-display.component';
@@ -78,12 +78,12 @@ import { WebcamModule } from 'ngx-webcam';
         FormsModule,
         ReactiveFormsModule,
         ModalModule.forRoot(),
-        TooltipModule.forRoot(),
-        PopoverModule.forRoot(),
+        // TooltipModule.forRoot(),
+        // PopoverModule.forRoot(),
         BsDropdownModule.forRoot(),
         TabsModule.forRoot(),
-        TypeaheadModule.forRoot(),
-        CollapseModule,
+        // TypeaheadModule.forRoot(),
+        // CollapseModule,
         UtilsModule,
         CustomRegCommonModule,
         TableModule,

@@ -153,15 +153,15 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
             namedPrinter: undefined,
             networkPrinter: new NetworkPrinter({
                 host: this.host.value,
-                port: this.port.value,
+                port: parseInt(this.port.value),
                 asImage: this.asImage.value,
-                asImageDPI: this.asImageDPI.value
+                asImageDPI: parseInt(this.asImageDPI.value)
             }),
             networkPrinter2: new NetworkPrinter({
                 host: this.host2.value,
-                port: this.port2.value,
+                port: parseInt(this.port2.value),
                 asImage: this.asImage2.value,
-                asImageDPI: this.asImageDPI2.value
+                asImageDPI: parseInt(this.asImageDPI2.value)
             }),
             dpi: this.networkDpi.value,
             dpI2: this.networkDpi2.value,
@@ -182,7 +182,7 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
             windowsPrinter: new WindowsPrinter({
                 printerName: this.printerName.value,
                 asImage: this.asImageWin.value,
-                asImageDPI: this.asImageDPIWin.value
+                asImageDPI: parseInt(this.asImageDPIWin.value)
             }),
             networkPrinter: undefined,
             networkPrinter2: undefined,
