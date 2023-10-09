@@ -18,14 +18,6 @@ import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module'
 
 NgxBootstrapDatePickerConfigService.registerNgxBootstrapDatePickerLocales();
 
-import { EventsComponent } from './events/events.component';
-import { CreateEventModalComponent } from './events/create-event-modal/create-event-modal.component';
-import { EditEventModalComponent } from './events/edit-event-modal/edit-event-modal.component';
-import { EventResolver } from './event/event-resolver';
-import { CanDeactivateEvent } from './event/CanDeactivateEvent';
-import { TableModule } from 'primeng/table';
-import { GlobalAttendeeSearchComponent } from './dashboard/global-attendee-search/global-attendee-search.component';
-
 @NgModule({
     imports: [
         CommonModule,

@@ -165,6 +165,11 @@ import { CopyEventComponent } from './events/copy-event/copy-event.component';
                         loadChildren: () => import('./mass-notifications/mass-notifications.module').then((m) => m.MassNotificationsModule),
                         data: { permission: 'Pages.Administration.MassNotification' },
                     },
+                    {
+                        path: 'copy-event',
+                        loadChildren: () => import('./events/events.module').then((m) => m.EventsModule),
+                        data: {},
+                    },
                     { path: '', redirectTo: 'hostDashboard', pathMatch: 'full' },
                     { path: '**', redirectTo: 'hostDashboard' },
                 ],

@@ -65,7 +65,7 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
     }
 
     reinitializeMenu(): void {
-        this.menu = this._appNavigationService.getMenu();
+        this.menu = this._appNavigationService.getMenu(null);
         this.currentRouteUrl = this.router.url.split(/[?#]/)[0];
 
         setTimeout(() => {

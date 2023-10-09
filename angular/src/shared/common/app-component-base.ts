@@ -13,9 +13,13 @@ import { AppUrlService } from '@shared/common/nav/app-url.service';
 import { AppSessionService } from '@shared/common/session/app-session.service';
 import { AppUiCustomizationService } from '@shared/common/ui/app-ui-customization.service';
 import { PrimengTableHelper } from 'shared/helpers/PrimengTableHelper';
-import { UiCustomizationSettingsDto } from '@shared/service-proxies/service-proxies';
+import { EventDto, JournalEntryType, PaymentStatus, UiCustomizationSettingsDto } from '@shared/service-proxies/service-proxies';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { NgxSpinnerTextService } from '@app/shared/ngx-spinner-text.service';
+import { TrackingService } from './tracking/tracking.service';
+import { Title } from '@angular/platform-browser';
+import * as moment from 'moment';
+import { EventDataService } from './event-data.service';
 
 interface AbpEventSubscription {
     eventName: string;

@@ -1,5 +1,5 @@
 import { PermissionCheckerService } from 'abp-ng2-module';
-import { Component, Injector, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, Injector, Input, OnInit, ViewEncapsulation, ChangeDetectorRef } from '@angular/core';
 import { NavigationEnd, NavigationCancel, Router } from '@angular/router';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AppMenu } from './app-menu';
@@ -26,7 +26,8 @@ export class TopBarMenuComponent extends AppComponentBase implements OnInit {
         injector: Injector,
         private router: Router,
         public permission: PermissionCheckerService,
-        private _appNavigationService: AppNavigationService
+        private _appNavigationService: AppNavigationService,
+        private changeDetector: ChangeDetectorRef
     ) {
         super(injector);
     }

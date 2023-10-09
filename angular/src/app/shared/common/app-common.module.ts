@@ -42,34 +42,33 @@ wjcCore.setLicenseKey('Adam.Nagle,919212422526378#B0t22U68WN0ZmZkdWVSljY8oWYRhmU
 
 // import { FileUploadModule } from 'primeng/primeng';
 
-import { EventDataService } from './event-data.service';
-import { DatetimePickerComponent } from './datetime-picker/datetime-picker.component';
-// import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
-// import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bootstrap-datepicker-config.service';
-import { CreditCardModalComponent } from './credit-card-modal/credit-card-modal.component';
-import { CurrencyPipe } from '@angular/common';
-import { AddressDisplayComponent } from './address/address-display/address-display.component';
-import { AddressInputComponent } from './address/address-input/address-input.component';
-import { PhoneInputComponent } from './phone-input/phone-input.component';
-import { WysiwygComponent } from './wysiwyg/wysiwyg.component';
-import { FroalaEditorModule, FroalaViewModule } from 'angular-froala-wysiwyg';
-import { PrintButtonComponent } from './print-button/print-button.component';
-import { EditRegistrantModalComponent } from './edit-registrant-modal/edit-registrant-modal.component';
-import { EditRegistrantPhotoModalComponent } from './edit-registrant-photo-modal/edit-registrant-photo-modal.component';
-import { EditRegistrantSeatsComponent } from './edit-registrant-seats/edit-registrant-seats.component';
-import { SelectedPrinterService } from './select-printer/selected-printer.service';
-import { EditDemographicsComponent } from './edit-registrant-modal/edit-demographics/edit-demographics.component';
-import { EditDemographicsRadioGridComponent } from './edit-registrant-modal/edit-demographics/edit-demographics-radio-grid/edit-demographics-radio-grid.component';
-import { EditDemographicsDropdownComponent } from './edit-registrant-modal/edit-demographics/edit-demographics-dropdown/edit-demographics-dropdown.component';
-import { EditDemographicCheckboxComponent } from './edit-registrant-modal/edit-demographics/edit-demographics-checkbox/edit-demographic-checkbox.component';
-import { PdfmakeService } from './pdfmake.service';
-import { PdfViewerComponent } from './pdf-viewer/pdf-viewer.component';
-import { PdfEditorComponent } from './pdf-editor/pdf-editor.component';
-import { SelectPrinterComponent } from './select-printer/select-printer.component';
-import { NamedPrinterComponent } from './namedprinter/namedprinter.component';
-import { PendingChangesGuard } from './pending-changes-guard';
-import { ImageCropperModule } from 'ngx-image-cropper';
-import { WebcamModule } from 'ngx-webcam';
+// import { EventDataService } from './event-data.service';
+// import { DatetimePickerComponent } from './datetime-picker/datetime-picker.component';
+// // import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+// // import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bootstrap-datepicker-config.service';
+// import { CreditCardModalComponent } from './credit-card-modal/credit-card-modal.component';
+// import { CurrencyPipe } from '@angular/common';
+// import { AddressDisplayComponent } from './address/address-display/address-display.component';
+// import { AddressInputComponent } from './address/address-input/address-input.component';
+// import { PhoneInputComponent } from './phone-input/phone-input.component';
+// import { WysiwygComponent } from './wysiwyg/wysiwyg.component';
+// import { FroalaEditorModule, FroalaViewModule } from 'angular-froala-wysiwyg';
+// import { PrintButtonComponent } from './print-button/print-button.component';
+// import { EditRegistrantModalComponent } from './edit-registrant-modal/edit-registrant-modal.component';
+// import { EditRegistrantPhotoModalComponent } from './edit-registrant-photo-modal/edit-registrant-photo-modal.component';
+// import { EditRegistrantSeatsComponent } from './edit-registrant-seats/edit-registrant-seats.component';
+// import { SelectedPrinterService } from './select-printer/selected-printer.service';
+// import { EditDemographicsComponent } from './edit-registrant-modal/edit-demographics/edit-demographics.component';
+// import { EditDemographicsRadioGridComponent } from './edit-registrant-modal/edit-demographics/edit-demographics-radio-grid/edit-demographics-radio-grid.component';
+// import { EditDemographicsDropdownComponent } from './edit-registrant-modal/edit-demographics/edit-demographics-dropdown/edit-demographics-dropdown.component';
+// import { EditDemographicCheckboxComponent } from './edit-registrant-modal/edit-demographics/edit-demographics-checkbox/edit-demographic-checkbox.component';
+// import { PdfmakeService } from './pdfmake.service';
+// import { PdfViewerComponent } from './pdf-viewer/pdf-viewer.component';
+// import { PdfEditorComponent } from './pdf-editor/pdf-editor.component';
+// import { SelectPrinterComponent } from './select-printer/select-printer.component';
+// import { NamedPrinterComponent } from './namedprinter/namedprinter.component';
+// import { PendingChangesGuard } from './pending-changes-guard';
+// import { ImageCropperModule } from 'ngx-image-cropper';
 
 
 @NgModule({

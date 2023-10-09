@@ -23,7 +23,6 @@ export class OrganizationUnitsComponent extends AppComponentBase {
     ouSelected(event: any): void {
         this.organizationUnit = event;
         this.ouMembers.organizationUnit = event;
-        //this.ouRoles.organizationUnit = event;
-        this.ouEvents.organizationUnit = event;
+        this.ouRoles.organizationUnit = event;
     }
 }

@@ -1,6 +1,6 @@
 import { Component, OnChanges, Injector, ViewChild, TemplateRef, Input } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { BsModalService, BsModalRef } from 'ngx-bootstrap';
+import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { PrinterRouting, NetworkPrinter, WindowsPrinter } from '@shared/service-proxies/service-proxies';
 import { SelectedPrinterService } from './selected-printer.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';

@@ -22,7 +22,7 @@ export class SpreedlyExpressService {
     private initialized = new BehaviorSubject(false);
 
     private modalSave = new Subject<string>(); //emits the spreedly token
-    private modalClose = new Subject();
+    private modalClose = new Subject<void>();
 
     //public
     modalSave$ = this.modalSave.pipe(distinctUntilChanged());
