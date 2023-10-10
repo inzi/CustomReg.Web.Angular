@@ -2,7 +2,13 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ModalModule, TabsModule, TooltipModule, BsDatepickerModule, ButtonsModule, CollapseModule, BsDropdownModule } from 'ngx-bootstrap';
+import { ButtonsModule } from 'ngx-bootstrap/buttons';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
+import { TabsModule } from 'ngx-bootstrap/tabs';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { CollapseModule } from 'ngx-bootstrap/collapse';
+
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 
@@ -38,6 +44,7 @@ import { FieldStateRuleComponent } from './form-builder/reg-visibility/field-sta
 import { RegistrationToolboxComponent } from './form-builder/registration-toolbox/registration-toolbox.component';
 import { ToolComponent } from './form-builder/tool/tool.component';
 import { MultiToolTypeComponent } from './form-builder/reg-settings/multi-tool-type/multi-tool-type.component';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 
 @NgModule({

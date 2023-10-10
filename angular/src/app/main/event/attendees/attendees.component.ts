@@ -8,7 +8,8 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import { Subject, fromEvent, BehaviorSubject, Subscription } from 'rxjs';
 
 import { Table } from 'primeng/table';
-import { LazyLoadEvent, FileUpload } from 'primeng/primeng';
+import { LazyLoadEvent } from 'primeng/api';
+import { FileUpload } from 'primeng/fileupload';
 import { debounceTime, distinctUntilChanged, finalize, pluck, map, filter, buffer, take, tap } from 'rxjs/operators';
 import { AppConsts } from '@shared/AppConsts';
 import { HttpClient } from '@angular/common/http';

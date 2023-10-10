@@ -49,6 +49,7 @@ export class ManageProductsComponent extends AppComponentBase implements OnChang
     deleteProduct(packageId: string | null, selectionId: string | null) {
         this.message.confirm(
             '',
+            this.l('AreYouSure'),
             isConfirmed => {
                 if (isConfirmed) {
                     this._registrantService.deleteProductSale(this.registrant.id, packageId || '', selectionId || '')

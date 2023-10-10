@@ -1,9 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { PopoverModule, TypeaheadModule, ProgressbarModule } from 'ngx-bootstrap';
-import { InputMaskModule } from 'primeng/primeng';
-import { FileUploadModule as PrimeNgFileUploadModule } from 'primeng/primeng';
+import { PopoverModule } from 'ngx-bootstrap/popover';
+import { ProgressbarModule } from 'ngx-bootstrap/progressbar';
+import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
+
+import { InputMaskModule } from 'primeng/inputmask';
+import { FileUploadModule as PrimeNgFileUploadModule } from 'primeng/fileupload';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
@@ -47,7 +50,6 @@ import { UniqueEmailService } from '@app/shared/formrenderer/unique-email.servic
 import { FieldVisibilityService } from '@app/shared/formrenderer/field-visibility-service';
 import { GleaninIntegrationService } from './gleanin-integration.service';
 
-
 @NgModule({
     imports: [
         CommonModule,
@@ -62,11 +64,9 @@ import { GleaninIntegrationService } from './gleanin-integration.service';
 
         AppCommonModule,
         UtilsModule,
-        ScrollToModule.forRoot()
+        ScrollToModule.forRoot(),
     ],
-    exports: [
-        RenderFormComponent
-    ],
+    exports: [RenderFormComponent],
     declarations: [
         RenderFormComponent,
         NavbarComponent,
@@ -108,6 +108,6 @@ import { GleaninIntegrationService } from './gleanin-integration.service';
         UniqueEmailService,
         FieldVisibilityService,
         GleaninIntegrationService,
-    ]
+    ],
 })
-export class FormRendererModule { }
+export class FormRendererModule {}

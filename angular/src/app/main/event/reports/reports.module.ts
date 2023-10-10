@@ -6,8 +6,9 @@ import { RouterModule } from '@angular/router';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 
-import { TooltipModule, BsDatepickerModule } from 'ngx-bootstrap';
-import { BsDropdownModule } from 'ngx-bootstrap';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { TableModule } from 'primeng/table';
 
 import { AdvancedReportsComponent } from './advanced-reports/advanced-reports.component';
@@ -24,12 +25,32 @@ import { StatusComponent } from './filters/status/status.component';
 @NgModule({
     imports: [
         RouterModule.forChild([
-            { path: 'advanced', component: AdvancedReportsComponent, data: { permission: 'Pages.Tenant.Event.Reports' } },
+            {
+                path: 'advanced',
+                component: AdvancedReportsComponent,
+                data: { permission: 'Pages.Tenant.Event.Reports' },
+            },
             { path: 'sales', component: SalesComponent, data: { permission: 'Pages.Tenant.Event.Reports.Sales' } },
-            { path: 'revenue', component: RevenueComponent, data: { permission: 'Pages.Tenant.Event.Reports.Revenue' } },
-            { path: 'promo-codes', component: PromoCodesComponent, data: { permission: 'Pages.Tenant.Event.Reports.PromoCodes' } },
-            { path: 'geographic', component: GeographicComponent, data: { permission: 'Pages.Tenant.Event.Reports.Geographic' } },
-            { path: 'demographics', component: DemographicsComponent, data: { permission: 'Pages.Tenant.Event.Reports.Demographics' } },
+            {
+                path: 'revenue',
+                component: RevenueComponent,
+                data: { permission: 'Pages.Tenant.Event.Reports.Revenue' },
+            },
+            {
+                path: 'promo-codes',
+                component: PromoCodesComponent,
+                data: { permission: 'Pages.Tenant.Event.Reports.PromoCodes' },
+            },
+            {
+                path: 'geographic',
+                component: GeographicComponent,
+                data: { permission: 'Pages.Tenant.Event.Reports.Geographic' },
+            },
+            {
+                path: 'demographics',
+                component: DemographicsComponent,
+                data: { permission: 'Pages.Tenant.Event.Reports.Demographics' },
+            },
         ]),
 
         CommonModule,
@@ -42,7 +63,6 @@ import { StatusComponent } from './filters/status/status.component';
         BsDropdownModule,
         BsDatepickerModule,
         TableModule,
-
     ],
     declarations: [
         AdvancedReportsComponent,
@@ -55,6 +75,6 @@ import { StatusComponent } from './filters/status/status.component';
         StatusComponent,
         PromoCodesComponent,
     ],
-    exports: [RouterModule]
+    exports: [RouterModule],
 })
-export class ReportsModule { }
+export class ReportsModule {}

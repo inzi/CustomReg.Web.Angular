@@ -1,5 +1,5 @@
 import { Component, ViewChild, OnInit, Injector, Output, EventEmitter, ElementRef } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { EventServiceProxy, FormType } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
@@ -66,7 +66,7 @@ export class AddRegistrantModalComponent extends AppComponentBase implements OnI
         if (this.addAttendeeForm && this.addAttendeeForm.completed) {
             this.addAttendeeForm.reset();
         } else {
-            this.message.confirm('You will lose all data on this form.',
+            this.message.confirm('You will lose all data on this form.',this.l('AreYouSure'),
                 isConfirmed => {
                     if (isConfirmed) {
                         this.addAttendeeForm.reset();
@@ -82,7 +82,7 @@ export class AddRegistrantModalComponent extends AppComponentBase implements OnI
             this.active = false;
             this.modal.hide();
         } else {
-            this.message.confirm('You will lose all data on this form.',
+            this.message.confirm('You will lose all data on this form.',this.l('AreYouSure'),
                 isConfirmed => {
                     if (isConfirmed) {
                         this.addAttendeeForm.reset();

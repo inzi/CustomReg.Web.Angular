@@ -1,5 +1,5 @@
 import { Component, ViewChild, OnChanges, Injector, Input, Output, EventEmitter, ElementRef } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { EventServiceProxy, ExhibitingCompanyDetailsDto, FormType } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { RenderFormComponent } from '@app/shared/formrenderer';

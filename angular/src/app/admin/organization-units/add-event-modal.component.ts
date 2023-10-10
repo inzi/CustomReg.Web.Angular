@@ -2,10 +2,10 @@ import { Component, EventEmitter, Injector, Output, ViewChild } from '@angular/c
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { FindOrganizationUnitEventsInput, NameValueDto, OrganizationUnitServiceProxy, EventsToOrganizationUnitInput } from '@shared/service-proxies/service-proxies';
 import * as _ from 'lodash';
-import { ModalDirective } from 'ngx-bootstrap';
-import { LazyLoadEvent } from 'primeng/components/common/lazyloadevent';
-import { Paginator } from 'primeng/components/paginator/paginator';
-import { Table } from 'primeng/components/table/table';
+import { ModalDirective } from 'ngx-bootstrap/modal';
+import { LazyLoadEvent } from 'primeng/api';
+import { Paginator } from 'primeng/paginator';
+import { Table } from 'primeng/table';
 import { IEventsWithOrganizationUnit } from './events-with-organization-unit';
 import { finalize } from 'rxjs/operators';
 

@@ -133,7 +133,7 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
 
   removeAttendee(registrant: RegistrantListDto) {
     this.message.confirm(
-      'Remove ' + registrant.firstName + " " + registrant.lastName + ' from group?',
+      'Remove ' + registrant.firstName + " " + registrant.lastName + ' from group?',this.l('AreYouSure'),
       isConfirmed => {
         if (isConfirmed) {
           this.loading = true;
@@ -158,7 +158,7 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
       this.message.error("Group email address required to do this");
     } else {
       this.message.confirm(
-        this.l('SendGroupRegistrationReceiptEmailWarningMessage', groupEmail),
+        this.l('SendGroupRegistrationReceiptEmailWarningMessage', groupEmail),this.l('AreYouSure'),
         isConfirmed => {
           if (isConfirmed) {
             this.loading = true;
@@ -178,7 +178,7 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
   addPayment(groupRegistration: GroupRegistrationDto): (payment: JournalEntryEditDto, token?: string) => Observable<JournalEntryListDto> {
     if (this.isGranted('Pages.Tenant.Event.Attendees.Payment.Add')) {
       return (payment: JournalEntryEditDto, token?: string) => {
-        return this._groupRegistrationService.addPayment(groupRegistration.id, payment, token)
+        return this._groupRegistrationService.addPayment(groupRegistration.id, token, payment)
           .pipe(tap(() => {
             //this.onModified.emit();
             this.getGroupDetails();

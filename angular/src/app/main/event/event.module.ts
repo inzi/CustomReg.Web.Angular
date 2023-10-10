@@ -1,13 +1,25 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ModalModule, TabsModule, TooltipModule, ProgressbarModule, BsDropdownModule, CollapseModule, PopoverModule, ButtonsModule, BsDatepickerModule } from 'ngx-bootstrap';
+import { ButtonsModule } from 'ngx-bootstrap/buttons';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
+import { TabsModule } from 'ngx-bootstrap/tabs';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { PopoverModule } from 'ngx-bootstrap/popover';
+import { CollapseModule } from 'ngx-bootstrap/collapse';
+import { ProgressbarModule } from 'ngx-bootstrap/progressbar';
+
+
+
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { CountoModule } from 'angular2-counto';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { TableModule } from 'primeng/table';
-import { MultiSelectModule, FileUploadModule } from 'primeng/primeng';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { FileUploadModule } from 'primeng/fileupload';
+
 
 import { WjCoreModule } from 'wijmo/wijmo.angular2.core';
 import { WjGridModule } from 'wijmo/wijmo.angular2.grid';
@@ -44,6 +56,7 @@ import { VerifiedsByTypeComponent } from './event-dashboard/verifieds-by-type/ve
 import { EventOnboardingComponent } from './event-dashboard/event-onboarding/event-onboarding.component';
 import { RegistrationTrendComponent } from './event-dashboard/registration-trend/registration-trend.component';
 import { MarketingComponent } from './marketing/marketing.component';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 
 @NgModule({

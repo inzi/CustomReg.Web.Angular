@@ -6061,7 +6061,7 @@ export class EventServiceProxy {
      * @param endDay (optional) 
      * @return Success
      */
-    getEventStatistics(eventId: number | undefined, startDay: DateTime | undefined, endDay: DateTime | undefined): Observable<EventStatisticsDto> {
+    getEventStatistics(eventId: number | undefined, startDay: moment.Moment | DateTime | undefined, endDay: moment.Moment | DateTime | undefined): Observable<EventStatisticsDto> {
         let url_ = this.baseUrl + "/api/services/app/Event/GetEventStatistics?";
         if (eventId === null)
             throw new Error("The parameter 'eventId' cannot be null.");
@@ -33389,8 +33389,8 @@ export interface IEventInputListDtoOfProductsInventoryEditDto {
 export class EventListDto implements IEventListDto {
     id!: number;
     name!: string | undefined;
-    startDay!: DateTime | undefined;
-    endDay!: DateTime | undefined;
+    startDay!: any | undefined;
+    endDay!: any | undefined;
     daysOut!: number | undefined;
     currencyCode!: string | undefined;
     registrantsTotal!: number;
@@ -39649,7 +39649,7 @@ export class JournalEntryEditDto implements IJournalEntryEditDto {
     amount!: number;
     currencyCode!: string | undefined;
     description!: string | undefined;
-    transactionDate!: DateTime | undefined;
+    transactionDate!: any | undefined;
 
     constructor(data?: IJournalEntryEditDto) {
         if (data) {
@@ -39693,7 +39693,7 @@ export interface IJournalEntryEditDto {
     amount: number;
     currencyCode: string | undefined;
     description: string | undefined;
-    transactionDate: DateTime | undefined;
+    transactionDate: any | undefined;
 }
 
 export class JournalEntryListDto implements IJournalEntryListDto {
@@ -39705,7 +39705,7 @@ export class JournalEntryListDto implements IJournalEntryListDto {
     amountAuthorized!: number;
     currencyCode!: string | undefined;
     description!: string | undefined;
-    creationTime!: DateTime;
+    creationTime!: any;
     transactionDate!: DateTime | undefined;
     paymentMethodToken!: string | undefined;
 
@@ -52944,8 +52944,8 @@ export interface IUpdateEditionDto {
 
 export class UpdateEventInput implements IUpdateEventInput {
     name!: string;
-    startDay!: DateTime | undefined;
-    endDay!: DateTime | undefined;
+    startDay!: any | undefined;
+    endDay!: any | undefined;
     id!: number;
 
     constructor(data?: IUpdateEventInput) {

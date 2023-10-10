@@ -3,13 +3,18 @@ import * as ngCommon from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule, HttpClientJsonpModule } from '@angular/common/http';
 
-import { ModalModule, TabsModule, TooltipModule, ProgressbarModule, ButtonsModule } from 'ngx-bootstrap';
+import { ButtonsModule } from 'ngx-bootstrap/buttons';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
+import { TabsModule } from 'ngx-bootstrap/tabs';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { ProgressbarModule } from 'ngx-bootstrap/progressbar';
+
 import { FileUploadModule } from '@node_modules/ng2-file-upload';
 
 import { TableModule } from 'primeng/table';
-import { MultiSelectModule } from 'primeng/primeng';
+import { MultiSelectModule } from 'primeng/multiselect';
 
-import { AbpModule } from '@abp/abp.module';
+import { AbpModule } from 'abp-ng2-module';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
@@ -70,11 +75,10 @@ import { EmailsModule } from '@app/shared/emails/emails.module';
     providers: [
     ],
     exports: [
-        ExhibitingCompanyMembersComponent,
-        AddExhibitorModalComponent,
-
-        ExhibitingCompanyDetailsComponent,
-        EditExhibitingCompanyModalComponent
+       // ExhibitingCompanyMembersComponent,
+       // AddExhibitorModalComponent,
+       // ExhibitingCompanyDetailsComponent,
+      //  EditExhibitingCompanyModalComponent
     ]
 })
 export class ExhibitorModule { }

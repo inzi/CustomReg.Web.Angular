@@ -3,7 +3,7 @@ import { ReplaySubject, Subject } from 'rxjs';
 
 import { RenderedForm } from './rendered-form';
 
-import { PermissionCheckerService } from '@abp/auth/permission-checker.service';
+import { PermissionCheckerService } from 'abp-ng2-module';
 
 import * as _ from 'lodash';
 import { ScrollToService, ScrollToConfigOptions } from '@nicky-lenaers/ngx-scroll-to';

@@ -11,7 +11,7 @@ import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { AppConsts } from '@shared/AppConsts';
-import { FileUpload } from 'primeng/primeng';
+import { FileUpload } from 'primeng/fileupload';
 
 @Component({
     selector: 'app-membership',

@@ -2,7 +2,7 @@ import { Component, TemplateRef, Injector, OnInit, Input, ViewChild, Output, Eve
 import { RegistrantServiceProxy, JournalEntryListDto, JournalEntryEditDto, JournalEntryType, AddressDto } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { BsModalService } from 'ngx-bootstrap/modal';
-import { BsModalRef } from 'ngx-bootstrap';
+import { BsModalRef } from 'ngx-bootstrap/modal';
 
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
@@ -144,6 +144,7 @@ export class ManagePaymentsComponent extends AppComponentBase implements OnInit 
     deletePayment(payment: JournalEntryListDto) {
         this.message.confirm(
             'Delete Payment',
+            this.l('AreYouSure'),
             isConfirmed => {
                 if (isConfirmed) {
                     this.saving = true;
@@ -160,7 +161,7 @@ export class ManagePaymentsComponent extends AppComponentBase implements OnInit 
 
     void(payment: JournalEntryListDto) {
         this.message.confirm(
-            this.currencyPipe.transform(payment.grossAmount, this.event.settings.currencyCode) + ' will be be voided.',
+            this.currencyPipe.transform(payment.grossAmount, this.event.settings.currencyCode) + ' will be be voided.',this.l('AreYouSure'),
             isConfirmed => {
                 if (isConfirmed) {
                     this.saving = true;
@@ -176,7 +177,7 @@ export class ManagePaymentsComponent extends AppComponentBase implements OnInit 
     }
     refundFull(payment: JournalEntryListDto) {
         this.message.confirm(
-            this.currencyPipe.transform(payment.grossAmount, this.event.settings.currencyCode) + ' will be refunded to the card.',
+            this.currencyPipe.transform(payment.grossAmount, this.event.settings.currencyCode) + ' will be refunded to the card.',this.l('AreYouSure'),
             isConfirmed => {
                 if (isConfirmed) {
                     this.saving = true;
@@ -199,8 +200,8 @@ export class ManagePaymentsComponent extends AppComponentBase implements OnInit 
 
     refundPartialSubmit() {
         this.message.confirm(
-            this.currencyPipe.transform(this.refundThisPartialAmount, this.event.settings.currencyCode) + ' will be refunded to the card.',
-            isConfirmed => {
+            this.currencyPipe.transform(this.refundThisPartialAmount, this.event.settings.currencyCode) + ' will be refunded to the card.',this.l('AreYouSure'),
+            (isConfirmed) => {
                 if (isConfirmed) {
                     this.saving = true;
                     this.partialRefundModalRef.hide();
@@ -218,6 +219,7 @@ export class ManagePaymentsComponent extends AppComponentBase implements OnInit 
     captureAuthorization(payment: JournalEntryListDto) {
         this.message.confirm(
             'Capture Authorization',
+            this.l('AreYouSure'),
             isConfirmed => {
                 if (isConfirmed) {
                     this.saving = true;

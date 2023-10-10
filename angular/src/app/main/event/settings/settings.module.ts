@@ -1,7 +1,15 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ModalModule, TooltipModule, TabsModule, BsDropdownModule, CollapseModule, PopoverModule, TypeaheadModule, ButtonsModule, BsDatepickerModule } from 'ngx-bootstrap';
+import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
+import { ButtonsModule } from 'ngx-bootstrap/buttons';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
+import { TabsModule } from 'ngx-bootstrap/tabs';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { PopoverModule } from 'ngx-bootstrap/popover';
+import { CollapseModule } from 'ngx-bootstrap/collapse';
+
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { TableModule } from 'primeng/table';
@@ -24,7 +32,7 @@ import { EditMemberModalComponent } from './membership/edit-member-modal/edit-me
 import { MembershipFormComponent } from './membership/membership-form/membership-form.component';
 import { DemographicsComponent } from '@app/main/event/settings/demographics/demographics.component';
 import { EmailsComponent } from '@app/main/event/settings/emails/emails.component';
-import { FileUploadModule } from 'primeng/primeng';
+import { FileUploadModule } from 'primeng/fileupload';
 import { TagInputModule } from 'ngx-chips';
 import { PrintingComponent } from '@app/main/event/settings/printing/printing.component';
 import { BulkPrintModalComponent } from '@app/main/event/settings/printing/bulk-print-modal/bulk-print-modal.component';
@@ -41,6 +49,7 @@ import { BarcodeSettingsComponent } from './printing/tickets/barcode-settings/ba
 import { ExampleBarcodeComponent } from './printing/tickets/barcode-settings/example-barcode/example-barcode.component';
 import { ProductSummaryComponent } from './emails/product-summary/product-summary.component';
 import { IntegrationSettingsComponent } from '@app/main/event/settings/integration/integration.component';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 @NgModule({
     imports: [
@@ -92,6 +101,6 @@ import { IntegrationSettingsComponent } from '@app/main/event/settings/integrati
         ExampleBarcodeComponent,
         ProductSummaryComponent,
         IntegrationSettingsComponent,
-    ]
+    ],
 })
-export class SettingsModule { }
+export class SettingsModule {}

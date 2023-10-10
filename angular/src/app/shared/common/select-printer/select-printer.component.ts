@@ -215,18 +215,19 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
         this.notify.success('Printing to Nowhere');
     }
 
+    //TODO fix error
     public clearPrinter() {
-        this.message.confirm(
-            this.l('ChangePrinter') + '?',
-            isConfirmed => {
-                if (isConfirmed) {
-                    this._selectedPrinterService.selectPrinter(this.eventId, null);
-                    this.selectedPrinter = this._selectedPrinterService.getSelectedPrinter(this.eventId);
-                    setTimeout(() =>
-                        this.openPrinterModal()
-                        , 100);
-                }
-            },
-        );
+        // this.message.confirm(
+        //     this.l('ChangePrinter') + '?',
+        //     isConfirmed => {
+        //         if (isConfirmed) {
+        //             this._selectedPrinterService.selectPrinter(this.eventId, null);
+        //             this.selectedPrinter = this._selectedPrinterService.getSelectedPrinter(this.eventId);
+        //             setTimeout(() =>
+        //                 this.openPrinterModal()
+        //                 , 100);
+        //         }
+        //     },
+        // );
     }
 }

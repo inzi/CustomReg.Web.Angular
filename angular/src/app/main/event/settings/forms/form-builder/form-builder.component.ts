@@ -2,7 +2,7 @@ import { Component, Injector, Input, HostListener } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ComponentCanDeactivate } from '@app/shared/common/pending-changes-guard';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
-import { DragulaService } from 'ng2-dragula/ng2-dragula';
+import { DragulaService } from 'ng2-dragula';
 
 import { FormDefinitionDto, FieldDto } from '@shared/service-proxies/service-proxies';
 import { SelectedFieldService } from './selected-field.service';

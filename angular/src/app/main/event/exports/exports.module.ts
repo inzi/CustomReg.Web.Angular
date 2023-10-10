@@ -2,7 +2,11 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-import { ModalModule, TabsModule, TooltipModule, ButtonsModule, BsDropdownModule } from 'ngx-bootstrap';
+import { ButtonsModule } from 'ngx-bootstrap/buttons';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
+import { TabsModule } from 'ngx-bootstrap/tabs';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 
@@ -40,7 +44,7 @@ import { RevenueExportComponent } from './revenue-export/revenue-export.componen
         FullExportComponent,
         CancellationsComponent,
         AbandonmentsComponent,
-        RevenueExportComponent
-    ]
+        RevenueExportComponent,
+    ],
 })
-export class ExportsModule { }
+export class ExportsModule {}
