@@ -5,7 +5,7 @@ import { ReplaySubject } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { first } from 'rxjs/operators';
 import { AppConsts } from '@shared/AppConsts';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { AppComponentBase } from '@shared/common/app-component-base';
 

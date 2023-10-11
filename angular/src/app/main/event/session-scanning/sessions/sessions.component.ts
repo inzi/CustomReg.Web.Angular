@@ -55,6 +55,7 @@ export class SessionsComponent extends AppComponentBase implements OnInit {
     deleteSession(session: SessionDto): void {
         this.message.confirm(
             '',
+            this.l('AreYouSure'),
             (isConfirmed) => {
                 if (isConfirmed) {
                     this._sessionsServiceProxy.delete(this.event.id, session.id)

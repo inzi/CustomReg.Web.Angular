@@ -7369,7 +7369,7 @@ export class EventServiceProxy {
      * @param eventId (optional) 
      * @return Success
      */
-    getFormByType(eventId: number | undefined, formType: FormType2): Observable<NullableIdDtoOfGuid> {
+    getFormByType(eventId: number | undefined, formType: FormType): Observable<NullableIdDtoOfGuid> {
         let url_ = this.baseUrl + "/api/services/app/Event/GetFormByType?";
         if (eventId === null)
             throw new Error("The parameter 'eventId' cannot be null.");
@@ -31587,7 +31587,7 @@ export interface IDemographicsEmbeddedInBarcode {
 }
 
 export class DemographicsReportDto implements IDemographicsReportDto {
-    creationTime!: DateTime;
+    creationTime!: any;
     type!: string | undefined;
     status!: RegistrantStatus;
     question!: string | undefined;
@@ -32366,7 +32366,7 @@ export class EmailLogDto implements IEmailLogDto {
     to!: string | undefined;
     cc!: string | undefined;
     subject!: string | undefined;
-    dateSent!: DateTime;
+    dateSent!: any;
     id!: string;
 
     constructor(data?: IEmailLogDto) {
@@ -35789,7 +35789,7 @@ export interface IFormEditDetailsDto {
     name: string | undefined;
     description: string | undefined;
     isActive: boolean;
-    activeUntil: DateTime | undefined;
+    activeUntil: any | undefined;
     inactiveHtmlContent: string | undefined;
 }
 
@@ -35912,7 +35912,7 @@ export class FormListDto implements IFormListDto {
     description!: string | undefined;
     active!: boolean;
     isActive!: boolean;
-    activeUntil!: DateTime | undefined;
+    activeUntil!: any | undefined;
     inactiveHtmlContent!: string | undefined;
     url!: string | undefined;
     analyticsSettings!: FormAnalyticsSettings;
@@ -36197,7 +36197,7 @@ export interface IGeneralSettingsEditDto {
 }
 
 export class GeographicReportDto implements IGeographicReportDto {
-    creationTime!: DateTime;
+    creationTime!: any;
     type!: string | undefined;
     status!: RegistrantStatus;
     addressCountry!: string | undefined;
@@ -44991,7 +44991,7 @@ export class PricingPeriodsListDto implements IPricingPeriodsListDto {
 export interface IPricingPeriodsListDto {
     id: string;
     description: string | undefined;
-    endTime: DateTime | undefined;
+    endTime: any | undefined;
     endTimeFixedToEventMilestone: boolean;
 }
 
@@ -46155,7 +46155,7 @@ export interface IPromoCodesEditDto {
     type: string | undefined;
     description: string | undefined;
     isActive: boolean;
-    activeUntil: DateTime | undefined;
+    activeUntil: DateTime | moment.Moment | undefined;
     maximumUses: number | undefined;
     packageDiscounts: ProductPromoCodeDiscountEditDto[] | undefined;
     selectionDiscounts: ProductPromoCodeDiscountEditDto[] | undefined;
@@ -46167,7 +46167,7 @@ export class PromoCodesListDto implements IPromoCodesListDto {
     type!: string | undefined;
     description!: string | undefined;
     isActive!: boolean;
-    activeUntil!: DateTime | undefined;
+    activeUntil!: any | undefined;
     readonly isCurrentlyActive!: boolean;
     maximumUses!: number | undefined;
     uses!: number;
@@ -46943,7 +46943,7 @@ export class RegistrantBaseExportDto implements IRegistrantBaseExportDto {
     credentials!: string | undefined;
     title!: string | undefined;
     fullName!: string | undefined;
-    dateOfBirth!: DateTime | undefined;
+    dateOfBirth!: any | undefined;
     adaRequirements!: string | undefined;
     dietaryRestrictions!: string | undefined;
     marketingConsent!: MarketingConsentListDto;
@@ -49419,7 +49419,7 @@ export interface IRevenueExportDto {
 }
 
 export class RevenueReportDto implements IRevenueReportDto {
-    creationTime!: DateTime;
+    creationTime!: any;
     transactionDate!: DateTime | undefined;
     type!: JournalEntryType;
     description!: string | undefined;
@@ -49692,7 +49692,7 @@ export interface ISalesForceJobResults {
 
 export class SalesReportDto implements ISalesReportDto {
     registrantId!: string;
-    creationTime!: DateTime;
+    creationTime!: any;
     type!: string | undefined;
     status!: RegistrantStatus;
     salesPrice!: number;
@@ -52467,7 +52467,7 @@ export interface ITicketDto {
 }
 
 export class TicketSalesReportDto implements ITicketSalesReportDto {
-    creationTime!: DateTime;
+    creationTime!: any;
     type!: string | undefined;
     status!: RegistrantStatus;
     quantity!: number;

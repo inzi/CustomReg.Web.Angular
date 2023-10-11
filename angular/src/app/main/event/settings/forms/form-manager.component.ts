@@ -131,6 +131,7 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
     saveSwap(formToSwap: FormListDto): void {
         this.message.confirm(
             '',
+            this.l('AreYouSure'),
             isConfirmed => {
                 if (isConfirmed) {
                     this._eventService.swapForms(this.event.id, this.swappingForm1.id, formToSwap.id)
@@ -150,6 +151,7 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
     delete(): void {
         this.message.confirm(
             '',
+            this.l('AreYouSure'),
             isConfirmed => {
                 if (isConfirmed) {
                     this.saving = true;

@@ -88,6 +88,7 @@ export class EventsComponent extends AppComponentBase {
 
     deleteEvent(event: EventListDto): void {
         this.message.confirm(
+            '',
             this.l('AreYouSureToDeleteTheEvent', event.name),
             isConfirmed => {
                 if (isConfirmed) {

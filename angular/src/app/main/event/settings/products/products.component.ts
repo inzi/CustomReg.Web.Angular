@@ -73,7 +73,7 @@ export class ProductsComponent extends AppComponentBase implements OnInit {
     }
 
     deletePackage(item: PackageEditDto): void {
-        this.message.confirm(this.l('AreYouSure'), result => {
+        this.message.confirm('',this.l('AreYouSure'), result => {
             if (result) {
                 _.pull(this.packages, item);
                 this.packagesForm.form.markAsTouched();
@@ -130,7 +130,7 @@ export class ProductsComponent extends AppComponentBase implements OnInit {
     }
 
     deleteSelection(item: SelectionEditDto): void {
-        this.message.confirm(this.l('AreYouSure'), result => {
+        this.message.confirm('',this.l('AreYouSure'), result => {
             if (result) {
                 _.pull(this.selections, item);
                 this.selectionsForm.form.markAsTouched();

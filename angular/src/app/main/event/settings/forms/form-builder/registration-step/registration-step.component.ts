@@ -35,6 +35,7 @@ export class RegistrationStepComponent extends AppComponentBase {
     deleteStep() {
         this.message.confirm(
             '',
+            this.l('AreYouSure'),
             (isConfirmed) => {
                 if (isConfirmed) {
                     this.delete.emit(this.step);

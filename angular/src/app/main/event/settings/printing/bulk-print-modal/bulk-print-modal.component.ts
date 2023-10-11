@@ -175,7 +175,7 @@ export class BulkPrintModalComponent extends AppComponentBase implements OnDestr
     }
 
     clearQueue() {
-        this.message.confirm('Clear Queue?', result:  => {
+        this.message.confirm('Clear Queue?', this.l('AreYouSure'), result  => {
             if (result) {
                 this.loadingBatches = true;
                 this._registrantAppService.clearBulkPrintBatches(this.event.id, this.selectedPrinterName)
