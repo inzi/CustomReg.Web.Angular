@@ -222,7 +222,7 @@ export class FullExportComponent extends ExportComponentBase implements OnInit {
     }
 
     deleteDefinition(name: string) {
-        this.message.confirm('Delete ' + name, (result) => {
+        this.message.confirm('Delete ' + name, this.l('AreYouSure'), (result) => {
             if (result) {
                 this.loadColumns();
                 this.loadFilters();

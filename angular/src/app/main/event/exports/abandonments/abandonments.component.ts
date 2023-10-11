@@ -91,7 +91,7 @@ export class AbandonmentsComponent extends AppComponentBase {
   }
 
   delete(emailAddress: string) {
-    this.message.confirm('Delete Abandonment: ' + emailAddress, result => {
+    this.message.confirm('Delete Abandonment: ' + emailAddress, this.l('AreYouSure'), result => {
       if (result) {
         this._reportsService.deleteAbandonment(this.event.id, emailAddress)
           .subscribe(() => {

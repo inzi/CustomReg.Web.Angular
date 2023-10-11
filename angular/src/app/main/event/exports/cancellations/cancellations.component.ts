@@ -212,7 +212,7 @@ export class CancellationsComponent extends ExportComponentBase implements OnIni
     }
 
     deleteDefinition(name: string) {
-        this.message.confirm('Delete ' + name, (result) => {
+        this.message.confirm('Delete ' + name, this.l('AreYouSure'), (result) => {
             if (result) {
                 this.loadColumns();
                 this.loadFilters();

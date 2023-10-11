@@ -47,7 +47,7 @@ export class ExhibitingCompaniesBulkEditComponent extends AppComponentBase imple
   }
 
   cancel() {
-    this.message.confirm('',
+    this.message.confirm('',this.l('AreYouSure'),
       result => {
         if (result) {
           this.onCancel.emit(null);

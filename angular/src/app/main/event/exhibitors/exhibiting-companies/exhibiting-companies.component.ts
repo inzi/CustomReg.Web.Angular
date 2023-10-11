@@ -56,7 +56,7 @@ export class ExhibitingCompaniesComponent extends AppComponentBase implements Af
 
     bulkSendWelcomeEmail() {
         this.message.confirm(
-            this.l('BulkSendWelcomeEmailWarningMessage', this.companiesReadyForWelcomeEmail),
+            this.l('BulkSendWelcomeEmailWarningMessage', this.companiesReadyForWelcomeEmail), this.l('AreYouSure'),
             isConfirmed => {
                 if (isConfirmed) {
                     this.loading.next(true);

@@ -33389,8 +33389,8 @@ export interface IEventInputListDtoOfProductsInventoryEditDto {
 export class EventListDto implements IEventListDto {
     id!: number;
     name!: string | undefined;
-    startDay!: any | undefined;
-    endDay!: any | undefined;
+    startDay!: DateTime | undefined;
+    endDay!: DateTime | undefined;
     daysOut!: number | undefined;
     currencyCode!: string | undefined;
     registrantsTotal!: number;
@@ -39649,7 +39649,7 @@ export class JournalEntryEditDto implements IJournalEntryEditDto {
     amount!: number;
     currencyCode!: string | undefined;
     description!: string | undefined;
-    transactionDate!: any | undefined;
+    transactionDate!: DateTime | undefined;
 
     constructor(data?: IJournalEntryEditDto) {
         if (data) {
@@ -39693,7 +39693,7 @@ export interface IJournalEntryEditDto {
     amount: number;
     currencyCode: string | undefined;
     description: string | undefined;
-    transactionDate: any | undefined;
+    transactionDate: DateTime | undefined;
 }
 
 export class JournalEntryListDto implements IJournalEntryListDto {
@@ -39705,7 +39705,7 @@ export class JournalEntryListDto implements IJournalEntryListDto {
     amountAuthorized!: number;
     currencyCode!: string | undefined;
     description!: string | undefined;
-    creationTime!: any;
+    creationTime!: DateTime;
     transactionDate!: DateTime | undefined;
     paymentMethodToken!: string | undefined;
 
@@ -52944,8 +52944,8 @@ export interface IUpdateEditionDto {
 
 export class UpdateEventInput implements IUpdateEventInput {
     name!: string;
-    startDay!: any | undefined;
-    endDay!: any | undefined;
+    startDay!: DateTime | undefined;
+    endDay!: DateTime | undefined;
     id!: number;
 
     constructor(data?: IUpdateEventInput) {

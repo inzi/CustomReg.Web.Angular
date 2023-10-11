@@ -7,8 +7,7 @@ import { FlexGridFilter } from 'wijmo/wijmo.grid.filter';
 import { FlexGridXlsxConverter } from 'wijmo/wijmo.grid.xlsx';
 
 import * as _ from 'lodash';
-import * as moment from 'moment';
-
+import * as moment from 'moment-timezone';
 export abstract class ExportComponentBase extends AppComponentBase {
 
     abstract get fileName(): string;
