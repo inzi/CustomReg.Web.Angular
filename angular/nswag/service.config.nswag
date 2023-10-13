@@ -3,7 +3,7 @@
   "defaultVariables": null,
   "swaggerGenerator": {
     "fromSwagger": {
-      "url": "http://localhost:44340/swagger/v1/swagger.json",
+      "url": "https://customreg-api-test.azurewebsites.net/swagger/v1/swagger.json",
       "output": null
     }
   },
