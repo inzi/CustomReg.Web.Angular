@@ -1,7 +1,7 @@
 import { Component, Injector, ViewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { EntityDto, TenantServiceProxy, UpdateTenantFeaturesInput } from '@shared/service-proxies/service-proxies';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { FeatureTreeComponent } from '../shared/feature-tree.component';
 import { finalize } from 'rxjs/operators';
 
@@ -12,7 +12,7 @@ import { finalize } from 'rxjs/operators';
 export class TenantFeaturesModalComponent extends AppComponentBase {
 
     @ViewChild('tenantFeaturesModal', {static: true}) modal: ModalDirective;
-    @ViewChild('featureTree', {static: false}) featureTree: FeatureTreeComponent;
+    @ViewChild('featureTree') featureTree: FeatureTreeComponent;
 
     active = false;
     saving = false;

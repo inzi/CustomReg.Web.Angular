@@ -1,5 +1,4 @@
-import { IAjaxResponse } from '@abp/abpHttpInterceptor';
-import { TokenService } from '@abp/auth/token.service';
+import {IAjaxResponse, TokenService} from 'abp-ng2-module';
 import { Component, Injector, OnInit } from '@angular/core';
 import { AppConsts } from '@shared/AppConsts';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
