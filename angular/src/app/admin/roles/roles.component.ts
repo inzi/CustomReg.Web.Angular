@@ -2,7 +2,7 @@ import { Component, Injector, ViewChild, OnInit } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { RoleListDto, RoleServiceProxy } from '@shared/service-proxies/service-proxies';
-import { Table } from 'primeng/components/table/table';
+import { Table } from 'primeng/table';
 import { CreateOrEditRoleModalComponent } from './create-or-edit-role-modal.component';
 import { EntityTypeHistoryModalComponent } from '@app/shared/common/entityHistory/entity-type-history-modal.component';
 import * as _ from 'lodash';

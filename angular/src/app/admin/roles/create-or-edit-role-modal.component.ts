@@ -1,7 +1,7 @@
 import { Component, ElementRef, EventEmitter, Injector, Output, ViewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { CreateOrUpdateRoleInput, RoleEditDto, RoleServiceProxy } from '@shared/service-proxies/service-proxies';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { PermissionTreeComponent } from '../shared/permission-tree.component';
 import { finalize } from 'rxjs/operators';
 
@@ -12,7 +12,7 @@ import { finalize } from 'rxjs/operators';
 export class CreateOrEditRoleModalComponent extends AppComponentBase {
 
     @ViewChild('createOrEditModal', {static: true}) modal: ModalDirective;
-    @ViewChild('permissionTree', {static: false}) permissionTree: PermissionTreeComponent;
+    @ViewChild('permissionTree') permissionTree: PermissionTreeComponent;
 
     @Output() modalSave: EventEmitter<any> = new EventEmitter<any>();
 
