@@ -1,5 +1,5 @@
 import { Component, ViewChild, Injector, Output, EventEmitter, OnInit } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import {
     ExhibitingCompanyServiceProxy, ExhibitingCompanyDetailsDto, CreateOrEditExhibitingCompanyDto, PhoneNumberEditDto, EmailAddressEditDto, ExhibitingCompanyAllotmentEditDto, AllotmentDto, ProductListDto
 } from '@shared/service-proxies/service-proxies';
@@ -18,7 +18,7 @@ export class EditExhibitingCompanyModalComponent extends AppComponentBase implem
 
     @Output() modalSave = new EventEmitter<CreateOrEditExhibitingCompanyDto>();
 
-    @ViewChild('modal', {static: false}) modal: ModalDirective;
+    @ViewChild('modal') modal: ModalDirective;
 
     id = '';
     exhibitingCompany: CreateOrEditExhibitingCompanyDto;

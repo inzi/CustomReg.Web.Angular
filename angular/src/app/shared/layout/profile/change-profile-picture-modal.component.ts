@@ -1,11 +1,10 @@
-import { IAjaxResponse } from '@abp/abpHttpInterceptor';
-import { TokenService } from '@abp/auth/token.service';
+import { IAjaxResponse, TokenService } from 'abp-ng2-module';
 import { Component, Injector, ViewChild } from '@angular/core';
 import { AppConsts } from '@shared/AppConsts';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ProfileServiceProxy, UpdateProfilePictureInput } from '@shared/service-proxies/service-proxies';
 import { FileUploader, FileUploaderOptions, FileItem } from 'ng2-file-upload';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 
 @Component({

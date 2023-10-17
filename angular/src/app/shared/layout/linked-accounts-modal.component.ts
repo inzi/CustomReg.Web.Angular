@@ -1,12 +1,12 @@
-import { AbpMultiTenancyService } from '@abp/multi-tenancy/abp-multi-tenancy.service';
+import { AbpMultiTenancyService } from 'abp-ng2-module';
 import { Component, EventEmitter, Injector, Output, ViewChild } from '@angular/core';
 import { LinkedAccountService } from '@app/shared/layout/linked-account.service';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { LinkedUserDto, UnlinkUserInput, UserLinkServiceProxy } from '@shared/service-proxies/service-proxies';
-import { ModalDirective } from 'ngx-bootstrap';
-import { LazyLoadEvent } from 'primeng/components/common/lazyloadevent';
-import { Paginator } from 'primeng/components/paginator/paginator';
-import { Table } from 'primeng/components/table/table';
+import { ModalDirective } from 'ngx-bootstrap/modal';
+import { LazyLoadEvent } from 'primeng/public_api';
+import { Paginator } from 'primeng/paginator';
+import { Table } from 'primeng/table';
 import { LinkAccountModalComponent } from './link-account-modal.component';
 import { finalize } from 'rxjs/operators';
 

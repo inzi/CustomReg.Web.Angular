@@ -8,7 +8,7 @@ import {
     UpdateGoogleAuthenticatorKeyOutput,
     SendVerificationSmsInputDto
 } from '@shared/service-proxies/service-proxies';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { SmsVerificationModalComponent } from './sms-verification-modal.component';
 import { finalize } from 'rxjs/operators';
 
@@ -19,7 +19,7 @@ import { finalize } from 'rxjs/operators';
 export class MySettingsModalComponent extends AppComponentBase implements OnInit {
 
     @ViewChild('mySettingsModal', {static: true}) modal: ModalDirective;
-    @ViewChild('smsVerificationModal', {static: false}) smsVerificationModal: SmsVerificationModalComponent;
+    @ViewChild('smsVerificationModal') smsVerificationModal: SmsVerificationModalComponent;
     @Output() modalSave: EventEmitter<any> = new EventEmitter<any>();
 
     public active = false;

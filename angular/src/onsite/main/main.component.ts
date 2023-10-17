@@ -42,7 +42,7 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
 
     successMessage = 'Printed';
 
-    @ViewChild('selectPrinter', { static: false }) selectPrinterComponent: SelectPrinterComponent;
+    @ViewChild('selectPrinter') selectPrinterComponent: SelectPrinterComponent;
     get selectedPrinter() { return this.selectPrinterComponent.selectedPrinter; }
 
     name = new FormGroup({
@@ -54,14 +54,14 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
 
     confirmationNumber = new FormControl('', [Validators.required, Validators.minLength(6)]);
 
-    @ViewChild('tlPrintIFrame', { static: false }) tlPrintIFrame: ElementRef;
+    @ViewChild('tlPrintIFrame') tlPrintIFrame: ElementRef;
 
     defaultCss = `body {
         /* example of a gradient with a background image  */
         background: url('/assets/common/images/show-logo-example.png') right bottom no-repeat, linear-gradient(to right, #757f9a, #d7dde8);
         }`;
     customCss = this.defaultCss;
-    @ViewChild('customCssWrapper', { static: false }) customCssWrapper: ElementRef;
+    @ViewChild('customCssWrapper') customCssWrapper: ElementRef;
 
     ngOnInit() {
         this._route
@@ -164,9 +164,9 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
             });
     }
 
-    @ViewChild('firstNameInput', { static: false }) firstNameInput: ElementRef;
-    @ViewChild('lastNameInput', { static: false }) lastNameInput: ElementRef;
-    @ViewChild('confirmationNumberInput', { static: false }) confirmationNumberInput: ElementRef;
+    @ViewChild('firstNameInput') firstNameInput: ElementRef;
+    @ViewChild('lastNameInput') lastNameInput: ElementRef;
+    @ViewChild('confirmationNumberInput') confirmationNumberInput: ElementRef;
 
     resetAfterTimeperiod() {
         this.confirmationNumber.valueChanges

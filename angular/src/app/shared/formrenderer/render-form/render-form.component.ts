@@ -89,7 +89,7 @@ export class RenderFormComponent extends AppComponentBase implements OnInit, OnC
     registering = false;
     debugMode = false;
 
-    @ViewChild('creditCardModal', {static: false}) creditCardModal: CreditCardModalComponent;
+    @ViewChild('creditCardModal') creditCardModal: CreditCardModalComponent;
 
     poEnabled = false;
 

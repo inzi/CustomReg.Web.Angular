@@ -2,14 +2,18 @@ import { NgModule, APP_INITIALIZER } from '@angular/core';
 import * as ngCommon from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule, HttpClientJsonpModule } from '@angular/common/http';
+import { ModalModule } from "ngx-bootstrap/modal";
+import { TooltipModule } from "ngx-bootstrap/tooltip";
+import { TabsModule } from "ngx-bootstrap/tabs";
+import { ButtonsModule } from "ngx-bootstrap/buttons";
+import { ProgressbarModule } from "ngx-bootstrap/progressbar";
 
-import { ModalModule, TabsModule, TooltipModule, ProgressbarModule, ButtonsModule } from 'ngx-bootstrap';
 import { FileUploadModule } from '@node_modules/ng2-file-upload';
 
 import { TableModule } from 'primeng/table';
 import { MultiSelectModule } from 'primeng/primeng';
 
-import { AbpModule } from '@abp/abp.module';
+// import { AbpModule } from '@abp/abp.module';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
@@ -57,7 +61,7 @@ import { EmailsModule } from '@app/shared/emails/emails.module';
         TableModule,
         MultiSelectModule,
 
-        AbpModule,
+        // AbpModule,
         AppCommonModule,
         UtilsModule,
         ServiceProxyModule,

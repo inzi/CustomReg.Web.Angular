@@ -72,7 +72,7 @@ export class ExhibitingCompanyDetailsComponent extends AppComponentBase implemen
 
     delete(exhbitingCompany: ExhibitingCompanyListDto) {
         this.message.confirm(
-            this.l('DeleteExhibitingCompanyWarningMessage', exhbitingCompany.companyName),
+            this.l('DeleteExhibitingCompanyWarningMessage', exhbitingCompany.companyName),'',
             isConfirmed => {
                 if (isConfirmed) {
                     this._exhibitingCompanyService.deleteExhibitingCompany(exhbitingCompany.id).subscribe(() => {
@@ -86,7 +86,7 @@ export class ExhibitingCompanyDetailsComponent extends AppComponentBase implemen
 
     sendWelcomeEmail() {
         this.message.confirm(
-            this.l('SendWelcomeEmailWarningMessage', this.exhibitingCompanyDetails.emailAddress),
+            this.l('SendWelcomeEmailWarningMessage', this.exhibitingCompanyDetails.emailAddress),'',
             isConfirmed => {
                 if (isConfirmed) {
                     this.loading = true;
@@ -104,7 +104,7 @@ export class ExhibitingCompanyDetailsComponent extends AppComponentBase implemen
 
     sendGroupEmail() {
         this.message.confirm(
-            this.l('SendExhibtorGroupEmailWarningMessage', this.exhibitingCompanyDetails.emailAddress),
+            this.l('SendExhibtorGroupEmailWarningMessage', this.exhibitingCompanyDetails.emailAddress),'',
             isConfirmed => {
                 if (isConfirmed) {
                     this.loading = true;

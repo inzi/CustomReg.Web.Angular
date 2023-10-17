@@ -1,10 +1,12 @@
-import { PermissionCheckerService } from '@abp/auth/permission-checker.service';
-import { FeatureCheckerService } from '@abp/features/feature-checker.service';
-import { LocalizationService } from '@abp/localization/localization.service';
-import { MessageService } from '@abp/message/message.service';
-import { AbpMultiTenancyService } from '@abp/multi-tenancy/abp-multi-tenancy.service';
-import { NotifyService } from '@abp/notify/notify.service';
-import { SettingService } from '@abp/settings/setting.service';
+import {
+    PermissionCheckerService,
+    FeatureCheckerService,
+    LocalizationService,
+    MessageService,
+    AbpMultiTenancyService,
+    NotifyService,
+    SettingService
+} from 'abp-ng2-module';
 import { Injector } from '@angular/core';
 import { AppConsts } from '@shared/AppConsts';
 import { AppUrlService } from '@shared/common/nav/app-url.service';

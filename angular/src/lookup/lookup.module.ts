@@ -3,7 +3,7 @@ import * as ngCommon from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule, HttpClientJsonpModule } from '@angular/common/http';
 
-import { AbpModule } from '@abp/abp.module';
+// import { AbpModule } from '@abp/abp.module';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
@@ -25,7 +25,7 @@ import { LookupByPromoCodeComponent } from './lookup-by-promo-code/lookup-by-pro
         HttpClientModule,
         HttpClientJsonpModule,
 
-        AbpModule,
+        // AbpModule,
         AppCommonModule,
         UtilsModule,
         ServiceProxyModule,

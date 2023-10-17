@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ChatMessageDto, ChatServiceProxy } from '@shared/service-proxies/service-proxies';
 import { AppConsts } from 'shared/AppConsts';
-import { UtilsService } from '@abp/utils/utils.service';
+import { UtilsService } from 'abp-ng2-module';
 
 @Component({
     selector: 'chat-message',
