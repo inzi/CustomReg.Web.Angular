@@ -13,7 +13,7 @@ import { TenantChangeModalComponent } from './tenant-change-modal.component';
 })
 export class TenantChangeComponent extends AppComponentBase implements OnInit {
 
-    @ViewChild('tenantChangeModal', {static: false}) tenantChangeModal: TenantChangeModalComponent;
+    @ViewChild('tenantChangeModal') tenantChangeModal: TenantChangeModalComponent;
 
     tenancyName: string;
     name: string;
