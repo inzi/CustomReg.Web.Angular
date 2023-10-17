@@ -1,4 +1,4 @@
-import { AbpModule } from '@abp/abp.module';
+// import { AbpModule } from '@abp/abp.module';
 import * as ngCommon from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -45,7 +45,7 @@ import { PaymentHelperService } from './payment/payment-helper.service';
         HttpClientJsonpModule,
         RecaptchaModule.forRoot(),
         ModalModule.forRoot(),
-        AbpModule,
+        // AbpModule,
         CommonModule,
         UtilsModule,
         ServiceProxyModule,
