@@ -22,7 +22,7 @@ export class AbandonmentsComponent extends AppComponentBase {
   forms = this.event.forms.filter(f => f.type === FormType.Public);
   selectedFormId: string = undefined;
 
-  @ViewChild('flexGrid', { static: false }) flexGrid: FlexGrid;
+  @ViewChild('flexGrid') flexGrid: FlexGrid;
 
   data: AbandonmentDto[] = [];
 
@@ -91,7 +91,7 @@ export class AbandonmentsComponent extends AppComponentBase {
   }
 
   delete(emailAddress: string) {
-    this.message.confirm('Delete Abandonment: ' + emailAddress, result => {
+    this.message.confirm('Delete Abandonment: ' + emailAddress,'', result => {
       if (result) {
         this._reportsService.deleteAbandonment(this.event.id, emailAddress)
           .subscribe(() => {

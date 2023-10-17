@@ -16,7 +16,7 @@ import { CreateOrEditSessionModalComponent } from '@app/main/event/session-scann
 import { SessionSettingsComponent } from '@app/main/event/session-scanning/session-settings/session-settings.component';
 import { SessionRosterComponent } from '@app/main/event/session-scanning/session-roster/session-roster.component';
 import { ScannerSettingsComponent } from './scanner-settings/scanner-settings.component';
-import { ModalModule } from 'ngx-bootstrap';
+import { ModalModule } from 'ngx-bootstrap/modal';
 
 @NgModule({
   imports: [

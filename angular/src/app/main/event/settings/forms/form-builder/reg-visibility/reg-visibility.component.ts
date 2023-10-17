@@ -51,7 +51,7 @@ export class RegVisibilityComponent extends AppComponentBase {
     markAsVisible(): void {
         if (this.field.visibilityRules && this.field.visibilityRules.some(this.isVisibilityRule)) {
             this.message.confirm(
-                this.l('ChangingThisSettingWillRemoveLogicRules'),
+                this.l('ChangingThisSettingWillRemoveLogicRules'),'',
                 isConfirmed => {
                     if (isConfirmed) {
                         this.field.hidden = false;
@@ -68,7 +68,7 @@ export class RegVisibilityComponent extends AppComponentBase {
     markAsHidden(): void {
         if (this.field.visibilityRules && this.field.visibilityRules.some(this.isVisibilityRule)) {
             this.message.confirm(
-                this.l('ChangingThisSettingWillRemoveLogicRules'),
+                this.l('ChangingThisSettingWillRemoveLogicRules'),'',
                 isConfirmed => {
                     if (isConfirmed) {
                         this.field.hidden = true;
@@ -103,7 +103,7 @@ export class RegVisibilityComponent extends AppComponentBase {
     markAsEnabled(): void {
         if (this.field.visibilityRules.some(this.isDisabilityRule)) {
             this.message.confirm(
-                this.l('ChangingThisSettingWillRemoveLogicRules'),
+                this.l('ChangingThisSettingWillRemoveLogicRules'),'',
                 isConfirmed => {
                     if (isConfirmed) {
                         this.field.disabled = false;
@@ -120,7 +120,7 @@ export class RegVisibilityComponent extends AppComponentBase {
     markAsDisabled(): void {
         if (this.field.visibilityRules.some(this.isDisabilityRule)) {
             this.message.confirm(
-                this.l('ChangingThisSettingWillRemoveLogicRules'),
+                this.l('ChangingThisSettingWillRemoveLogicRules'),'',
                 isConfirmed => {
                     if (isConfirmed) {
                         this.field.disabled = true;

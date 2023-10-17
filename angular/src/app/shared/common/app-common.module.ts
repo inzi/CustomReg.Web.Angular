@@ -1,4 +1,4 @@
-import { AbpModule } from '@abp/abp.module';
+// import { AbpModule } from '@abp/abp.module';
 import * as ngCommon from '@angular/common';
 import { ModuleWithProviders, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -6,7 +6,15 @@ import { AppLocalizationService } from '@app/shared/common/localization/app-loca
 import { AppNavigationService } from '@app/shared/layout/nav/app-navigation.service';
 import { CommonModule } from '@shared/common/common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
-import { ModalModule, TooltipModule, CollapseModule, PopoverModule, BsDropdownModule, TabsModule, TypeaheadModule, BsDatepickerConfig, BsDaterangepickerConfig, BsLocaleService } from 'ngx-bootstrap';
+import { CollapseModule } from "ngx-bootstrap/collapse";
+import { ModalModule } from "ngx-bootstrap/modal";
+import { TabsModule } from "ngx-bootstrap/tabs";
+import { TooltipModule } from "ngx-bootstrap/tooltip";
+import { BsDropdownModule } from "ngx-bootstrap/dropdown";
+import { PopoverModule } from "ngx-bootstrap/popover";
+import { TypeaheadModule } from "ngx-bootstrap/typeahead";
+import { BsDatepickerConfig, BsDaterangepickerConfig, BsLocaleService } from 'ngx-bootstrap/datepicker';
+
 import { PaginatorModule } from 'primeng/primeng';
 import { TableModule } from 'primeng/table';
 import { AppAuthService } from './auth/app-auth.service';
@@ -67,7 +75,7 @@ import { WebcamModule } from 'ngx-webcam';
         TypeaheadModule.forRoot(),
         CollapseModule,
         UtilsModule,
-        AbpModule,
+        // AbpModule,
         CommonModule,
         TableModule,
         PaginatorModule,
@@ -139,7 +147,7 @@ import { WebcamModule } from 'ngx-webcam';
     ]
 })
 export class AppCommonModule {
-    static forRoot(): ModuleWithProviders {
+    static forRoot(): ModuleWithProviders<AppCommonModule> {
         return {
             ngModule: AppCommonModule,
             providers: [

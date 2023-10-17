@@ -1,7 +1,16 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ModalModule, TooltipModule, TabsModule, BsDropdownModule, CollapseModule, PopoverModule, TypeaheadModule, ButtonsModule, BsDatepickerModule } from 'ngx-bootstrap';
+import { CollapseModule } from "ngx-bootstrap/collapse";
+import { ButtonsModule } from "ngx-bootstrap/buttons";
+import { BsDatepickerModule } from "ngx-bootstrap/datepicker";
+import { ModalModule } from "ngx-bootstrap/modal";
+import { TabsModule } from "ngx-bootstrap/tabs";
+import { TooltipModule } from "ngx-bootstrap/tooltip";
+import { BsDropdownModule } from "ngx-bootstrap/dropdown";
+import { PopoverModule } from "ngx-bootstrap/popover";
+import { TypeaheadModule } from "ngx-bootstrap/typeahead";
+
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { TableModule } from 'primeng/table';

@@ -51,7 +51,7 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
         { binding: 'registerUrl', header: 'Registration Url', dataType: 'String', readOnly: true },
     ];
 
-    @ViewChild('flexGrid', {static: false}) flexGrid: wjcGrid.FlexGrid;
+    @ViewChild('flexGrid') flexGrid: wjcGrid.FlexGrid;
     data: any[] = [];
 
     loadingItems = false;
@@ -60,7 +60,7 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
     bulkEditEnabled = false;
 
     editing = false;
-    @ViewChild('editSheet', {static: false}) editSheet: wjcGridSheet.FlexSheet;
+    @ViewChild('editSheet') editSheet: wjcGridSheet.FlexSheet;
 
     fileNameExcelFile: string;
 

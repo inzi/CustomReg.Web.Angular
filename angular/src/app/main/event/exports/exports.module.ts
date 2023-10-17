@@ -1,8 +1,11 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-import { ModalModule, TabsModule, TooltipModule, ButtonsModule, BsDropdownModule } from 'ngx-bootstrap';
+import { ButtonsModule } from "ngx-bootstrap/buttons";
+import { ModalModule } from "ngx-bootstrap/modal";
+import { TabsModule } from "ngx-bootstrap/tabs";
+import { TooltipModule } from "ngx-bootstrap/tooltip";
+import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 

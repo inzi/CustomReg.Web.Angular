@@ -21,11 +21,11 @@ export class ProductsComponent extends AppComponentBase implements OnInit {
 
     packages: PackageEditDto[];
     loadingPackages = true;
-    @ViewChild('packagesForm', { static: false }) packagesForm: NgForm;
+    @ViewChild('packagesForm') packagesForm: NgForm;
 
     selections: SelectionEditDto[];
     loadingSelections = true;
-    @ViewChild('selectionsForm', { static: false }) selectionsForm: NgForm;
+    @ViewChild('selectionsForm') selectionsForm: NgForm;
 
     showAdvancedSettings = false;
 
@@ -73,7 +73,7 @@ export class ProductsComponent extends AppComponentBase implements OnInit {
     }
 
     deletePackage(item: PackageEditDto): void {
-        this.message.confirm(this.l('AreYouSure'), result => {
+        this.message.confirm(this.l('AreYouSure'), '',result => {
             if (result) {
                 _.pull(this.packages, item);
                 this.packagesForm.form.markAsTouched();
@@ -130,7 +130,7 @@ export class ProductsComponent extends AppComponentBase implements OnInit {
     }
 
     deleteSelection(item: SelectionEditDto): void {
-        this.message.confirm(this.l('AreYouSure'), result => {
+        this.message.confirm(this.l('AreYouSure'),'', result => {
             if (result) {
                 _.pull(this.selections, item);
                 this.selectionsForm.form.markAsTouched();

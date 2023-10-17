@@ -16,7 +16,7 @@ import * as wjcCore from 'wijmo/wijmo';
 })
 export class SessionsComponent extends AppComponentBase implements OnInit {
 
-    @ViewChild('createOrEditSessionModal', {static: false}) createOrEditSessionModal: CreateOrEditSessionModalComponent;
+    @ViewChild('createOrEditSessionModal') createOrEditSessionModal: CreateOrEditSessionModalComponent;
 
     loading = false;
 
@@ -54,8 +54,8 @@ export class SessionsComponent extends AppComponentBase implements OnInit {
 
     deleteSession(session: SessionDto): void {
         this.message.confirm(
-            '',
-            (isConfirmed) => {
+            '','',
+            (isConfirmed) => {  
                 if (isConfirmed) {
                     this._sessionsServiceProxy.delete(this.event.id, session.id)
                         .subscribe(() => {

@@ -29,7 +29,7 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
 
     promoCodes: PromoCodesListDto[];
 
-    @ViewChild('flexGrid', {static: false}) flexGrid: wjcGrid.FlexGrid;
+    @ViewChild('flexGrid') flexGrid: wjcGrid.FlexGrid;
     data: any[] = [];
 
     usedCodes: string[] = [];

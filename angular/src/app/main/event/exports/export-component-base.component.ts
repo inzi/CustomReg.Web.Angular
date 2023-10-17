@@ -1,4 +1,4 @@
-import { Injector, ViewChild } from '@angular/core';
+import { Injector, ViewChild, Directive } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { RegistrantStatus, PaymentStatus } from '@shared/service-proxies/service-proxies';
 
@@ -9,12 +9,13 @@ import { FlexGridXlsxConverter } from 'wijmo/wijmo.grid.xlsx';
 import * as _ from 'lodash';
 import * as moment from 'moment';
 
+@Directive()
 export abstract class ExportComponentBase extends AppComponentBase {
 
     abstract get fileName(): string;
 
-    @ViewChild('flexGrid', {static: false}) flexGrid: FlexGrid;
-    @ViewChild('filter', {static: false}) filter: FlexGridFilter;
+    @ViewChild('flexGrid') flexGrid: FlexGrid;
+    @ViewChild('filter') filter: FlexGridFilter;
 
     exporting = false;
 

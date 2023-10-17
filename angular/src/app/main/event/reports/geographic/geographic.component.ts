@@ -151,7 +151,7 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
                 let count = this.dataFiltered.filter(item => item.addressTwoLetterISORegionName && item.addressTwoLetterISORegionName === 'US' &&
                     item.addressAdministrativeDivision && item.addressAdministrativeDivision.localeCompare(s.name) === 0).length;
                 return [s.iso.toLowerCase(), count];
-            }).filter(x => x[1] > 0) //filter out zeros
+            }).filter((x:any) => x[1] > 0) //filter out zeros
         );
 
         jQuery('#usMap').replaceWith('<div id="usMap" class="mb-5" style="height: 500px; width: 100%;"></div>');

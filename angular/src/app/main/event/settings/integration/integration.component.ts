@@ -20,7 +20,7 @@ export class IntegrationSettingsComponent extends AppComponentBase implements On
         super(injector);
     }
 
-    @ViewChild(JsonEditorComponent, {static: false }) editor: JsonEditorComponent;
+    @ViewChild(JsonEditorComponent) editor: JsonEditorComponent;
 
     editorOptions: JsonEditorOptions;
     integrationType: IntegrationTypes;
