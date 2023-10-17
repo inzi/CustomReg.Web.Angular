@@ -52,7 +52,7 @@ declare var SpreedlyExpress: {
 
 declare var StripeCheckout: {
     configure(...any): any;
-};
+} | any;
 
 
 //jqvmap
