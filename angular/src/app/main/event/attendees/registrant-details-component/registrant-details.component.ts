@@ -29,7 +29,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
 
     registrantDetails: RegistrantDto;
 
-    @ViewChild('editRegistrantModal', { static: false }) editRegistrantModal: EditRegistrantModalComponent;
+    @ViewChild('editRegistrantModal') editRegistrantModal: EditRegistrantModalComponent;
 
     fileUploadsCollapsed = true;
 
@@ -124,7 +124,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
             this.message.error(this.l('NoEmailAddressYet'));
         } else {
             this.message.confirm(
-                this.l('SendRegistrantConfirmationEmailWarningMessage', this.registrantDetails.emailAddress),
+                this.l('SendRegistrantConfirmationEmailWarningMessage', this.registrantDetails.emailAddress),'',
                 isConfirmed => {
                     if (isConfirmed) {
                         this.loading = true;
@@ -146,7 +146,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
             this.message.error(this.l('NoEmailAddressYet'));
         } else {
             this.message.confirm(
-                this.l('SendRegistrantConfirmationEmailWarningMessage', email),
+                this.l('SendRegistrantConfirmationEmailWarningMessage', email),'',
                 isConfirmed => {
                     if (isConfirmed) {
                         this.loading = true;
@@ -188,7 +188,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
 
     applyPromoCode(code: string) {
         this.message.confirm(
-            'This will add the promo code to their record and apply discounts as neccessary',
+            'This will add the promo code to their record and apply discounts as neccessary','',     
             result => {
                 if (result) {
                     this.loading = true;

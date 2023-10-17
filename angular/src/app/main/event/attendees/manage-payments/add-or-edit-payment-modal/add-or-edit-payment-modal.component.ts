@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, Injector, Output, EventEmitter, Input } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { JournalEntryEditDto, JournalEntryListDto, JournalEntryType, AddressDto } from '@shared/service-proxies/service-proxies';
 import { CreditCardModalComponent } from '@app/shared/common/credit-card-modal/credit-card-modal.component';
@@ -16,8 +16,8 @@ export class AddOrEditPaymentModalComponent extends AppComponentBase {
   @Input() name = '';
   @Input() address = new AddressDto();
 
-  @ViewChild('paymentModal', { static: false }) modal: ModalDirective;
-  @ViewChild('creditCardModal', { static: false }) creditCardModal: CreditCardModalComponent;
+  @ViewChild('paymentModal') modal: ModalDirective;
+  @ViewChild('creditCardModal') creditCardModal: CreditCardModalComponent;
 
   active = false;
   saving = false;

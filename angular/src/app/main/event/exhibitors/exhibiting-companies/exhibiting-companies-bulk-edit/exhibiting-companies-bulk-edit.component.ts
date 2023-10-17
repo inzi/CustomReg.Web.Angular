@@ -17,7 +17,7 @@ export class ExhibitingCompaniesBulkEditComponent extends AppComponentBase imple
   @Output() onSave = new EventEmitter();
   @Output() onCancel = new EventEmitter();
 
-  @ViewChild('flexGrid', {static: false}) flexGrid: FlexGrid;
+  @ViewChild('flexGrid') flexGrid: FlexGrid;
 
   sheetName = 'Exhibiting Companies';
   fileNameExcelFile: string;
@@ -47,7 +47,7 @@ export class ExhibitingCompaniesBulkEditComponent extends AppComponentBase imple
   }
 
   cancel() {
-    this.message.confirm('',
+    this.message.confirm('','',
       result => {
         if (result) {
           this.onCancel.emit(null);

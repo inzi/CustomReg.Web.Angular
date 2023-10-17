@@ -1,7 +1,7 @@
 import { Component, Injector, ViewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { EntityDtoOfInt64, UpdateUserPermissionsInput, UserServiceProxy } from '@shared/service-proxies/service-proxies';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { PermissionTreeComponent } from '../shared/permission-tree.component';
 import { finalize } from 'rxjs/operators';
 
@@ -12,7 +12,7 @@ import { finalize } from 'rxjs/operators';
 export class EditUserPermissionsModalComponent extends AppComponentBase {
 
     @ViewChild('editModal', {static: true}) modal: ModalDirective;
-    @ViewChild('permissionTree', {static: false}) permissionTree: PermissionTreeComponent;
+    @ViewChild('permissionTree') permissionTree: PermissionTreeComponent;
 
     saving = false;
     resettingPermissions = false;

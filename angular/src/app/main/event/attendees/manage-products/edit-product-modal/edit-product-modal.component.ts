@@ -1,6 +1,6 @@
 import { Component, ViewChild, OnInit, Injector, Output, EventEmitter, ElementRef } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { EventServiceProxy, RegistrantServiceProxy, ProductDisplayDto, ProductSaleListDto, ProductSaleEditDto } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
@@ -15,8 +15,8 @@ import { finalize } from 'rxjs/operators';
 })
 export class EditProductModalComponent extends AppComponentBase {
 
-    @ViewChild('editModal', { static: false }) modal: ModalDirective;
-    @ViewChild('productForm', { static: false }) productForm: FormGroup;
+    @ViewChild('editModal') modal: ModalDirective;
+    @ViewChild('productForm') productForm: FormGroup;
 
     @Output() modalSave: EventEmitter<ProductSaleListDto> = new EventEmitter<ProductSaleListDto>();
 

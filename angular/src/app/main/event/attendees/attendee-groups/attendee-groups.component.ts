@@ -24,7 +24,7 @@ const uuidv4 = require('uuid/v4');
 })
 export class AttendeeGroupsComponent extends AppComponentBase implements OnInit, OnDestroy {
 
-  @ViewChild('groupsGrid', { static: false }) groupsGrid: Table;
+  @ViewChild('groupsGrid') groupsGrid: Table;
   rows = 20;
   totalRecords: number;
 
@@ -39,7 +39,7 @@ export class AttendeeGroupsComponent extends AppComponentBase implements OnInit,
 
   subs: Subscription[] = [];
 
-  @ViewChild('groupDetails', { static: false }) groupDetails: GroupDetailsComponent;
+  @ViewChild('groupDetails') groupDetails: GroupDetailsComponent;
 
   uploadUrl: string;
   @ViewChild('ExcelFileUpload', { static: true }) excelFileUpload: FileUpload;
