@@ -1,4 +1,4 @@
-import { AbpModule } from '@abp/abp.module';
+// import { AbpModule } from '@abp/abp.module';
 import * as ngCommon from '@angular/common';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +14,12 @@ import { SmsVerificationModalComponent } from '@app/shared/layout/profile/sms-ve
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { FileUploadModule } from 'ng2-file-upload';
-import { ModalModule, TabsModule, TooltipModule, BsDropdownModule, PopoverModule } from 'ngx-bootstrap';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { TabsModule } from 'ngx-bootstrap/tabs';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { PopoverModule } from 'ngx-bootstrap/popover';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { FileUploadModule as PrimeNgFileUploadModule, PaginatorModule, ProgressBarModule } from 'primeng/primeng';
 import { TableModule } from 'primeng/table';
 import { ImpersonationService } from './admin/users/impersonation.service';
@@ -129,7 +134,7 @@ import { CoreModule } from '@metronic/app/core/core.module';
         BsDropdownModule.forRoot(),
         PopoverModule.forRoot(),
         FileUploadModule,
-        AbpModule,
+        // AbpModule,
         AppRoutingModule,
         UtilsModule,
         AppCommonModule.forRoot(),

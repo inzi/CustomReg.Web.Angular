@@ -25,12 +25,12 @@ export class AppComponent extends AppComponentBase implements OnInit {
     installationMode = true;
 
     @ViewChild('loginAttemptsModal', {static: true}) loginAttemptsModal: LoginAttemptsModalComponent;
-    @ViewChild('linkedAccountsModal', {static: false}) linkedAccountsModal: LinkedAccountsModalComponent;
+    @ViewChild('linkedAccountsModal') linkedAccountsModal: LinkedAccountsModalComponent;
     @ViewChild('changePasswordModal', {static: true}) changePasswordModal: ChangePasswordModalComponent;
     @ViewChild('changeProfilePictureModal', {static: true}) changeProfilePictureModal: ChangeProfilePictureModalComponent;
     @ViewChild('mySettingsModal', {static: true}) mySettingsModal: MySettingsModalComponent;
     @ViewChild('notificationSettingsModal', {static: true}) notificationSettingsModal: NotificationSettingsModalComponent;
-    @ViewChild('chatBarComponent', {static: false}) chatBarComponent;
+    @ViewChild('chatBarComponent') chatBarComponent;
     isQuickThemeSelectEnabled: boolean = this.setting.getBoolean('App.UserManagement.IsQuickThemeSelectEnabled');
 
     public constructor(
