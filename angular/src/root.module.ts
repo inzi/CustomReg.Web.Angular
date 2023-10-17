@@ -1,4 +1,4 @@
-import { AbpModule } from '@abp/abp.module';
+// import { AbpModule } from '@abp/abp.module';
 import { PlatformLocation, registerLocaleData } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { APP_INITIALIZER, Injector, LOCALE_ID, NgModule } from '@angular/core';
@@ -38,6 +38,7 @@ import { Angulartics2Module } from 'angulartics2';
 import { Angulartics2AppInsights } from 'angulartics2/appinsights';
 import { Angulartics2GoogleAnalytics } from 'angulartics2/ga';
 import { Angulartics2GoogleTagManager } from 'angulartics2/gtm';
+import { UtilsModule } from '@shared/utils/utils.module';
 
 
 export function appInitializerFactory(
@@ -245,11 +246,11 @@ function initializeApplicationInsights() {
         BrowserAnimationsModule,
         AppModule,
         CommonModule.forRoot(),
-        AbpModule,
+        // AbpModule,
         ServiceProxyModule,
         HttpClientModule,
         RootRoutingModule,
-
+        UtilsModule,
         Angulartics2Module.forRoot()
     ],
     declarations: [
