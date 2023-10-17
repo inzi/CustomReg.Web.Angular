@@ -1,4 +1,4 @@
-import { UtilsService } from '@abp/utils/utils.service';
+import { UtilsService } from 'abp-ng2-module';
 import { AppConsts } from '@shared/AppConsts';
 
 export class SignalRHelper {
@@ -14,7 +14,8 @@ export class SignalRHelper {
             qs: AppConsts.authorization.encrptedAuthTokenName + '=' + encodeURIComponent(encryptedAuthToken),
             remoteServiceBaseUrl: AppConsts.remoteServiceBaseUrl,
             startConnection: undefined,
-            url: '/signalr'
+            url: '/signalr',
+            withUrlOptions: undefined
         };
 
         let script = document.createElement('script');

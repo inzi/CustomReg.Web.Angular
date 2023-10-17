@@ -57,7 +57,6 @@ import { ProductPricePipe } from './product-price.pipe';
         LocalizePipe,
         PermissionPipe,
         FeatureCheckerPipe,
-        
         SplitByCasePipe,
         KeysPipe,
         RangePipe,
@@ -81,7 +80,6 @@ import { ProductPricePipe } from './product-price.pipe';
         LocalizePipe,
         PermissionPipe,
         FeatureCheckerPipe,
-        
         SplitByCasePipe,
         KeysPipe,
         RangePipe,

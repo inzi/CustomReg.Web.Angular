@@ -1,4 +1,4 @@
-import { AbpModule } from '@abp/abp.module';
+// import { AbpModule } from '@abp/abp.module';
 import * as ngCommon from '@angular/common';
 import { ModuleWithProviders, NgModule } from '@angular/core';
 import { AppUrlService } from './nav/app-url.service';
@@ -13,11 +13,11 @@ import { SpreedlyExpressService } from '@shared/common/spreedly/spreedly-express
 @NgModule({
     imports: [
         ngCommon.CommonModule,
-        AbpModule
+        // AbpModule
     ]
 })
 export class CommonModule {
-    static forRoot(): ModuleWithProviders {
+    static forRoot(): ModuleWithProviders<CommonModule> {
         return {
             ngModule: CommonModule,
             providers: [
