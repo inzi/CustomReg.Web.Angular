@@ -22,11 +22,11 @@ export class PrintButtonComponent extends AppComponentBase implements OnChanges 
 
     @Output() onPrinted = new EventEmitter<RegistrantDto>();
 
-    @ViewChild('selectPrinter', { static: false }) selectPrinterComponent: SelectPrinterComponent;
+    @ViewChild('selectPrinter') selectPrinterComponent: SelectPrinterComponent;
     get selectedPrinter() { return this.selectPrinterComponent && this.selectPrinterComponent.selectedPrinter; }
 
     printing = false;
-    @ViewChild('tlPrintIFrame', { static: false }) tlPrintIFrame: ElementRef;
+    @ViewChild('tlPrintIFrame') tlPrintIFrame: ElementRef;
     // @ViewChild('tlPrintIFrameBadge', { static: false }) tlPrintIFrameBadge: ElementRef;
 
     needsPhoto = false;

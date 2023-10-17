@@ -1,6 +1,6 @@
 import { Component, OnChanges, Injector, ViewChild, TemplateRef, Input } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { BsModalService, BsModalRef } from 'ngx-bootstrap';
+import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { PrinterRouting, NetworkPrinter, WindowsPrinter } from '@shared/service-proxies/service-proxies';
 import { SelectedPrinterService } from './selected-printer.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
@@ -16,7 +16,7 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
 
     @Input() eventId = 1;
 
-    @ViewChild('printerModal', { static: false }) printerModal: TemplateRef<any>;
+    @ViewChild('printerModal') printerModal: TemplateRef<any>;
     printerModalRef: BsModalRef;
 
     selectedPrinter: PrinterRouting;
@@ -217,7 +217,7 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
 
     public clearPrinter() {
         this.message.confirm(
-            this.l('ChangePrinter') + '?',
+            this.l('ChangePrinter') + '?','',
             isConfirmed => {
                 if (isConfirmed) {
                     this._selectedPrinterService.selectPrinter(this.eventId, null);

@@ -1,6 +1,8 @@
 import { CanDeactivate } from '@angular/router';
 import { Observable, of } from 'rxjs';
+import { Injectable } from "@angular/core";
 
+@Injectable()
 export class PendingChangesGuard implements CanDeactivate<ComponentCanDeactivate> {
 
     canDeactivate(component: ComponentCanDeactivate): boolean | Observable<boolean> {

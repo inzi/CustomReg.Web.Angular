@@ -1,10 +1,10 @@
-import { IAjaxResponse } from '@abp/abpHttpInterceptor';
-import { TokenService } from '@abp/auth/token.service';
+import { IAjaxResponse } from 'abp-ng2-module';
+import { TokenService } from 'abp-ng2-module';
 import { Component, Injector, ViewChild, ChangeDetectionStrategy, forwardRef } from '@angular/core';
 import { AppConsts } from '@shared/AppConsts';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { FileUploader, FileUploaderOptions, FileItem } from 'ng2-file-upload';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { WebcamInitError, WebcamImage, WebcamUtil } from 'ngx-webcam';
 import { Subject, Observable } from 'rxjs';
