@@ -29,6 +29,7 @@ export class TenantSettingsComponent extends AppComponentBase implements OnInit 
     remoteServiceBaseUrl = AppConsts.remoteServiceBaseUrl;
 
     defaultTimezoneScope: SettingScopes = SettingScopes.Tenant;
+    public setRandomPassword:any;
 
     constructor(
         injector: Injector,
