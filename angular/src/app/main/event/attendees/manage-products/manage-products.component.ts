@@ -18,6 +18,7 @@ export class ManageProductsComponent extends AppComponentBase implements OnChang
     @Output() salesChanged = new EventEmitter();
 
     hasAnyQuantities = false;
+    public showHistory: any;
 
     constructor(
         injector: Injector,
