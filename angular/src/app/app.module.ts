@@ -20,7 +20,19 @@ import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { PopoverModule } from 'ngx-bootstrap/popover';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
-import { FileUploadModule as PrimeNgFileUploadModule, PaginatorModule, ProgressBarModule } from 'primeng/primeng';
+
+
+import { ProgressBarModule } from 'primeng/progressbar';
+import { InputMaskModule } from 'primeng/inputmask';
+import { EditorModule } from 'primeng/editor';
+import { AutoCompleteModule } from 'primeng/autocomplete';
+import { PaginatorModule } from 'primeng/paginator';
+import { TreeModule } from 'primeng/tree';
+import { DragDropModule } from 'primeng/dragdrop';
+import { TreeDragDropService } from 'primeng/api';
+import { ContextMenuModule } from 'primeng/contextmenu';
+import { FileUploadModule as PrimeNgFileUploadModule } from 'primeng/fileupload';
+
 import { TableModule } from 'primeng/table';
 import { ImpersonationService } from './admin/users/impersonation.service';
 import { AppRoutingModule } from './app-routing.module';

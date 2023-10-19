@@ -6,7 +6,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppAuthService } from '@app/shared/common/auth/app-auth.service';
 import { AppConsts } from '@shared/AppConsts';
-import { CommonModule } from '@shared/common/common.module';
+import { CustomRegCommonModule } from '@shared/common/common.module';
 import { AppSessionService } from '@shared/common/session/app-session.service';
 import { AppUiCustomizationService } from '@shared/common/ui/app-ui-customization.service';
 import { UrlHelper } from '@shared/helpers/UrlHelper';
@@ -245,7 +245,7 @@ function initializeApplicationInsights() {
         BrowserModule,
         BrowserAnimationsModule,
         AppModule,
-        CommonModule.forRoot(),
+        CustomRegCommonModule.forRoot(),
         // AbpModule,
         ServiceProxyModule,
         HttpClientModule,
