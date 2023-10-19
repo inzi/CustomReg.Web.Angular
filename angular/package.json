@@ -83,6 +83,9 @@
     "uuid": "^3.3.2",
     "zone.js": "~0.10.2"
   },
+  "resolutions": {
+    "@types/lodash": "4.14.186"
+  },
   "devDependencies": {
     "@angular-devkit/build-angular": "~0.901.0",
     "@angular/cli": "^9.1.0",
@@ -91,7 +94,6 @@
     "@angularclass/hmr-loader": "^3.0.4",
     "@types/jasmine": "~3.3.13",
     "@types/jasminewd2": "~2.0.6",
-    "@types/lodash": "^4.14.74",
     "@types/moment-timezone": "^0.5.13",
     "@types/node": "^13.9.5",
     "codelyzer": "^5.2.2",
