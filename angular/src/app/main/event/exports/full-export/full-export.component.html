@@ -22,8 +22,9 @@
                     </button>
                     <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu"
                         aria-labelledby="button-basic">
+                        <!-- TEMP FIX: loadDefinition() to loadDefinition('') -->
                         <li role="menuitem"><a class="dropdown-item" href="javascript:;"
-                                (click)="loadDefinition()">Default</a></li>
+                                (click)="loadDefinition('')">Default</a></li>
                         <li role="menuitem" *ngFor="let definition of definitions"><a class="dropdown-item"
                                 href="javascript:;" (click)="loadDefinition(definition)">{{definition}}</a></li>
                     </ul>

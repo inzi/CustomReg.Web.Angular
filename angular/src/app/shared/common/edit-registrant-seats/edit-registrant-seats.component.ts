@@ -3,7 +3,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ProductSaleEditDto, RegistrantSeatsDto, SeatingServiceProxy } from '@shared/service-proxies/service-proxies';
 import * as _ from 'lodash';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 
 // adapted from https://github.com/mateuszmarkowski/jQuery-Seat-Charts

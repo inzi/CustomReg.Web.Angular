@@ -2,9 +2,9 @@ import { ChangeDetectorRef, Component, EventEmitter, Injector, OnInit, Output, V
 import { AddEventModalComponent } from '@app/admin/organization-units/add-event-modal.component';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { OrganizationUnitServiceProxy, OrganizationUnitEventListDto } from '@shared/service-proxies/service-proxies';
-import { LazyLoadEvent } from 'primeng/components/common/lazyloadevent';
-import { Paginator } from 'primeng/components/paginator/paginator';
-import { Table } from 'primeng/components/table/table';
+import { LazyLoadEvent } from 'primeng/public_api';
+import { Paginator } from 'primeng/paginator';
+import { Table } from 'primeng/table';
 import { IBasicOrganizationUnitInfo } from './basic-organization-unit-info';
 import { IEventWithOrganizationUnit } from './event-with-organization-unit';
 import { IEventsWithOrganizationUnit } from './events-with-organization-unit';

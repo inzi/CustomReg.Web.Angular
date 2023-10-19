@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, forwardRef } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { AppConsts } from '@shared/AppConsts';
-import { TokenService } from '@abp/auth/token.service';
+import { TokenService } from 'abp-ng2-module';
 
 
 //This is a wrapper around a specific WSYIWYG implementation (froala as of now).

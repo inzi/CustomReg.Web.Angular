@@ -3,10 +3,16 @@ import * as ngCommon from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule, HttpClientJsonpModule } from '@angular/common/http';
 
-import { ModalModule, TooltipModule, ProgressbarModule, ButtonsModule, PopoverModule } from 'ngx-bootstrap';
+import { ModalModule } from "ngx-bootstrap/modal";
+import { TooltipModule } from "ngx-bootstrap/tooltip";
+import { PopoverModule } from "ngx-bootstrap/popover";
+import { ButtonsModule } from "ngx-bootstrap/buttons";
+import { ProgressbarModule } from "ngx-bootstrap/progressbar";
+
+
 import { FileUploadModule } from '@node_modules/ng2-file-upload';
 
-import { AbpModule } from '@abp/abp.module';
+// import { AbpModule } from '@abp/abp.module';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
@@ -45,7 +51,7 @@ import { ClipboardModule } from 'ngx-clipboard';
         FileUploadModule,
         ClipboardModule,
 
-        AbpModule,
+        // AbpModule,
         AppCommonModule,
         UtilsModule,
         ServiceProxyModule,

@@ -8,11 +8,13 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import { Subject, fromEvent, BehaviorSubject, Subscription } from 'rxjs';
 
 import { Table } from 'primeng/table';
-import { LazyLoadEvent, FileUpload } from 'primeng/primeng';
+// import { LazyLoadEvent, FileUpload } from 'primeng/primeng';
 import { debounceTime, distinctUntilChanged, finalize, pluck, map, filter, buffer, take, tap } from 'rxjs/operators';
 import { AppConsts } from '@shared/AppConsts';
 import { HttpClient } from '@angular/common/http';
 import { AddRegistrantModalComponent } from './add-registrant-modal/add-registrant-modal.component';
+import { FileUpload } from 'primeng/fileupload';
+import { LazyLoadEvent } from 'primeng';
 
 @Component({
     selector: 'attendees',
@@ -22,7 +24,7 @@ import { AddRegistrantModalComponent } from './add-registrant-modal/add-registra
 })
 export class AttendeesComponent extends AppComponentBase implements OnInit, OnDestroy {
 
-    @ViewChild('registrantsGrid', { static: false }) registrantsGrid: Table;
+    @ViewChild('registrantsGrid') registrantsGrid: Table;
     rows = 20;
     totalRecords: number;
 
@@ -37,20 +39,20 @@ export class AttendeesComponent extends AppComponentBase implements OnInit, OnDe
 
     subs: Subscription[] = [];
 
-    @ViewChild('addRegistrantModal', { static: false }) addRegistrantModal: AddRegistrantModalComponent;
+    @ViewChild('addRegistrantModal') addRegistrantModal: AddRegistrantModalComponent;
 
     uploadUrl: string;
     @ViewChild('ExcelFileUpload', { static: true }) excelFileUpload: FileUpload;
 
-    @ViewChild('globalSearch', { static: false }) globalSearch: ElementRef;
-    @ViewChild('firstNameFilter', { static: false }) firstNameFilter: ElementRef;
-    @ViewChild('lastNameFilter', { static: false }) lastNameFilter: ElementRef;
-    @ViewChild('companyNameFilter', { static: false }) companyNameFilter: ElementRef;
-    @ViewChild('confirmationNumberFilter', { static: false }) confirmationNumberFilter: ElementRef;
-    @ViewChild('emailFilter', { static: false }) emailFilter: ElementRef;
-    @ViewChild('clientIdFilter', { static: false }) clientIdFilter: ElementRef;
-    @ViewChild('memberIdFilter', { static: false }) memberIdFilter: ElementRef;
-    @ViewChild('promoCodeFilter', { static: false }) promoCodeFilter: ElementRef;
+    @ViewChild('globalSearch') globalSearch: ElementRef;
+    @ViewChild('firstNameFilter') firstNameFilter: ElementRef;
+    @ViewChild('lastNameFilter') lastNameFilter: ElementRef;
+    @ViewChild('companyNameFilter') companyNameFilter: ElementRef;
+    @ViewChild('confirmationNumberFilter') confirmationNumberFilter: ElementRef;
+    @ViewChild('emailFilter') emailFilter: ElementRef;
+    @ViewChild('clientIdFilter') clientIdFilter: ElementRef;
+    @ViewChild('memberIdFilter') memberIdFilter: ElementRef;
+    @ViewChild('promoCodeFilter') promoCodeFilter: ElementRef;
 
     lazyRefreshEvent: LazyLoadEvent;
 

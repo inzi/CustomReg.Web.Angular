@@ -25,7 +25,7 @@ export class ExhibitingCompaniesComponent extends AppComponentBase implements Af
 
     bulkEditEnabled = false;
 
-    @ViewChild('editExhibitingCompanyModal', { static: false }) editExhibitingCompanyModal: EditExhibitingCompanyModalComponent;
+    @ViewChild('editExhibitingCompanyModal') editExhibitingCompanyModal: EditExhibitingCompanyModalComponent;
 
     public reset() {
         this.getExhibitingCompanies();
@@ -56,7 +56,7 @@ export class ExhibitingCompaniesComponent extends AppComponentBase implements Af
 
     bulkSendWelcomeEmail() {
         this.message.confirm(
-            this.l('BulkSendWelcomeEmailWarningMessage', this.companiesReadyForWelcomeEmail),
+            this.l('BulkSendWelcomeEmailWarningMessage', this.companiesReadyForWelcomeEmail),'',
             isConfirmed => {
                 if (isConfirmed) {
                     this.loading.next(true);

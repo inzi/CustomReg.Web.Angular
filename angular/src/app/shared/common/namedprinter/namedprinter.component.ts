@@ -1,6 +1,6 @@
 import { Component, OnChanges, Injector, ViewChild, TemplateRef, Input, OnInit, AfterViewInit, EventEmitter, Output } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { BsModalService, BsModalRef } from 'ngx-bootstrap';
+import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { NamedPrinterDto, NamedPrinterType, NamedPrintingServiceProxy } from '@shared/service-proxies/service-proxies';
 import { NamedPrinterService } from './namedprinter.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
@@ -83,7 +83,7 @@ export class NamedPrinterComponent extends AppComponentBase implements OnInit, O
 
 
 
-    @ViewChild('namedPrinterModal', { static: false }) namedPrinterModal: TemplateRef<any>;
+    @ViewChild('namedPrinterModal') namedPrinterModal: TemplateRef<any>;
     namedPrinterModalRef: BsModalRef;
 
 
@@ -315,7 +315,7 @@ export class NamedPrinterComponent extends AppComponentBase implements OnInit, O
                         swal.fire({
                             text: this.l('This printer name is already in use!'),
                             timer: 10000,
-                            type: 'error'
+                            icon: 'error'
                         });
                         this.namedPrinterForm.patchValue({
                             namedPrinterName: _originalName

@@ -1,5 +1,5 @@
 import { Component, ViewChild, Injector, Output, EventEmitter } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { SessionScanningServiceProxy, CreateOrEditSessionDto, SessionScanningConfigDto, SessionDto } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
@@ -12,7 +12,7 @@ import * as _ from 'lodash';
 })
 export class CreateOrEditSessionModalComponent extends AppComponentBase {
 
-    @ViewChild('createOrEditModal', {static: false}) modal: ModalDirective;
+    @ViewChild('createOrEditModal') modal: ModalDirective;
 
 
     @Output() modalSave: EventEmitter<any> = new EventEmitter<any>();

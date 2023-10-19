@@ -3,7 +3,7 @@
 # compiled output
 /dist
 /tmp
-/.angular/cache
+
 # dependencies
 /node_modules
 /bower_components
@@ -19,7 +19,6 @@ obj/
 bin/
 
 # misc
-/.angular/cache
 /.sass-cache
 /connect.lock
 /coverage/*
@@ -28,7 +27,7 @@ npm-debug.log
 yarn-error.log
 testem.log
 /typings
-package-lock.json
+package-lock
 
 # e2e
 /e2e/*.js
@@ -44,12 +43,3 @@ project.lock.json
 Properties/launchSettings.json
 /CustomReg.AngularUI.xproj.user
 /src/assets/common/styles/**/*.min.*
-
-src/assets/metronic/themes/**/css/*.min.css
-src/assets/metronic/themes/**/plugins/**/*.min.css
-
-src/assets/primeng/datatable/css/*.min.css
-
-src/assets/fonts/*min.css
-
-src/assets/metronic/themes/default/css/skins/**/*.min.css

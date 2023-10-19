@@ -1,23 +1,24 @@
 import { Component } from '@angular/core';
-import { NgxSpinnerTextService } from '@app/shared/ngx-spinner-text.service';
+import { Angulartics2AppInsights } from 'angulartics2/appinsights';
+import { Angulartics2GoogleAnalytics } from 'angulartics2/ga';
+import { Angulartics2GoogleTagManager } from 'angulartics2/gtm';
+
 
 @Component({
     selector: 'app-root',
-    template: `
-        <router-outlet></router-outlet>
-        <ngx-spinner type="ball-clip-rotate" size="medium" color="#5ba7ea">
-            <p *ngIf="ngxSpinnerText">{{ getSpinnerText() }}</p>
-        </ngx-spinner>
-    `,
+    template:  `<router-outlet></router-outlet>`
 })
 export class RootComponent {
-    ngxSpinnerText: NgxSpinnerTextService;
 
-    constructor(_ngxSpinnerText: NgxSpinnerTextService) {
-        this.ngxSpinnerText = _ngxSpinnerText;
+    // initializes the service and starts event subscriptions
+    constructor(
+        appInsights: Angulartics2AppInsights, //docs: https://github.com/angulartics/angulartics2/tree/next#installation
+        googleAnalytics: Angulartics2GoogleAnalytics,
+        googleTagManager: Angulartics2GoogleTagManager,
+    ) {
+        appInsights.startTracking();
+        googleAnalytics.startTracking();
+        googleTagManager.startTracking();
     }
 
-    getSpinnerText(): string {
-        return this.ngxSpinnerText.getText();
-    }
 }

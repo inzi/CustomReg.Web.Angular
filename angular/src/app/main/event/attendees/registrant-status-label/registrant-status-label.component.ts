@@ -131,7 +131,7 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
             this.registrant.status === RegistrantStatus.Canceled ||
             this.registrant.status === RegistrantStatus.Verified) {
             this.message.confirm(
-                'Change Status?',
+                'Change Status?','',
                 isConfirmed => {
                     if (isConfirmed) {
                         doIt();

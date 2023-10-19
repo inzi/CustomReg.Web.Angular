@@ -16,7 +16,7 @@ import { Table } from 'primeng/table';
 })
 export class EventsComponent extends AppComponentBase {
 
-    @ViewChild('eventsGrid', { static: false }) eventsGrid: Table;
+    @ViewChild('eventsGrid') eventsGrid: Table;
     rows = 10;
     totalRecords: number;
     lazyRefreshEvent: LazyLoadEvent;
@@ -88,7 +88,7 @@ export class EventsComponent extends AppComponentBase {
 
     deleteEvent(event: EventListDto): void {
         this.message.confirm(
-            this.l('AreYouSureToDeleteTheEvent', event.name),
+            this.l('AreYouSureToDeleteTheEvent', event.name),'',
             isConfirmed => {
                 if (isConfirmed) {
                     this.loading = true;

@@ -1,6 +1,6 @@
 import { Component, ViewChild, Output, EventEmitter, Injector, Input, OnChanges } from '@angular/core';
 import { EventServiceProxy, PromoCodesEditDto, ProductPromoCodeDiscountEditDto, ProductDiscountType, PromoCodesListDto } from '@shared/service-proxies/service-proxies';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import * as _ from 'lodash';

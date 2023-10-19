@@ -6,9 +6,9 @@ import { UtilsModule } from '@shared/utils/utils.module';
 
 import { SessionScanningRoutingModule } from '@app/main/event/session-scanning/session-scanning-routing.module';
 
-import { WjCoreModule } from 'wijmo/wijmo.angular2.core';
-import { WjGridModule } from 'wijmo/wijmo.angular2.grid';
-import { WjGridFilterModule } from 'wijmo/wijmo.angular2.grid.filter';
+import { WjCoreModule } from '@grapecity/wijmo.angular2.core';
+import { WjGridModule } from '@grapecity/wijmo.angular2.grid';
+import { WjGridFilterModule } from '@grapecity/wijmo.angular2.grid.filter';
 
 import { SessionScanningMainComponent } from '@app/main/event/session-scanning/main.component';
 import { SessionsComponent } from '@app/main/event/session-scanning/sessions/sessions.component';
@@ -16,7 +16,7 @@ import { CreateOrEditSessionModalComponent } from '@app/main/event/session-scann
 import { SessionSettingsComponent } from '@app/main/event/session-scanning/session-settings/session-settings.component';
 import { SessionRosterComponent } from '@app/main/event/session-scanning/session-roster/session-roster.component';
 import { ScannerSettingsComponent } from './scanner-settings/scanner-settings.component';
-import { ModalModule } from 'ngx-bootstrap';
+import { ModalModule } from 'ngx-bootstrap/modal';
 
 @NgModule({
   imports: [

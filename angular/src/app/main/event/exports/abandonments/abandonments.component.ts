@@ -2,8 +2,8 @@ import { Component, Injector, ViewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AbandonmentDto, ReportsServiceProxy, FormType } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
-import { FlexGrid } from 'wijmo/wijmo.grid';
-import { FlexGridXlsxConverter } from 'wijmo/wijmo.grid.xlsx';
+import { FlexGrid } from '@grapecity/wijmo.grid';
+import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { fadeInOutAnimation } from '@shared/animations/componentTransition';
 import * as _ from 'lodash';
@@ -22,7 +22,7 @@ export class AbandonmentsComponent extends AppComponentBase {
   forms = this.event.forms.filter(f => f.type === FormType.Public);
   selectedFormId: string = undefined;
 
-  @ViewChild('flexGrid', { static: false }) flexGrid: FlexGrid;
+  @ViewChild('flexGrid') flexGrid: FlexGrid;
 
   data: AbandonmentDto[] = [];
 
@@ -91,7 +91,7 @@ export class AbandonmentsComponent extends AppComponentBase {
   }
 
   delete(emailAddress: string) {
-    this.message.confirm('Delete Abandonment: ' + emailAddress, result => {
+    this.message.confirm('Delete Abandonment: ' + emailAddress,'', result => {
       if (result) {
         this._reportsService.deleteAbandonment(this.event.id, emailAddress)
           .subscribe(() => {

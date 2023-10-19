@@ -1,45 +1,35 @@
-.unread-notification-count {
-    position: absolute;
-    top: 5px;
-    left: 23px;
+.cc-window {
+    background-color: #282a3a;
 }
 
-.unread-chat-message-count {
-    position: absolute;
-    top: -6px;
-    left: 13px;
+.cc-btn {
+    background-color: #5867dd;
+    border-color: #5867dd;
+    color: #ffffff;
 }
 
-p-autoComplete {
-    padding: 10px;
+.cc-message {
+    color: #fefefe;
 }
 
-.menuSearchBarContainer {
-    width: calc(100% - 20px);
+.kt-header__topbar-username {
+    color: #c7c7de !important;
 }
 
-.dropdown-language .dropdown-menu {
-    left: 0px !important;
+.kt-menu__link-text {
+    text-align: center;
 }
 
-header-notifications .dropdown-menu {
-    left: 0px !important;
-    min-width: 300px;
+body .kt-header__topbar .subscription-warning {
+    padding-top: 32px;
 }
 
-#kt_aside_menu side-bar-menu {
-    width: 100% !important;
+body.kt-header--minimize .kt-header__topbar .subscription-warning {
+    padding-top: 18px;
 }
 
-@media (min-width: 992px) {
-    #kt_content {
-      margin-top: -60px;
+@media (max-width: 1024px) {
+    .kt-header__topbar .kt-header__topbar-item.kt-header__topbar-item--user .kt-header__topbar-wrapper {
+        height: auto;
     }
-  }
-
-  @media (min-width: 1400px)
-  {
-    .sidebar-enabled .wrapper {
-        padding-right: 0px !important;
-    }  
-  }
+}

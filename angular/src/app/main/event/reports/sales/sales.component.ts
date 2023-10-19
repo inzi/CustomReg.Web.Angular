@@ -86,6 +86,7 @@ export class SalesComponent extends AppComponentBase implements OnInit {
     registrantTypes = this.event.registrantTypes;
     registrantType = '';
     status: RegistrantStatus;
+    public packagesGroupedByRegistrantType: any;
 
     constructor(
         injector: Injector,

@@ -7,14 +7,18 @@ export class NgxBootstrapDatePickerConfigService {
 
     static getDaterangepickerConfig(): BsDaterangepickerConfig {
         return Object.assign(new BsDaterangepickerConfig(), {
-            containerClass: 'theme-default'
+            containerClass: 'theme-' + NgxBootstrapDatePickerConfigService.getTheme()
         });
     }
 
     static getDatepickerConfig(): BsDatepickerConfig {
         return Object.assign(new BsDatepickerConfig(), {
-            containerClass: 'theme-default'
+            containerClass: 'theme-' + NgxBootstrapDatePickerConfigService.getTheme()
         });
+    }
+
+    static getTheme(): string {
+        return ThemeHelper.getTheme();
     }
 
     static getDatepickerLocale(): BsLocaleService {
@@ -32,7 +36,7 @@ export class NgxBootstrapDatePickerConfigService {
         let moduleLocaleName = new NgxBootstrapLocaleMappingService().getModuleName(abp.localization.currentLanguage.name);
 
         return new Promise<boolean>((resolve, reject) => {
-            import(`/node_modules/ngx-bootstrap/chronos/esm2020/i18n/${supportedLocale}.mjs`)
+            import(`ngx-bootstrap/chronos/esm5/i18n/${supportedLocale}.js`)
                 .then(module => {
                     defineLocale(abp.localization.currentLanguage.name.toLowerCase(), module[`${moduleLocaleName}Locale`]);
                     resolve(true);

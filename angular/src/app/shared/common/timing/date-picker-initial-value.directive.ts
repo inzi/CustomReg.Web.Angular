@@ -2,20 +2,25 @@ import { AfterViewInit, Directive, ElementRef, EventEmitter, Injector, Input, Ou
 import { AppComponentBase } from '@shared/common/app-component-base';
 
 @Directive({
-    selector: '[datePickerInitialValue]',
+    selector: '[datePickerInitialValue]'
 })
-export class DatePickerInitialValueSetterDirective implements AfterViewInit {
-    @Input() ngModel;
-    hostElement: ElementRef;
+export class DatePickerInitialValueSetterDirective extends AppComponentBase implements AfterViewInit {
 
-    constructor(injector: Injector, private _element: ElementRef) {
+    hostElement: ElementRef;
+    @Input() ngModel;
+
+    constructor(
+        injector: Injector,
+        private _element: ElementRef
+    ) {
+        super(injector);
         this.hostElement = _element;
     }
 
     ngAfterViewInit(): void {
         if (this.ngModel) {
             setTimeout(() => {
-                (this.hostElement.nativeElement as any).value = this.ngModel.toFormat('D');
+                (this.hostElement.nativeElement as any).value = this.ngModel.format('L');
             });
         }
     }

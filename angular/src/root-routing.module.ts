@@ -6,19 +6,60 @@ const routes: Routes = [
     { path: '', redirectTo: '/app/main/events', pathMatch: 'full' },
     {
         path: 'account',
-        loadChildren: () => import('account/account.module').then((m) => m.AccountModule), //Lazy load account module
-        data: { preload: true },
+        loadChildren: () => import('account/account.module').then(m => m.AccountModule), //Lazy load account module
+        data: { preload: true }
     },
-    { path: '**', redirectTo: '/app/main/dashboard' },
+    {   //Registration Portal with abadonments
+        path: 'resume/:formURLPart/:formURLPart2',
+        loadChildren: () => import('register/register.module').then(m => m.RegisterModule), //Lazy load
+        data: { preload: false }
+    },    
+    {   //Registration Portal
+        path: 'register/:formURLPart',
+        loadChildren: () => import('register/register.module').then(m => m.RegisterModule), //Lazy load
+        data: { preload: false }
+    },    
+    {
+        //Attendee Portal
+        path: 'attendee/:eventId/:registrantId',
+        loadChildren: () => import('attendee/attendee.module').then(m => m.AttendeeModule), //Lazy load
+        data: { preload: false }
+    },
+    {
+        //Exhibitor Portal
+        path: 'exhibitor/:eventId',
+        loadChildren: () => import('exhibitor/exhibitor.module').then(m => m.ExhibitorModule), //Lazy load
+        data: { preload: false }
+    },
+    {
+        //Onsite Portal
+        path: 'onsite',
+        loadChildren: () => import('onsite/onsite.module').then(m => m.OnsiteModule), //Lazy load
+        data: { preload: false }
+    },
+    {
+        //NamedPrinting Portal
+        path: 'namedprinting',
+        loadChildren: () => import('namedprinting/namedprinting.module').then(m => m.NamedPrintingModule), //Lazy load
+        data: { preload: false }
+    },
+    {
+        //Lookup Portal
+        path: 'lookup',
+        loadChildren: () => import('lookup/lookup.module').then(m => m.LookupModule), //Lazy load
+        data: { preload: false }
+    }
 ];
 
 @NgModule({
     imports: [RouterModule.forRoot(routes)],
     exports: [RouterModule],
-    providers: [],
+    providers: []
 })
 export class RootRoutingModule {
-    constructor(private router: Router, private _uiCustomizationService: AppUiCustomizationService) {
+    constructor(
+        private router: Router,
+        private _uiCustomizationService: AppUiCustomizationService) {
         router.events.subscribe((event: NavigationEnd) => {
             setTimeout(() => {
                 this.toggleBodyCssClass(event.url);
@@ -48,20 +89,20 @@ export class RootRoutingModule {
         let currentBodyClass = document.body.className;
         let classesToRemember = '';
 
-        if (currentBodyClass.indexOf('brand-minimize') >= 0) {
-            classesToRemember += ' brand-minimize ';
+        if (currentBodyClass.indexOf('m-brand--minimize') >= 0) {
+            classesToRemember += ' m-brand--minimize ';
         }
 
-        if (currentBodyClass.indexOf('aside-left-minimize') >= 0) {
-            classesToRemember += ' aside-left-minimize';
+        if (currentBodyClass.indexOf('m-aside-left--minimize') >= 0) {
+            classesToRemember += ' m-aside-left--minimize';
         }
 
-        if (currentBodyClass.indexOf('brand-hide') >= 0) {
-            classesToRemember += ' brand-hide';
+        if (currentBodyClass.indexOf('m-brand--hide') >= 0) {
+            classesToRemember += ' m-brand--hide';
         }
 
-        if (currentBodyClass.indexOf('aside-left-hide') >= 0) {
-            classesToRemember += ' aside-left-hide';
+        if (currentBodyClass.indexOf('m-aside-left--hide') >= 0) {
+            classesToRemember += ' m-aside-left--hide';
         }
 
         if (currentBodyClass.indexOf('swal2-toast-shown') >= 0) {

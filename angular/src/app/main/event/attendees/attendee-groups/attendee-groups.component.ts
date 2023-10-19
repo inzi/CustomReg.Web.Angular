@@ -8,7 +8,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import { PaymentStatus, GroupRegistrationServiceProxy, GroupRegistrationListDto, GroupRegistrationEditDto } from '@shared/service-proxies/service-proxies';
 import { FileDownloadService } from '@shared/utils/file-download.service';
 import { LazyLoadEvent } from 'primeng/api';
-import { FileUpload } from 'primeng/primeng';
+import { FileUpload } from 'primeng/fileupload';
 import { Table } from 'primeng/table';
 import { BehaviorSubject, Subscription, Subject } from 'rxjs';
 import { finalize, filter, take } from 'rxjs/operators';
@@ -24,7 +24,7 @@ const uuidv4 = require('uuid/v4');
 })
 export class AttendeeGroupsComponent extends AppComponentBase implements OnInit, OnDestroy {
 
-  @ViewChild('groupsGrid', { static: false }) groupsGrid: Table;
+  @ViewChild('groupsGrid') groupsGrid: Table;
   rows = 20;
   totalRecords: number;
 
@@ -39,7 +39,7 @@ export class AttendeeGroupsComponent extends AppComponentBase implements OnInit,
 
   subs: Subscription[] = [];
 
-  @ViewChild('groupDetails', { static: false }) groupDetails: GroupDetailsComponent;
+  @ViewChild('groupDetails') groupDetails: GroupDetailsComponent;
 
   uploadUrl: string;
   @ViewChild('ExcelFileUpload', { static: true }) excelFileUpload: FileUpload;

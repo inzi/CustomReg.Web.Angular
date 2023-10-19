@@ -20,7 +20,7 @@ export class FormDesignerComponent extends AppComponentBase implements OnInit {
 
     @Input() formId: string;
 
-    @ViewChild('formRenderer', {static: false}) formRenderer: RenderFormComponent;
+    @ViewChild('formRenderer') formRenderer: RenderFormComponent;
 
     formDefinition: FormDefinitionDto;
 

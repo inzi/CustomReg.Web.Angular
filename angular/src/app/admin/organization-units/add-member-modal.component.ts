@@ -1,14 +1,9 @@
 import { Component, EventEmitter, Injector, Output, ViewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import {
-    FindOrganizationUnitUsersInput,
-    NameValueDto,
-    OrganizationUnitServiceProxy,
-    UsersToOrganizationUnitInput,
-} from '@shared/service-proxies/service-proxies';
-import { map as _map } from 'lodash-es';
+import { FindOrganizationUnitUsersInput, NameValueDto, OrganizationUnitServiceProxy, UsersToOrganizationUnitInput } from '@shared/service-proxies/service-proxies';
+import * as _ from 'lodash';
 import { ModalDirective } from 'ngx-bootstrap/modal';
-import { LazyLoadEvent } from 'primeng/api';
+import { LazyLoadEvent } from 'primeng/public_api';
 import { Paginator } from 'primeng/paginator';
 import { Table } from 'primeng/table';
 import { IUsersWithOrganizationUnit } from './users-with-organization-unit';
@@ -16,15 +11,17 @@ import { finalize } from 'rxjs/operators';
 
 @Component({
     selector: 'addMemberModal',
-    templateUrl: './add-member-modal.component.html',
+    templateUrl: './add-member-modal.component.html'
 })
 export class AddMemberModalComponent extends AppComponentBase {
-    @Output() membersAdded: EventEmitter<IUsersWithOrganizationUnit> = new EventEmitter<IUsersWithOrganizationUnit>();
-    @ViewChild('modal', { static: true }) modal: ModalDirective;
-    @ViewChild('dataTable', { static: true }) dataTable: Table;
-    @ViewChild('paginator', { static: true }) paginator: Paginator;
 
     organizationUnitId: number;
+
+    @Output() membersAdded: EventEmitter<IUsersWithOrganizationUnit> = new EventEmitter<IUsersWithOrganizationUnit>();
+
+    @ViewChild('modal', {static: true}) modal: ModalDirective;
+    @ViewChild('dataTable', {static: true}) dataTable: Table;
+    @ViewChild('paginator', {static: true}) paginator: Paginator;
 
     isShown = false;
     filterText = '';
@@ -32,7 +29,10 @@ export class AddMemberModalComponent extends AppComponentBase {
     saving = false;
     selectedMembers: NameValueDto[];
 
-    constructor(injector: Injector, private _organizationUnitService: OrganizationUnitServiceProxy) {
+    constructor(
+        injector: Injector,
+        private _organizationUnitService: OrganizationUnitServiceProxy
+    ) {
         super(injector);
     }
 
@@ -62,12 +62,11 @@ export class AddMemberModalComponent extends AppComponentBase {
     }
 
     getRecords(event?: LazyLoadEvent): void {
+
         if (this.primengTableHelper.shouldResetPaging(event)) {
             this.paginator.changePage(0);
 
-            if (this.primengTableHelper.records && this.primengTableHelper.records.length > 0) {
-                return;
-            }
+            return;
         }
 
         this.primengTableHelper.showLoadingIndicator();
@@ -81,7 +80,7 @@ export class AddMemberModalComponent extends AppComponentBase {
         this._organizationUnitService
             .findUsers(input)
             .pipe(finalize(() => this.primengTableHelper.hideLoadingIndicator()))
-            .subscribe((result) => {
+            .subscribe(result => {
                 this.primengTableHelper.totalRecordsCount = result.totalCount;
                 this.primengTableHelper.records = result.items;
                 this.primengTableHelper.hideLoadingIndicator();
@@ -91,17 +90,19 @@ export class AddMemberModalComponent extends AppComponentBase {
     addUsersToOrganizationUnit(): void {
         const input = new UsersToOrganizationUnitInput();
         input.organizationUnitId = this.organizationUnitId;
-        input.userIds = _map(this.selectedMembers, (selectedMember) => Number(selectedMember.value));
+        input.userIds = _.map(this.selectedMembers, selectedMember => Number(selectedMember.value));
         this.saving = true;
-        this._organizationUnitService.addUsersToOrganizationUnit(input).subscribe(() => {
-            this.notify.success(this.l('SuccessfullyAdded'));
-            this.membersAdded.emit({
-                userIds: input.userIds,
-                ouId: input.organizationUnitId,
+        this._organizationUnitService
+            .addUsersToOrganizationUnit(input)
+            .subscribe(() => {
+                this.notify.success(this.l('SuccessfullyAdded'));
+                this.membersAdded.emit({
+                    userIds: input.userIds,
+                    ouId: input.organizationUnitId
+                });
+                this.saving = false;
+                this.close();
+                this.selectedMembers = [];
             });
-            this.saving = false;
-            this.close();
-            this.selectedMembers = [];
-        });
     }
 }

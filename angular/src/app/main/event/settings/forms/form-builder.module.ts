@@ -2,10 +2,15 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ModalModule, TabsModule, TooltipModule, BsDatepickerModule, ButtonsModule, CollapseModule, BsDropdownModule } from 'ngx-bootstrap';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
-
+import { CollapseModule } from "ngx-bootstrap/collapse";
+import { ButtonsModule } from "ngx-bootstrap/buttons";
+import { BsDatepickerModule } from "ngx-bootstrap/datepicker";
+import { ModalModule } from "ngx-bootstrap/modal";
+import { TabsModule } from "ngx-bootstrap/tabs";
+import { TooltipModule } from "ngx-bootstrap/tooltip";
+import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { DragulaModule } from 'ng2-dragula';
 import { ClipboardModule } from 'ngx-clipboard';
 import { ColorPickerModule } from 'primeng/colorpicker';

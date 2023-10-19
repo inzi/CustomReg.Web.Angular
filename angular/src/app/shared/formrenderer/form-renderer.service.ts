@@ -7,7 +7,7 @@ import {
     FormControl,
     AbstractControl
 } from '@angular/forms';
-import { CustomValidators } from 'ng2-validation';
+import { CustomValidators } from 'ngx-custom-validators';
 
 import { RenderedForm } from './rendered-form';
 import { RenderedStep } from '@app/shared/formrenderer/controls/rendered-step';

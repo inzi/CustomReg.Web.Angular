@@ -1,13 +1,9 @@
 import { OnInit, Component, EventEmitter, Injector, Output, ViewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import {
-    ListResultDtoOfOrganizationUnitDto,
-    MoveOrganizationUnitInput,
-    OrganizationUnitDto,
-    OrganizationUnitServiceProxy,
-} from '@shared/service-proxies/service-proxies';
-import { filter as _filter, remove as _remove } from 'lodash-es';
-import { throwError } from 'rxjs';
+import { HtmlHelper } from '@shared/helpers/HtmlHelper';
+import { ListResultDtoOfOrganizationUnitDto, MoveOrganizationUnitInput, OrganizationUnitDto, OrganizationUnitServiceProxy } from '@shared/service-proxies/service-proxies';
+import * as _ from 'lodash';
+import { Observable } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { IBasicOrganizationUnitInfo } from './basic-organization-unit-info';
 import { CreateOrEditUnitModalComponent } from './create-or-edit-unit-modal.component';
@@ -37,20 +33,19 @@ export interface IOrganizationUnitOnTree extends IBasicOrganizationUnitInfo {
 
 @Component({
     selector: 'organization-tree',
-    templateUrl: './organization-tree.component.html',
+    templateUrl: './organization-tree.component.html'
 })
 export class OrganizationTreeComponent extends AppComponentBase implements OnInit {
+
     @Output() ouSelected = new EventEmitter<IBasicOrganizationUnitInfo>();
 
-    @ViewChild('createOrEditOrganizationUnitModal', { static: true })
-        createOrEditOrganizationUnitModal: CreateOrEditUnitModalComponent;
-    @ViewChild('entityTypeHistoryModal', { static: true }) entityTypeHistoryModal: EntityTypeHistoryModalComponent;
+    @ViewChild('createOrEditOrganizationUnitModal', {static: true}) createOrEditOrganizationUnitModal: CreateOrEditUnitModalComponent;
+    @ViewChild('entityTypeHistoryModal', {static: true}) entityTypeHistoryModal: EntityTypeHistoryModalComponent;
 
     treeData: any;
     selectedOu: TreeNode;
     ouContextMenuItems: MenuItem[];
     canManageOrganizationUnits = false;
-    totalUnitCount = 0;
 
     _entityTypeFullName = 'Abp.Organizations.OrganizationUnit';
 
@@ -63,11 +58,10 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
         super(injector);
     }
 
+    totalUnitCount = 0;
 
     ngOnInit(): void {
-        this.canManageOrganizationUnits = this.isGranted(
-            'Pages.Administration.OrganizationUnits.ManageOrganizationTree'
-        );
+        this.canManageOrganizationUnits = this.isGranted('Pages.Administration.OrganizationUnits.ManageOrganizationTree');
         this.ouContextMenuItems = this.getContextMenuItems();
         this.getTreeDataFromServer();
     }
@@ -75,41 +69,25 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
     nodeSelect(event) {
         this.ouSelected.emit(<IBasicOrganizationUnitInfo>{
             id: event.node.data.id,
-            displayName: event.node.data.displayName,
+            displayName: event.node.data.displayName
         });
     }
 
-    isDroppingBetweenTwoNodes(event: any): boolean {
-        return event.originalEvent.target.nodeName === 'LI';
-    }
-
     nodeDrop(event) {
-        const input = new MoveOrganizationUnitInput();
-        input.id = event.dragNode.data.id;
-        let dropNodeDisplayName = '';
-
-        if (this.isDroppingBetweenTwoNodes(event)) {
-            //between two item
-            input.newParentId = event.dropNode.parent ? event.dropNode.parent.data.id : null;
-            dropNodeDisplayName = event.dropNode.parent ? event.dropNode.parent.data.displayName : this.l('Root');
-        } else {
-            input.newParentId = event.dropNode.data.id;
-            dropNodeDisplayName = event.dropNode.data.displayName;
-        }
-
         this.message.confirm(
-            this.l('OrganizationUnitMoveConfirmMessage', event.dragNode.data.displayName, dropNodeDisplayName),
+            this.l('OrganizationUnitMoveConfirmMessage', event.dragNode.data.displayName, event.dropNode.data.displayName),
             this.l('AreYouSure'),
-            (isConfirmed) => {
+            isConfirmed => {
                 if (isConfirmed) {
-                    this._organizationUnitService
-                        .moveOrganizationUnit(input)
-                        .pipe(
-                            catchError((error) => {
-                                this.revertDragDrop();
-                                return throwError(error);
-                            })
-                        )
+                    const input = new MoveOrganizationUnitInput();
+                    input.id = event.dragNode.data.id;
+                    input.newParentId = event.originalEvent.target.nodeName === 'SPAN' ? event.dropNode.data.id : event.dropNode.parent.data.id;
+
+                    this._organizationUnitService.moveOrganizationUnit(input)
+                        .pipe(catchError(error => {
+                            this.revertDragDrop();
+                            return Observable.throw(error);
+                        }))
                         .subscribe(() => {
                             this.notify.success(this.l('SuccessfullyMoved'));
                             this.reload();
@@ -129,9 +107,123 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
         this.getTreeDataFromServer();
     }
 
+    private getTreeDataFromServer(): void {
+        let self = this;
+        this._organizationUnitService.getOrganizationUnits().subscribe((result: ListResultDtoOfOrganizationUnitDto) => {
+            this.totalUnitCount = result.items.length;
+            this.treeData = this._arrayToTreeConverterService.createTree(result.items,
+                'parentId',
+                'id',
+                null,
+                'children',
+                [
+                    {
+                        target: 'label',
+                        targetFunction(item) {
+                            return item.displayName;
+                        }
+                    }, {
+                        target: 'expandedIcon',
+                        value: 'fa fa-folder-open kt-font-warning'
+                    },
+                    {
+                        target: 'collapsedIcon',
+                        value: 'fa fa-folder kt-font-warning'
+                    },
+                    {
+                        target: 'selectable',
+                        value: true
+                    },
+                    {
+                        target: 'memberCount',
+                        targetFunction(item) {
+                            return item.memberCount;
+                        }
+                    },
+                    {
+                        target: 'roleCount',
+                        targetFunction(item) {
+                            return item.roleCount;
+                        }
+                    },
+                    {
+                        target: 'eventCount',
+                        targetFunction(item) {
+                            return item.eventCount;
+                        }
+                    }
+                ]);
+        });
+    }
+
+    private isEntityHistoryEnabled(): boolean {
+        let customSettings = (abp as any).custom;
+        return customSettings.EntityHistory && customSettings.EntityHistory.isEnabled && _.filter(customSettings.EntityHistory.enabledEntities, entityType => entityType === this._entityTypeFullName).length === 1;
+    }
+
+    private getContextMenuItems(): any[] {
+
+        const canManageOrganizationTree = this.isGranted('Pages.Administration.OrganizationUnits.ManageOrganizationTree');
+
+        let items = [
+            {
+                label: this.l('Edit'),
+                disabled: !canManageOrganizationTree,
+                command: (event) => {
+                    this.createOrEditOrganizationUnitModal.show({
+                        id: this.selectedOu.data.id,
+                        displayName: this.selectedOu.data.displayName
+                    });
+                }
+            },
+            {
+                label: this.l('AddSubUnit'),
+                disabled: !canManageOrganizationTree,
+                command: () => {
+                    this.addUnit(this.selectedOu.data.id);
+                }
+            },
+            {
+                label: this.l('Delete'),
+                disabled: !canManageOrganizationTree,
+                command: () => {
+                    this.message.confirm(
+                        this.l('OrganizationUnitDeleteWarningMessage', this.selectedOu.data.displayName),
+                        this.l('AreYouSure'),
+                        isConfirmed => {
+                            if (isConfirmed) {
+                                this._organizationUnitService.deleteOrganizationUnit(this.selectedOu.data.id).subscribe(() => {
+                                    this.deleteUnit(this.selectedOu.data.id);
+                                    this.notify.success(this.l('SuccessfullyDeleted'));
+                                    this.selectedOu = null;
+                                });
+                            }
+                        }
+                    );
+                }
+            }
+        ];
+
+        if (this.isEntityHistoryEnabled()) {
+            items.push({
+                label: this.l('History'),
+                disabled: false,
+                command: (event) => {
+                    this.entityTypeHistoryModal.show({
+                        entityId: this.selectedOu.data.id.toString(),
+                        entityTypeFullName: this._entityTypeFullName,
+                        entityTypeDescription: this.selectedOu.data.displayName
+                    });
+                }
+            });
+        }
+
+        return items;
+    }
+
     addUnit(parentId?: number): void {
         this.createOrEditOrganizationUnitModal.show({
-            parentId: parentId,
+            parentId: parentId
         });
     }
 
@@ -144,24 +236,24 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
 
             unit.children.push({
                 label: ou.displayName,
-                expandedIcon: 'fa fa-folder-open text-warning',
-                collapsedIcon: 'fa fa-folder text-warning',
+                expandedIcon: 'fa fa-folder-open kt-font-warning',
+                collapsedIcon: 'fa fa-folder kt-font-warning',
                 selected: true,
                 children: [],
                 data: ou,
                 memberCount: ou.memberCount,
-                roleCount: ou.roleCount,
+                roleCount: ou.roleCount
             });
         } else {
             this.treeData.push({
                 label: ou.displayName,
-                expandedIcon: 'fa fa-folder-open text-warning',
-                collapsedIcon: 'fa fa-folder text-warning',
+                expandedIcon: 'fa fa-folder-open kt-font-warning',
+                collapsedIcon: 'fa fa-folder kt-font-warning',
                 selected: true,
                 children: [],
                 data: ou,
                 memberCount: ou.memberCount,
-                roleCount: ou.roleCount,
+                roleCount: ou.roleCount
             });
         }
 
@@ -175,10 +267,10 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
         }
 
         if (!node.data.parentId) {
-            _remove(this.treeData, {
+            _.remove(this.treeData, {
                 data: {
-                    id: id,
-                },
+                    id: id
+                }
             });
         }
 
@@ -187,10 +279,10 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
             return;
         }
 
-        _remove(parentNode.children, {
+        _.remove(parentNode.children, {
             data: {
-                id: id,
-            },
+                id: id
+            }
         });
     }
 
@@ -234,127 +326,17 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
         item.roleCount = item.data.roleCount;
     }
 
-    private getTreeDataFromServer(): void {
-        let self = this;
-        this._organizationUnitService.getOrganizationUnits().subscribe((result: ListResultDtoOfOrganizationUnitDto) => {
-            this.totalUnitCount = result.items.length;
-            this.treeData = this._arrayToTreeConverterService.createTree(
-                result.items,
-                'parentId',
-                'id',
-                null,
-                'children',
-                [
-                    {
-                        target: 'label',
-                        targetFunction(item) {
-                            return item.displayName;
-                        },
-                    },
-                    {
-                        target: 'expandedIcon',
-                        value: 'fa fa-folder-open text-warning',
-                    },
-                    {
-                        target: 'collapsedIcon',
-                        value: 'fa fa-folder text-warning',
-                    },
-                    {
-                        target: 'selectable',
-                        value: true,
-                    },
-                    {
-                        target: 'memberCount',
-                        targetFunction(item) {
-                            return item.memberCount;
-                        },
-                    },
-                    {
-                        target: 'roleCount',
-                        targetFunction(item) {
-                            return item.roleCount;
-                        },
-                    },
-                ]
-            );
-        });
+    eventAdded(data: IEventsWithOrganizationUnit): void {
+        this.incrementEventCount(data.ouId, data.eventIds.length);
     }
 
-    private isEntityHistoryEnabled(): boolean {
-        let customSettings = (abp as any).custom;
-        return (
-            customSettings.EntityHistory &&
-            customSettings.EntityHistory.isEnabled &&
-            _filter(
-                customSettings.EntityHistory.enabledEntities,
-                (entityType) => entityType === this._entityTypeFullName
-            ).length === 1
-        );
+    eventRemoved(data: IEventWithOrganizationUnit): void {
+        this.incrementEventCount(data.ouId, -1);
     }
 
-    private getContextMenuItems(): any[] {
-        const canManageOrganizationTree = this.isGranted(
-            'Pages.Administration.OrganizationUnits.ManageOrganizationTree'
-        );
-
-        let items = [
-            {
-                label: this.l('Edit'),
-                disabled: !canManageOrganizationTree,
-                command: (event) => {
-                    this.createOrEditOrganizationUnitModal.show({
-                        id: this.selectedOu.data.id,
-                        displayName: this.selectedOu.data.displayName,
-                    });
-                },
-            },
-            {
-                label: this.l('AddSubUnit'),
-                disabled: !canManageOrganizationTree,
-                command: () => {
-                    this.addUnit(this.selectedOu.data.id);
-                },
-            },
-            {
-                label: this.l('Delete'),
-                disabled: !canManageOrganizationTree,
-                command: () => {
-                    this.message.confirm(
-                        this.l('OrganizationUnitDeleteWarningMessage', this.selectedOu.data.displayName),
-                        this.l('AreYouSure'),
-                        (isConfirmed) => {
-                            if (isConfirmed) {
-                                this._organizationUnitService
-                                    .deleteOrganizationUnit(this.selectedOu.data.id)
-                                    .subscribe(() => {
-                                        this.deleteUnit(this.selectedOu.data.id);
-                                        this.notify.success(this.l('SuccessfullyDeleted'));
-                                        this.selectedOu = null;
-                                        this.reload();
-                                        this.ouSelected.emit(null);
-                                    });
-                            }
-                        }
-                    );
-                },
-            },
-        ];
-
-        if (this.isEntityHistoryEnabled()) {
-            items.push({
-                label: this.l('History'),
-                disabled: false,
-                command: (event) => {
-                    this.entityTypeHistoryModal.show({
-                        entityId: this.selectedOu.data.id.toString(),
-                        entityTypeFullName: this._entityTypeFullName,
-                        entityTypeDescription: this.selectedOu.data.displayName,
-                    });
-                },
-            });
-        }
-
-        return items;
+    incrementEventCount(ouId: number, incrementAmount: number): void {
+        let item = this._treeDataHelperService.findNode(this.treeData, { data: { id: ouId } });
+        item.data.eventCount += incrementAmount;
+        item.eventCount = item.data.eventCount;
     }
-
 }

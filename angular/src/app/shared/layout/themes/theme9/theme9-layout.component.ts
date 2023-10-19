@@ -1,36 +1,42 @@
-import { Injector, ElementRef, Component, OnInit, ViewChild, AfterViewInit, Inject } from '@angular/core';
+import { Injector, ElementRef, Component, OnInit, ViewChild } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { ThemesLayoutBaseComponent } from '@app/shared/layout/themes/themes-layout-base.component';
 import { UrlHelper } from '@shared/helpers/UrlHelper';
 import { AppConsts } from '@shared/AppConsts';
-import { DOCUMENT } from '@angular/common';
-import { DateTimeService } from '@app/shared/common/timing/date-time.service';
+import { OffcanvasOptions } from '@metronic/app/core/_base/layout/directives/offcanvas.directive';
 
 @Component({
     templateUrl: './theme9-layout.component.html',
     selector: 'theme9-layout',
-    animations: [appModuleAnimation()],
+    animations: [appModuleAnimation()]
 })
-export class Theme9LayoutComponent extends ThemesLayoutBaseComponent implements OnInit, AfterViewInit {
-    @ViewChild('kt_aside', { static: true }) kt_aside: ElementRef;
-    @ViewChild('ktHeader', { static: false }) ktHeader: ElementRef;
+export class Theme9LayoutComponent extends ThemesLayoutBaseComponent implements OnInit {
 
+    @ViewChild('kt_aside', {static: true}) kt_aside: ElementRef;
+
+    menuCanvasOptions: OffcanvasOptions = {
+        baseClass: 'kt-aside',
+        overlay: true,
+        closeBy: 'kt_aside_close_btn',
+        toggleBy: [{
+            target: 'kt_aside_mobile_toggler',
+            state: 'kt-header-mobile__toolbar-toggler--active'
+        }, {
+            target: 'kt_aside_toggler',
+            state: 'kt-aside-toggler--active'
+        }]
+    };
 
     remoteServiceBaseUrl: string = AppConsts.remoteServiceBaseUrl;
-    defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-dark-2.svg';
+    defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-' + this.currentTheme.baseSettings.menu.asideSkin + '.png';
 
     constructor(
-        injector: Injector,
-        @Inject(DOCUMENT) private document: Document,
-        _dateTimeService: DateTimeService
+        injector: Injector
     ) {
-        super(injector, _dateTimeService);
+        super(injector);
     }
 
     ngOnInit() {
         this.installationMode = UrlHelper.isInstallUrl(location.href);
-    }
-
-    ngAfterViewInit(): void {
     }
 }

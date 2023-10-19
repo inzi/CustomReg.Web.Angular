@@ -5,15 +5,23 @@ import { FlatFeatureDto, NameValueDto } from '@shared/service-proxies/service-pr
 import { ArrayToTreeConverterService } from '@shared/utils/array-to-tree-converter.service';
 import { TreeDataHelperService } from '@shared/utils/tree-data-helper.service';
 import { TreeNode } from 'primeng/api';
-import { find as _find, forEach as _forEach, filter as _filter, remove as _remove } from 'lodash-es';
+import * as _ from 'lodash';
 
 @Component({
     selector: 'feature-tree',
     templateUrl: './feature-tree.component.html',
-    styleUrls: ['./feature-tree.component.less'],
+    styleUrls: ['./feature-tree.component.less']
 })
 export class FeatureTreeComponent extends AppComponentBase {
+
     _editData: FeatureTreeEditModel;
+
+    set editData(val: FeatureTreeEditModel) {
+        this._editData = val;
+        this.setTreeData(val.features);
+        this.setSelectedNodes(val);
+    }
+
     treeData: any;
     selectedFeatures: TreeNode[] = [];
 
@@ -25,50 +33,34 @@ export class FeatureTreeComponent extends AppComponentBase {
         super(injector);
     }
 
-    set editData(val: FeatureTreeEditModel) {
-        this._editData = val;
-        this.setTreeData(val.features);
-        this.setSelectedNodes(val);
-    }
-
     setTreeData(permissions: FlatFeatureDto[]) {
-        this.treeData = this._arrayToTreeConverterService.createTree(
-            permissions,
-            'parentName',
-            'name',
-            null,
-            'children',
-            [
-                {
-                    target: 'label',
-                    source: 'displayName',
-                },
-                {
-                    target: 'expandedIcon',
-                    value: 'fa fa-folder-open text-warning',
-                },
-                {
-                    target: 'collapsedIcon',
-                    value: 'fa fa-folder text-warning',
-                },
-                {
-                    target: 'expanded',
-                    value: true,
-                },
-                {
-                    target: 'selectable',
-                    targetFunction(item) {
-                        return item.inputType.name === 'CHECKBOX';
-                    },
-                },
-            ]
-        );
+        this.treeData = this._arrayToTreeConverterService.createTree(permissions, 'parentName', 'name', null, 'children',
+            [{
+                target: 'label',
+                source: 'displayName'
+            }, {
+                target: 'expandedIcon',
+                value: 'fa fa-folder-open kt-font-warning'
+            },
+            {
+                target: 'collapsedIcon',
+                value: 'fa fa-folder kt-font-warning'
+            },
+            {
+                target: 'expanded',
+                value: true
+            },
+            {
+                target: 'selectable',
+                targetFunction(item) {
+                    return item.inputType.name === 'CHECKBOX';
+                }
+            }]);
     }
 
     setSelectedNodes(val: FeatureTreeEditModel) {
-        this.selectedFeatures = [];
-        _forEach(val.features, (feature) => {
-            let items = _filter(val.featureValues, { name: feature.name });
+        _.forEach(val.features, feature => {
+            let items = _.filter(val.featureValues, { name: feature.name });
             if (items && items.length === 1) {
                 let item = items[0];
                 this.setSelectedNode(item.name, item.value);
@@ -124,7 +116,7 @@ export class FeatureTreeComponent extends AppComponentBase {
     findFeatureByName(featureName: string): FlatFeatureDto {
         const self = this;
 
-        const feature = _find(self._editData.features, (f) => f.name === featureName);
+        const feature = _.find(self._editData.features, f => f.name === featureName);
 
         if (!feature) {
             abp.log.warn('Could not find a feature by name: ' + featureName);
@@ -140,7 +132,7 @@ export class FeatureTreeComponent extends AppComponentBase {
             return '';
         }
 
-        const featureValue = _find(self._editData.featureValues, (f) => f.name === featureName);
+        const featureValue = _.find(self._editData.featureValues, f => f.name === featureName);
         if (!featureValue) {
             return feature.defaultValue;
         }
@@ -155,7 +147,7 @@ export class FeatureTreeComponent extends AppComponentBase {
             return true;
         }
 
-        const validator = feature.inputType.validator as any;
+        const validator = (feature.inputType.validator as any);
         if (validator.name === 'STRING') {
             if (value === undefined || value === null) {
                 return validator.attributes.AllowNull;
@@ -174,7 +166,7 @@ export class FeatureTreeComponent extends AppComponentBase {
             }
 
             if (validator.attributes.RegularExpression) {
-                return new RegExp(validator.attributes.RegularExpression).test(value);
+                return (new RegExp(validator.attributes.RegularExpression)).test(value);
             }
         } else if (validator.name === 'NUMERIC') {
             const numValue = parseInt(value);
@@ -198,9 +190,10 @@ export class FeatureTreeComponent extends AppComponentBase {
     }
 
     areAllValuesValid(): boolean {
+
         let result = true;
 
-        _forEach(this._editData.features, (feature) => {
+        _.forEach(this._editData.features, feature => {
             let value = this.getFeatureValueByName(feature.name);
             if (!this.isFeatureValueValid(feature.name, value)) {
                 result = false;
@@ -211,7 +204,7 @@ export class FeatureTreeComponent extends AppComponentBase {
     }
 
     setFeatureValueByName(featureName: string, value: string): void {
-        const featureValue = _find(this._editData.featureValues, (f) => f.name === featureName);
+        const featureValue = _.find(this._editData.featureValues, f => f.name === featureName);
         if (!featureValue) {
             return;
         }
@@ -220,7 +213,7 @@ export class FeatureTreeComponent extends AppComponentBase {
     }
 
     isFeatureSelected(name: string): boolean {
-        let nodes = _filter(this.selectedFeatures, { data: { name: name } });
+        let nodes = _.filter(this.selectedFeatures, { data: { name: name } });
         return nodes && nodes.length === 1;
     }
 
@@ -248,27 +241,15 @@ export class FeatureTreeComponent extends AppComponentBase {
     }
 
     nodeSelect(event) {
-        let parentNode = this._treeDataHelperService.findParent(this.treeData, {
-            data: { name: event.node.data.name },
-        });
+        let parentNode = this._treeDataHelperService.findParent(this.treeData, { data: { name: event.node.data.name } });
 
         while (parentNode != null) {
-            const isParentNodeAdded = _find(this.selectedFeatures, (f) => f.data.name === parentNode.data.name);
+            const isParentNodeAdded = _.find(this.selectedFeatures, f => f.data.name === parentNode.data.name);
             if (!isParentNodeAdded) {
                 this.selectedFeatures.push(parentNode);
             }
 
-            parentNode = this._treeDataHelperService.findParent(this.treeData, {
-                data: { name: parentNode.data.name },
-            });
+            parentNode = this._treeDataHelperService.findParent(this.treeData, { data: { name: parentNode.data.name } });
         }
-    }
-
-    onNodeUnselect(event) {
-        let childrenNodes = this._treeDataHelperService.findChildren(this.treeData, {
-            data: { name: event.node.data.name },
-        });
-        childrenNodes.push(event.node.data.name);
-        _remove(this.selectedFeatures, (x) => childrenNodes.indexOf(x.data.name) !== -1);
     }
 }

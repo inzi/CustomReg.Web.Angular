@@ -1,23 +1,17 @@
 import { Injectable } from '@angular/core';
-import { filter as _filter, forEach as _forEach } from 'lodash-es';
+import * as _ from 'lodash';
 
 @Injectable()
 export class ArrayToTreeConverterService {
-    createTree(
-        array: any[],
-        parentIdProperty,
-        idProperty,
-        parentIdValue,
-        childrenProperty: string,
-        fieldMappings
-    ): any {
+
+    createTree(array: any[], parentIdProperty, idProperty, parentIdValue, childrenProperty: string, fieldMappings): any {
         let tree = [];
 
-        let nodes = _filter(array, [parentIdProperty, parentIdValue]);
+        let nodes = _.filter(array, [parentIdProperty, parentIdValue]);
 
-        _forEach(nodes, (node) => {
+        _.forEach(nodes, node => {
             let newNode = {
-                data: node,
+                data: node
             };
 
             this.mapFields(node, newNode, fieldMappings);
@@ -38,7 +32,7 @@ export class ArrayToTreeConverterService {
     }
 
     mapFields(node, newNode, fieldMappings): void {
-        _forEach(fieldMappings, (fieldMapping) => {
+        _.forEach(fieldMappings, fieldMapping => {
             if (!fieldMapping['target']) {
                 return;
             }

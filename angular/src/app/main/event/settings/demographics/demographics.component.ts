@@ -30,7 +30,7 @@ export class DemographicsComponent extends AppComponentBase implements AfterView
 
     demographicQuestions: DemographicItemListDto[];
 
-    @ViewChild('demographicsForm', { static: false }) demographicsForm: NgForm;
+    @ViewChild('demographicsForm') demographicsForm: NgForm;
 
     ngAfterViewInit() {
         this.getDemographics();
@@ -69,7 +69,7 @@ export class DemographicsComponent extends AppComponentBase implements AfterView
         };
 
         if (this.demographicsForm.touched) {
-            this.message.confirm('',
+            this.message.confirm('','',
                 (result) => {
                     if (result) {
                         action();
@@ -128,7 +128,7 @@ export class DemographicsComponent extends AppComponentBase implements AfterView
 
     deleteOption(demographicQuestion, option): void {
         this.message.confirm(
-            '',
+            '','',
             isConfirmed => {
                 if (isConfirmed) {
                     _.pull(demographicQuestion.options, option);

@@ -22,7 +22,7 @@ export class ExhibitingCompanyMembersComponent extends AppComponentBase implemen
 
     @Output() onModified = new EventEmitter<ExhibitingCompanyListDto>();
 
-    @ViewChild('editRegistrantModal', {static: false}) editRegistrantModal: EditRegistrantModalComponent;
+    @ViewChild('editRegistrantModal') editRegistrantModal: EditRegistrantModalComponent;
 
     paymentStatuses = PaymentStatus;
 
@@ -50,7 +50,7 @@ export class ExhibitingCompanyMembersComponent extends AppComponentBase implemen
 
     sendConfirmationEmail(registrant: RegistrantDto) {
         this.message.confirm(
-            this.l('SendRegistrantConfirmationEmailWarningMessage', registrant.emailAddress),
+            this.l('SendRegistrantConfirmationEmailWarningMessage', registrant.emailAddress),'',
             isConfirmed => {
                 if (isConfirmed) {
                     this.loading = true;

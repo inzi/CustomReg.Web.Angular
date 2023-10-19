@@ -1,65 +1,59 @@
-theme4-layout {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
+.kt-header-mobile .kt-header__brand-logo-default {
+  height: 52px !important;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
-
-#kt_wrapper > ng-component {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
+.cc-window {
+  background-color: #282a3a;
 }
-
-.subheader {
-    background-color: #663259;
-    background-position: right bottom;
-    background-size: auto 100%;
-    background-repeat: no-repeat;
-    background-image: url(/assets/metronic/themes/theme4/images/bg/taieri.svg);
+.cc-btn {
+  background-color: #5867dd;
+  border-color: #5867dd;
+  color: #ffffff;
 }
-
-.subheader strong {
-    color: #fff;
+.cc-message {
+  color: #fefefe;
 }
-
-.unread-notification-count {
-    position: absolute;
-    top: 5px;
-    left: 23px;
+body {
+    background-image: url(/assets/metronic/themes/theme4/images/bg/header.jpg);
 }
-
-.unread-chat-message-count {
-    position: absolute;
-    top: -6px;
-    left: 13px;
+body div.kt-header__brand-logo a.dark {
+  display: block;
 }
-
-@media (min-width: 992px) {
-    #kt_header_menu_wrapper {
-        padding-top: 15px;
-    }
+body div.kt-header__brand-logo a.light {
+  display: none;
 }
-
-.mobile-subscription-warning{
-    background-color: #fff;
+body .kt-header__topbar .subscription-warning {
+  padding-top: 32px;
 }
-
-menu-search-bar {
-    min-width: 100px !important;
+body .kt-header__topbar .subscription-warning a span {
+  color: #fff;
+  white-space: nowrap;
 }
-
-p-autoComplete{
-    padding: 10px;
+body.kt-header--minimize div.kt-header__brand-logo a.light {
+  display: block;
 }
-
-.menuSearchBarContainer{
-    width: calc(100% - 20px);
+body.kt-header--minimize div.kt-header__brand-logo a.dark {
+  display: none;
 }
-
-#kt_content, .content{
-    padding: 0 ;
+body.kt-header--minimize .kt-menu__hor-arrow {
+  color: #b5b2c8 !important;
 }
-
-sub-header{
-    margin-bottom: 2.5rem !important
+body.kt-header--minimize .kt-header__topbar .subscription-warning {
+  padding-top: 22px;
+}
+body.kt-header--minimize .kt-header__topbar .subscription-warning span {
+  color: #000;
+}
+.kt-subheader__main span.kt-subheader__separator {
+  display: none !important;
+}
+.kt-subheader__main span.kt-subheader__desc {
+  font-size: 1rem !important;
+}
+#kt_header_menu_wrapper {
+  height: 100% !important;
+}
+.kt-header__topbar .kt-header__topbar-item.kt-header__topbar-item--langs {
+  margin-right: 0;
 }

@@ -1,7 +1,9 @@
 import { NgModule, APP_INITIALIZER } from '@angular/core';
 import * as ngCommon from '@angular/common';
 
-import { ModalModule, CollapseModule, TooltipModule } from 'ngx-bootstrap';
+import { CollapseModule } from 'ngx-bootstrap/collapse';
+import { ModalModule } from "ngx-bootstrap/modal";
+import { TooltipModule } from "ngx-bootstrap/tooltip";
 
 import { CommonModule } from '@angular/common';
 import { UtilsModule } from '@shared/utils/utils.module';

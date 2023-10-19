@@ -1,53 +1,49 @@
 import { IAjaxResponse, TokenService } from 'abp-ng2-module';
-import { Component, ElementRef, EventEmitter, Injector, Output, ViewChild } from '@angular/core';
+import { Component, Injector, ViewChild } from '@angular/core';
 import { AppConsts } from '@shared/AppConsts';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ProfileServiceProxy, UpdateProfilePictureInput } from '@shared/service-proxies/service-proxies';
 import { FileUploader, FileUploaderOptions, FileItem } from 'ng2-file-upload';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
-import { ImageCroppedEvent, base64ToFile } from 'ngx-image-cropper';
 
 @Component({
     selector: 'changeProfilePictureModal',
-    templateUrl: './change-profile-picture-modal.component.html',
+    templateUrl: './change-profile-picture-modal.component.html'
 })
 export class ChangeProfilePictureModalComponent extends AppComponentBase {
-    @ViewChild('changeProfilePictureModal', { static: true }) modal: ModalDirective;
-    @ViewChild('uploadProfilePictureInputLabel') uploadProfilePictureInputLabel: ElementRef;
 
-    @Output() modalSave: EventEmitter<number> = new EventEmitter<number>();
+    @ViewChild('changeProfilePictureModal', {static: true}) modal: ModalDirective;
 
     public active = false;
     public uploader: FileUploader;
     public temporaryPictureUrl: string;
     public saving = false;
+
     public maxProfilPictureBytesUserFriendlyValue = 5;
-    public useGravatarProfilePicture = false;
-
-    imageChangedEvent: any = '';
-    userId: number = null;
-
+    private temporaryPictureFileName: string;
     private _uploaderOptions: FileUploaderOptions = {};
 
-    constructor(injector: Injector, private _profileService: ProfileServiceProxy, private _tokenService: TokenService) {
+    imageChangedEvent: any = '';
+
+    constructor(
+        injector: Injector,
+        private _profileService: ProfileServiceProxy,
+        private _tokenService: TokenService
+    ) {
         super(injector);
     }
 
     initializeModal(): void {
         this.active = true;
         this.temporaryPictureUrl = '';
-        this.useGravatarProfilePicture = this.setting.getBoolean('App.UserManagement.UseGravatarProfilePicture');
-        if (!this.canUseGravatar()) {
-            this.useGravatarProfilePicture = false;
-        }
+        this.temporaryPictureFileName = '';
         this.initFileUploader();
     }
 
-    show(userId?: number): void {
+    show(): void {
         this.initializeModal();
         this.modal.show();
-        this.userId = userId;
     }
 
     close(): void {
@@ -58,20 +54,18 @@ export class ChangeProfilePictureModalComponent extends AppComponentBase {
     }
 
     fileChangeEvent(event: any): void {
-        if (event.target.files[0].size > 5242880) {
-            //5MB
+        if (event.target.files[0].size > 5242880) { //5MB
             this.message.warn(this.l('ProfilePicture_Warn_SizeLimit', this.maxProfilPictureBytesUserFriendlyValue));
             return;
         }
 
-        this.uploadProfilePictureInputLabel.nativeElement.innerText = event.target.files[0].name;
-
         this.imageChangedEvent = event;
     }
 
-    imageCroppedFile(event: ImageCroppedEvent) {
+    imageCroppedFile(file: File) {
+        let files: File[] = [file];
         this.uploader.clearQueue();
-        this.uploader.addToQueue([<File>base64ToFile(event.base64)]);
+        this.uploader.addToQueue(files);
     }
 
     initFileUploader(): void {
@@ -83,17 +77,16 @@ export class ChangeProfilePictureModalComponent extends AppComponentBase {
             file.withCredentials = false;
         };
 
-        var token =  this.guid();
         this.uploader.onBuildItemForm = (fileItem: FileItem, form: any) => {
             form.append('FileType', fileItem.file.type);
             form.append('FileName', 'ProfilePicture');
-            form.append('FileToken', token);
+            form.append('FileToken', this.guid());
         };
 
         this.uploader.onSuccessItem = (item, response, status) => {
             const resp = <IAjaxResponse>JSON.parse(response);
             if (resp.success) {
-                this.updateProfilePicture(token);
+                this.updateProfilePicture(resp.result.fileToken);
             } else {
                 this.message.error(resp.error.message);
             }
@@ -105,43 +98,15 @@ export class ChangeProfilePictureModalComponent extends AppComponentBase {
     updateProfilePicture(fileToken: string): void {
         const input = new UpdateProfilePictureInput();
         input.fileToken = fileToken;
-
-        if (this.userId) {
-            input.userId = this.userId;
-        }
-
-        this.saving = true;
-        this._profileService
-            .updateProfilePicture(input)
-            .pipe(
-                finalize(() => {
-                    this.saving = false;
-                })
-            )
-            .subscribe(() => {
-                abp.setting.values['App.UserManagement.UseGravatarProfilePicture'] =
-                    this.useGravatarProfilePicture.toString();
-                abp.event.trigger('profilePictureChanged');
-                this.modalSave.emit(this.userId);
-                this.close();
-            });
-    }
-
-    updateProfilePictureToUseGravatar(): void {
-        const input = new UpdateProfilePictureInput();
-        input.useGravatarProfilePicture = this.useGravatarProfilePicture;
+        input.x = 0;
+        input.y = 0;
+        input.width = 0;
+        input.height = 0;
 
         this.saving = true;
-        this._profileService
-            .updateProfilePicture(input)
-            .pipe(
-                finalize(() => {
-                    this.saving = false;
-                })
-            )
+        this._profileService.updateProfilePicture(input)
+            .pipe(finalize(() => { this.saving = false; }))
             .subscribe(() => {
-                abp.setting.values['App.UserManagement.UseGravatarProfilePicture'] =
-                    this.useGravatarProfilePicture.toString();
                 abp.event.trigger('profilePictureChanged');
                 this.close();
             });
@@ -153,19 +118,10 @@ export class ChangeProfilePictureModalComponent extends AppComponentBase {
                 .toString(16)
                 .substring(1);
         }
-
         return s4() + s4() + '-' + s4() + '-' + s4() + '-' + s4() + '-' + s4() + s4() + s4();
     }
 
     save(): void {
-        if (this.useGravatarProfilePicture) {
-            this.updateProfilePictureToUseGravatar();
-        } else {
-            this.uploader.uploadAll();
-        }
-    }
-
-    canUseGravatar(): boolean {
-        return this.setting.getBoolean('App.UserManagement.AllowUsingGravatarProfilePicture');
+        this.uploader.uploadAll();
     }
 }

@@ -1,6 +1,6 @@
 import { Component, OnChanges, Injector, ViewChild, TemplateRef, Input } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { BsModalService, BsModalRef } from 'ngx-bootstrap';
+import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { PrinterRouting, NetworkPrinter, WindowsPrinter } from '@shared/service-proxies/service-proxies';
 import { SelectedPrinterService } from './selected-printer.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
@@ -16,7 +16,7 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
 
     @Input() eventId = 1;
 
-    @ViewChild('printerModal', { static: false }) printerModal: TemplateRef<any>;
+    @ViewChild('printerModal') printerModal: TemplateRef<any>;
     printerModalRef: BsModalRef;
 
     selectedPrinter: PrinterRouting;
@@ -153,15 +153,15 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
             namedPrinter: undefined,
             networkPrinter: new NetworkPrinter({
                 host: this.host.value,
-                port: parseInt(this.port.value),
+                port: this.port.value,
                 asImage: this.asImage.value,
-                asImageDPI: parseInt(this.asImageDPI.value)
+                asImageDPI: this.asImageDPI.value
             }),
             networkPrinter2: new NetworkPrinter({
                 host: this.host2.value,
-                port: parseInt(this.port2.value),
+                port: this.port2.value,
                 asImage: this.asImage2.value,
-                asImageDPI: parseInt(this.asImageDPI2.value)
+                asImageDPI: this.asImageDPI2.value
             }),
             dpi: this.networkDpi.value,
             dpI2: this.networkDpi2.value,
@@ -182,7 +182,7 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
             windowsPrinter: new WindowsPrinter({
                 printerName: this.printerName.value,
                 asImage: this.asImageWin.value,
-                asImageDPI: parseInt(this.asImageDPIWin.value)
+                asImageDPI: this.asImageDPIWin.value
             }),
             networkPrinter: undefined,
             networkPrinter2: undefined,
@@ -217,7 +217,7 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
 
     public clearPrinter() {
         this.message.confirm(
-            this.l('ChangePrinter') + '?',
+            this.l('ChangePrinter') + '?','',
             isConfirmed => {
                 if (isConfirmed) {
                     this._selectedPrinterService.selectPrinter(this.eventId, null);

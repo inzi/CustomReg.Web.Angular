@@ -6,7 +6,7 @@ import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { FileDownloadService } from '@shared/utils/file-download.service';
 import { finalize } from 'rxjs/operators';
 
-import * as wjcCore from 'wijmo/wijmo';
+import * as wjcCore from '@grapecity/wijmo';
 
 @Component({
     selector: 'app-sessions',
@@ -16,7 +16,7 @@ import * as wjcCore from 'wijmo/wijmo';
 })
 export class SessionsComponent extends AppComponentBase implements OnInit {
 
-    @ViewChild('createOrEditSessionModal', {static: false}) createOrEditSessionModal: CreateOrEditSessionModalComponent;
+    @ViewChild('createOrEditSessionModal') createOrEditSessionModal: CreateOrEditSessionModalComponent;
 
     loading = false;
 
@@ -54,8 +54,8 @@ export class SessionsComponent extends AppComponentBase implements OnInit {
 
     deleteSession(session: SessionDto): void {
         this.message.confirm(
-            '',
-            (isConfirmed) => {
+            '','',
+            (isConfirmed) => {  
                 if (isConfirmed) {
                     this._sessionsServiceProxy.delete(this.event.id, session.id)
                         .subscribe(() => {

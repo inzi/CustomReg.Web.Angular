@@ -5,7 +5,7 @@ import { ReplaySubject } from 'rxjs';
 import { Subscription } from 'rxjs';
 import { first } from 'rxjs/operators';
 import { AppConsts } from '@shared/AppConsts';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
@@ -20,7 +20,7 @@ export class CreditCardModalComponent extends AppComponentBase implements OnInit
     @Output() modalClose = new EventEmitter();
 
 
-    @ViewChild('billingAddressModal', { static: false }) billingAddressModal: ModalDirective;
+    @ViewChild('billingAddressModal') billingAddressModal: ModalDirective;
 
     creditCardModalOptions: {
         'name_label': string,

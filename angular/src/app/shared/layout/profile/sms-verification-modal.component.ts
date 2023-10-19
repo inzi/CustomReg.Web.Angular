@@ -6,11 +6,11 @@ import { finalize } from 'rxjs/operators';
 
 @Component({
     selector: 'smsVerificationModal',
-    templateUrl: './sms-verification-modal.component.html',
+    templateUrl: './sms-verification-modal.component.html'
 })
 export class SmsVerificationModalComponent extends AppComponentBase {
-    @ViewChild('nameInput', { static: true }) nameInput: ElementRef;
-    @ViewChild('smsVerificationModal', { static: true }) modal: ModalDirective;
+    @ViewChild('nameInput', {static: true}) nameInput: ElementRef;
+    @ViewChild('smsVerificationModal', {static: true}) modal: ModalDirective;
 
     @Input() newPhoneNumber: string;
 
@@ -20,7 +20,10 @@ export class SmsVerificationModalComponent extends AppComponentBase {
     public saving = false;
     public verifyCodeInput: VerifySmsCodeInputDto = new VerifySmsCodeInputDto();
 
-    constructor(injector: Injector, private _profileService: ProfileServiceProxy) {
+    constructor(
+        injector: Injector,
+        private _profileService: ProfileServiceProxy
+    ) {
         super(injector);
     }
 
@@ -37,13 +40,8 @@ export class SmsVerificationModalComponent extends AppComponentBase {
     save(): void {
         this.saving = true;
         this.verifyCodeInput.phoneNumber = this.newPhoneNumber;
-        this._profileService
-            .verifySmsCode(this.verifyCodeInput)
-            .pipe(
-                finalize(() => {
-                    this.saving = false;
-                })
-            )
+        this._profileService.verifySmsCode(this.verifyCodeInput)
+            .pipe(finalize(() => { this.saving = false; }))
             .subscribe(() => {
                 this.close();
                 this.modalSave.emit();

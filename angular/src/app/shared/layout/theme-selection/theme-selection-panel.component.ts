@@ -1,17 +1,28 @@
 import { Component, Injector, ViewEncapsulation, ElementRef, HostBinding, OnInit } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { UiCustomizationSettingsServiceProxy } from '@shared/service-proxies/service-proxies';
+import { OffcanvasOptions } from '@metronic/app/core/_base/layout/directives/offcanvas.directive';
 
 @Component({
     templateUrl: './theme-selection-panel.component.html',
     selector: 'theme-selection-panel',
     styleUrls: ['./theme-selection-panel.less'],
-    encapsulation: ViewEncapsulation.None,
+    encapsulation: ViewEncapsulation.None
 })
 export class ThemeSelectionPanelComponent extends AppComponentBase implements OnInit {
+
     currentThemeName = '';
 
-    constructor(injector: Injector, private _uiCustomizationService: UiCustomizationSettingsServiceProxy) {
+    offcanvasOptions: OffcanvasOptions = {
+        overlay: true,
+        baseClass: 'kt-demo-panel',
+        closeBy: 'kt-theme_selection_panel_close',
+        toggleBy: 'kt_theme_selection_panel_toggle'
+    };
+
+    constructor(
+        injector: Injector,
+        private _uiCustomizationService: UiCustomizationSettingsServiceProxy) {
         super(injector);
     }
 

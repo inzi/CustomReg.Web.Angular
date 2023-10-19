@@ -1,5 +1,5 @@
 import { Component, ViewChild, Injector, ElementRef, Output, EventEmitter, OnDestroy } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { RegistrantServiceProxy, BulkPrintDto, RegistrantConfirmationNumberDto } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { SelectPrinterComponent } from '@app/shared/common/select-printer/select-printer.component';
@@ -17,19 +17,19 @@ export class BulkPrintModalComponent extends AppComponentBase implements OnDestr
 
     @Output() modalSave = new EventEmitter();
 
-    @ViewChild('modal', { static: false }) modal: ModalDirective;
+    @ViewChild('modal') modal: ModalDirective;
 
     active = false;
     printmsg = '';
     printing = false;
-    @ViewChild('tlPrintIFrameContainer', { static: false }) tlPrintIFrameContainer: ElementRef;
+    @ViewChild('tlPrintIFrameContainer') tlPrintIFrameContainer: ElementRef;
 
     loadingBatches = false;
 
     bulkPrintingBatches = 0;
     interval: any;
 
-    @ViewChild('selectPrinter', { static: false }) selectPrinterComponent: SelectPrinterComponent;
+    @ViewChild('selectPrinter') selectPrinterComponent: SelectPrinterComponent;
     get selectedPrinter() { return this.selectPrinterComponent.selectedPrinter; }
 
     get selectedPrinterName() { return this.selectedPrinter && this._selectedPrinterService.displayName(this.selectedPrinter); }
@@ -175,7 +175,7 @@ export class BulkPrintModalComponent extends AppComponentBase implements OnDestr
     }
 
     clearQueue() {
-        this.message.confirm('Clear Queue?', result => {
+        this.message.confirm('Clear Queue?','', result => {
             if (result) {
                 this.loadingBatches = true;
                 this._registrantAppService.clearBulkPrintBatches(this.event.id, this.selectedPrinterName)

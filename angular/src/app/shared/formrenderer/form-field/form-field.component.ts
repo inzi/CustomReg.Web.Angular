@@ -32,7 +32,7 @@ export class FormFieldComponent extends AppComponentBase implements OnInit, OnDe
     constructor(
         private injector: Injector,
         protected formRendererService: FormRendererService,
-        protected shoppingCart: ShoppingCartService,
+        public shoppingCart: ShoppingCartService,
         private _registrantService: RegistrantServiceProxy
     ) {
         super(injector);

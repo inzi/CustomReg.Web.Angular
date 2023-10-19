@@ -1,5 +1,5 @@
 ﻿import { Component, ViewChild, Injector, ElementRef, Output, EventEmitter, Input } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { EventServiceProxy, UpdateEventInput, EventDto, EventListDto } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
@@ -16,8 +16,8 @@ export class EditEventModalComponent extends AppComponentBase {
 
     @Output() modalSave = new EventEmitter<UpdateEventInput>();
 
-    @ViewChild('modal', {static: false}) modal: ModalDirective;
-    @ViewChild('nameInput', {static: false}) nameInput: ElementRef;
+    @ViewChild('modal') modal: ModalDirective;
+    @ViewChild('nameInput') nameInput: ElementRef;
 
     editEvent = new UpdateEventInput();
 

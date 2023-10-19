@@ -1,5 +1,5 @@
 import { AppConsts } from '@shared/AppConsts';
-import { filter as _filter } from 'lodash-es';
+import * as _ from 'lodash';
 
 export class LocaleMappingService {
     map(mappingSource: string, locale: string): string {
@@ -7,7 +7,7 @@ export class LocaleMappingService {
             return locale;
         }
 
-        const localeMappings = _filter(AppConsts.localeMappings[mappingSource], { from: locale });
+        const localeMappings = _.filter(AppConsts.localeMappings[mappingSource], { from: locale });
         if (localeMappings && localeMappings.length) {
             return localeMappings[0]['to'];
         }

@@ -3,24 +3,23 @@ import { Router } from '@angular/router';
 import { AppConsts } from '@shared/AppConsts';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AppUiCustomizationService } from '@shared/common/ui/app-ui-customization.service';
-import { filter as _filter } from 'lodash-es';
+import * as _ from 'lodash';
+import * as moment from 'moment';
 import { LoginService } from './login/login.service';
-import { DateTime } from 'luxon';
-import { DateTimeService } from '@app/shared/common/timing/date-time.service';
-import { AppPreBootstrap } from 'AppPreBootstrap';
 
 @Component({
     templateUrl: './account.component.html',
-    styleUrls: ['./account.component.less'],
-    encapsulation: ViewEncapsulation.None,
+    styleUrls: [
+        './account.component.less'
+    ],
+    encapsulation: ViewEncapsulation.None
 })
 export class AccountComponent extends AppComponentBase implements OnInit {
-    currentYear: number = this._dateTimeService.getYear();
-    remoteServiceBaseUrl: string = AppConsts.remoteServiceBaseUrl;
-    skin = this.appSession.theme.baseSettings.layout.darkMode ? 'dark' : 'light';
-    defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-' + this.skin + '.svg';
-    backgroundImageName = this.appSession.theme.baseSettings.layout.darkMode ? 'login-dark' : 'login';
 
+    private viewContainerRef: ViewContainerRef;
+
+    currentYear: number = moment().year();
+    remoteServiceBaseUrl: string = AppConsts.remoteServiceBaseUrl;
     tenantChangeDisabledRoutes: string[] = [
         'select-edition',
         'buy',
@@ -30,21 +29,14 @@ export class AccountComponent extends AppComponentBase implements OnInit {
         'stripe-purchase',
         'stripe-subscribe',
         'stripe-update-subscription',
-        'paypal-purchase',
-        'stripe-payment-result',
-        'payment-completed',
-        'stripe-cancel-payment',
-        'session-locked',
+        'paypal-purchase'
     ];
-
-    private viewContainerRef: ViewContainerRef;
 
     public constructor(
         injector: Injector,
         private _router: Router,
         private _loginService: LoginService,
         private _uiCustomizationService: AppUiCustomizationService,
-        private _dateTimeService: DateTimeService,
         viewContainerRef: ViewContainerRef
     ) {
         super(injector);
@@ -58,17 +50,14 @@ export class AccountComponent extends AppComponentBase implements OnInit {
             return false;
         }
 
-        if (
-            _filter(this.tenantChangeDisabledRoutes, (route) => this._router.url.indexOf('/account/' + route) >= 0)
-                .length
-        ) {
+        if (_.filter(this.tenantChangeDisabledRoutes, route => this._router.url.indexOf('/account/' + route) >= 0).length) {
             return false;
         }
 
         return abp.multiTenancy.isEnabled && !this.supportsTenancyNameInUrl();
     }
 
-    isSelectEditionPage(): boolean {
+    useFullWidthLayout(): boolean {
         return this._router.url.indexOf('/account/select-edition') >= 0;
     }
 
@@ -86,6 +75,6 @@ export class AccountComponent extends AppComponentBase implements OnInit {
     }
 
     private supportsTenancyNameInUrl() {
-        return AppPreBootstrap.resolveTenancyName(AppConsts.appBaseUrlFormat) != null;
+        return (AppConsts.appBaseUrlFormat && AppConsts.appBaseUrlFormat.indexOf(AppConsts.tenancyNamePlaceHolderInUrl) >= 0);
     }
 }

@@ -1,63 +1,25 @@
-quick-theme-selection,
-language-switch-dropdown,
-header-notifications,
-chat-toggle-button,
-user-menu {
-    display: flex;
+.kt-header-mobile .kt-header__brand-logo-default {
+  height: 52px !important;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
-
-.unread-notification-count {
-    position: absolute;
-    top: 5px;
-    left: 23px;
+.cc-window {
+  background-color: #282a3a;
 }
-
-.unread-chat-message-count {
-    position: absolute;
-    top: -6px;
-    left: 13px;
+.cc-btn {
+  background-color: #5867dd;
+  border-color: #5867dd;
+  color: #ffffff;
 }
-
-p-autoComplete{
-    padding: 10px;
+.cc-message {
+  color: #fefefe;
 }
-
-.menuSearchBarContainer{
-    width: calc(100% - 20px);
+.kt-head--skin-dark {
+  background-color: #1a1a27;
 }
-.mobile-subscription-warning{
-    background-color: #fff;
+body.kt-aside--static .kt-aside-menu {
+  margin-top: 75px;
 }
-
-#kt_wrapper > ng-component {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
+.kt-header__topbar .subscription-warning {
+  padding-top: 23px;
 }
-
-default-layout{
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-}
-
-body[data-kt-app-layout=dark-sidebar] .menuSearchBarContainer .p-inputtext {
-    background-color: #12121e !important;
-    border: 1px solid #2c2d44 !important;
-    color: #9899ac !important;
-}
-
-body[data-kt-app-layout=dark-sidebar] .menuSearchBarContainer .p-autocomplete-panel {
-    background-color: #12121e !important;
-    border: 1px solid #2c2d44 !important;
-    color: #9899ac !important;
-}
-
-body[data-kt-app-layout=dark-sidebar] .menuSearchBarContainer li {
-    color: #9899ac !important;
-  }
-
-  body[data-kt-app-layout=dark-sidebar] .menuSearchBarContainer li:hover {
-    color: #fff !important;
-    background-color: rgba(255, 255, 255, 0.04) !important;
-  }

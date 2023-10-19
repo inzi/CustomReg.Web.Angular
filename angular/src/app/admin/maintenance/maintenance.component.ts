@@ -1,17 +1,18 @@
 import { Component, Injector, OnInit } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { CachingServiceProxy, EntityDtoOfString, NotificationServiceProxy, WebLogServiceProxy } from '@shared/service-proxies/service-proxies';
+import { CachingServiceProxy, EntityDtoOfString, WebLogServiceProxy } from '@shared/service-proxies/service-proxies';
 import { FileDownloadService } from '@shared/utils/file-download.service';
-import { escape as _escape } from 'lodash-es';
+import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
 
 @Component({
     templateUrl: './maintenance.component.html',
     styleUrls: ['./maintenance.component.less'],
-    animations: [appModuleAnimation()],
+    animations: [appModuleAnimation()]
 })
 export class MaintenanceComponent extends AppComponentBase implements OnInit {
+
     loading = false;
     caches: any = null;
     logs: any = '';
@@ -20,32 +21,15 @@ export class MaintenanceComponent extends AppComponentBase implements OnInit {
         injector: Injector,
         private _cacheService: CachingServiceProxy,
         private _webLogService: WebLogServiceProxy,
-        private _fileDownloadService: FileDownloadService,
-        private _notificationService: NotificationServiceProxy
-    ) {
+        private _fileDownloadService: FileDownloadService) {
         super(injector);
-    }
-
-    sendNewVersionAvailableNotification(): void {
-        abp.message.confirm(this.l('SendNewVersionNotificationWarningMessage'), null, (isConfirmed) => {
-            if (isConfirmed){
-                this._notificationService.createNewVersionReleasedNotification().subscribe(result => {
-                    abp.notify.info(this.l('SuccessfullySentNewVersionNotification'));
-                });
-            }
-        });
     }
 
     getCaches(): void {
         const self = this;
         self.loading = true;
-        self._cacheService
-            .getAllCaches()
-            .pipe(
-                finalize(() => {
-                    self.loading = false;
-                })
-            )
+        self._cacheService.getAllCaches()
+            .pipe(finalize(() => { self.loading = false; }))
             .subscribe((result) => {
                 self.caches = result.items;
             });
@@ -84,24 +68,25 @@ export class MaintenanceComponent extends AppComponentBase implements OnInit {
     };
 
     getLogClass(log: string): string {
+
         if (log.startsWith('DEBUG')) {
-            return 'badge badge-dark';
+            return 'kt-badge kt-badge--inline kt-badge--dark';
         }
 
         if (log.startsWith('INFO')) {
-            return 'badge badge-info';
+            return 'kt-badge kt-badge--inline kt-badge--info';
         }
 
         if (log.startsWith('WARN')) {
-            return 'badge badge-warning';
+            return 'kt-badge kt-badge--inline kt-badge--warning';
         }
 
         if (log.startsWith('ERROR')) {
-            return 'badge badge-danger';
+            return 'kt-badge kt-badge--inline kt-badge--danger';
         }
 
         if (log.startsWith('FATAL')) {
-            return 'badge badge-danger';
+            return 'kt-badge kt-badge--inline kt-badge--danger';
         }
 
         return '';
@@ -132,7 +117,7 @@ export class MaintenanceComponent extends AppComponentBase implements OnInit {
     }
 
     getRawLogContent(log: string): string {
-        return _escape(log)
+        return _.escape(log)
             .replace('DEBUG', '')
             .replace('INFO', '')
             .replace('WARN', '')
@@ -146,7 +131,7 @@ export class MaintenanceComponent extends AppComponentBase implements OnInit {
         const panelHeight = panel.clientHeight;
         const difference = windowHeight - panelHeight;
         const fixedHeight = panelHeight + difference;
-        (panel as any).style.height = fixedHeight - 420 + 'px';
+        (panel as any).style.height = (fixedHeight - 420) + 'px';
     }
 
     onResize(event): void {

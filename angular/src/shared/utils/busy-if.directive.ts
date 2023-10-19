@@ -1,68 +1,27 @@
-import {
-    Directive,
-    Input,
-    ComponentFactoryResolver,
-    ViewContainerRef,
-    Injector,
-    SimpleChanges,
-    OnChanges,
-} from '@angular/core';
-import { NgxSpinnerService, NgxSpinnerComponent } from 'ngx-spinner';
+import { Directive, ElementRef, Input } from '@angular/core';
 
 @Directive({
-    selector: '[busyIf]',
+    selector: '[busyIf]'
 })
-export class BusyIfDirective implements OnChanges {
-    private static index = 0;
+export class BusyIfDirective {
 
-    @Input() busyIf: boolean;
-
-    ngxSpinnerService: NgxSpinnerService;
-    isBusy = false;
-
-    private spinnerName = '';
-
-    constructor(
-        private _viewContainer: ViewContainerRef,
-        private _componentFactoryResolver: ComponentFactoryResolver,
-        private _injector: Injector
-    ) {
-        this.ngxSpinnerService = _injector.get(NgxSpinnerService);
-        this.loadComponent();
+    @Input() set busyIf(isBusy: boolean) {
+        this.refreshState(isBusy);
     }
 
+    constructor(
+        private _element: ElementRef
+    ) { }
 
-    refreshState(): void {
-        if (this.isBusy === undefined || this.spinnerName === '') {
+    refreshState(isBusy: boolean): void {
+        if (isBusy === undefined) {
             return;
         }
 
-        setTimeout(() => {
-            if (this.isBusy) {
-                this.ngxSpinnerService.show(this.spinnerName);
-            } else {
-                this.ngxSpinnerService.hide(this.spinnerName);
-            }
-        }, 1000);
-    }
-
-    loadComponent() {
-        const componentFactory = this._componentFactoryResolver.resolveComponentFactory(NgxSpinnerComponent);
-        const componentRef = this._viewContainer.createComponent(componentFactory);
-        this.spinnerName = 'busyIfSpinner-' + BusyIfDirective.index++ + '-' + Math.floor(Math.random() * 1000000); // generate random name
-        let component = <NgxSpinnerComponent>componentRef.instance;
-        component.name = this.spinnerName;
-        component.fullScreen = false;
-
-        component.type = 'ball-clip-rotate';
-        component.size = 'medium';
-        component.color = '#5ba7ea';
-    }
-
-    ngOnChanges(changes: SimpleChanges): void {
-        if (changes.busyIf) {
-            this.isBusy = changes.busyIf.currentValue;
-            this.refreshState();
+        if (isBusy) {
+            abp.ui.setBusy(this._element.nativeElement);
+        } else {
+            abp.ui.clearBusy(this._element.nativeElement);
         }
     }
 }

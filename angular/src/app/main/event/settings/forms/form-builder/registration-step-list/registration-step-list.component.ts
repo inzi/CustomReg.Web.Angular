@@ -2,7 +2,7 @@ import { Component, OnInit, Injector, Input, Output, EventEmitter,
     ElementRef, ViewChild, ViewContainerRef, ComponentFactoryResolver, ComponentFactory, ComponentRef } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { RegistrationStepComponent } from '../registration-step/registration-step.component';
-import { DragulaService } from 'ng2-dragula/ng2-dragula';
+import { DragulaService } from 'ng2-dragula';
 import { StepDto, FieldDto } from '@shared/service-proxies/service-proxies';
 
 import * as _ from 'lodash';
