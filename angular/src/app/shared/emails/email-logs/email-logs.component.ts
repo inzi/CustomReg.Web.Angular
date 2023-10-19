@@ -15,7 +15,7 @@ export class EmailLogsComponent extends AppComponentBase implements OnChanges {
         this.logs = this.logs.sort((a, b) => a.dateSent.diff(b.dateSent)); //sort date ascending
     }
 
-    private emailTypeString(log: EmailLogDto): string {
+    public emailTypeString(log: EmailLogDto): string {
         switch (log.emailType) {
             case EmailType.RegistrantConfirmationEmail:
                 return this.l("ConfirmationEmail");
