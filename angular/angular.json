@@ -67,8 +67,8 @@
               "node_modules/froala-editor/css/froala_editor.pkgd.min.css",
               "node_modules/froala-editor/css/froala_style.min.css",
               "src/assets/froala/froala_style_override.css",
-              "node_modules/wijmo/styles/wijmo.css",
-              "node_modules/wijmo/styles/themes/wijmo.theme.cleanlight.css",
+              "node_modules/@grapecity/wijmo.styles/wijmo.css",
+              "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.cleanlight.css",
               "node_modules/jqvmap/dist/jqvmap.min.css",
 
               "src/app/shared/core.less",
@@ -218,8 +218,8 @@
               "node_modules/froala-editor/css/froala_editor.pkgd.min.css",
               "node_modules/froala-editor/css/froala_style.min.css",
               "src/assets/froala/froala_style_override.css",
-              "node_modules/wijmo/styles/wijmo.css",
-              "node_modules/wijmo/styles/themes/wijmo.theme.cleanlight.css",
+              "node_modules/@grapecity/wijmo.styles/wijmo.css",
+              "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.cleanlight.css",
               "node_modules/jqvmap/dist/jqvmap.min.css",
 
               "src/app/shared/core.less",
