@@ -3,9 +3,9 @@ import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { EventServiceProxy, ProductPromoCodeDiscountListDto, PromoCodesEditDto, ProductPromoCodeDiscountEditDto, ProductDiscountType, PromoCodesListDto } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
-import * as wjcGrid from 'wijmo/wijmo.grid';
-import { DataMap } from 'wijmo/wijmo.grid';
-import { FlexGridXlsxConverter } from 'wijmo/wijmo.grid.xlsx';
+import * as wjcGrid from '@grapecity/wijmo.grid';
+import { DataMap } from '@grapecity/wijmo.grid';
+import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 
 import * as moment from 'moment';
 import * as _ from 'lodash';

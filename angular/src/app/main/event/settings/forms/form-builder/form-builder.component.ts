@@ -2,7 +2,7 @@ import { Component, Injector, Input, HostListener } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ComponentCanDeactivate } from '@app/shared/common/pending-changes-guard';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
-import { DragulaService } from 'ng2-dragula/ng2-dragula';
+import { DragulaService } from 'ng2-dragula';
 
 import { FormDefinitionDto, FieldDto } from '@shared/service-proxies/service-proxies';
 import { SelectedFieldService } from './selected-field.service';
@@ -62,32 +62,32 @@ export class FormBuilderComponent extends AppComponentBase implements ComponentC
             this.resetAllHighlights();
             this.isDirty = false;
         });
-
-        _dragula.setOptions('register-steps-bag', {
-            accepts: function () {
-                return true;
-            },
-            copy: function (el, source) {
-                let isFromForm = source.className === 'selected-tools';
-                if (isFromForm) {
-                    return false;
-                } else { return el.dataset.unique === 'false'; }
-            }
-        });
+        // _dragula TODO
+        // _dragula.createGroup('register-steps-bag', {
+        //     accepts: function () {
+        //         return true;
+        //     },
+        //     copy: function (el, source) {
+        //         let isFromForm = source.className === 'selected-tools';
+        //         if (isFromForm) {
+        //             return false;
+        //         } else { return el.dataset.unique === 'false'; }
+        //     }
+        // });
 
         //fired every time the items are moved and the model updates.  Does not fire if items are spilled or not moved.
-        _dragula.dropModel.subscribe((value) => {
-            const [, , target, source] = value;
+        // _dragula.dropModel.subscribe((value) => {
+        //     const [, , target, source] = value;
 
-            let goingFromFormBackToToolbox = source.className === 'selected-tools' && target.className.indexOf('tool-group') >= 0;
-            if (goingFromFormBackToToolbox) {
-                this.resetAllHighlights();
-            }
+        //     let goingFromFormBackToToolbox = source.className === 'selected-tools' && target.className.indexOf('tool-group') >= 0;
+        //     if (goingFromFormBackToToolbox) {
+        //         this.resetAllHighlights();
+        //     }
 
-            this.resetToolbox();
+        //     this.resetToolbox();
 
-            this.isDirty = true;
-        });
+        //     this.isDirty = true;
+        // });
 
 
         this._selectedFieldService.selectedFieldChanged$.subscribe(field => {

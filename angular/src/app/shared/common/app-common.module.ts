@@ -4,7 +4,7 @@ import { ModuleWithProviders, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppLocalizationService } from '@app/shared/common/localization/app-localization.service';
 import { AppNavigationService } from '@app/shared/layout/nav/app-navigation.service';
-import { CommonModule } from '@shared/common/common.module';
+import { CustomRegCommonModule } from '@shared/common/common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { CollapseModule } from "ngx-bootstrap/collapse";
 import { ModalModule } from "ngx-bootstrap/modal";
@@ -14,8 +14,17 @@ import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { PopoverModule } from "ngx-bootstrap/popover";
 import { TypeaheadModule } from "ngx-bootstrap/typeahead";
 import { BsDatepickerConfig, BsDaterangepickerConfig, BsLocaleService } from 'ngx-bootstrap/datepicker';
-
-import { PaginatorModule } from 'primeng/primeng';
+import { ProgressBarModule } from 'primeng/progressbar';
+import { InputMaskModule } from 'primeng/inputmask';
+import { EditorModule } from 'primeng/editor';
+import { AutoCompleteModule } from 'primeng/autocomplete';
+import { PaginatorModule } from 'primeng/paginator';
+import { TreeModule } from 'primeng/tree';
+import { DragDropModule } from 'primeng/dragdrop';
+import { TreeDragDropService } from 'primeng/api';
+import { ContextMenuModule } from 'primeng/contextmenu';
+import { FileUploadModule, FileUploadModule as PrimeNgFileUploadModule } from 'primeng/fileupload';
+// import { PaginatorModule } from 'primeng/primeng';
 import { TableModule } from 'primeng/table';
 import { AppAuthService } from './auth/app-auth.service';
 import { AppRouteGuard } from './auth/auth-route-guard';
@@ -27,10 +36,10 @@ import { DatePickerInitialValueSetterDirective } from './timing/date-picker-init
 import { DateTimeService } from './timing/date-time.service';
 import { TimeZoneComboComponent } from './timing/timezone-combo.component';
 
-import * as wjcCore from 'wijmo/wijmo';
+import * as wjcCore from '@grapecity/wijmo';
 wjcCore.setLicenseKey('Adam.Nagle,919212422526378#B0t22U68WN0ZmZkdWVSljY8oWYRhmUWhldQVVeFBneGlGNsN4ZhdVdxJnTMFDawhHa4AVZZdWe73CO6QmSihzYFNEMPB5dhV6SGpkTGlXMIlUUSh6QHdlcz4Wa8MzTWZVWu3Cd9JUMDRVdPRHM5pnRNVkcHdFW0hENJNETw2WWHNzS5p6d6Nzc4ATYxtSerMUMWhzapRmaFR6U9E5TSNVNhVVVPZGc7RnWphGVHlHO7lHORpWSCZETiBjUqhmdLRFNSZ7dDdFM6wWZPx4cWljdBlHRYV6QoNWOQ54Mvh5TxNXeFpUcqlENPZVe7lmYYFEe9x4Sq9WcqlnWOZGWBhkb5Nle9pmbCBXRPd5LPVEN9tmQ036aCRUZaJ4aHRjYTNTRQpFR9h7UrIlNxJmRCVjY5sCbUVmWGJjZwIHRZFzchFkbXZlS6l5RzxGVZhXeQhWayFnb8MHTIpmI0IyUiwiIxQDO5YUQzUjI0ICSiwCNxQTO8ETN9kTM0IicfJye#4Xfd5nIJBjMSJiOiMkIsIibvl6cuVGd8VEIgQXZlh6U8VGbGBybtpWaXJiOi8kI1xSfiUTSOFlI0IyQiwiIu3Waz9WZ4hXRgAicldXZpZFdy3GclJFIv5mapdlI0IiTisHL3JyS7gDSiojIDJCLi86bpNnblRHeFBCI73mUpRHb55EIv5mapdlI0IiTisHL3JCNGZDRiojIDJCLi86bpNnblRHeFBCIQFETPBCIv5mapdlI0IiTisHL3JyMDBjQiojIDJCLiUmcvNEIv5mapdlI0IiTisHL3JSV8cTQiojIDJCLi86bpNnblRHeFBCI4JXYoNEbhl6YuFmbpZEIv5mapdlI0IiTis7W0ICZyBlIsISMzcDM8ADI8EjNwgTMwIjI0ICdyNkIsISZsdWYOBSbhRWQiojIh94QiwiI8czM6ITNyIDNyEjM9ETOiojIklkIs4nIxYHOxAjMiojIyVmdiwSZzxWYmpjIyNHZisnOiwmbBJye0ICRIwII');
 
-import { FileUploadModule } from 'primeng/primeng';
+// import { FileUploadModule } from 'primeng/primeng';
 
 import { EventDataService } from './event-data.service';
 import { DatetimePickerComponent } from './datetime-picker/datetime-picker.component';
@@ -76,7 +85,7 @@ import { WebcamModule } from 'ngx-webcam';
         CollapseModule,
         UtilsModule,
         // AbpModule,
-        CommonModule,
+        CustomRegCommonModule,
         TableModule,
         PaginatorModule,
         FileUploadModule,

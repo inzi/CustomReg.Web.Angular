@@ -3,15 +3,16 @@ import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { MembershipServiceProxy, MemberEditDto } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
-import * as wjcGridSheet from 'wijmo/wijmo.grid.sheet';
-import * as wjcGrid from 'wijmo/wijmo.grid';
-import { FlexGridXlsxConverter } from 'wijmo/wijmo.grid.xlsx';
+import * as wjcGridSheet from '@grapecity/wijmo.grid.sheet';
+import * as wjcGrid from '@grapecity/wijmo.grid';
+import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
 import { AppConsts } from '@shared/AppConsts';
-import { FileUpload } from 'primeng/primeng';
+import { FileUpload } from 'primeng/fileupload';
+// import { FileUpload } from 'primeng/primeng';
 
 @Component({
     selector: 'app-membership',
