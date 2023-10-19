@@ -42,6 +42,7 @@ export abstract class AppComponentBase {
 
     eventDataService: EventDataService;
     event: EventDto;
+    remoteServiceBaseUrl = AppConsts.remoteServiceBaseUrl;
 
 
     getPaymentStatus(balanceDue: number): PaymentStatus {

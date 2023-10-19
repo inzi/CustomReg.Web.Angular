@@ -14,7 +14,8 @@
 <!-- </div> -->
 <ng-template #menuListTemplate>
     <ng-container *ngFor="let child of menu.items">
-        <ng-container *ngIf="showMenuItem(child)" [ngTemplateOutlet]="mMenuItem" [ngTemplateOutletContext]="{ item: child, parentItem: item }"></ng-container>
+        <!-- TEMP : Fix: item to menu-->
+        <ng-container *ngIf="showMenuItem(child)" [ngTemplateOutlet]="mMenuItem" [ngTemplateOutletContext]="{ item: child, parentItem: menu }"></ng-container>
     </ng-container>
 </ng-template>
 
