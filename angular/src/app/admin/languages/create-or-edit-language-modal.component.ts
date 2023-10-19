@@ -23,6 +23,7 @@ export class CreateOrEditLanguageModalComponent extends AppComponentBase {
 
     languageNames: ComboboxItemDto[] = [];
     flags: ComboboxItemDto[] = [];
+    public emptyText: any;
 
     constructor(
         injector: Injector,
