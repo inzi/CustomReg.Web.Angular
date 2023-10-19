@@ -37,6 +37,10 @@ export class HostDashboardComponent extends AppComponentBase implements OnInit {
 
     expiringTenantsData = [];
     recentTenantsData = [];
+    public countoNewSubscriptionAmount: any;
+    public countoNewTenantsCount: any;
+    public countoDashboardPlaceholder1: any;
+    public countoDashboardPlaceholder2: any;
 
     constructor(
         injector: Injector,
