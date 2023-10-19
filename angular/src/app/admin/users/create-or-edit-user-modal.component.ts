@@ -29,7 +29,7 @@ export class CreateOrEditUserModalComponent extends AppComponentBase {
     isLockoutEnabled: boolean = this.setting.getBoolean('Abp.Zero.UserManagement.UserLockOut.IsEnabled');
     passwordComplexitySetting: PasswordComplexitySetting = new PasswordComplexitySetting();
 
-    user: UserEditDto = new UserEditDto();
+    user: any | UserEditDto = new UserEditDto();
     roles: UserRoleDto[];
     sendActivationEmail = true;
     setRandomPassword = true;
