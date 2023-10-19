@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild, Injector, Output, EventEmitter } from '@angular/core';
-import { FlexGrid } from 'wijmo/wijmo.grid';
+import { FlexGrid } from '@grapecity/wijmo.grid';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { FlexGridXlsxConverter } from 'wijmo/wijmo.grid.xlsx';
+import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 import { ExhibitingCompanyServiceProxy, BulkEditExhibitingCompanyDto } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
 

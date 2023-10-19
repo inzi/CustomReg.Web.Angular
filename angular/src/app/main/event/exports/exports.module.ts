@@ -9,8 +9,8 @@ import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 
-import { WjGridModule } from 'wijmo/wijmo.angular2.grid';
-import { WjGridFilterModule } from 'wijmo/wijmo.angular2.grid.filter';
+import { WjGridModule } from '@grapecity/wijmo.angular2.grid';
+import { WjGridFilterModule } from '@grapecity/wijmo.angular2.grid.filter';
 
 import { ExportsRoutingModule } from './exports-routing.module';
 

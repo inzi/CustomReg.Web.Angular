@@ -8,7 +8,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import { PaymentStatus, GroupRegistrationServiceProxy, GroupRegistrationListDto, GroupRegistrationEditDto } from '@shared/service-proxies/service-proxies';
 import { FileDownloadService } from '@shared/utils/file-download.service';
 import { LazyLoadEvent } from 'primeng/api';
-import { FileUpload } from 'primeng/primeng';
+import { FileUpload } from 'primeng/fileupload';
 import { Table } from 'primeng/table';
 import { BehaviorSubject, Subscription, Subject } from 'rxjs';
 import { finalize, filter, take } from 'rxjs/operators';

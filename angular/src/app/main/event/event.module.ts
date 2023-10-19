@@ -15,11 +15,20 @@ import { UtilsModule } from "@shared/utils/utils.module";
 import { CountoModule } from "angular2-counto";
 import { NgxChartsModule } from "@swimlane/ngx-charts";
 import { TableModule } from "primeng/table";
-import { MultiSelectModule, FileUploadModule } from "primeng/primeng";
+import { ProgressBarModule } from 'primeng/progressbar';
+import { InputMaskModule } from 'primeng/inputmask';
+import { EditorModule } from 'primeng/editor';
+import { AutoCompleteModule } from 'primeng/autocomplete';
+import { PaginatorModule } from 'primeng/paginator';
+import { TreeModule } from 'primeng/tree';
+import { DragDropModule } from 'primeng/dragdrop';
+import { TreeDragDropService } from 'primeng/api';
+import { ContextMenuModule } from 'primeng/contextmenu';
+import { FileUploadModule } from 'primeng/fileupload';
 
-import { WjCoreModule } from "wijmo/wijmo.angular2.core";
-import { WjGridModule } from "wijmo/wijmo.angular2.grid";
-import { WjGridFilterModule } from "wijmo/wijmo.angular2.grid.filter";
+import { WjCoreModule } from "@grapecity/wijmo.angular2.core";
+import { WjGridModule } from "@grapecity/wijmo.angular2.grid";
+import { WjGridFilterModule } from "@grapecity/wijmo.angular2.grid.filter";
 
 import { EventRoutingModule } from "@app/main/event/event-routing.module";
 import { EmailsModule } from "@app/shared/emails/emails.module";
@@ -52,6 +61,7 @@ import { VerifiedsByTypeComponent } from "./event-dashboard/verifieds-by-type/ve
 import { EventOnboardingComponent } from "./event-dashboard/event-onboarding/event-onboarding.component";
 import { RegistrationTrendComponent } from "./event-dashboard/registration-trend/registration-trend.component";
 import { MarketingComponent } from "./marketing/marketing.component";
+import { MultiSelectModule } from "primeng/multiselect";
 
 @NgModule({
     imports: [
