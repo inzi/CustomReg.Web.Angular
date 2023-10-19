@@ -92,7 +92,7 @@ export class OrganizationUnitsTreeComponent extends AppComponentBase {
     }
 
     filterOrganizationUnit(nodes, filterText): any {
-        _.forEach(nodes, node => {
+        _.forEach(nodes, (node:any) => {
             if (node.data.displayName.toLowerCase().indexOf(filterText.toLowerCase()) >= 0) {
                 node.styleClass =
                     this.showParentNodes(node);

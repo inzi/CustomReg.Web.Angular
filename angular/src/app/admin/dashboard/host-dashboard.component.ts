@@ -72,10 +72,10 @@ export class HostDashboardComponent extends AppComponentBase implements OnInit {
                 this.hostDashboardData = result;
 
                 this.incomeStatisticsData = this.normalizeIncomeStatisticsData(result.incomeStatistics);
-                this.incomeStatisticsHasData = _.filter(this.incomeStatisticsData[0].series, data => data.value > 0).length > 0;
+                this.incomeStatisticsHasData = _.filter(this.incomeStatisticsData[0].series, (data:any) => data.value > 0).length > 0;
 
                 this.editionStatisticsData = this.normalizeEditionStatisticsData(result.editionStatistics);
-                this.editionStatisticsHasData = _.filter(this.editionStatisticsData, data => data.value > 0).length > 0;
+                this.editionStatisticsHasData = _.filter(this.editionStatisticsData, (data:any) => data.value > 0).length > 0;
 
                 this.recentTenantsData = result.recentTenants;
                 this.expiringTenantsData = result.expiringTenants;
@@ -134,7 +134,7 @@ export class HostDashboardComponent extends AppComponentBase implements OnInit {
             moment(this.selectedDateRange[1]))
             .subscribe(result => {
                 this.incomeStatisticsData = this.normalizeIncomeStatisticsData(result.incomeStatistics);
-                this.incomeStatisticsHasData = _.filter(this.incomeStatisticsData[0].series, data => data.value > 0).length > 0;
+                this.incomeStatisticsHasData = _.filter(this.incomeStatisticsData[0].series, (data:any) => data.value > 0).length > 0;
                 this.loadingIncomeStatistics = false;
             });
     }
