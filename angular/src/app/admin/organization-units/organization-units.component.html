@@ -30,7 +30,7 @@
                                 <organization-unit-members #ouMembers (membersAdded)="ouTree.membersAdded($event)" (memberRemoved)="ouTree.memberRemoved($event)"></organization-unit-members>
                             </tab>
                             <tab heading="{{'Events' | localize}}">
-                                <organization-unit-events #ouEvents (eventsAdded)="ouTree.eventsAdded($event)" (eventRemoved)="ouTree.eventRemoved($event)"></organization-unit-events>
+                                <organization-unit-events #ouEvents (eventsAdded)="ouTree.eventAdded($event)" (eventRemoved)="ouTree.eventRemoved($event)"></organization-unit-events>
                             </tab>
                             <!-- <tab heading="{{'Roles' | localize}}">
                                 <organization-unit-roles #ouRoles (rolesAdded)="ouTree.rolesAdded($event)" (roleRemoved)="ouTree.roleRemoved($event)"></organization-unit-roles>
