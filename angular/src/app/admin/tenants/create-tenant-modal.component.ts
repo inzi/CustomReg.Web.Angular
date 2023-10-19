@@ -24,7 +24,7 @@ export class CreateTenantModalComponent extends AppComponentBase {
     setRandomPassword = true;
     useHostDb = true;
     editions: SubscribableEditionComboboxItemDto[] = [];
-    tenant: CreateTenantInput;
+    tenant: CreateTenantInput | any;
     passwordComplexitySetting: PasswordComplexitySetting = new PasswordComplexitySetting();
     isUnlimited = false;
     isSubscriptionFieldsVisible = false;
