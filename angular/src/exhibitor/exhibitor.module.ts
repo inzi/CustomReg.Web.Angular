@@ -11,7 +11,7 @@ import { ProgressbarModule } from "ngx-bootstrap/progressbar";
 import { FileUploadModule } from '@node_modules/ng2-file-upload';
 
 import { TableModule } from 'primeng/table';
-import { MultiSelectModule } from 'primeng/primeng';
+// import { MultiSelectModule } from 'primeng/primeng';
 
 // import { AbpModule } from '@abp/abp.module';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
@@ -31,6 +31,7 @@ import { ExhibitingCompanyDetailsComponent } from './exhibiting-company-details/
 import { EditExhibitingCompanyModalComponent } from './edit-exhibiting-company-modal/edit-exhibiting-company-modal.component';
 import { FormRendererModule } from '@app/shared/formrenderer';
 import { EmailsModule } from '@app/shared/emails/emails.module';
+import { MultiSelectModule } from 'primeng/multiselect';
 
 
 @NgModule({

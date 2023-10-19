@@ -5,8 +5,9 @@ import { PopoverModule } from "ngx-bootstrap/popover";
 import { TypeaheadModule } from "ngx-bootstrap/typeahead";
 import { ProgressbarModule } from "ngx-bootstrap/progressbar";
 
-import { InputMaskModule } from "primeng/primeng";
-import { FileUploadModule as PrimeNgFileUploadModule } from "primeng/primeng";
+// import { InputMaskModule } from "primeng/primeng";
+// import { FileUploadModule as PrimeNgFileUploadModule } from "primeng/primeng";
+import { FileUploadModule as PrimeNgFileUploadModule } from 'primeng/fileupload';
 import { AppCommonModule } from "@app/shared/common/app-common.module";
 import { UtilsModule } from "@shared/utils/utils.module";
 import { ScrollToModule } from "@nicky-lenaers/ngx-scroll-to";
@@ -49,6 +50,7 @@ import { MemberDataService } from "@app/shared/formrenderer/member-data-service"
 import { UniqueEmailService } from "@app/shared/formrenderer/unique-email.service";
 import { FieldVisibilityService } from "@app/shared/formrenderer/field-visibility-service";
 import { GleaninIntegrationService } from "./gleanin-integration.service";
+import { InputMaskModule } from "primeng/inputmask";
 
 @NgModule({
     imports: [

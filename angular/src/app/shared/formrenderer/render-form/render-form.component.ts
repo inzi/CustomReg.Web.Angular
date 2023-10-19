@@ -262,7 +262,7 @@ export class RenderFormComponent extends AppComponentBase implements OnInit, OnC
     }
 
 
-    private register() {
+    public register() {
         this.registering = true;
 
         let dto = this.getFormSubmissionDto();

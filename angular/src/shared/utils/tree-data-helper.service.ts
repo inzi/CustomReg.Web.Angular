@@ -13,7 +13,7 @@ export class TreeDataHelperService {
 
         let foundNode = null;
 
-        _.forEach(data, d => {
+        _.forEach(data, (d:any) => {
             if (!foundNode) {
                 foundNode = this.findNode(d.children, selector);
             }

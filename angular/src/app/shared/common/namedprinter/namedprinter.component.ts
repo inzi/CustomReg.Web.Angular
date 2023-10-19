@@ -315,7 +315,7 @@ export class NamedPrinterComponent extends AppComponentBase implements OnInit, O
                         swal.fire({
                             text: this.l('This printer name is already in use!'),
                             timer: 10000,
-                            type: 'error'
+                            icon: 'error'
                         });
                         this.namedPrinterForm.patchValue({
                             namedPrinterName: _originalName

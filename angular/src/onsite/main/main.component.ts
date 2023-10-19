@@ -117,7 +117,7 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
                             swal.fire({
                                 text: this.successMessage,
                                 timer: 10000,
-                                type: 'success'
+                                icon: 'success'
                             });
                             this.resetValues();
                         }, 2500);
@@ -125,7 +125,7 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
                         swal.fire({
                             text: errorMessage,
                             timer: 10000,
-                            type: 'error'
+                            icon: 'error'
                         });
                     }
                 });
@@ -133,7 +133,7 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
             swal.fire({
                 text: "Not a Valid Confirmation Number: " + confirmationNumber,
                 timer: 10000,
-                type: 'error'
+                icon: 'error'
             });
         }
 
@@ -150,7 +150,7 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
                         swal.fire({
                             text: 'Printed',
                             timer: 10000,
-                            type: 'success'
+                            icon: 'success'
                         });
                         this.resetValues();
                     }, 2500);
@@ -158,7 +158,7 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
                     swal.fire({
                         text: errorMessage,
                         timer: 10000,
-                        type: 'error'
+                        icon: 'error'
                     });
                 }
             });

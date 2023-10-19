@@ -136,7 +136,7 @@ export class ProductsRadioGridComponent extends FormFieldComponent implements Co
     }
 
 
-    protected productPrice(product: RenderedProduct, pricingPeriod: PricingPeriodDisplay): number {
+    public productPrice(product: RenderedProduct, pricingPeriod: PricingPeriodDisplay): number {
         let pricingPeriodPrice = product.pricingPeriodPrices
             .find(ppp => ppp.id === pricingPeriod.id);
         return (pricingPeriodPrice && pricingPeriodPrice.basePrice) || product.currentPrice;

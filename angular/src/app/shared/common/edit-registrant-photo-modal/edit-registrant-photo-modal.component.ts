@@ -30,7 +30,7 @@ export class EditRegistrantPhotoModalComponent extends AppComponentBase implemen
     public temporaryPictureUrl: string;
     public saving = false;
 
-    private maxProfilPictureBytesUserFriendlyValue = 5;
+    public maxProfilPictureBytesUserFriendlyValue = 5;
     private _uploaderOptions: FileUploaderOptions = {};
 
     imageChangedEvent: any = '';
