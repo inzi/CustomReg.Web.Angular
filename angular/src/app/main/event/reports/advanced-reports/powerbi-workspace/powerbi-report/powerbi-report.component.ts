@@ -22,7 +22,7 @@ export class PowerBiReportComponent extends AppComponentBase implements OnChange
         super(injector);
     }
 
-    @ViewChild('reportContainer', null) reportElement: ElementRef;
+    @ViewChild('reportContainer') reportElement: ElementRef;
 
     ngOnChanges() {
         if(this.workspaceId && this.reportId) {

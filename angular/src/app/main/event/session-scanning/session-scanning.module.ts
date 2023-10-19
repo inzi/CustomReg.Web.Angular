@@ -6,9 +6,9 @@ import { UtilsModule } from '@shared/utils/utils.module';
 
 import { SessionScanningRoutingModule } from '@app/main/event/session-scanning/session-scanning-routing.module';
 
-import { WjCoreModule } from 'wijmo/wijmo.angular2.core';
-import { WjGridModule } from 'wijmo/wijmo.angular2.grid';
-import { WjGridFilterModule } from 'wijmo/wijmo.angular2.grid.filter';
+import { WjCoreModule } from '@grapecity/wijmo.angular2.core';
+import { WjGridModule } from '@grapecity/wijmo.angular2.grid';
+import { WjGridFilterModule } from '@grapecity/wijmo.angular2.grid.filter';
 
 import { SessionScanningMainComponent } from '@app/main/event/session-scanning/main.component';
 import { SessionsComponent } from '@app/main/event/session-scanning/sessions/sessions.component';

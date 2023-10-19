@@ -15,9 +15,9 @@ import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { TableModule } from 'primeng/table';
 
-import { WjGridModule } from 'wijmo/wijmo.angular2.grid';
-import { WjGridFilterModule } from 'wijmo/wijmo.angular2.grid.filter';
-import { WjGridSheetModule } from 'wijmo/wijmo.angular2.grid.sheet';
+import { WjGridModule } from '@grapecity/wijmo.angular2.grid';
+import { WjGridFilterModule } from '@grapecity/wijmo.angular2.grid.filter';
+import { WjGridSheetModule } from '@grapecity/wijmo.angular2.grid.sheet';
 
 import { NgJsonEditorModule } from 'ang-jsoneditor';
 
@@ -33,8 +33,8 @@ import { EditMemberModalComponent } from './membership/edit-member-modal/edit-me
 import { MembershipFormComponent } from './membership/membership-form/membership-form.component';
 import { DemographicsComponent } from '@app/main/event/settings/demographics/demographics.component';
 import { EmailsComponent } from '@app/main/event/settings/emails/emails.component';
-import { FileUploadModule } from 'primeng/primeng';
-import { TagInputModule } from 'ngx-chips';
+// import { FileUploadModule } from 'primeng/primeng';
+// import { TagInputModule } from 'ngx-chips';
 import { PrintingComponent } from '@app/main/event/settings/printing/printing.component';
 import { BulkPrintModalComponent } from '@app/main/event/settings/printing/bulk-print-modal/bulk-print-modal.component';
 import { ExhibitorPortalSettingsComponent } from './general/exhibitor-portal-settings/exhibitor-portal-settings.component';
@@ -50,6 +50,7 @@ import { BarcodeSettingsComponent } from './printing/tickets/barcode-settings/ba
 import { ExampleBarcodeComponent } from './printing/tickets/barcode-settings/example-barcode/example-barcode.component';
 import { ProductSummaryComponent } from './emails/product-summary/product-summary.component';
 import { IntegrationSettingsComponent } from '@app/main/event/settings/integration/integration.component';
+import { FileUploadModule } from 'primeng';
 
 @NgModule({
     imports: [
@@ -72,7 +73,7 @@ import { IntegrationSettingsComponent } from '@app/main/event/settings/integrati
         WjGridSheetModule,
         FileUploadModule,
         SettingsRoutingModule,
-        TagInputModule,
+        // TagInputModule,
         NgJsonEditorModule,
     ],
     declarations: [
