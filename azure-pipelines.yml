@@ -4,7 +4,7 @@
 # https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
 
 trigger:
-- release/dev
+- release/devv2
 
 pool:
   name: Azure Pipelines
