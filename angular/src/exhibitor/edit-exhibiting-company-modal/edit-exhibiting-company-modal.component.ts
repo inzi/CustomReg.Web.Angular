@@ -4,7 +4,7 @@ import {
     ExhibitingCompanyServiceProxy, ExhibitingCompanyDetailsDto, CreateOrEditExhibitingCompanyDto, PhoneNumberEditDto, EmailAddressEditDto, ExhibitingCompanyAllotmentEditDto, AllotmentDto, ProductListDto
 } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
-const uuidv4 = require('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 import { finalize } from 'rxjs/operators';
 import * as _ from 'lodash';

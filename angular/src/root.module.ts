@@ -39,6 +39,7 @@ import { Angulartics2AppInsights } from 'angulartics2/appinsights';
 import { Angulartics2GoogleAnalytics } from 'angulartics2/ga';
 import { Angulartics2GoogleTagManager } from 'angulartics2/gtm';
 import { UtilsModule } from '@shared/utils/utils.module';
+import { ApplicationInsights } from '@microsoft/applicationinsights-web'
 
 
 export function appInitializerFactory(
@@ -233,11 +234,13 @@ function handleLogoutRequest(authService: AppAuthService) {
 }
 
 function initializeApplicationInsights() {
-    //note: I tried to get this working with a module import but ran into this know issue: https://github.com/Microsoft/ApplicationInsights-JS/issues/213
+    
     if (AppConsts.applicationInsights_instrumentationKey) {
-        let appInsights = require('applicationinsights-js');
-        appInsights.AppInsights.downloadAndSetup({ instrumentationKey: AppConsts.applicationInsights_instrumentationKey });
-    }
+       const appInsights = new ApplicationInsights({ config: {
+        connectionString: AppConsts.applicationInsights_instrumentationKey
+      } });
+    appInsights.loadAppInsights();
+    appInsights.trackPageView();    }
 }
 
 @NgModule({

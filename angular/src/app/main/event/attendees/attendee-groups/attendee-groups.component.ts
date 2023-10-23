@@ -14,7 +14,7 @@ import { BehaviorSubject, Subscription, Subject } from 'rxjs';
 import { finalize, filter, take } from 'rxjs/operators';
 import { GroupDetailsComponent } from '../group-details/group-details.component';
 
-const uuidv4 = require('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 @Component({
   selector: 'app-attendee-groups',
