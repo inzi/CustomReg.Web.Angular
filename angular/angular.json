@@ -76,7 +76,7 @@
               "src/styles.css"
             ],
             "scripts": [
-              "node_modules/@aspnet/signalr/dist/browser/signalr.min.js",
+              "node_modules/@microsoft/signalr/dist/browser/signalr.min.js",
               "node_modules/localforage/dist/localforage.js",
               "node_modules/moment/min/moment-with-locales.js",
               "node_modules/moment-timezone/builds/moment-timezone-with-data.js",
@@ -227,7 +227,7 @@
               "src/styles.css"
             ],
             "scripts": [
-              "node_modules/@aspnet/signalr/dist/browser/signalr.min.js",
+              "node_modules/@microsoft/signalr/dist/browser/signalr.min.js",
               "node_modules/localforage/dist/localforage.js",
               "node_modules/moment/min/moment-with-locales.js",
               "node_modules/moment-timezone/builds/moment-timezone-with-data.js",
