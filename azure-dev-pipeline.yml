@@ -59,21 +59,21 @@ jobs:
           Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
 
     - task: CopyFiles@2
-      displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
+      displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
       inputs:
         SourceFolder: 'angular/dist'
         Contents: '**'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
 
     - task: CopyFiles@2
-      displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
+      displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
       inputs:
         SourceFolder: 'angular'
         Contents: 'web.config'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
 
     - task: PublishBuildArtifacts@1
       displayName: 'Publish Artifact: $(ARTIFACT_NAME)'
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
         ArtifactName: '$(ARTIFACT_NAME)'        
