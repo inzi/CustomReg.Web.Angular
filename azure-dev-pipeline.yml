@@ -64,6 +64,7 @@ jobs:
         SourceFolder: 'angular/dist'
         Contents: '**'
         TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
+        cleanTargetFolder: true
 
     - task: CopyFiles@2
       displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
@@ -73,7 +74,7 @@ jobs:
         TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
 
     - task: PublishBuildArtifacts@1
-      displayName: 'Publish Artifact: $(ARTIFACT_NAME)'
+      displayName: 'Publish Artifact: $(ARTIFACT_NAME) TO $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
       inputs:
         PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
         ArtifactName: '$(ARTIFACT_NAME)'        
