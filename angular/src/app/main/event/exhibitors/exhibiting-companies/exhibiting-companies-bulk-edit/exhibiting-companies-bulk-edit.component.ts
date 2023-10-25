@@ -5,7 +5,7 @@ import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 import { ExhibitingCompanyServiceProxy, BulkEditExhibitingCompanyDto } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
 
-const uuidv4 = require('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 @Component({
   selector: 'app-exhibiting-companies-bulk-edit',

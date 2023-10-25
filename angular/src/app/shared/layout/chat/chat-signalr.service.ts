@@ -1,6 +1,6 @@
 import { Injectable, Injector, NgZone } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { HubConnection } from '@aspnet/signalr';
+import { HubConnection } from '@microsoft/signalr';
 
 @Injectable()
 export class ChatSignalrService extends AppComponentBase {

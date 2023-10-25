@@ -6,7 +6,7 @@ import { IFormField } from '@app/shared/formrenderer/controls/IFormField';
 
 import * as _ from 'lodash';
 import { Subject, Subscription } from 'rxjs';
-const uuidv4 = require('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 export class RegistrantBasket {
     id: any; //used for uniqueness in cart

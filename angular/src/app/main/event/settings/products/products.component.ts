@@ -8,7 +8,7 @@ import { EventServiceProxy, PackageEditDto, SelectionEditDto, PricingPeriodsList
 
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
-const uuidv4 = require('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 
 @Component({

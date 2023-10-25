@@ -7,7 +7,7 @@ import { CommonLookupModalComponent } from '@app/shared/common/lookup/common-loo
 import { finalize, tap } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 
-const uuidv4 = require('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 
 @Component({

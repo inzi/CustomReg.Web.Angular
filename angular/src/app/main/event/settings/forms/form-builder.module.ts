@@ -60,7 +60,7 @@ import { MultiToolTypeComponent } from './form-builder/reg-settings/multi-tool-t
         AppCommonModule,
         UtilsModule,
 
-        DragulaModule,
+        DragulaModule.forRoot(),
         ClipboardModule,
         ColorPickerModule,
 

@@ -9,7 +9,7 @@ import { RegistrantServiceProxy } from '@shared/service-proxies/service-proxies'
 import { finalize } from 'rxjs/operators';
 import * as _ from 'lodash';
 
-const uuidv4 = require ('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 @Component({
     selector: 'form-field',

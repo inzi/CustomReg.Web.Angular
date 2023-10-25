@@ -5,7 +5,7 @@ import { finalize } from 'rxjs/operators';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import * as _ from 'lodash';
 import * as moment from 'moment';
-const uuidv4 = require('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 @Component({
   selector: 'app-pricing-periods-modal',
