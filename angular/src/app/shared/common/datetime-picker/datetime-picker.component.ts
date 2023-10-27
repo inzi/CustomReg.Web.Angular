@@ -1,6 +1,6 @@
 import { Component, forwardRef, Input } from '@angular/core';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
-import * as moment from 'moment';
+import * as moment from 'moment-timezone';
 import { BsDatepickerConfig } from 'ngx-bootstrap/datepicker';
 
 // A date / time picker that works with our clock provider in the tenant's chosen timezone

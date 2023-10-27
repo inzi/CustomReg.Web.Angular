@@ -50,7 +50,7 @@ import { BarcodeSettingsComponent } from './printing/tickets/barcode-settings/ba
 import { ExampleBarcodeComponent } from './printing/tickets/barcode-settings/example-barcode/example-barcode.component';
 import { ProductSummaryComponent } from './emails/product-summary/product-summary.component';
 import { IntegrationSettingsComponent } from '@app/main/event/settings/integration/integration.component';
-import { FileUploadModule } from 'primeng';
+import { FileUploadModule } from 'primeng/fileupload';
 
 @NgModule({
     imports: [

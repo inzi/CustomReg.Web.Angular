@@ -14,7 +14,7 @@ import { AppConsts } from '@shared/AppConsts';
 import { HttpClient } from '@angular/common/http';
 import { AddRegistrantModalComponent } from './add-registrant-modal/add-registrant-modal.component';
 import { FileUpload } from 'primeng/fileupload';
-import { LazyLoadEvent } from 'primeng';
+import { LazyLoadEvent } from 'primeng/api';
 
 @Component({
     selector: 'attendees',
