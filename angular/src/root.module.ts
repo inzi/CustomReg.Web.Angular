@@ -35,9 +35,6 @@ import { NgxBootstrapDatePickerConfigService } from "assets/ngx-bootstrap/ngx-bo
 import { LocaleMappingService } from "@shared/locale-mapping.service";
 
 import { Angulartics2Module } from "angulartics2";
-import { Angulartics2AppInsights } from "angulartics2/appinsights";
-import { Angulartics2GoogleAnalytics } from "angulartics2/ga";
-import { Angulartics2GoogleTagManager } from "angulartics2/gtm";
 import { UtilsModule } from "@shared/utils/utils.module";
 import { ApplicationInsights } from "@microsoft/applicationinsights-web";
 

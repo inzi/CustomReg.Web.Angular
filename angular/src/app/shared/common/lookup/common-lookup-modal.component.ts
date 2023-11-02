@@ -74,9 +74,9 @@ export class CommonLookupModalComponent extends AppComponentBase {
         this.modal.hide();
     }
 
-    shown(): void {
+    shown(event): void {
         this.isShown = true;
-        this.getRecordsIfNeeds(null);
+        this.getRecordsIfNeeds(event);
     }
 
     getRecordsIfNeeds(event?: LazyLoadEvent): void {
@@ -92,10 +92,10 @@ export class CommonLookupModalComponent extends AppComponentBase {
         this.isInitialized = true;
     }
 
-    getRecords(event?: LazyLoadEvent): void {
+    getRecords(event: LazyLoadEvent): void {
         const maxResultCount = this.primengTableHelper.getMaxResultCount(this.paginator, event);
         const skipCount = this.primengTableHelper.getSkipCount(this.paginator, event);
-        if (this.primengTableHelper.shouldResetPaging(event)) {
+        if (this.primengTableHelper.shouldResetPaging(event)) { 
             this.paginator.changePage(0);
 
             return;
