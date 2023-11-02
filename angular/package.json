@@ -7,7 +7,7 @@
     "ng": "ng",
     "publish": "ng build --configuration production",
     "build": "ng build",
-    "install-dep": "yarn install node --max_old_space_size=8192",
+    "install-dep": "yarn add node --max_old_space_size=8192",
     "start": "ng serve --host 0.0.0.0 --port 4200",
     "hmr": "set NODE_OPTIONS=--openssl-legacy-provider && ng serve --host 0.0.0.0 --port 4200 --hmr",
     "ng-high-mem": "node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng",
