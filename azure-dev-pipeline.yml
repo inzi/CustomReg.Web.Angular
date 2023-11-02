@@ -37,7 +37,7 @@ jobs:
       displayName: 'Running Yarn'
       inputs:
         ProjectDirectory: 'angular'
-        Arguments: 
+        Arguments: 'run install-dep'
 
     - task: Yarn@2
       displayName: 'Building'
