@@ -232,7 +232,7 @@ function registerLocales(
         let angularLocale = convertAbpLocaleToAngularLocale(
             abp.localization.currentLanguage.name
         );
-        import(`@angular/common/locales/${angularLocale}.js`).then((module) => {
+        import(`/node_modules/@angular/common/locales/${angularLocale}.mjs`).then((module) => {
             registerLocaleData(module.default);
             NgxBootstrapDatePickerConfigService.registerNgxBootstrapDatePickerLocales().then(
                 (_) => {
