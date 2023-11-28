@@ -105,7 +105,7 @@ export class TenantSettingsComponent extends AppComponentBase implements OnInit 
             }
         };
 
-        const uploaderOptions: FileUploaderOptions = {};
+        const uploaderOptions: FileUploaderOptions = { url: ''};
         uploaderOptions.authToken = 'Bearer ' + this._tokenService.getToken();
         uploaderOptions.removeAfterUpload = true;
         uploader.setOptions(uploaderOptions);

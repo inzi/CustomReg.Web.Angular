@@ -22,7 +22,7 @@ export class ChangeProfilePictureModalComponent extends AppComponentBase {
 
     public maxProfilPictureBytesUserFriendlyValue = 5;
     private temporaryPictureFileName: string;
-    private _uploaderOptions: FileUploaderOptions = {};
+    private _uploaderOptions: FileUploaderOptions = {url:''};
 
     imageChangedEvent: any = '';
 

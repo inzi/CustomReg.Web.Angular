@@ -154,7 +154,7 @@ export class RenderFormComponent extends AppComponentBase implements OnInit, OnC
 
     goToCheckout() {
         this.navigation.onSummary = true;
-        this.navigation.summary$.next();
+        this.navigation.summary$.next('');
         this.tracking.formNavigation('summaryPage');
         this.tracking.formNavigationMethod('nextButton');
     }

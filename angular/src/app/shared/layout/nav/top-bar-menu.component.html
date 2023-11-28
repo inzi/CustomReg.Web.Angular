@@ -16,7 +16,7 @@
 
 
 <ng-template #kt_menu let-item="item" let-parentItem="parentItem" let-depth="depth">
-    <li attr.aria-haspopup="true"
+    <li aria-haspopup="true"
         (mouseleave)="mouseLeave($event)"
         (mouseenter)="mouseEnter($event)" data-ktmenu-submenu-toggle="click"
         class="{{ getItemCssClasses(item, parentItem, depth) }}"

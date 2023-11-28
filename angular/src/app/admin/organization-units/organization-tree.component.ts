@@ -3,7 +3,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import { HtmlHelper } from '@shared/helpers/HtmlHelper';
 import { ListResultDtoOfOrganizationUnitDto, MoveOrganizationUnitInput, OrganizationUnitDto, OrganizationUnitServiceProxy } from '@shared/service-proxies/service-proxies';
 import * as _ from 'lodash';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { IBasicOrganizationUnitInfo } from './basic-organization-unit-info';
 import { CreateOrEditUnitModalComponent } from './create-or-edit-unit-modal.component';
@@ -86,7 +86,7 @@ export class OrganizationTreeComponent extends AppComponentBase implements OnIni
                     this._organizationUnitService.moveOrganizationUnit(input)
                         .pipe(catchError(error => {
                             this.revertDragDrop();
-                            return Observable.throw(error);
+                            return throwError(error);
                         }))
                         .subscribe(() => {
                             this.notify.success(this.l('SuccessfullyMoved'));

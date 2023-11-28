@@ -32,13 +32,13 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
         host: new FormControl('192.168.', [
             Validators.required,
             Validators.pattern('^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$')]),
-        port: new FormControl('6101', [
+        port: new FormControl(6101, [
             Validators.required,
             Validators.min(1)]),
         host2: new FormControl('192.168.', [
             Validators.required,
             Validators.pattern('^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$')]),
-        port2: new FormControl('6101', [
+        port2: new FormControl(6101, [
             Validators.required,
             Validators.min(1)]),
         dpi: new FormControl(300, [
@@ -54,9 +54,9 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
             Validators.required
         ]),
         asImage: new FormControl(false,[]),
-        asImageDPI: new FormControl('203',[]),
+        asImageDPI: new FormControl(203,[]),
         asImage2: new FormControl(false,[]),
-        asImageDPI2: new FormControl('203',[])
+        asImageDPI2: new FormControl(203,[])
     });
     get networkDpi() { return this.networkPrinterForm.get('dpi'); }
     get networkDpi2() { return this.networkPrinterForm.get('dpI2'); }
@@ -83,7 +83,7 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
             Validators.required
         ]),
         asImageWin: new FormControl(false,[]),
-        asImageDPIWin: new FormControl('203',[])
+        asImageDPIWin: new FormControl(203,[])
     });
     get windowsDpi() {return this.windowsPrinterForm.get('dpi')};
     get printerName() { return this.windowsPrinterForm.get('printerName'); }

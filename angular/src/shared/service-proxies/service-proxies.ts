@@ -808,7 +808,7 @@ export class AuditLogServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<NameValueDto[]>(<any>null);
+        return _observableOf(null as any);
     }
 
     /**
@@ -1076,7 +1076,7 @@ export class AuditLogServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<EntityPropertyChangeDto[]>(<any>null);
+        return _observableOf(null as any);
     }
 }
 
@@ -1877,7 +1877,7 @@ export class DemoUiComponentsServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<NameValueOfString[]>(<any>null);
+        return _observableOf(null as any);
     }
 
     /**
@@ -1937,7 +1937,7 @@ export class DemoUiComponentsServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<NameValueOfString[]>(<any>null);
+        return _observableOf(null as any);
     }
 
     /**
@@ -2378,7 +2378,7 @@ export class EditionServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<SubscribableEditionComboboxItemDto[]>(<any>null);
+        return _observableOf(null as any);
     }
 
     /**
@@ -4441,7 +4441,7 @@ export class EventServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<FieldDto[]>(<any>null);
+        return _observableOf(null as any);
     }
 
     /**
@@ -4825,7 +4825,7 @@ export class EventServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<ProductDisplayDto[]>(<any>null);
+        return _observableOf(null as any);
     }
 
     /**
@@ -4883,7 +4883,7 @@ export class EventServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<ProductDisplayDto[]>(<any>null);
+        return _observableOf(null as any);
     }
 
     /**
@@ -6519,7 +6519,7 @@ export class EventServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<DemographicsEmbeddedInBarcode[]>(<any>null);
+        return _observableOf(null as any);
     }
 }
 
@@ -6771,7 +6771,7 @@ export class ExhibitingCompanyServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<BulkEditExhibitingCompanyDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -6934,7 +6934,7 @@ export class ExhibitingCompanyServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<ProductListDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -10409,7 +10409,7 @@ export class NamedPrintingServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<NamedPrinterDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -12576,7 +12576,7 @@ export class PaymentServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<PaymentGatewayModel[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -14142,7 +14142,7 @@ export class RegistrantServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<RegistrantGeneratedDocumentDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -15835,7 +15835,7 @@ export class RegistrantServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<ProductSaleListDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -16919,7 +16919,7 @@ export class ReportsServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<PowerBiReportDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -17034,7 +17034,7 @@ export class ReportsServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<SalesReportDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -17092,7 +17092,7 @@ export class ReportsServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<TicketSalesReportDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -17150,7 +17150,7 @@ export class ReportsServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<RevenueReportDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -17208,7 +17208,7 @@ export class ReportsServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<PromoCodesReportDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -17266,7 +17266,7 @@ export class ReportsServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<GeographicReportDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -17324,7 +17324,7 @@ export class ReportsServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<DemographicsReportDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -18004,7 +18004,7 @@ export class SeatingServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<RegistrantSeatsDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 }
 
@@ -18571,7 +18571,7 @@ export class SessionScanningServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<RegistrantListDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 }
 
@@ -20291,7 +20291,7 @@ export class TimingServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<ComboboxItemDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 }
 
@@ -20675,7 +20675,7 @@ export class TokenAuthServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<ExternalLoginProviderInfoModel[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -20851,7 +20851,7 @@ export class UiCustomizationSettingsServiceProxy {
             return throwException("An unexpected server error occurred.", status, _responseText, _headers);
             }));
         }
-        return _observableOf<ThemeSettingsDto[]>(<any>null);
+        return _observableOf(<any>null);
     }
 
     /**
@@ -35025,9 +35025,9 @@ export class NamedPrinterDto implements INamedPrinterDto {
     nowhere!: boolean | undefined;
     printerName!: string | undefined;
     host!: string | undefined;
-    port!: number | undefined;
+    port!: any | undefined;
     host2!: string | undefined;
-    port2!: number | undefined;
+    port2!: any | undefined;
     dpi!: number | undefined;
     dpI2!: number | undefined;
     language!: string | undefined;

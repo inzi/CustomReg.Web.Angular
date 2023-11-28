@@ -280,7 +280,6 @@
       }
     }
   },
-  "defaultProject": "customreg-web-client",
   "schematics": {
     "@schematics/angular:component": {
       "prefix": "app",
