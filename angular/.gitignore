@@ -19,6 +19,7 @@ obj/
 bin/
 
 # misc
+/.angular/cache
 /.sass-cache
 /connect.lock
 /coverage/*
@@ -43,3 +44,12 @@ project.lock.json
 Properties/launchSettings.json
 /CustomReg.AngularUI.xproj.user
 /src/assets/common/styles/**/*.min.*
+
+src/assets/metronic/themes/**/css/*.min.css
+src/assets/metronic/themes/**/plugins/**/*.min.css
+
+src/assets/primeng/datatable/css/*.min.css
+
+src/assets/fonts/*min.css
+
+src/assets/metronic/themes/default/css/skins/**/*.min.css
