@@ -1,27 +1,13 @@
-﻿// import { createRequire } from "module";
-// const require = createRequire(import.meta.url);
-var gulp = require('gulp');
-//import * as gulp from "./node_modules/gulp/index.js";
+﻿var gulp = require('gulp');
 var path = require('path');
-//import * as path from "./node_modules/path"
 var merge = require('merge-stream');
-//import * as merge from "./node_modules/merge-stream/index.js";
-
 var globby = require('globby');
-//var globby = require('./node_modules/globby');
-//import * as globby from "./node_modules/globby/index.js";
-
 var concat = require('gulp-concat');
-//import * as concat from "./node_modules/gulp-concat/index.js";
 var less = require('gulp-less');
-//import * as less from "./node_modules/gulp-less/index.js";
 var uglify = require('gulp-uglify');
-//import * as uglify from "./node_modules/gulp-uglify/index.js";
 var cleanCss = require('gulp-clean-css');
-//import * as cleanCss from "./node_modules/gulp-clean-css/index.js";
 
 var bundleConfig = require(path.resolve(__dirname, 'bundles.json'));
-//import bundleConfig from "./bundles.json" assert { type: "json" };
 var production = false;
 
 var styleEntries = {};
@@ -103,7 +89,7 @@ function createStyleBundles() {
 function createStyleBundle(style) {
     var bundleName = getFileNameFromPath(style);
     var bundlePath = getPathWithoutFileNameFromPath(style);
-
+    console.log(style);
     var stream = gulp.src(styleEntries[style]).pipe(less({ math: 'parens-division' }));
 
     if (production) {

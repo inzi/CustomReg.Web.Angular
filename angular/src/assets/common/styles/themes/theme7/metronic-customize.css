@@ -1,25 +1,42 @@
-.kt-header-mobile .kt-header__brand-logo-default {
-  height: 52px !important;
-  padding-top: 10px;
-  padding-bottom: 10px;
+theme7-layout {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  
+  #kt_wrapper > ng-component {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  
+  .unread-notification-count {
+    position: absolute;
+    top: 5px;
+    left: 23px;
+  }
+  
+  .unread-chat-message-count {
+    position: absolute;
+    top: -6px;
+    left: 13px;
+  }
+  
+  .subscription-warning *{
+    color: #fff;
+  }
+menu-search-bar {
+    min-width: 100px !important;
 }
-.cc-window {
-  background-color: #282a3a;
+
+p-autoComplete{
+    padding: 10px;
 }
-.cc-btn {
-  background-color: #5867dd;
-  border-color: #5867dd;
-  color: #ffffff;
+
+.menuSearchBarContainer{
+    width: calc(100% - 20px);
 }
-.cc-message {
-  color: #fefefe;
-}
-.kt-header__topbar-username {
-  color: #8a88a2 !important;
-}
-li.kt-menu__item.kt-menu__item--hover span.kt-menu__link-icon {
-  background-color: transparent !important;
-}
-.kt-header__topbar .subscription-warning {
-  padding-top: 30px;
+
+#kt_aside_nav{
+  max-height: 50px !important;;
 }

@@ -1,59 +1,65 @@
-.kt-header-mobile .kt-header__brand-logo-default {
-  height: 52px !important;
-  padding-top: 10px;
-  padding-bottom: 10px;
+theme4-layout {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
 }
-.cc-window {
-  background-color: #282a3a;
+
+#kt_wrapper > ng-component {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
 }
-.cc-btn {
-  background-color: #5867dd;
-  border-color: #5867dd;
-  color: #ffffff;
+
+.subheader {
+    background-color: #663259;
+    background-position: right bottom;
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+    background-image: url(/assets/metronic/themes/theme4/images/bg/taieri.svg);
 }
-.cc-message {
-  color: #fefefe;
+
+.subheader strong {
+    color: #fff;
 }
-body {
-    background-image: url(/assets/metronic/themes/theme4/images/bg/header.jpg);
+
+.unread-notification-count {
+    position: absolute;
+    top: 5px;
+    left: 23px;
 }
-body div.kt-header__brand-logo a.dark {
-  display: block;
+
+.unread-chat-message-count {
+    position: absolute;
+    top: -6px;
+    left: 13px;
 }
-body div.kt-header__brand-logo a.light {
-  display: none;
+
+@media (min-width: 992px) {
+    #kt_header_menu_wrapper {
+        padding-top: 15px;
+    }
 }
-body .kt-header__topbar .subscription-warning {
-  padding-top: 32px;
+
+.mobile-subscription-warning{
+    background-color: #fff;
 }
-body .kt-header__topbar .subscription-warning a span {
-  color: #fff;
-  white-space: nowrap;
+
+menu-search-bar {
+    min-width: 100px !important;
 }
-body.kt-header--minimize div.kt-header__brand-logo a.light {
-  display: block;
+
+p-autoComplete{
+    padding: 10px;
 }
-body.kt-header--minimize div.kt-header__brand-logo a.dark {
-  display: none;
+
+.menuSearchBarContainer{
+    width: calc(100% - 20px);
 }
-body.kt-header--minimize .kt-menu__hor-arrow {
-  color: #b5b2c8 !important;
+
+#kt_content, .content{
+    padding: 0 ;
 }
-body.kt-header--minimize .kt-header__topbar .subscription-warning {
-  padding-top: 22px;
-}
-body.kt-header--minimize .kt-header__topbar .subscription-warning span {
-  color: #000;
-}
-.kt-subheader__main span.kt-subheader__separator {
-  display: none !important;
-}
-.kt-subheader__main span.kt-subheader__desc {
-  font-size: 1rem !important;
-}
-#kt_header_menu_wrapper {
-  height: 100% !important;
-}
-.kt-header__topbar .kt-header__topbar-item.kt-header__topbar-item--langs {
-  margin-right: 0;
+
+sub-header{
+    margin-bottom: 2.5rem !important
 }
