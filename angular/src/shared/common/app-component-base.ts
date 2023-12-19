@@ -19,6 +19,8 @@ import { EventDto } from '@shared/service-proxies/service-proxies';
 import { EventDataService } from '@app/shared/common/event-data.service';
 import { TrackingService } from '@shared/common/tracking/tracking.service';
 import { Title } from '../../../node_modules/@angular/platform-browser';
+import { NgxSpinnerService } from 'ngx-spinner';
+//import { NgxSpinnerTextService } from '@app/shared/ngx-spinner-text.service';
 import * as moment from 'moment';
 
 export abstract class AppComponentBase {
@@ -36,7 +38,7 @@ export abstract class AppComponentBase {
     primengTableHelper: PrimengTableHelper;
     ui: AppUiCustomizationService;
     appUrlService: AppUrlService;
-
+    spinnerService: NgxSpinnerService;
     tracking: TrackingService;
     titleService: Title;
 

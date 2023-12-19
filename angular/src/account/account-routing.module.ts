@@ -18,9 +18,9 @@ import { RegisterTenantComponent } from './register/register-tenant.component';
 import { RegisterComponent } from './register/register.component';
 import { SelectEditionComponent } from './register/select-edition.component';
 import { PayPalPurchaseComponent } from './payment/paypal/paypal-purchase.component';
-import { StripePurchaseComponent } from './payment/stripe/stripe-purchase.component';
-import { StripeSubscribeComponent } from './payment/stripe/stripe-subscribe.component';
-import { StripeUpdateSubscriptionComponent } from './payment/stripe/stripe-update-subscription.component';
+// import { StripePurchaseComponent } from './payment/stripe/stripe-purchase.component';
+// import { StripeSubscribeComponent } from './payment/stripe/stripe-subscribe.component';
+// import { StripeUpdateSubscriptionComponent } from './payment/stripe/stripe-update-subscription.component';
 
 @NgModule({
     imports: [
@@ -46,10 +46,10 @@ import { StripeUpdateSubscriptionComponent } from './payment/stripe/stripe-updat
                     { path: 'extend', component: ExtendEditionComponent },
                     { path: 'upgrade', component: UpgradeEditionComponent },
                     { path: 'select-edition', component: SelectEditionComponent },
-                    { path: 'paypal-purchase', component: PayPalPurchaseComponent },
-                    { path: 'stripe-purchase', component: StripePurchaseComponent },
-                    { path: 'stripe-subscribe', component: StripeSubscribeComponent },
-                    { path: 'stripe-update-subscription', component: StripeUpdateSubscriptionComponent }
+                    { path: 'paypal-purchase', component: PayPalPurchaseComponent }
+                    // ,{ path: 'stripe-purchase', component: StripePurchaseComponent },
+                    // { path: 'stripe-subscribe', component: StripeSubscribeComponent },
+                    // { path: 'stripe-update-subscription', component: StripeUpdateSubscriptionComponent }
                 ]
             }
         ])

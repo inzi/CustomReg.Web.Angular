@@ -21,9 +21,9 @@ import { ValidateTwoFactorCodeComponent } from "./login/validate-two-factor-code
 import { ForgotPasswordComponent } from "./password/forgot-password.component";
 import { ResetPasswordComponent } from "./password/reset-password.component";
 import { PayPalPurchaseComponent } from "./payment/paypal/paypal-purchase.component";
-import { StripePurchaseComponent } from "./payment/stripe/stripe-purchase.component";
-import { StripeSubscribeComponent } from "./payment/stripe/stripe-subscribe.component";
-import { StripeUpdateSubscriptionComponent } from "./payment/stripe/stripe-update-subscription.component";
+// import { StripePurchaseComponent } from "./payment/stripe/stripe-purchase.component";
+// import { StripeSubscribeComponent } from "./payment/stripe/stripe-subscribe.component";
+// import { StripeUpdateSubscriptionComponent } from "./payment/stripe/stripe-update-subscription.component";
 import { BuyEditionComponent } from "./payment/buy.component";
 import { UpgradeEditionComponent } from "./payment/upgrade.component";
 import { ExtendEditionComponent } from "./payment/extend.component";
@@ -74,10 +74,10 @@ import { CommonModule } from "@angular/common";
         BuyEditionComponent,
         UpgradeEditionComponent,
         ExtendEditionComponent,
-        PayPalPurchaseComponent,
-        StripePurchaseComponent,
-        StripeSubscribeComponent,
-        StripeUpdateSubscriptionComponent,
+        PayPalPurchaseComponent
+        // StripePurchaseComponent,
+        // StripeSubscribeComponent,
+        // StripeUpdateSubscriptionComponent,
     ],
     providers: [
         LoginService,

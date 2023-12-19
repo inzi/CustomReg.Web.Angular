@@ -27,8 +27,8 @@ export class AccountComponent extends AppComponentBase implements OnInit {
         'extend',
         'register-tenant',
         'stripe-purchase',
-        'stripe-subscribe',
-        'stripe-update-subscription',
+        // 'stripe-subscribe',
+        // 'stripe-update-subscription',
         'paypal-purchase'
     ];
 
