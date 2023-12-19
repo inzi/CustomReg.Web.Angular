@@ -2452,6 +2452,13 @@
   resolved "https://registry.yarnpkg.com/@ngtools/webpack/-/webpack-14.2.13.tgz#859b38aaa57ffe1351d08f9166724936c9e6b365"
   integrity sha512-RQx/rGX7K/+R55x1R6Ax1JzyeHi8cW11dEXpzHWipyuSpusQLUN53F02eMB4VTakXsL3mFNWWy4bX3/LSq8/9w==
 
+"@nicky-lenaers/ngx-scroll-to@^2.0.0":
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/@nicky-lenaers/ngx-scroll-to/-/ngx-scroll-to-2.0.0.tgz#9ad6ad38b3c490054733644dd9b67f381c4bc530"
+  integrity sha512-c7GNPhvN0uj563tvj0ssh7gV1VPKHjlAYdBQmJQbmVhff+C4b8FXRvJXGbeW49emfu71Lnz/sQFVEURk/XIK7Q==
+  dependencies:
+    tslib "^1.9.0"
+
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"
   resolved "https://registry.yarnpkg.com/@nodelib/fs.scandir/-/fs.scandir-2.1.5.tgz#7619c2eb21b25483f6d167548b4cfd5a7488c3d5"
@@ -7274,6 +7281,11 @@ interpret@^1.0.0, interpret@^1.4.0:
   version "1.4.0"
   resolved "https://registry.yarnpkg.com/interpret/-/interpret-1.4.0.tgz#665ab8bc4da27a774a40584e812e3e0fa45b1a1e"
   integrity sha512-agE4QfB2Lkp9uICn7BAqoscw4SZP9kTE2hxiFI3jBPmXJfdqiahTbUuKGsMoN2GtqL9AxhYioAcVvgsb1HvRbA==
+
+intl-tel-input@^15.1.0:
+  version "15.1.2"
+  resolved "https://registry.yarnpkg.com/intl-tel-input/-/intl-tel-input-15.1.2.tgz#a673cf190a6eecad98790ed83d53d37dbc48ebf5"
+  integrity sha512-LizeF3myZbS4+DOE19qt/1pEHbJhKKdNQucuSa7dmr0qpi/fJX37a3UsZNkFTDja1OSsfhUapqZvO4H4nHjEwA==
 
 invert-kv@^1.0.0:
   version "1.0.0"
