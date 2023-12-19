@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { StripeCancelPaymentComponent } from './stripe-cancel-payment.component';
+import { RegisterComponent } from './register.component';
 
 const routes: Routes = [
     {
         path: '',
-        component: StripeCancelPaymentComponent,
+        component: RegisterComponent,
         pathMatch: 'full',
     },
 ];
@@ -14,4 +14,4 @@ const routes: Routes = [
     imports: [RouterModule.forChild(routes)],
     exports: [RouterModule],
 })
-export class StripeCancelPaymentRoutingModule {}
+export class RegisterRoutingModule {}

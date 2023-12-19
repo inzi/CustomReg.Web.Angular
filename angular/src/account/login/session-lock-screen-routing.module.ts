@@ -1,12 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { StripePurchaseComponent } from './stripe-purchase.component';
+import { SessionLockScreenComponent } from '@account/login/session-lock-screen.component';
 
 const routes: Routes = [
     {
         path: '',
-        component: StripePurchaseComponent,
-        pathMatch: 'full',
+        component: SessionLockScreenComponent,
     },
 ];
 
@@ -14,4 +13,4 @@ const routes: Routes = [
     imports: [RouterModule.forChild(routes)],
     exports: [RouterModule],
 })
-export class StripePurchaseRoutingModule {}
+export class SessionLockScreenRoutingModule {}
