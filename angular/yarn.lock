@@ -2452,12 +2452,12 @@
   resolved "https://registry.yarnpkg.com/@ngtools/webpack/-/webpack-14.2.13.tgz#859b38aaa57ffe1351d08f9166724936c9e6b365"
   integrity sha512-RQx/rGX7K/+R55x1R6Ax1JzyeHi8cW11dEXpzHWipyuSpusQLUN53F02eMB4VTakXsL3mFNWWy4bX3/LSq8/9w==
 
-"@nicky-lenaers/ngx-scroll-to@^2.0.0":
-  version "2.0.0"
-  resolved "https://registry.yarnpkg.com/@nicky-lenaers/ngx-scroll-to/-/ngx-scroll-to-2.0.0.tgz#9ad6ad38b3c490054733644dd9b67f381c4bc530"
-  integrity sha512-c7GNPhvN0uj563tvj0ssh7gV1VPKHjlAYdBQmJQbmVhff+C4b8FXRvJXGbeW49emfu71Lnz/sQFVEURk/XIK7Q==
+"@nicky-lenaers/ngx-scroll-to@^14.0.0":
+  version "14.0.0"
+  resolved "https://registry.yarnpkg.com/@nicky-lenaers/ngx-scroll-to/-/ngx-scroll-to-14.0.0.tgz#178cb2c1781dd565841d940e1a678d6eda0796fc"
+  integrity sha512-nORagPmAQYDjB5jyQ3awGhbnKTKVARZUCK8FJIe46XjPQX2CI9+WBYvsdqq0CsNWVzCjhnC0Om6krzjOTrTHYQ==
   dependencies:
-    tslib "^1.9.0"
+    tslib "^2.3.0"
 
 "@nodelib/fs.scandir@2.1.5":
   version "2.1.5"

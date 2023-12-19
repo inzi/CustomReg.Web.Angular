@@ -1,18 +1,23 @@
 import { Component, ElementRef, EventEmitter, Injector, Output, ViewChild } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { ApplicationLanguageEditDto, ComboboxItemDto, CreateOrUpdateLanguageInput, LanguageServiceProxy } from '@shared/service-proxies/service-proxies';
+import {
+    ApplicationLanguageEditDto,
+    CreateOrUpdateLanguageInput,
+    LanguageServiceProxy,
+} from '@shared/service-proxies/service-proxies';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
+import { SelectItem } from 'primeng/api';
+import { map as _map } from 'lodash-es';
 
 @Component({
     selector: 'createOrEditLanguageModal',
-    templateUrl: './create-or-edit-language-modal.component.html'
+    templateUrl: './create-or-edit-language-modal.component.html',
 })
 export class CreateOrEditLanguageModalComponent extends AppComponentBase {
-
-    @ViewChild('createOrEditModal', {static: true}) modal: ModalDirective;
-    @ViewChild('languageCombobox', {static: true}) languageCombobox: ElementRef;
-    @ViewChild('iconCombobox', {static: true}) iconCombobox: ElementRef;
+    @ViewChild('createOrEditModal', { static: true }) modal: ModalDirective;
+    @ViewChild('languageCombobox', { static: true }) languageCombobox: ElementRef;
+    @ViewChild('iconCombobox', { static: true }) iconCombobox: ElementRef;
 
     @Output() modalSave: EventEmitter<any> = new EventEmitter<any>();
 
@@ -20,25 +25,32 @@ export class CreateOrEditLanguageModalComponent extends AppComponentBase {
     saving = false;
 
     language: ApplicationLanguageEditDto = new ApplicationLanguageEditDto();
+    languageNamesSelectItems: SelectItem[] = [];
+    flagsSelectItems: SelectItem[] = [];
 
-    languageNames: ComboboxItemDto[] = [];
-    flags: ComboboxItemDto[] = [];
-    public emptyText: any;
-
-    constructor(
-        injector: Injector,
-        private _languageService: LanguageServiceProxy
-    ) {
+    constructor(injector: Injector, private _languageService: LanguageServiceProxy) {
         super(injector);
     }
 
     show(languageId?: number): void {
         this.active = true;
 
-        this._languageService.getLanguageForEdit(languageId).subscribe(result => {
+        this._languageService.getLanguageForEdit(languageId).subscribe((result) => {
             this.language = result.language;
-            this.languageNames = result.languageNames;
-            this.flags = result.flags;
+
+            this.languageNamesSelectItems = _map(result.languageNames, function (language) {
+                return {
+                    label: language.displayText,
+                    value: language.value,
+                };
+            });
+
+            this.flagsSelectItems = _map(result.flags, function (flag) {
+                return {
+                    label: flag.displayText,
+                    value: flag.value,
+                };
+            });
 
             if (!languageId) {
                 this.language.isEnabled = true;
@@ -53,8 +65,9 @@ export class CreateOrEditLanguageModalComponent extends AppComponentBase {
         input.language = this.language;
 
         this.saving = true;
-        this._languageService.createOrUpdateLanguage(input)
-            .pipe(finalize(() => this.saving = false))
+        this._languageService
+            .createOrUpdateLanguage(input)
+            .pipe(finalize(() => (this.saving = false)))
             .subscribe(() => {
                 this.notify.info(this.l('SavedSuccessfully'));
                 this.close();

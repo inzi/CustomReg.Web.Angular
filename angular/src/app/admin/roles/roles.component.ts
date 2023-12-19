@@ -1,33 +1,34 @@
 import { Component, Injector, ViewChild, OnInit } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { RoleListDto, RoleServiceProxy } from '@shared/service-proxies/service-proxies';
+import {
+    RoleListDto,
+    RoleServiceProxy,
+    PermissionServiceProxy,
+    FlatPermissionDto,
+    GetRolesInput,
+} from '@shared/service-proxies/service-proxies';
 import { Table } from 'primeng/table';
 import { CreateOrEditRoleModalComponent } from './create-or-edit-role-modal.component';
 import { EntityTypeHistoryModalComponent } from '@app/shared/common/entityHistory/entity-type-history-modal.component';
-import * as _ from 'lodash';
+import { filter as _filter } from 'lodash-es';
 import { finalize } from 'rxjs/operators';
+import { PermissionTreeModalComponent } from '../shared/permission-tree-modal.component';
 
 @Component({
     templateUrl: './roles.component.html',
-    animations: [appModuleAnimation()]
+    animations: [appModuleAnimation()],
 })
 export class RolesComponent extends AppComponentBase implements OnInit {
-
-    @ViewChild('createOrEditRoleModal', {static: true}) createOrEditRoleModal: CreateOrEditRoleModalComponent;
-    @ViewChild('entityTypeHistoryModal', {static: true}) entityTypeHistoryModal: EntityTypeHistoryModalComponent;
-    @ViewChild('dataTable', {static: true}) dataTable: Table;
+    @ViewChild('createOrEditRoleModal', { static: true }) createOrEditRoleModal: CreateOrEditRoleModalComponent;
+    @ViewChild('entityTypeHistoryModal', { static: true }) entityTypeHistoryModal: EntityTypeHistoryModalComponent;
+    @ViewChild('dataTable', { static: true }) dataTable: Table;
+    @ViewChild('permissionFilterTreeModal', { static: true }) permissionFilterTreeModal: PermissionTreeModalComponent;
 
     _entityTypeFullName = 'CustomReg.Authorization.Roles.Role';
     entityHistoryEnabled = false;
 
-    //Filters
-    selectedPermission = '';
-
-    constructor(
-        injector: Injector,
-        private _roleService: RoleServiceProxy
-    ) {
+    constructor(injector: Injector, private _roleService: RoleServiceProxy) {
         super(injector);
     }
 
@@ -35,18 +36,14 @@ export class RolesComponent extends AppComponentBase implements OnInit {
         this.setIsEntityHistoryEnabled();
     }
 
-    private setIsEntityHistoryEnabled(): void {
-        let customSettings = (abp as any).custom;
-        this.entityHistoryEnabled = customSettings.EntityHistory && customSettings.EntityHistory.isEnabled && _.filter(customSettings.EntityHistory.enabledEntities, entityType => entityType === this._entityTypeFullName).length === 1;
-    }
-
     getRoles(): void {
         this.primengTableHelper.showLoadingIndicator();
-        let permission = this.permission ? this.selectedPermission : undefined;
+        let selectedPermissions = this.permissionFilterTreeModal.getSelectedPermissions();
 
-        this._roleService.getRoles(permission)
+        this._roleService
+            .getRoles(new GetRolesInput({ permissions: selectedPermissions }))
             .pipe(finalize(() => this.primengTableHelper.hideLoadingIndicator()))
-            .subscribe(result => {
+            .subscribe((result) => {
                 this.primengTableHelper.records = result.items;
                 this.primengTableHelper.totalRecordsCount = result.items.length;
                 this.primengTableHelper.hideLoadingIndicator();
@@ -61,7 +58,7 @@ export class RolesComponent extends AppComponentBase implements OnInit {
         this.entityTypeHistoryModal.show({
             entityId: role.id.toString(),
             entityTypeFullName: this._entityTypeFullName,
-            entityTypeDescription: role.displayName
+            entityTypeDescription: role.displayName,
         });
     }
 
@@ -70,7 +67,7 @@ export class RolesComponent extends AppComponentBase implements OnInit {
         self.message.confirm(
             self.l('RoleDeleteWarningMessage', role.displayName),
             this.l('AreYouSure'),
-            isConfirmed => {
+            (isConfirmed) => {
                 if (isConfirmed) {
                     this._roleService.deleteRole(role.id).subscribe(() => {
                         this.getRoles();
@@ -79,5 +76,16 @@ export class RolesComponent extends AppComponentBase implements OnInit {
                 }
             }
         );
+    }
+
+    private setIsEntityHistoryEnabled(): void {
+        let customSettings = (abp as any).custom;
+        this.entityHistoryEnabled =
+            customSettings.EntityHistory &&
+            customSettings.EntityHistory.isEnabled &&
+            _filter(
+                customSettings.EntityHistory.enabledEntities,
+                (entityType) => entityType === this._entityTypeFullName
+            ).length === 1;
     }
 }
