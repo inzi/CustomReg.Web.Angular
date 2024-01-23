@@ -108,7 +108,7 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
         let isNumeric = +confirmationNumber > 0;
         if (isNumeric) {
             this.loading = true;
-            this._registrantAppService.selfCheckin(this.eventId, this.selectedPrinter, confirmationNumber)
+            this._registrantAppService.selfCheckin(this.eventId, confirmationNumber, this.selectedPrinter)
                 .pipe(finalize(() => this.loading = false))
                 .subscribe(errorMessage => {
                     if (!errorMessage) {
@@ -141,7 +141,7 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
 
     lookup(firstName: string, lastName: string) {
         this.loading = true;
-        this._registrantAppService.selfCheckinByName(this.eventId, this.selectedPrinter, firstName, lastName)
+        this._registrantAppService.selfCheckinByName(this.eventId, firstName, lastName, this.selectedPrinter)
             .pipe(finalize(() => this.loading = false))
             .subscribe(errorMessage => {
                 if (!errorMessage) {

@@ -57,6 +57,7 @@ export class EditRegistrantModalComponent extends AppComponentBase {
         private _exhibitingCompanyService: ExhibitingCompanyServiceProxy,
     ) {
         super(injector);
+        
     }
 
     show(registrant: RegistrantDto): void {
@@ -137,7 +138,8 @@ export class EditRegistrantModalComponent extends AppComponentBase {
 
     save(): void {
         this.saving = true;
-        this._registrantService.putRegistrant(this.eventId, this.registrantId, this.registrant, this.exhibitingCompanyId, this.parentRegistrantId, this.relationshipToParentRegistrant)
+        //this._registrantService.putRegistrant(this.eventId, this.registrantId, this.registrant, this.exhibitingCompanyId, this.parentRegistrantId, this.relationshipToParentRegistrant)
+        this._registrantService.putRegistrant(this.eventId, this.registrantId, this.exhibitingCompanyId, this.parentRegistrantId, this.relationshipToParentRegistrant, this.registrant)
             .pipe(finalize(() => this.saving = false))
             .subscribe(result => {
                 this.notify.info(this.l('SavedSuccessfully'));

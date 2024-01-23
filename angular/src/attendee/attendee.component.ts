@@ -1,5 +1,5 @@
 ﻿import { Component, ViewContainerRef, Injector, AfterViewInit } from '@angular/core';
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 
 @Component({
     templateUrl: './attendee.component.html',
@@ -9,7 +9,7 @@ export class AttendeeComponent implements AfterViewInit {
 
     private viewContainerRef: ViewContainerRef;
 
-    currentYear: number = moment().year();
+    currentYear: number = DateTime.now().year; // moment().year();
 
     public constructor(
         injector: Injector) {

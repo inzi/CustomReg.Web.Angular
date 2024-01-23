@@ -6,11 +6,10 @@ import { finalize } from 'rxjs/operators';
 
 @Component({
     selector: 'linkAccountModal',
-    templateUrl: './link-account-modal.component.html'
+    templateUrl: './link-account-modal.component.html',
 })
 export class LinkAccountModalComponent extends AppComponentBase {
-
-    @ViewChild('linkAccountModal', {static: true}) modal: ModalDirective;
+    @ViewChild('linkAccountModal', { static: true }) modal: ModalDirective;
 
     @Output() modalSave: EventEmitter<any> = new EventEmitter<any>();
 
@@ -19,10 +18,7 @@ export class LinkAccountModalComponent extends AppComponentBase {
 
     linkUser: LinkToUserInput = new LinkToUserInput();
 
-    constructor(
-        injector: Injector,
-        private _userLinkService: UserLinkServiceProxy
-    ) {
+    constructor(injector: Injector, private _userLinkService: UserLinkServiceProxy) {
         super(injector);
     }
 
@@ -39,8 +35,13 @@ export class LinkAccountModalComponent extends AppComponentBase {
 
     save(): void {
         this.saving = true;
-        this._userLinkService.linkToUser(this.linkUser)
-            .pipe(finalize(() => { this.saving = false; }))
+        this._userLinkService
+            .linkToUser(this.linkUser)
+            .pipe(
+                finalize(() => {
+                    this.saving = false;
+                })
+            )
             .subscribe(() => {
                 this.notify.info(this.l('SavedSuccessfully'));
                 this.close();

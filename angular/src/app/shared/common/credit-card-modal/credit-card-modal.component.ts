@@ -8,6 +8,7 @@ import { AppConsts } from '@shared/AppConsts';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { AppComponentBase } from '@shared/common/app-component-base';
+import { AppBsModalModule } from '@shared/common/appBsModal/app-bs-modal.module';
 
 @Component({
     selector: 'creditCardModal',

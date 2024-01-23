@@ -188,9 +188,9 @@ export class NamedPrinterComponent extends AppComponentBase implements OnInit, O
         });
         this.networkPrinterForm.setValue({
             host: this.namedPrinter.host,
-            port: this.namedPrinter.port,
+            port: this.namedPrinter.port.toString(),
             host2: this.namedPrinter.host2,
-            port2: this.namedPrinter.port2,
+            port2: this.namedPrinter.port2.toString(),
             dpi: this.namedPrinter.dpi,
             orientation: this.namedPrinter.orientation,
             language: this.namedPrinter.language,
@@ -232,9 +232,9 @@ export class NamedPrinterComponent extends AppComponentBase implements OnInit, O
 
         _p.nowhere = false;
         _p.host = this.host.value;
-        _p.port = this.port.value;
+        _p.port = +this.port.value;
         _p.host2 = this.host2.value;
-        _p.port2 = this.port2.value;
+        _p.port2 = +this.port2.value;
         _p.dpi = 300;
         _p.language = 'ZPL';
         _p.orientation = 'Portrait';

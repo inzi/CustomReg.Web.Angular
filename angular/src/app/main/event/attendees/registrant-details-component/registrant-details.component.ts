@@ -207,7 +207,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
     addPayment(registrant: RegistrantListDto): (payment: JournalEntryEditDto, token?: string) => Observable<JournalEntryListDto> {
         if (this.isGranted('Pages.Tenant.Event.Attendees.Payment.Add')) {
             return (payment: JournalEntryEditDto, token?: string) => {
-                return this._registrantService.addPayment(registrant.id, payment, token);
+                return this._registrantService.addPayment(registrant.id, token, payment);
             };
         } else {
             return undefined;

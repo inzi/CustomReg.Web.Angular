@@ -171,7 +171,7 @@ export class SelectionExportComponent extends ExportComponentBase {
             phoneNumberE164: dto.phoneNumberE164,
             phoneNumberDialedFromUS: dto.phoneNumberDialedFromUS,
             phoneNumberNational: dto.phoneNumberNational,
-            dateOfBirth: dto.dateOfBirth ? dto.dateOfBirth.toDate() : '',
+            dateOfBirth: dto.dateOfBirth ? dto.dateOfBirth : '',
             adaRequirements: dto.adaRequirements,
             dietaryRestrictions: dto.dietaryRestrictions,
             addressLine1: dto.addressLine1,

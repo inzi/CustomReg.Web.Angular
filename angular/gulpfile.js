@@ -89,7 +89,7 @@ function createStyleBundles() {
 function createStyleBundle(style) {
     var bundleName = getFileNameFromPath(style);
     var bundlePath = getPathWithoutFileNameFromPath(style);
-    console.log(style);
+
     var stream = gulp.src(styleEntries[style]).pipe(less({ math: 'parens-division' }));
 
     if (production) {

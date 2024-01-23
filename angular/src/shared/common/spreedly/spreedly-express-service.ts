@@ -11,10 +11,10 @@ import { distinctUntilChanged, filter } from 'rxjs/operators';
 // Inject this at the root level to make it a Singleton
 
 //todo in ang 6
-// @Injectable({
-//   providedIn: 'root',
-// })
-@Injectable()
+@Injectable({
+  providedIn: 'root',
+})
+//@Injectable()
 export class SpreedlyExpressService {
 
     //private

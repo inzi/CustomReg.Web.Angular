@@ -7,15 +7,23 @@ import {
     NotifyService,
     SettingService,
 } from 'abp-ng2-module';
-import { Component, Injector, OnDestroy } from '@angular/core';
+import { Component, Injector, OnDestroy, OnInit } from '@angular/core';
 import { AppConsts } from '@shared/AppConsts';
 import { AppUrlService } from '@shared/common/nav/app-url.service';
 import { AppSessionService } from '@shared/common/session/app-session.service';
 import { AppUiCustomizationService } from '@shared/common/ui/app-ui-customization.service';
 import { PrimengTableHelper } from 'shared/helpers/PrimengTableHelper';
-import { UiCustomizationSettingsDto } from '@shared/service-proxies/service-proxies';
+import { UiCustomizationSettingsDto, JournalEntryType, PaymentStatus } from '@shared/service-proxies/service-proxies';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { NgxSpinnerTextService } from '@app/shared/ngx-spinner-text.service';
+
+import { EventDto } from '@shared/service-proxies/service-proxies';
+import { EventDataService } from '@app/shared/common/event-data.service';
+import { TrackingService } from '@shared/common/tracking/tracking.service';
+import { Title } from '../../../node_modules/@angular/platform-browser';
+import { UtilsModule } from '@shared/utils/utils.module';
+import { ActivatedRoute } from '@angular/router';
+// import { Observable } from 'rxjs';
 
 interface AbpEventSubscription {
     eventName: string;
@@ -25,7 +33,7 @@ interface AbpEventSubscription {
 @Component({
     template: '',
 })
-export abstract class AppComponentBase implements OnDestroy {
+export abstract class AppComponentBase implements OnDestroy, OnInit {
     localizationSourceName = AppConsts.localization.defaultLocalizationSourceName;
 
     localization: LocalizationService;
@@ -42,9 +50,41 @@ export abstract class AppComponentBase implements OnDestroy {
     spinnerService: NgxSpinnerService;
     eventSubscriptions: AbpEventSubscription[] = [];
 
-    private ngxSpinnerTextService: NgxSpinnerTextService;
+    tracking: TrackingService;
+    titleService: Title;
 
-    constructor(injector: Injector) {
+    eventDataService: EventDataService;
+    event: EventDto;
+
+    activatedRoute: ActivatedRoute;
+    private ngxSpinnerTextService: NgxSpinnerTextService;
+    
+    ngOnInit(): void {
+        console.log('app component base', this.activatedRoute.data);
+    }
+
+    getPaymentStatus(balanceDue: number): PaymentStatus {
+        return balanceDue > 0 ?
+                PaymentStatus.BalanceOwed :
+                balanceDue < 0 ?
+                    PaymentStatus.RefundDue :
+                    PaymentStatus.PaidInFull;
+    }
+
+    isCreditCardTransaction(type: JournalEntryType): boolean {
+        return [
+            JournalEntryType.CreditCardPurchase,
+            JournalEntryType.CreditCardVoid,
+            JournalEntryType.CreditCardRefund,
+            JournalEntryType.CreditCardAuthorize,
+            JournalEntryType.CreditCardCapture
+        ].indexOf(type) >= 0;
+    }
+
+    constructor(
+        injector: Injector,
+//        private _activatedRoute: ActivatedRoute
+        ) {
         this.localization = injector.get(LocalizationService);
         this.permission = injector.get(PermissionCheckerService);
         this.feature = injector.get(FeatureCheckerService);
@@ -58,6 +98,16 @@ export abstract class AppComponentBase implements OnDestroy {
         this.primengTableHelper = new PrimengTableHelper();
         this.spinnerService = injector.get(NgxSpinnerService);
         this.ngxSpinnerTextService = injector.get(NgxSpinnerTextService);
+        this.activatedRoute = injector.get(ActivatedRoute);
+        this.titleService = injector.get(Title)
+        
+        this.eventDataService = injector.get(EventDataService);
+        this.eventDataService.$eventChanged.subscribe(e => this.event = e);
+        this.eventDataService.$eventChanged.subscribe(e => {
+            let title = e ? (e.name + ' | CustomReg') : 'CustomReg';
+            this.setTitle(title);
+        });
+        
     }
 
     get currentTheme(): UiCustomizationSettingsDto {
@@ -139,6 +189,10 @@ export abstract class AppComponentBase implements OnDestroy {
 
     hideMainSpinner(text?: string): void {
         this.spinnerService.hide();
+    }
+    
+    setTitle(title: string): void {
+        this.titleService.setTitle(title);
     }
 
     protected subscribeToEvent(eventName: string, callback: (...args: any[]) => void): void {

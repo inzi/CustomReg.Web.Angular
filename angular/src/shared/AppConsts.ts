@@ -18,7 +18,7 @@ export class AppConsts {
     static stripe_connected_url: string;
 
     static printingBaseUrl: string;
-        
+    
     static readonly userManagement = {
         defaultAdminUserName: 'admin',
     };

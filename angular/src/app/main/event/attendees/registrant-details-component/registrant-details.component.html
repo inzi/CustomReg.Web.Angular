@@ -172,7 +172,7 @@
 
                 <dl>
                     <dt *ngIf="registrantDetails.dateOfBirth">{{l("DateOfBirth")}}</dt>
-                    <dd *ngIf="registrantDetails.dateOfBirth">{{ registrantDetails.dateOfBirth | momentFormat: 'LL' }}
+                    <dd *ngIf="registrantDetails.dateOfBirth">{{ registrantDetails.dateOfBirth | luxonFormat: 'LL' }}
                     </dd>
                 </dl>
 

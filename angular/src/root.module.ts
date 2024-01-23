@@ -22,6 +22,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
 import * as localForage from 'localforage';
+import * as _ from 'lodash';
 import { AppPreBootstrap } from './AppPreBootstrap';
 import { AppModule } from './app/app.module';
 import { RootRoutingModule } from './root-routing.module';
@@ -33,7 +34,12 @@ import { LocaleMappingService } from '@shared/locale-mapping.service';
 import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
 import { DateTimeService } from '@app/shared/common/timing/date-time.service';
 
-export function appInitializerFactory(injector: Injector, platformLocation: PlatformLocation) {
+// import { Angulartics2Module } from 'angulartics2';
+// import { Angulartics2GoogleAnalytics } from 'angulartics2';
+
+export function appInitializerFactory(
+	injector: Injector, 
+	platformLocation: PlatformLocation) {
     return () => {
         let spinnerService = injector.get(NgxSpinnerService);
 

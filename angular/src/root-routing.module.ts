@@ -3,7 +3,7 @@ import { NavigationEnd, Router, RouterModule, Routes } from '@angular/router';
 import { AppUiCustomizationService } from '@shared/common/ui/app-ui-customization.service';
 
 const routes: Routes = [
-    { path: '', redirectTo: '/app/main/events', pathMatch: 'full' },
+	{ path: '', redirectTo: '/app/main/events', pathMatch: 'full' },
     {
         path: 'account',
         loadChildren: () => import('account/account.module').then(m => m.AccountModule), //Lazy load account module
@@ -54,12 +54,12 @@ const routes: Routes = [
 @NgModule({
     imports: [RouterModule.forRoot(routes)],
     exports: [RouterModule],
-    providers: []
+    providers: [],
 })
 export class RootRoutingModule {
     constructor(
-        private router: Router,
-        private _uiCustomizationService: AppUiCustomizationService) {
+    	private router: Router,
+    	private _uiCustomizationService: AppUiCustomizationService) {
         router.events.subscribe((event: NavigationEnd) => {
             setTimeout(() => {
                 this.toggleBodyCssClass(event.url);
@@ -89,20 +89,20 @@ export class RootRoutingModule {
         let currentBodyClass = document.body.className;
         let classesToRemember = '';
 
-        if (currentBodyClass.indexOf('m-brand--minimize') >= 0) {
-            classesToRemember += ' m-brand--minimize ';
+        if (currentBodyClass.indexOf('brand-minimize') >= 0) {
+            classesToRemember += ' brand-minimize ';
         }
 
-        if (currentBodyClass.indexOf('m-aside-left--minimize') >= 0) {
-            classesToRemember += ' m-aside-left--minimize';
+        if (currentBodyClass.indexOf('aside-left-minimize') >= 0) {
+            classesToRemember += ' aside-left-minimize';
         }
 
-        if (currentBodyClass.indexOf('m-brand--hide') >= 0) {
-            classesToRemember += ' m-brand--hide';
+        if (currentBodyClass.indexOf('brand-hide') >= 0) {
+            classesToRemember += ' brand-hide';
         }
 
-        if (currentBodyClass.indexOf('m-aside-left--hide') >= 0) {
-            classesToRemember += ' m-aside-left--hide';
+        if (currentBodyClass.indexOf('aside-left-hide') >= 0) {
+            classesToRemember += ' aside-left-hide';
         }
 
         if (currentBodyClass.indexOf('swal2-toast-shown') >= 0) {

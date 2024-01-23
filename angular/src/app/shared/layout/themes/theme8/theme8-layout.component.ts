@@ -1,23 +1,26 @@
-import { Injector, ElementRef, Component, ViewChild, OnInit, AfterViewInit } from '@angular/core';
+import { Injector, ElementRef, Component, ViewChild, OnInit, AfterViewInit, Inject } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { UrlHelper } from '@shared/helpers/UrlHelper';
 import { ThemesLayoutBaseComponent } from '@app/shared/layout/themes/themes-layout-base.component';
-import { LayoutRefService } from '@metronic/app/core/_base/layout/services/layout-ref.service';
+import { AppConsts } from '@shared/AppConsts';
+import { DOCUMENT } from '@angular/common';
+import { DateTimeService } from '@app/shared/common/timing/date-time.service';
 
 @Component({
     templateUrl: './theme8-layout.component.html',
     selector: 'theme8-layout',
-    animations: [appModuleAnimation()]
+    animations: [appModuleAnimation()],
 })
 export class Theme8LayoutComponent extends ThemesLayoutBaseComponent implements OnInit, AfterViewInit {
+    @ViewChild('ktHeader', { static: true }) ktHeader: ElementRef;
 
-    @ViewChild('ktHeader', {static: true}) ktHeader: ElementRef;
+    remoteServiceBaseUrl: string = AppConsts.remoteServiceBaseUrl;
 
     constructor(
         injector: Injector,
-        private layoutRefService: LayoutRefService
+        _dateTimeService: DateTimeService
     ) {
-        super(injector);
+        super(injector, _dateTimeService);
     }
 
     ngOnInit() {
@@ -25,6 +28,6 @@ export class Theme8LayoutComponent extends ThemesLayoutBaseComponent implements 
     }
 
     ngAfterViewInit(): void {
-        this.layoutRefService.addElement('header', this.ktHeader.nativeElement);
+
     }
 }

@@ -9,12 +9,13 @@ import { TabsModule } from 'ngx-bootstrap/tabs';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { PopoverModule } from 'ngx-bootstrap/popover';
-import { DashboardComponent } from './dashboard/dashboard.component';
 import { MainRoutingModule } from './main-routing.module';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 
-import { BsDatepickerModule, BsDatepickerConfig, BsDaterangepickerConfig, BsLocaleService } from 'ngx-bootstrap/datepicker';
+import { BsDatepickerConfig, BsDaterangepickerConfig, BsLocaleService } from 'ngx-bootstrap/datepicker';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { NgxBootstrapDatePickerConfigService } from 'assets/ngx-bootstrap/ngx-bootstrap-datepicker-config.service';
+import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
 
 NgxBootstrapDatePickerConfigService.registerNgxBootstrapDatePickerLocales();
 
@@ -37,14 +38,15 @@ import { GlobalAttendeeSearchComponent } from './dashboard/global-attendee-searc
         UtilsModule,
         MainRoutingModule,
         CountoModule,
-        NgxChartsModule,
+		NgxChartsModule,
         BsDatepickerModule.forRoot(),
         BsDropdownModule.forRoot(),
         PopoverModule.forRoot(),
+        SubheaderModule,
         TableModule
     ],
     declarations: [
-        DashboardComponent,
+        //DashboardComponent,
 
         EventsComponent,
         CreateEventModalComponent,
@@ -57,6 +59,6 @@ import { GlobalAttendeeSearchComponent } from './dashboard/global-attendee-searc
         { provide: BsLocaleService, useFactory: NgxBootstrapDatePickerConfigService.getDatepickerLocale },
         EventResolver,
         CanDeactivateEvent
-    ]
+    ],
 })
-export class MainModule { }
+export class MainModule {}

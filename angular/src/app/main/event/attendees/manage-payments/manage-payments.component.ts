@@ -82,7 +82,8 @@ export class ManagePaymentsComponent extends AppComponentBase implements OnInit 
     }
 
     sort() {
-        this.payments.sort((a, b) => a.creationTime.isBefore(b.creationTime) ? -1 : 1);
+    //    this.payments.sort((a, b) => a.creationTime.isBefore(b.creationTime) ? -1 : 1);
+        this.payments.sort((a, b) => a.creationTime < b.creationTime ? -1 : 1);
     }
 
     addPaymentToCollection(payment: JournalEntryListDto) {

@@ -50,7 +50,7 @@
                                     <li role="menuitem">
                                         <a class="dropdown-item" href="#">
                                             <span
-                                                class="badge badge-secondary">{{sale.creationTime | momentFormat:'lll'}}</span>
+                                                class="badge badge-secondary">{{sale.creationTime | luxonFormat:'lll'}}</span>
                                         </a>
                                     </li>
                                     <ng-container *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Edit')">
@@ -108,7 +108,7 @@
                     <ng-template #productSaleDetails>
                         <dl>
                             <dt *ngIf="sale.isDeleted">{{l("Deleted")}}</dt>
-                            <dd *ngIf="sale.deletionTime">{{sale.deletionTime | momentFormat: 'L'}}</dd>
+                            <dd *ngIf="sale.deletionTime">{{sale.deletionTime | luxonFormat: 'L'}}</dd>
                             <dt *ngIf="sale.promoCodeCode">{{l("PromoCode")}}</dt>
                             <dd *ngIf="sale.promoCodeCode">{{sale.promoCodeCode}}</dd>
                             <dd *ngIf="sale.promoCodeDescription">{{sale.promoCodeDescription}}</dd>

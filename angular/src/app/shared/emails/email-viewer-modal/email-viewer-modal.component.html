@@ -17,7 +17,7 @@
           {{l("To")}}
           <strong>{{email.to}}</strong>
         </span>
-        {{l("On")}} {{ email.dateSent | momentFormat: 'lll'}}
+        {{l("On")}} {{ email.dateSent | luxonFormat: 'lll'}}
       </div>
       <div class="modal-header" *ngIf="email.cc">
         <span>

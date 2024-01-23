@@ -36,7 +36,7 @@
                         </dl>
                     </ng-template>
                     <tr [popover]="popTemplate"
-                        [popoverTitle]="(entry.transactionDate || entry.creationTime) | momentFormat:'lll'"
+                        [popoverTitle]="(entry.transactionDate || entry.creationTime) | luxonFormat:'lll'"
                         triggers="mouseenter:mouseleave" container="body">
                         <td>
                             <div dropdown container="body" (click)="false"

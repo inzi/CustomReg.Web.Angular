@@ -178,7 +178,7 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
   addPayment(groupRegistration: GroupRegistrationDto): (payment: JournalEntryEditDto, token?: string) => Observable<JournalEntryListDto> {
     if (this.isGranted('Pages.Tenant.Event.Attendees.Payment.Add')) {
       return (payment: JournalEntryEditDto, token?: string) => {
-        return this._groupRegistrationService.addPayment(groupRegistration.id, payment, token)
+        return this._groupRegistrationService.addPayment(groupRegistration.id, token, payment)
           .pipe(tap(() => {
             //this.onModified.emit();
             this.getGroupDetails();

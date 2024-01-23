@@ -1,5 +1,5 @@
 {
-  "name": "customreg-web-client",
+  "name": "abp-zero-template",
   "version": "11.4.0",
   "license": "MIT",
   "angular-cli": {},
@@ -15,9 +15,8 @@
     "pree2e": "webdriver-manager update --standalone false --gecko false",
     "e2e": "gulp buildDev && protractor",
     "create-dynamic-bundles": "gulp buildDev",
-    "nswag": "cd nswag/ && refresh.bat",
-    "macnswag": "cd nswag/ && ../node_modules/.bin/nswag run"
-  },
+    "nswag": "cd nswag/ && refresh.bat && cd ..",
+    "macnswag": "cd nswag/ && ../node_modules/.bin/nswag run && cd .."  },
   "private": false,
   "dependencies": {
     "@angular-eslint/eslint-plugin": "^14.0.2",
@@ -67,8 +66,6 @@
     "localforage": "^1.10.0",
     "lodash-es": "^4.17.21",
     "luxon": "^3.0.1",
-    "moment": "^2.29.4",
-    "moment-timezone": "^0.5.40",
     "ng-recaptcha": "^11.0.0",
     "ng2-dragula": "^2.1.1",
     "ng2-file-upload": "^1.4.0",
