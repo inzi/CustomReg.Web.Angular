@@ -6,7 +6,7 @@ import { EventServiceProxy, FormListDto, FormEditDetailsDto, FormType } from '@s
 
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 
 @Component({
     selector: 'form-manager',
@@ -73,7 +73,7 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
             name: form.name,
             description: form.description,
             isActive: form.isActive,
-            activeUntil: form.activeUntil && form.activeUntil.toDate(),
+            activeUntil: form.activeUntil.toJSDate() && form.activeUntil.toJSDate(),
             inactiveHtmlContent: form.inactiveHtmlContent
         };
     }
@@ -87,7 +87,7 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
             name: this.modelToSave.name,
             description: this.modelToSave.description,
             isActive: this.modelToSave.isActive,
-            activeUntil: this.modelToSave.activeUntil ? moment(this.modelToSave.activeUntil) : undefined,
+            activeUntil: this.modelToSave.activeUntil ? DateTime.fromJSDate(this.modelToSave.activeUntil) : undefined,
             inactiveHtmlContent: this.modelToSave.inactiveHtmlContent
         });
 
@@ -130,7 +130,7 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
     }
     saveSwap(formToSwap: FormListDto): void {
         this.message.confirm(
-            '',
+            '','',
             isConfirmed => {
                 if (isConfirmed) {
                     this._eventService.swapForms(this.event.id, this.swappingForm1.id, formToSwap.id)
@@ -149,7 +149,7 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
 
     delete(): void {
         this.message.confirm(
-            '',
+            '','',
             isConfirmed => {
                 if (isConfirmed) {
                     this.saving = true;

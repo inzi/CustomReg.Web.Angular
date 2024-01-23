@@ -22,11 +22,11 @@ export class PrintButtonComponent extends AppComponentBase implements OnChanges 
 
     @Output() onPrinted = new EventEmitter<RegistrantDto>();
 
-    @ViewChild('selectPrinter', { static: false }) selectPrinterComponent: SelectPrinterComponent;
+    @ViewChild('selectPrinter') selectPrinterComponent: SelectPrinterComponent;
     get selectedPrinter() { return this.selectPrinterComponent && this.selectPrinterComponent.selectedPrinter; }
 
     printing = false;
-    @ViewChild('tlPrintIFrame', { static: false }) tlPrintIFrame: ElementRef;
+    @ViewChild('tlPrintIFrame') tlPrintIFrame: ElementRef;
     // @ViewChild('tlPrintIFrameBadge', { static: false }) tlPrintIFrameBadge: ElementRef;
 
     needsPhoto = false;
@@ -81,7 +81,8 @@ export class PrintButtonComponent extends AppComponentBase implements OnChanges 
         this.printing = true;
 
         let printIt = () => {
-            this._registrantService.print(this.registrant.id, this.selectedPrinter, document.templateFileId, quantity)
+//            this._registrantService.print(this.registrant.id, this.selectedPrinter, document.templateFileId, quantity)
+              this._registrantService.print(this.registrant.id, document.templateFileId, quantity, this.selectedPrinter)
                 .pipe(catchError(err => {
                     this.printing = false;
                     return throwError(err);

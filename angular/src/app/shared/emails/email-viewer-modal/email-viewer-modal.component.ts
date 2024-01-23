@@ -1,5 +1,5 @@
 ﻿import { Component, ViewChild, Injector, ElementRef, Output, EventEmitter } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { EmailLogDto, EmailingServiceProxy, EmailType } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
@@ -12,7 +12,7 @@ import { finalize } from 'rxjs/operators';
 })
 export class EmailViewerModalComponent extends AppComponentBase {
 
-    @ViewChild('modal', {static: false}) modal: ModalDirective;
+    @ViewChild('modal') modal: ModalDirective;
 
     email: EmailLogDto;
     body: string; //lazy load body

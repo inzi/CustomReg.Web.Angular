@@ -22,6 +22,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
 import * as localForage from 'localforage';
+import * as _ from 'lodash';
 import { AppPreBootstrap } from './AppPreBootstrap';
 import { AppModule } from './app/app.module';
 import { RootRoutingModule } from './root-routing.module';
@@ -33,7 +34,12 @@ import { LocaleMappingService } from '@shared/locale-mapping.service';
 import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
 import { DateTimeService } from '@app/shared/common/timing/date-time.service';
 
-export function appInitializerFactory(injector: Injector, platformLocation: PlatformLocation) {
+// import { Angulartics2Module } from 'angulartics2';
+// import { Angulartics2GoogleAnalytics } from 'angulartics2';
+
+export function appInitializerFactory(
+	injector: Injector, 
+	platformLocation: PlatformLocation) {
     return () => {
         let spinnerService = injector.get(NgxSpinnerService);
 
@@ -258,14 +264,6 @@ function handleLogoutRequest(authService: AppAuthService) {
     let returnUrl = UrlHelper.getReturnUrl();
     if (currentUrl.indexOf('account/logout') >= 0 && returnUrl) {
         authService.logout(true, returnUrl);
-    }
-}
-
-function initializeApplicationInsights() {
-    //note: I tried to get this working with a module import but ran into this know issue: https://github.com/Microsoft/ApplicationInsights-JS/issues/213
-    if (AppConsts.applicationInsights_instrumentationKey) {
-        let appInsights = require('applicationinsights-js');
-        appInsights.AppInsights.downloadAndSetup({ instrumentationKey: AppConsts.applicationInsights_instrumentationKey });
     }
 }
 

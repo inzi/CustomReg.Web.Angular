@@ -323,9 +323,9 @@
                                         <span class="ui-column-title">{{l("CompanyName")}}</span>
                                         {{registrant.companyName}}
                                     </td>
-                                    <td [tooltip]="registrant.creationTime | momentFormat: 'llll'" container="body">
+                                    <td [tooltip]="registrant.creationTime | luxonFormat: 'llll'" container="body">
                                         <span class="ui-column-title">{{l("DayRegistered")}}</span>
-                                        {{registrant.creationTime | momentFormat: 'l'}}
+                                        {{registrant.creationTime | luxonFormat: 'l'}}
                                     </td>
                                     <td *ngIf="optionalColumns.packageName">
                                         <span class="ui-column-title">{{l("Package")}}</span>

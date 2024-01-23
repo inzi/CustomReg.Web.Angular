@@ -32,7 +32,7 @@ export class TopBarMenuComponent extends AppComponentBase implements OnInit {
     }
 
     ngOnInit() {
-        this.menu = this._appNavigationService.getMenu(null);
+        this.menu = this._appNavigationService.getMenu();
         this.currentRouteUrl = this.router.url;
         this.menuWrapperStyle = ThemeAssetContributorFactory.getCurrent().getMenuWrapperStyle();
 
@@ -44,12 +44,6 @@ export class TopBarMenuComponent extends AppComponentBase implements OnInit {
             .pipe(filter((event) => event instanceof NavigationEnd || event instanceof NavigationCancel))
             .subscribe((event) => {
                 this.reinitializeMenu();
-            });
-
-        this.eventDataService.$eventChanged
-            .subscribe(e => {
-                this.menu = this._appNavigationService.getMenu(e);
-                this.changeDetector.detectChanges(); //fixes a display bug when moving in between events.  Menu was not updating until you mouse over it
             });
     }
 

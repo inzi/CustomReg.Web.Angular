@@ -4,7 +4,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 
 import { EventServiceProxy, DemographicItemListDto, DemographicItemOptionListDto, EventInputListDtoOfDemographicItemEditDto } from '@shared/service-proxies/service-proxies';
 
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import * as _ from 'lodash';
 import { NgForm } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
@@ -30,7 +30,7 @@ export class DemographicsComponent extends AppComponentBase implements AfterView
 
     demographicQuestions: DemographicItemListDto[];
 
-    @ViewChild('demographicsForm', { static: false }) demographicsForm: NgForm;
+    @ViewChild('demographicsForm') demographicsForm: NgForm;
 
     ngAfterViewInit() {
         this.getDemographics();
@@ -69,7 +69,7 @@ export class DemographicsComponent extends AppComponentBase implements AfterView
         };
 
         if (this.demographicsForm.touched) {
-            this.message.confirm('',
+            this.message.confirm('','',
                 (result) => {
                     if (result) {
                         action();
@@ -128,7 +128,7 @@ export class DemographicsComponent extends AppComponentBase implements AfterView
 
     deleteOption(demographicQuestion, option): void {
         this.message.confirm(
-            '',
+            '','',
             isConfirmed => {
                 if (isConfirmed) {
                     _.pull(demographicQuestion.options, option);

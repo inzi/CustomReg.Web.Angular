@@ -3,7 +3,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import { EmbedReport, PowerBiReportDto, ReportsServiceProxy } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
 import * as pbi from 'powerbi-client';
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 
 @Component({
   selector: 'app-powerbi-workspace',

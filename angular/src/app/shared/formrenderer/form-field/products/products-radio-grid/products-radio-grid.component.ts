@@ -1,12 +1,19 @@
 import { Component, OnChanges, forwardRef, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormControl, Validators, FormGroup } from '@angular/forms';
 import { FormFieldComponent } from '../../form-field.component';
-import { ProductDisplayDto, PricingPeriodPricesDisplayDto, ProductSaleEditDto } from '@shared/service-proxies/service-proxies';
+import { ProductDisplayDto, PricingPeriodPricesDisplayDto, ProductSaleEditDto, DateWithTextFieldOutput } from '@shared/service-proxies/service-proxies';
 
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import * as _ from 'lodash';
 import { Subscription } from 'rxjs';
 import { RenderedProduct } from '@app/shared/formrenderer/rendered-form';
+
+class PricingPeriodDisplay {
+    id: string;
+    isCurrentPricingPeriod: boolean;
+    description: string;
+    endTime: DateTime;
+}
 
 @Component({
     selector: 'products-radio-grid',
@@ -116,8 +123,8 @@ export class ProductsRadioGridComponent extends FormFieldComponent implements Co
                     }))
                     .filter(pricingPeriod => { //whether or not we are displaying this pricing period
                         return pricingPeriod.isCurrentPricingPeriod ||
-                            (this.field.description.showFuturePrices && (pricingPeriod.endTime >= moment() || !moment.isMoment(pricingPeriod.endTime))) ||
-                            (this.field.description.showPastPrices && moment.isMoment(pricingPeriod.endTime) && pricingPeriod.endTime < moment());
+                            (this.field.description.showFuturePrices && (pricingPeriod.endTime >= DateTime.now() || !pricingPeriod.endTime)) ||
+                            (this.field.description.showPastPrices && pricingPeriod.endTime && pricingPeriod.endTime < DateTime.now());
                     })
                     .sort((a, b) => {
                         if (a.endTimeFixedToEventMilestone) { return 1; }
@@ -127,7 +134,8 @@ export class ProductsRadioGridComponent extends FormFieldComponent implements Co
                         if (!a.endTime) { return -1; }
                         if (!b.endTime) { return 1; }
 
-                        return moment(a.endTime).diff(moment(b.endTime));
+                        //return moment(a.endTime).diff(moment(b.endTime));
+                        return a.endTime.diff(b.endTime).toMillis();
                     });
             }
         } else {
@@ -136,16 +144,11 @@ export class ProductsRadioGridComponent extends FormFieldComponent implements Co
     }
 
 
-    protected productPrice(product: RenderedProduct, pricingPeriod: PricingPeriodDisplay): number {
+    public productPrice(product: RenderedProduct, pricingPeriod: PricingPeriodDisplay): number {
         let pricingPeriodPrice = product.pricingPeriodPrices
             .find(ppp => ppp.id === pricingPeriod.id);
         return (pricingPeriodPrice && pricingPeriodPrice.basePrice) || product.currentPrice;
     }
 }
 
-class PricingPeriodDisplay {
-    id: string;
-    isCurrentPricingPeriod: boolean;
-    description: string;
-    endTime: moment.Moment;
-}
+

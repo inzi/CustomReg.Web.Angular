@@ -10,6 +10,7 @@ import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { PopoverModule } from 'ngx-bootstrap/popover';
 import { MainRoutingModule } from './main-routing.module';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 import { BsDatepickerConfig, BsDaterangepickerConfig, BsLocaleService } from 'ngx-bootstrap/datepicker';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
@@ -37,16 +38,27 @@ import { GlobalAttendeeSearchComponent } from './dashboard/global-attendee-searc
         UtilsModule,
         MainRoutingModule,
         CountoModule,
+		NgxChartsModule,
         BsDatepickerModule.forRoot(),
         BsDropdownModule.forRoot(),
         PopoverModule.forRoot(),
         SubheaderModule,
+        TableModule
     ],
-    declarations: [],
+    declarations: [
+        //DashboardComponent,
+
+        EventsComponent,
+        CreateEventModalComponent,
+        EditEventModalComponent,
+        GlobalAttendeeSearchComponent,
+    ],
     providers: [
         { provide: BsDatepickerConfig, useFactory: NgxBootstrapDatePickerConfigService.getDatepickerConfig },
         { provide: BsDaterangepickerConfig, useFactory: NgxBootstrapDatePickerConfigService.getDaterangepickerConfig },
         { provide: BsLocaleService, useFactory: NgxBootstrapDatePickerConfigService.getDatepickerLocale },
+        EventResolver,
+        CanDeactivateEvent
     ],
 })
 export class MainModule {}

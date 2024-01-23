@@ -8,7 +8,7 @@ import { EventServiceProxy, PackageEditDto, SelectionEditDto, PricingPeriodsList
 
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
-const uuidv4 = require('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 
 @Component({
@@ -21,11 +21,11 @@ export class ProductSummaryComponent extends AppComponentBase implements OnInit 
 
     packages: PackageEditDto[];
     loadingPackages = true;
-    @ViewChild('packagesForm', { static: false }) packagesForm: NgForm;
+    @ViewChild('packagesForm') packagesForm: NgForm;
 
     selections: SelectionEditDto[];
     loadingSelections = true;
-    @ViewChild('selectionsForm', { static: false }) selectionsForm: NgForm;
+    @ViewChild('selectionsForm') selectionsForm: NgForm;
 
     readonly = !this.isGranted('Pages.Tenant.Event.Settings.Products.Edit');
 

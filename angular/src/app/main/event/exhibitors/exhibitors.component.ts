@@ -14,9 +14,9 @@ import { ExhibitingCompanyListDto } from '@shared/service-proxies/service-proxie
 })
 export class ExhibitorsComponent extends AppComponentBase implements OnInit {
 
-    @ViewChild('exhibitingCompanies', {static: false}) exhibitingCompanies: ExhibitingCompaniesComponent;
-    @ViewChild('exhibitingCompanyDetails', {static: false}) exhibitingCompanyDetails: ExhibitingCompanyDetailsComponent;
-    @ViewChild('exhibitingCompanyMembers', {static: false}) exhibitingCompanyMembers: ExhibitingCompanyMembersComponent;
+    @ViewChild('exhibitingCompanies') exhibitingCompanies: ExhibitingCompaniesComponent;
+    @ViewChild('exhibitingCompanyDetails') exhibitingCompanyDetails: ExhibitingCompanyDetailsComponent;
+    @ViewChild('exhibitingCompanyMembers') exhibitingCompanyMembers: ExhibitingCompanyMembersComponent;
 
     constructor(
         injector: Injector

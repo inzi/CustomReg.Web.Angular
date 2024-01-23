@@ -1,6 +1,6 @@
 import { Component, OnChanges, Injector, ViewChild, TemplateRef, Input } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { BsModalService, BsModalRef } from 'ngx-bootstrap';
+import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { PrinterRouting, NetworkPrinter, WindowsPrinter } from '@shared/service-proxies/service-proxies';
 import { SelectedPrinterService } from './selected-printer.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
@@ -16,7 +16,7 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
 
     @Input() eventId = 1;
 
-    @ViewChild('printerModal', { static: false }) printerModal: TemplateRef<any>;
+    @ViewChild('printerModal') printerModal: TemplateRef<any>;
     printerModalRef: BsModalRef;
 
     selectedPrinter: PrinterRouting;
@@ -32,13 +32,13 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
         host: new FormControl('192.168.', [
             Validators.required,
             Validators.pattern('^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$')]),
-        port: new FormControl('6101', [
+        port: new FormControl(6101, [
             Validators.required,
             Validators.min(1)]),
         host2: new FormControl('192.168.', [
             Validators.required,
             Validators.pattern('^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$')]),
-        port2: new FormControl('6101', [
+        port2: new FormControl(6101, [
             Validators.required,
             Validators.min(1)]),
         dpi: new FormControl(300, [
@@ -54,9 +54,9 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
             Validators.required
         ]),
         asImage: new FormControl(false,[]),
-        asImageDPI: new FormControl('203',[]),
+        asImageDPI: new FormControl(203,[]),
         asImage2: new FormControl(false,[]),
-        asImageDPI2: new FormControl('203',[])
+        asImageDPI2: new FormControl(203,[])
     });
     get networkDpi() { return this.networkPrinterForm.get('dpi'); }
     get networkDpi2() { return this.networkPrinterForm.get('dpI2'); }
@@ -83,7 +83,7 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
             Validators.required
         ]),
         asImageWin: new FormControl(false,[]),
-        asImageDPIWin: new FormControl('203',[])
+        asImageDPIWin: new FormControl(203,[])
     });
     get windowsDpi() {return this.windowsPrinterForm.get('dpi')};
     get printerName() { return this.windowsPrinterForm.get('printerName'); }
@@ -217,7 +217,7 @@ export class SelectPrinterComponent extends AppComponentBase implements OnChange
 
     public clearPrinter() {
         this.message.confirm(
-            this.l('ChangePrinter') + '?',
+            this.l('ChangePrinter') + '?','',
             isConfirmed => {
                 if (isConfirmed) {
                     this._selectedPrinterService.selectPrinter(this.eventId, null);

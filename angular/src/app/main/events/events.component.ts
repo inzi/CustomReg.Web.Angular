@@ -5,7 +5,7 @@ import { EventServiceProxy, EventListDto } from '@shared/service-proxies/service
 
 import { finalize } from 'rxjs/operators';
 import * as _ from 'lodash';
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import { LazyLoadEvent } from 'primeng/api';
 import { Table } from 'primeng/table';
 
@@ -16,7 +16,7 @@ import { Table } from 'primeng/table';
 })
 export class EventsComponent extends AppComponentBase {
 
-    @ViewChild('eventsGrid', { static: false }) eventsGrid: Table;
+    @ViewChild('eventsGrid') eventsGrid: Table;
     rows = 10;
     totalRecords: number;
     lazyRefreshEvent: LazyLoadEvent;
@@ -39,7 +39,7 @@ export class EventsComponent extends AppComponentBase {
     ) {
         super(injector);
 
-        let currentYear = moment().year();
+        let currentYear = DateTime.now().year; // moment().year();
         this.years = [currentYear + 2, currentYear + 1, currentYear, currentYear - 1, currentYear - 2, currentYear - 3, currentYear - 4];
     }
 
@@ -88,7 +88,7 @@ export class EventsComponent extends AppComponentBase {
 
     deleteEvent(event: EventListDto): void {
         this.message.confirm(
-            this.l('AreYouSureToDeleteTheEvent', event.name),
+            this.l('AreYouSureToDeleteTheEvent', event.name),'',
             isConfirmed => {
                 if (isConfirmed) {
                     this.loading = true;

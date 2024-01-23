@@ -1,6 +1,5 @@
 import { Injector, Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { AbpMultiTenancyService } from '@abp/multi-tenancy/abp-multi-tenancy.service';
-import { AbpSessionService } from '@abp/session/abp-session.service';
+import { AbpMultiTenancyService, AbpSessionService } from 'abp-ng2-module';
 import { ImpersonationService } from '@app/admin/users/impersonation.service';
 import { AppAuthService } from '@app/shared/common/auth/app-auth.service';
 import { LinkedAccountService } from '@app/shared/layout/linked-account.service';

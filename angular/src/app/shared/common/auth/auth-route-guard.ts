@@ -28,8 +28,27 @@ export class AppRouteGuard implements CanActivate, CanActivateChild, CanLoad {
         }
 
         if (!this._sessionService.user) {
-            this._router.navigate(['/account/login']);
-            return of(false);
+            let sessionObservable = new Subject<any>();
+
+            this._refreshTokenService.tryAuthWithRefreshToken().subscribe(
+                (autResult: boolean) => {
+                    if (autResult) {
+                        sessionObservable.next(true);
+                        sessionObservable.complete();
+                        location.reload();
+                    } else {
+                        sessionObservable.next(false);
+                        sessionObservable.complete();
+                        this._router.navigate(['/account/login']);
+                    }
+                },
+                (error) => {
+                    sessionObservable.next(false);
+                    sessionObservable.complete();
+                    this._router.navigate(['/account/login']);
+                }
+            );
+            return sessionObservable;
         }
 
         if (!data || !data['permission']) {
@@ -63,10 +82,6 @@ export class AppRouteGuard implements CanActivate, CanActivateChild, CanLoad {
 
         if (this._permissionChecker.isGranted('Pages.Administration.Host.Dashboard')) {
             return '/app/admin/hostDashboard';
-        }
-
-        if (this._permissionChecker.isGranted('Pages.Tenant.Events')) {
-            return '/app/main/events';
         }
 
         if (this._permissionChecker.isGranted('Pages.Tenant.Dashboard')) {

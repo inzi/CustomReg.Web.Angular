@@ -25,7 +25,8 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
     selections: ProductTicketsListDto[];
 
     loadingGuestTickets = true;
-    guestTickets: GuestTicketsListDto;
+    // TEMP FIX to any
+    guestTickets: GuestTicketsListDto | any;
 
     createTicketName: string;
     creatingTicket = false;

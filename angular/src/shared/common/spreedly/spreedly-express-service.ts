@@ -11,10 +11,10 @@ import { distinctUntilChanged, filter } from 'rxjs/operators';
 // Inject this at the root level to make it a Singleton
 
 //todo in ang 6
-// @Injectable({
-//   providedIn: 'root',
-// })
-@Injectable()
+@Injectable({
+  providedIn: 'root',
+})
+//@Injectable()
 export class SpreedlyExpressService {
 
     //private
@@ -64,7 +64,7 @@ export class SpreedlyExpressService {
             service.initialized.next(true);
         });
         SpreedlyExpress.onViewClose(function() { //This callback is invoked when either the user manually closes the view or unload() is called.
-            service.modalClose.next();
+            service.modalClose.next('');
         });
         SpreedlyExpress.onPaymentMethod(function (token: string, formData) { //https://docs.spreedly.com/reference/express/v2/#onpaymentmethod
             service.modalSave.next(token);

@@ -18,7 +18,7 @@ export class InvoiceComponent extends AppComponentBase implements OnInit {
     constructor(
         injector: Injector,
         private _invoiceServiceProxy: InvoiceServiceProxy,
-        private activatedRoute: ActivatedRoute
+        // private activatedRoute: ActivatedRoute
     ) {
         super(injector);
     }

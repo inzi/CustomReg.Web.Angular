@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
 
-import { CopyEventComponent } from './events/copy-event/copy-event.component';
-
 @NgModule({
     imports: [
         RouterModule.forChild([

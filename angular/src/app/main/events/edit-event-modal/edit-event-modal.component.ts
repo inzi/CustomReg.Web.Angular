@@ -1,9 +1,9 @@
 ﻿import { Component, ViewChild, Injector, ElementRef, Output, EventEmitter, Input } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { EventServiceProxy, UpdateEventInput, EventDto, EventListDto } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
 
@@ -16,8 +16,8 @@ export class EditEventModalComponent extends AppComponentBase {
 
     @Output() modalSave = new EventEmitter<UpdateEventInput>();
 
-    @ViewChild('modal', {static: false}) modal: ModalDirective;
-    @ViewChild('nameInput', {static: false}) nameInput: ElementRef;
+    @ViewChild('modal') modal: ModalDirective;
+    @ViewChild('nameInput') nameInput: ElementRef;
 
     editEvent = new UpdateEventInput();
 
@@ -36,7 +36,7 @@ export class EditEventModalComponent extends AppComponentBase {
     show(event: EventListDto): void {
         this.active = true;
         this.editEvent = new UpdateEventInput(event);
-        this.selectedDateRange = [event.startDay && event.startDay.toDate(), event.endDay && event.endDay.toDate()];
+        this.selectedDateRange = [event.startDay && event.startDay, event.endDay && event.endDay];
         this.modal.show();
     }
 
@@ -45,8 +45,8 @@ export class EditEventModalComponent extends AppComponentBase {
 
     save(): void {
         this.saving = true;
-        this.editEvent.startDay = moment.utc(this.selectedDateRange[0]).startOf('day');
-        this.editEvent.endDay = moment.utc(this.selectedDateRange[1]).endOf('day');
+        this.editEvent.startDay = this.selectedDateRange[0].startOf('day'); //moment.utc(this.selectedDateRange[0]).startOf('day');
+        this.editEvent.endDay = this.selectedDateRange[0].endOf('day'); //moment.utc(this.selectedDateRange[1]).endOf('day');
         this._eventService.updateEvent(this.editEvent)
             .pipe(finalize(() => this.saving = false))
             .subscribe(() => {

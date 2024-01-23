@@ -222,7 +222,7 @@ export class FullExportComponent extends ExportComponentBase implements OnInit {
     }
 
     deleteDefinition(name: string) {
-        this.message.confirm('Delete ' + name, (result) => {
+        this.message.confirm('Delete ' + name,'', (result) => {
             if (result) {
                 this.loadColumns();
                 this.loadFilters();
@@ -299,7 +299,7 @@ export class FullExportComponent extends ExportComponentBase implements OnInit {
             phoneNumberE164: dto.phoneNumberE164,
             phoneNumberDialedFromUS: dto.phoneNumberDialedFromUS,
             phoneNumberNational: dto.phoneNumberNational,
-            dateOfBirth: dto.dateOfBirth ? dto.dateOfBirth.toDate() : '',
+            dateOfBirth: dto.dateOfBirth ? dto.dateOfBirth : '',
             adaRequirements: dto.adaRequirements,
             dietaryRestrictions: dto.dietaryRestrictions,
             addressLine1: dto.addressLine1,

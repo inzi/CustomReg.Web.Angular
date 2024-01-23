@@ -1,5 +1,5 @@
 import { Component, ViewChild, OnChanges, Injector, Input, Output, EventEmitter, ElementRef } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { EventServiceProxy, ExhibitingCompanyDetailsDto, FormType } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { RenderFormComponent } from '@app/shared/formrenderer';
@@ -18,11 +18,11 @@ export class AddExhibitorModalComponent extends AppComponentBase implements OnCh
     @Input() eventId: number;
     @Input() exhibitingCompany: ExhibitingCompanyDetailsDto;
 
-    @ViewChild('addModal', {static: false}) modal: ModalDirective;
+    @ViewChild('addModal') modal: ModalDirective;
 
     formId: string = null;
 
-    @ViewChild('addExhibitorForm', {static: false}) addExhibitorForm: RenderFormComponent;
+    @ViewChild('addExhibitorForm') addExhibitorForm: RenderFormComponent;
 
     @Output() modalSave: EventEmitter<any> = new EventEmitter<any>();
 
@@ -71,7 +71,7 @@ export class AddExhibitorModalComponent extends AppComponentBase implements OnCh
         if (this.addExhibitorForm && this.addExhibitorForm.completed) {
             this.addExhibitorForm.reset();
         } else {
-            this.message.confirm('You will lose all data on this form.',
+            this.message.confirm('You will lose all data on this form.','',
                 isConfirmed => {
                     if (isConfirmed) {
                         this.addExhibitorForm.reset();
@@ -87,7 +87,7 @@ export class AddExhibitorModalComponent extends AppComponentBase implements OnCh
             this.active = false;
             this.modal.hide();
         } else {
-            this.message.confirm('You will lose all data on this form.',
+            this.message.confirm('You will lose all data on this form.','',
                 isConfirmed => {
                     this.addExhibitorForm.reset();
                     if (isConfirmed) {

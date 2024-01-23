@@ -2,7 +2,7 @@ import { Component, OnInit, Injector } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { EventServiceProxy, EventStatisticsDto } from '@shared/service-proxies/service-proxies';
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import { finalize } from 'rxjs/operators';
 import * as _ from 'lodash';
 
@@ -14,9 +14,9 @@ import * as _ from 'lodash';
 })
 export class EventDashboardComponent extends AppComponentBase implements OnInit {
 
-  defaultDateRange: Array<moment.Moment> = [undefined, undefined];
+  defaultDateRange: Array<DateTime> = [undefined, undefined];
 
-  selectedDateRange: Array<moment.Moment> = [undefined, undefined];
+  selectedDateRange: Array<DateTime> = [undefined, undefined];
 
   eventStatistics: EventStatisticsDto;
 
@@ -30,16 +30,20 @@ export class EventDashboardComponent extends AppComponentBase implements OnInit 
   }
 
   ngOnInit() {
+    console.log('EventDashboardComponent init');
+    console.log('EventDashboardComponent', this.activatedRoute.data);
     this.getEventStatistics(this.selectedDateRange);
   }
+
 
   reset() {
     this.selectedDateRange = [undefined, undefined];
     this.getEventStatistics(this.selectedDateRange);
   }
 
-  getEventStatistics(dates: Array<moment.Moment>): void {
+  getEventStatistics(dates: Array<DateTime>): void {
     this.loading = true;
+    console.log('getEventStatistics', this.event);
     this._eventService.getEventStatistics(this.event.id, dates[0], dates[1])
       .pipe(finalize(() => this.loading = false))
       .subscribe((result) => {

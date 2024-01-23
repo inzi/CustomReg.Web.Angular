@@ -25,7 +25,7 @@ export class ShoppingCartMultiregComponent extends AppComponentBase {
 
     deleteRegistrant(registrant: RegistrantBasket) {
         this.message.confirm(
-            '',
+            '','',
             isConfirmed => {
                 if (isConfirmed) {
                     this.shoppingCart.deleteRegistrant(registrant);

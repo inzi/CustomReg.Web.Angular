@@ -45,6 +45,7 @@ import { ThemeSelectionPanelComponent } from './shared/layout/theme-selection/th
 import { ChatFriendListItemComponent } from './shared/layout/chat/chat-friend-list-item.component';
 import { ChatMessageComponent } from './shared/layout/chat/chat-message.component';
 import { FooterComponent } from './shared/layout/footer.component';
+// import { StackedFooterComponent } from './shared/layout/stacked-footer.component';
 import { LinkedAccountService } from './shared/layout/linked-account.service';
 import { SideBarMenuComponent } from './shared/layout/nav/side-bar-menu.component';
 import { TopBarMenuComponent } from './shared/layout/nav/top-bar-menu.component';
@@ -70,11 +71,14 @@ import { UserNotificationHelper } from './shared/layout/notifications/UserNotifi
 import { HeaderNotificationsComponent } from './shared/layout/notifications/header-notifications.component';
 import { NotificationSettingsModalComponent } from './shared/layout/notifications/notification-settings-modal.component';
 import { NotificationsComponent } from './shared/layout/notifications/notifications.component';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { TextMaskModule } from 'angular2-text-mask';
 import { ImageCropperModule } from 'ngx-image-cropper';
 import { ActiveDelegatedUsersComboComponent } from './shared/layout/topbar/active-delegated-users-combo.component';
 
 import { DefaultLogoComponent } from './shared/layout/themes/default/default-logo.component';
+
+import { Angulartics2Module,Angulartics2GoogleAnalytics } from 'angulartics2';
 
 // Metronic
 import {
@@ -96,7 +100,7 @@ import { AppBsModalModule } from '@shared/common/appBsModal/app-bs-modal.module'
 import { SubheaderModule } from './shared/common/sub-header/subheader.module';
 import { ChangeProfilePictureModalModule } from './shared/layout/profile/change-profile-picture-modal.module';
 import { ToggleDarkModeComponent } from './shared/layout/toggle-dark-mode/toggle-dark-mode.component';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
 @NgModule({
     declarations: [
@@ -118,6 +122,7 @@ import { ActivatedRoute, Router } from '@angular/router';
         SideBarMenuComponent,
         TopBarMenuComponent,
         FooterComponent,
+        // StackedFooterComponent,
         ScrollTopComponent,
         LinkedAccountsModalComponent,
         UserDelegationsModalComponent,
@@ -155,7 +160,7 @@ import { ActivatedRoute, Router } from '@angular/router';
         MenuSearchBarComponent,
         ActiveDelegatedUsersComboComponent,
         DefaultLogoComponent,
-        ToggleDarkModeComponent,
+        ToggleDarkModeComponent
     ],
     imports: [
         CommonModule,
@@ -178,19 +183,23 @@ import { ActivatedRoute, Router } from '@angular/router';
         PrimeNgFileUploadModule,
         ProgressBarModule,
         PerfectScrollbarModule,
+        NgxChartsModule,
         TextMaskModule,
         ImageCropperModule,
         AutoCompleteModule,
         NgxSpinnerModule,
         AppBsModalModule,
         SubheaderModule,
-        ChangeProfilePictureModalModule,
+        ChangeProfilePictureModalModule
+
     ],
     providers: [
         ImpersonationService,
         LinkedAccountService,
         UserNotificationHelper,
         ChatSignalrService,
+        Angulartics2Module,
+        Angulartics2GoogleAnalytics,
         {
             provide: PERFECT_SCROLLBAR_CONFIG,
             useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG,

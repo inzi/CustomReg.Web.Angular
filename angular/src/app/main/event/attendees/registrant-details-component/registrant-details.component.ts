@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 import { fadeInOutAnimation } from '@shared/animations/componentTransition';
 import { EntityTypeHistoryModalComponent } from '@app/shared/common/entityHistory/entity-type-history-modal.component';
 
-const uuidv4 = require('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 
 @Component({
@@ -29,7 +29,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
 
     registrantDetails: RegistrantDto;
 
-    @ViewChild('editRegistrantModal', { static: false }) editRegistrantModal: EditRegistrantModalComponent;
+    @ViewChild('editRegistrantModal') editRegistrantModal: EditRegistrantModalComponent;
 
     fileUploadsCollapsed = true;
 
@@ -124,7 +124,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
             this.message.error(this.l('NoEmailAddressYet'));
         } else {
             this.message.confirm(
-                this.l('SendRegistrantConfirmationEmailWarningMessage', this.registrantDetails.emailAddress),
+                this.l('SendRegistrantConfirmationEmailWarningMessage', this.registrantDetails.emailAddress),'',
                 isConfirmed => {
                     if (isConfirmed) {
                         this.loading = true;
@@ -146,7 +146,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
             this.message.error(this.l('NoEmailAddressYet'));
         } else {
             this.message.confirm(
-                this.l('SendRegistrantConfirmationEmailWarningMessage', email),
+                this.l('SendRegistrantConfirmationEmailWarningMessage', email),'',
                 isConfirmed => {
                     if (isConfirmed) {
                         this.loading = true;
@@ -188,7 +188,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
 
     applyPromoCode(code: string) {
         this.message.confirm(
-            'This will add the promo code to their record and apply discounts as neccessary',
+            'This will add the promo code to their record and apply discounts as neccessary','',     
             result => {
                 if (result) {
                     this.loading = true;
@@ -207,7 +207,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
     addPayment(registrant: RegistrantListDto): (payment: JournalEntryEditDto, token?: string) => Observable<JournalEntryListDto> {
         if (this.isGranted('Pages.Tenant.Event.Attendees.Payment.Add')) {
             return (payment: JournalEntryEditDto, token?: string) => {
-                return this._registrantService.addPayment(registrant.id, payment, token);
+                return this._registrantService.addPayment(registrant.id, token, payment);
             };
         } else {
             return undefined;

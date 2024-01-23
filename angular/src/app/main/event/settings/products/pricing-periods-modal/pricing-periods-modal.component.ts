@@ -1,11 +1,11 @@
 import { Component, ViewChild, Output, EventEmitter, Injector, Input, OnChanges, OnInit } from '@angular/core';
 import { EventServiceProxy, PricingPeriodsListDto } from '@shared/service-proxies/service-proxies';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import * as _ from 'lodash';
-import * as moment from 'moment';
-const uuidv4 = require('uuid/v4');
+import { DateTime } from 'luxon';
+import { v4 as uuidv4 } from 'uuid';
 
 @Component({
   selector: 'app-pricing-periods-modal',
@@ -26,7 +26,8 @@ export class PricingPeriodsModalComponent extends AppComponentBase {
   pricingPeriods: PricingPeriodsListDto[];
 
   defaultPricingPeriods: PricingPeriodsListDto[] = [
-    new PricingPeriodsListDto({ id: uuidv4(), description: 'Early Bird', endTime: moment().startOf('day').add(3, 'months'), endTimeFixedToEventMilestone: false }),
+    // new PricingPeriodsListDto({ id: uuidv4(), description: 'Early Bird', endTime: moment().startOf('day').add(3, 'months'), endTimeFixedToEventMilestone: false }),
+    new PricingPeriodsListDto({ id: uuidv4(), description: 'Early Bird', endTime: DateTime.now().startOf('day').plus({months: 3}) , endTimeFixedToEventMilestone: false }),
     new PricingPeriodsListDto({ id: uuidv4(), description: 'Regular', endTime: undefined, endTimeFixedToEventMilestone: true })
   ];
 
@@ -76,7 +77,8 @@ export class PricingPeriodsModalComponent extends AppComponentBase {
       if (!a.endTime) { return -1; }
       if (!b.endTime) { return 1; }
 
-      return moment(a.endTime).diff(moment(b.endTime));
+      // return moment(a.endTime).diff(moment(b.endTime));
+      return a.endTime.diff(b.endTime).toMillis();
     });
   }
 

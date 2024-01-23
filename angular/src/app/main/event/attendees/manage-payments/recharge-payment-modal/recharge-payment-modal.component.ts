@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, Output, EventEmitter, Injector } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { JournalEntryEditDto, JournalEntryListDto, JournalEntryType } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
@@ -10,7 +10,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 })
 export class RechargePaymentModalComponent extends AppComponentBase {
 
-  @ViewChild('paymentModal', {static: false}) modal: ModalDirective;
+  @ViewChild('paymentModal') modal: ModalDirective;
 
   active = false;
   saving = false;

@@ -1,13 +1,12 @@
 {
   "remoteServiceBaseUrl": "https://customreg-dev-api.azurewebsites.net",
-  "appBaseUrl": "http://localhost:4200",
-  "applicationInsights_instrumentationKey": "728ff776-19cb-4c3e-b429-84d213fc26f7",
-  "spreedly_environment_key": "8wVPCDCVK0tq4RShbo0kyIfzDUh",
+  "appBaseUrl": "https://customreg-test.azurewebsites.net",
+  "applicationInsights_instrumentationKey": "de8846e6-7384-4997-9778-653252035808",
+  "spreedly_environment_key": "VXk4aggImtQrxd5ZNfQkFGeI2OL",
   "stripe_publishable_api_key": "pk_test_Az74frhD4h1hSBYR0bRteuol",
   "stripe_client_id": "ca_D9lh80xCY1dT1BL1M9GawjWymj7k5xpy",
-  "stripe_connected_url": "http://localhost:44340/StripeConnected/ReturnFromStripe",
+  "stripe_connected_url": "https://customreg-dev-api.azurewebsites.net/StripeConnected/ReturnFromStripe",
   "printingBaseUrl": "https://printing-color.customreg.net",
-  "appconfigEnv": "development",
   "localeMappings": {
     "angular": [
       {

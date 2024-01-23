@@ -20,8 +20,9 @@
                     </button>
                 </ng-container>
                 <ng-container *ngIf="editingDetailsFor">
+                    <!-- TEMP fix : *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delete')" to *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')"-->
                     <ng-container
-                        *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delete')">
+                        *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')">
                         <button class="btn-lg btn-primary" *ngIf="swapEnabled && swappingForm1 === editingDetailsFor"
                             (click)="cancelSwap()">
                             <i class="la la-close"></i> {{l("CancelSwap")}}
@@ -64,8 +65,9 @@
                             </button>
                             {{form.name}}
                             <span class="badge badge-secondary" *ngIf="form.type">{{getFormTypeName(form.type)}}</span>
+                            <!-- TEMP FIX:  *ngIf="!editingDetailsFor && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails', 'Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delet 'Pages.Tenant.Event.Settings.FormManagement.Delete', 'Pages.Tenant.Event.Settings.FormManagement.Analytics')" to  *ngIf="!editingDetailsFor && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails', 'Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delete', 'Pages.Tenant.Event.Settings.FormManagement.Analytics')"-->
                             <button type="button" class="btn btn-sm btn-secondary ml-3" (click)="editDetails(form)"
-                                *ngIf="!editingDetailsFor && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails', 'Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delete', 'Pages.Tenant.Event.Settings.FormManagement.Analytics')">
+                                *ngIf="!editingDetailsFor && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
                                 {{l("EditFormDetails")}}
                             </button>
                         </h5>
@@ -75,7 +77,7 @@
                                 <span class="badge badge-roundless kt-font-success">{{l("Active")}}</span>
                                 <span class="" *ngIf="form?.activeUntil?.isValid()">
                                     <i class="la la-calendar"></i> {{l("ActiveUntil")}}:
-                                    {{form.activeUntil | momentFormat: 'L'}}
+                                    {{form.activeUntil | luxonFormat: 'L'}}
                                 </span>
                             </div>
                             <ng-template #inactive>
@@ -83,7 +85,7 @@
                                     <span class="badge badge-roundless kt-font-warning">{{l("Inactive")}}</span>
                                     <span class="" *ngIf="form?.activeUntil?.isValid()">
                                         <i class="la la-calendar"></i> {{l("InactiveSince")}}:
-                                        {{form.activeUntil | momentFormat: 'L'}}
+                                        {{form.activeUntil | luxonFormat: 'L'}}
                                     </span>
                                 </div>
                             </ng-template>

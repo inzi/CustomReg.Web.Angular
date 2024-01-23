@@ -6573,18 +6573,19 @@ export class EventServiceProxy {
 
     /**
      * @param eventId (optional) 
+     * @param formTypeInt (optional) 
      * @return Success
      */
-    getFormByType(eventId: number | undefined, formType: FormType2): Observable<NullableIdDtoOfGuid> {
+    getFormByType(eventId: number | undefined, formTypeInt: number | undefined): Observable<NullableIdDtoOfGuid> {
         let url_ = this.baseUrl + "/api/services/app/Event/GetFormByType?";
         if (eventId === null)
             throw new Error("The parameter 'eventId' cannot be null.");
         else if (eventId !== undefined)
             url_ += "eventId=" + encodeURIComponent("" + eventId) + "&";
-        if (formType === undefined || formType === null)
-            throw new Error("The parameter 'formType' must be defined and cannot be null.");
-        else
-            url_ += "formType=" + encodeURIComponent("" + formType) + "&";
+        if (formTypeInt === null)
+            throw new Error("The parameter 'formTypeInt' cannot be null.");
+        else if (formTypeInt !== undefined)
+            url_ += "formTypeInt=" + encodeURIComponent("" + formTypeInt) + "&";
         url_ = url_.replace(/[?&]$/, "");
 
         let options_ : any = {
@@ -15952,6 +15953,62 @@ export class OrganizationUnitServiceProxy {
             else {
                 result200 = <any>null;
             }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return Success
+     */
+    findEvents(body: FindOrganizationUnitEventsInput | undefined): Observable<PagedResultDtoOfNameValueDto> {
+        let url_ = this.baseUrl + "/api/services/app/OrganizationUnit/FindEvents";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json-patch+json",
+                "Accept": "text/plain"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processFindEvents(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processFindEvents(response_ as any);
+                } catch (e) {
+                    return _observableThrow(e) as any as Observable<PagedResultDtoOfNameValueDto>;
+                }
+            } else
+                return _observableThrow(response_) as any as Observable<PagedResultDtoOfNameValueDto>;
+        }));
+    }
+
+    protected processFindEvents(response: HttpResponseBase): Observable<PagedResultDtoOfNameValueDto> {
+        const status = response.status;
+        const responseBlob =
+            response instanceof HttpResponse ? response.body :
+            (response as any).error instanceof Blob ? (response as any).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }}
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap((_responseText: string) => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = PagedResultDtoOfNameValueDto.fromJS(resultData200);
             return _observableOf(result200);
             }));
         } else if (status !== 200 && status !== 204) {
@@ -35199,6 +35256,54 @@ export interface IFileDto {
     fileName: string;
     fileType: string | undefined;
     fileToken: string;
+}
+
+export class FindOrganizationUnitEventsInput implements IFindOrganizationUnitEventsInput {
+    organizationUnitId!: number;
+    maxResultCount!: number;
+    skipCount!: number;
+    filter!: string | undefined;
+
+    constructor(data?: IFindOrganizationUnitEventsInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.organizationUnitId = _data["organizationUnitId"];
+            this.maxResultCount = _data["maxResultCount"];
+            this.skipCount = _data["skipCount"];
+            this.filter = _data["filter"];
+        }
+    }
+
+    static fromJS(data: any): FindOrganizationUnitEventsInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new FindOrganizationUnitEventsInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["organizationUnitId"] = this.organizationUnitId;
+        data["maxResultCount"] = this.maxResultCount;
+        data["skipCount"] = this.skipCount;
+        data["filter"] = this.filter;
+        return data;
+    }
+}
+
+export interface IFindOrganizationUnitEventsInput {
+    organizationUnitId: number;
+    maxResultCount: number;
+    skipCount: number;
+    filter: string | undefined;
 }
 
 export class FindOrganizationUnitRolesInput implements IFindOrganizationUnitRolesInput {
@@ -54527,12 +54632,6 @@ export interface IWsFederationExternalLoginProviderSettings {
     metaDataAddress: string | undefined;
     wtrealm: string | undefined;
     authority: string | undefined;
-}
-
-export enum FormType2 {
-    Public = 0,
-    CreateAttendee = 1,
-    CreateExhibitor = 21,
 }
 
 export class ApiException extends Error {

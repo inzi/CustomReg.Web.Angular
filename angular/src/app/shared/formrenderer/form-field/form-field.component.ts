@@ -9,7 +9,7 @@ import { RegistrantServiceProxy } from '@shared/service-proxies/service-proxies'
 import { finalize } from 'rxjs/operators';
 import * as _ from 'lodash';
 
-const uuidv4 = require ('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 @Component({
     selector: 'form-field',
@@ -32,7 +32,7 @@ export class FormFieldComponent extends AppComponentBase implements OnInit, OnDe
     constructor(
         private injector: Injector,
         protected formRendererService: FormRendererService,
-        protected shoppingCart: ShoppingCartService,
+        public shoppingCart: ShoppingCartService,
         private _registrantService: RegistrantServiceProxy
     ) {
         super(injector);

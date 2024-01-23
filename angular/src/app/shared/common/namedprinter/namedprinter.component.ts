@@ -1,6 +1,6 @@
 import { Component, OnChanges, Injector, ViewChild, TemplateRef, Input, OnInit, AfterViewInit, EventEmitter, Output } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
-import { BsModalService, BsModalRef } from 'ngx-bootstrap';
+import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 import { NamedPrinterDto, NamedPrinterType, NamedPrintingServiceProxy } from '@shared/service-proxies/service-proxies';
 import { NamedPrinterService } from './namedprinter.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
@@ -83,7 +83,7 @@ export class NamedPrinterComponent extends AppComponentBase implements OnInit, O
 
 
 
-    @ViewChild('namedPrinterModal', { static: false }) namedPrinterModal: TemplateRef<any>;
+    @ViewChild('namedPrinterModal') namedPrinterModal: TemplateRef<any>;
     namedPrinterModalRef: BsModalRef;
 
 
@@ -188,9 +188,9 @@ export class NamedPrinterComponent extends AppComponentBase implements OnInit, O
         });
         this.networkPrinterForm.setValue({
             host: this.namedPrinter.host,
-            port: this.namedPrinter.port,
+            port: this.namedPrinter.port.toString(),
             host2: this.namedPrinter.host2,
-            port2: this.namedPrinter.port2,
+            port2: this.namedPrinter.port2.toString(),
             dpi: this.namedPrinter.dpi,
             orientation: this.namedPrinter.orientation,
             language: this.namedPrinter.language,
@@ -232,9 +232,9 @@ export class NamedPrinterComponent extends AppComponentBase implements OnInit, O
 
         _p.nowhere = false;
         _p.host = this.host.value;
-        _p.port = this.port.value;
+        _p.port = +this.port.value;
         _p.host2 = this.host2.value;
-        _p.port2 = this.port2.value;
+        _p.port2 = +this.port2.value;
         _p.dpi = 300;
         _p.language = 'ZPL';
         _p.orientation = 'Portrait';
@@ -315,7 +315,7 @@ export class NamedPrinterComponent extends AppComponentBase implements OnInit, O
                         swal.fire({
                             text: this.l('This printer name is already in use!'),
                             timer: 10000,
-                            type: 'error'
+                            icon: 'error'
                         });
                         this.namedPrinterForm.patchValue({
                             namedPrinterName: _originalName

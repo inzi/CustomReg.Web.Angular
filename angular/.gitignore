@@ -3,7 +3,7 @@
 # compiled output
 /dist
 /tmp
-/.angular/cache
+
 # dependencies
 /node_modules
 /bower_components

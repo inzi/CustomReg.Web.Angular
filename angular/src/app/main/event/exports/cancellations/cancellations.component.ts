@@ -212,7 +212,7 @@ export class CancellationsComponent extends ExportComponentBase implements OnIni
     }
 
     deleteDefinition(name: string) {
-        this.message.confirm('Delete ' + name, (result) => {
+        this.message.confirm('Delete ' + name,'', (result) => {
             if (result) {
                 this.loadColumns();
                 this.loadFilters();
@@ -270,7 +270,7 @@ export class CancellationsComponent extends ExportComponentBase implements OnIni
             paymentStatus: dto.salesLedgerPaymentStatus,
             creationTime: this.flexGridDate(dto.creationTime) || '',
             verifiedTime: this.flexGridDate(dto.verifiedTime) || '',
-            cancellationTime: dto.cancellationTime ? dto.cancellationTime.toDate() : '',
+            cancellationTime: dto.cancellationTime ? dto.cancellationTime : '',
             firstName: dto.firstName,
             lastName: dto.lastName,
             firstNameAlias: dto.firstNameAlias,
@@ -286,7 +286,7 @@ export class CancellationsComponent extends ExportComponentBase implements OnIni
             phoneNumberE164: dto.phoneNumberE164,
             phoneNumberDialedFromUS: dto.phoneNumberDialedFromUS,
             phoneNumberNational: dto.phoneNumberNational,
-            dateOfBirth: dto.dateOfBirth ? dto.dateOfBirth.toDate() : '',
+            dateOfBirth: dto.dateOfBirth ? dto.dateOfBirth : '',
             adaRequirements: dto.adaRequirements,
             dietaryRestrictions: dto.dietaryRestrictions,
             addressLine1: dto.addressLine1,

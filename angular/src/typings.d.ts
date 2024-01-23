@@ -28,7 +28,6 @@ declare namespace abp {
 
 declare module 'rtl-detect';
 
-
 /**
 * Spreedly
 * docs: https://docs.spreedly.com/basics/payment-method/
@@ -52,7 +51,6 @@ declare var SpreedlyExpress: {
 declare var StripeCheckout: {
     configure(...any): any;
 };
-
 
 //jqvmap
 

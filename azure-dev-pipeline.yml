@@ -24,7 +24,7 @@ jobs:
       displayName: 'Setting up node'
       inputs:
         versionSource: 'spec'
-        versionSpec: '18.x'
+        versionSpec: '16.x'
         checkLatest: true
 
     - task: YarnInstaller@3
@@ -43,7 +43,7 @@ jobs:
       displayName: 'Building'
       inputs:
         ProjectDirectory: 'angular'
-        Arguments: 'run azuredev --configuration=$(ng.configuration)'
+        Arguments: 'run build'
 
     - task: PowerShell@2
       displayName: 'Update appconfig for environment $(ng.configuration)'
@@ -59,21 +59,22 @@ jobs:
           Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
 
     - task: CopyFiles@2
-      displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
+      displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
       inputs:
         SourceFolder: 'angular/dist'
         Contents: '**'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
+        cleanTargetFolder: true
 
     - task: CopyFiles@2
-      displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
+      displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
       inputs:
         SourceFolder: 'angular'
         Contents: 'web.config'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
 
     - task: PublishBuildArtifacts@1
-      displayName: 'Publish Artifact: $(ARTIFACT_NAME)'
+      displayName: 'Publish Artifact: $(ARTIFACT_NAME) TO $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ng.configuration)'
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
         ArtifactName: '$(ARTIFACT_NAME)'        

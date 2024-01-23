@@ -34,7 +34,7 @@ export class RegistrationStepComponent extends AppComponentBase {
 
     deleteStep() {
         this.message.confirm(
-            '',
+            '','',
             (isConfirmed) => {
                 if (isConfirmed) {
                     this.delete.emit(this.step);

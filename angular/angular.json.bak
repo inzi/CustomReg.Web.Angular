@@ -1,0 +1,357 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "customreg-web-client": {
+      "root": "",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "allowedCommonJsDependencies": [
+              "@angularclass/hmr",
+              "rtl-detect",
+              "object-path",
+              "angular2-text-mask",
+              "angular2-counto",
+              "rxjs/internal/observable/throwError"
+            ],
+            "outputPath": "dist",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "tsConfig": "src/tsconfig.app.json",
+            "polyfills": "src/polyfills.ts",
+            "preserveSymlinks": true,
+            "assets": [
+              "src/assets",
+              "src/metronic",
+              "src/favicon.ico",
+              "src/android-chrome-192x192.png",
+              "src/android-chrome-256x256.png",
+              "src/apple-touch-icon.png",
+              "src/browserconfig.xml",
+              "src/favicon-16x16.png",
+              "src/favicon-32x32.png",
+              "src/mstile-150x150.png",
+              "src/safari-pinned-tab.svg",
+              "src/site.webmanifest",
+              {
+                "glob": "abp.signalr-client.js",
+                "input": "node_modules/abp-web-resources/Abp/Framework/scripts/libs",
+                "output": "/assets/abp"
+              },
+              {
+                "glob": "**/*.*",
+                "input": "node_modules/primeng/resources/themes/mdc-light-indigo/",
+                "output": "assets/primeng/themes/mdc-light-indigo/"
+              },
+              {
+                "glob": "**/*.*",
+                "input": "node_modules/primeng/resources/themes/mdc-dark-indigo/",
+                "output": "assets/primeng/themes/mdc-dark-indigo/"
+              }
+            ],
+            "styles": [
+              "node_modules/jsoneditor/dist/jsoneditor.min.css",
+              "node_modules/animate.css/animate.min.css",
+              "node_modules/quill/dist/quill.core.css",
+              "node_modules/quill/dist/quill.snow.css",
+              "node_modules/famfamfam-flags/dist/sprite/famfamfam-flags.css",
+              "node_modules/primeng/resources/primeng.min.css",
+              "src/assets/primeng/themes/customreg/theme.css",
+              "node_modules/primeicons/primeicons.css",
+              "node_modules/sweetalert2/dist/sweetalert2.css",
+              "node_modules/cookieconsent/build/cookieconsent.min.css",
+              "src/assets/FreezeUI/freeze-ui.min.css",
+
+              "src/assets/primeng/file-upload/css/primeng.file-upload.css",
+              "src/assets/primeng/autocomplete/css/primeng.autocomplete.less",
+              "src/assets/primeng/tree/css/primeng.tree.css",
+              "src/assets/primeng/context-menu/css/primeng.context-menu.css",
+
+              "src/assets/fonts/fonts-poppins.css",
+              "src/assets/fonts/fonts-roboto.css",
+              "src/assets/fonts/fonts-inter.css",
+              "src/assets/metronic/common/fonts/keenthemes-icons/ki.css",
+
+              "src/assets/ngx-bootstrap/bs-datepicker.css",
+
+              "src/assets/metronic/vendors/global/vendors.bundle.css",
+
+
+              "node_modules/intl-tel-input/build/css/intlTelInput.css",
+              "node_modules/froala-editor/css/froala_editor.pkgd.min.css",
+              "node_modules/froala-editor/css/froala_style.min.css",
+              "src/assets/froala/froala_style_override.css",
+              "node_modules/@grapecity/wijmo.styles/wijmo.css",
+              "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.cleanlight.css",
+              "node_modules/jqvmap/dist/jqvmap.min.css",
+
+              "src/app/shared/core.less",
+              "src/app/shared/layout/layout.less",
+              "src/styles.css"
+            ],
+            "scripts": [
+              "node_modules/@microsoft/signalr/dist/browser/signalr.min.js",
+              "node_modules/localforage/dist/localforage.js",
+
+              "node_modules/push.js/bin/push.js",
+              "node_modules/quill/dist/quill.js",
+              "node_modules/sweetalert2/dist/sweetalert2.js",
+              "node_modules/cookieconsent/build/cookieconsent.min.js",
+
+              "src/assets/FreezeUI/freeze-ui.js",
+
+              "src/assets/abp-web-resources/abp.js",
+              "src/assets/abp-web-resources/abp.sweet-alert.js",
+              "src/assets/abp-web-resources/abp.notify.js",
+              "src/assets/canvas-toBlob/canvas-toBlob.js",
+
+              "src/assets/metronic/vendors/global/vendors.bundle.js",
+
+
+              "node_modules/jquery/dist/jquery.js",
+              "src/assets/jQuery-Seat-Charts/jquery.seat-charts-1.1.5.min.js",
+              "node_modules/jszip/dist/jszip.min.js",
+              
+              "src/assets/metronic/common/js/components/menu.js",
+              "src/assets/metronic/common/js/components/offcanvas.js",
+              "src/assets/metronic/common/js/components/header.js",
+              "src/assets/metronic/common/js/components/scrolltop.js",
+              "src/assets/metronic/common/js/components/toggle.js",
+              "src/assets/metronic/common/js/components/util.js"
+            ],
+            "vendorChunk": true,
+            "extractLicenses": false,
+            "buildOptimizer": false,
+            "sourceMap": true,
+            "optimization": false,
+            "namedChunks": true
+          },
+          "configurations": {
+            "hmr": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.hmr.ts"
+                }
+              ]
+            },
+            "qa": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.qa.ts"
+                }
+              ]
+            },
+            "production": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ]
+            },
+            "k8s": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.k8s.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": ""
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "customreg-web-client:build"
+          },
+          "configurations": {
+            "hmr": {
+              "browserTarget": "customreg-web-client:build:hmr"
+            },
+            "production": {
+              "browserTarget": "customreg-web-client:build:production"
+            },
+            "k8s": {
+              "browserTarget": "customreg-web-client:build:k8s"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "customreg-web-client:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "src/tsconfig.spec.json",
+            "main": "src/test.ts",
+            "karmaConfig": "./karma.conf.js",
+            "polyfills": "src/polyfills.ts",
+            "styles": [
+              "node_modules/animate.css/animate.min.css",
+              "node_modules/quill/dist/quill.core.css",
+              "node_modules/quill/dist/quill.snow.css",
+              "node_modules/famfamfam-flags/dist/sprite/famfamfam-flags.css",
+              "src/assets/primeng/themes/customreg/theme.css",
+              "node_modules/primeng/resources/primeng.min.css",
+              "node_modules/primeicons/primeicons.css",
+              "node_modules/sweetalert2/dist/sweetalert2.css",
+              "node_modules/cookieconsent/build/cookieconsent.min.css",
+              "src/assets/FreezeUI/freeze-ui.min.css",              
+
+              "src/assets/primeng/file-upload/css/primeng.file-upload.css",
+              "src/assets/primeng/autocomplete/css/primeng.autocomplete.less",
+              "src/assets/primeng/tree/css/primeng.tree.css",
+              "src/assets/primeng/context-menu/css/primeng.context-menu.css",
+
+              "src/assets/fonts/fonts-poppins.css",
+              "src/assets/fonts/fonts-roboto.css",
+              "src/assets/fonts/fonts-inter.css",
+              "src/assets/metronic/common/fonts/keenthemes-icons/ki.css",
+
+              "src/assets/ngx-bootstrap/bs-datepicker.css",
+
+              "src/assets/metronic/vendors/global/vendors.bundle.css",
+
+              "node_modules/intl-tel-input/build/css/intlTelInput.css",
+              "node_modules/froala-editor/css/froala_editor.pkgd.min.css",
+              "node_modules/froala-editor/css/froala_style.min.css",
+              "src/assets/froala/froala_style_override.css",
+              "node_modules/@grapecity/wijmo.styles/wijmo.css",
+              "node_modules/@grapecity/wijmo.styles/themes/wijmo.theme.cleanlight.css",
+              "node_modules/jqvmap/dist/jqvmap.min.css",
+
+              "src/app/shared/core.less",
+              "src/app/shared/layout/layout.less",
+              "src/styles.css"
+            ],
+            "scripts": [
+              "node_modules/@microsoft/signalr/dist/browser/signalr.min.js",
+              "node_modules/localforage/dist/localforage.js",
+
+              "node_modules/push.js/bin/push.js",
+              "node_modules/quill/dist/quill.js",
+              "node_modules/sweetalert2/dist/sweetalert2.js",
+              "node_modules/cookieconsent/build/cookieconsent.min.js",
+
+              "src/assets/abp-web-resources/abp.js",
+              "src/assets/abp-web-resources/abp.sweet-alert.js",
+              "src/assets/abp-web-resources/abp.notify.js",
+              "src/assets/canvas-toBlob/canvas-toBlob.js",
+
+              "src/assets/metronic/vendors/global/vendors.bundle.js",
+
+              "src/assets/metronic/common/js/components/menu.js",
+              "src/assets/metronic/common/js/components/offcanvas.js",
+              "src/assets/metronic/common/js/components/header.js",
+              "src/assets/metronic/common/js/components/scrolltop.js",
+              "src/assets/metronic/common/js/components/toggle.js",
+              "src/assets/metronic/common/js/components/util.js"
+            ],
+            "assets": [
+              "src/assets",
+              "src/favicon.ico",
+              {
+                "glob": "abp.signalr-client.js",
+                "input": "node_modules/abp-web-resources/Abp/Framework/scripts/libs",
+                "output": "/assets/abp"
+              },
+              {
+                "glob": "**/*.*",
+                "input": "node_modules/primeng/resources/themes/mdc-light-indigo/",
+                "output": "assets/primeng/themes/mdc-light-indigo/"
+              },
+              {
+                "glob": "**/*.*",
+                "input": "node_modules/primeng/resources/themes/mdc-dark-indigo/",
+                "output": "assets/primeng/themes/mdc-dark-indigo/"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "customreg-web-client-e2e": {
+      "root": "",
+      "sourceRoot": "",
+      "projectType": "application",
+      "architect": {
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "./protractor.conf.js",
+            "devServerTarget": "customreg-web-client:serve",
+            "port": 4200
+          }
+        }
+      }
+    }
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "prefix": "app",
+      "style": "css"
+    },
+    "@schematics/angular:directive": {
+      "prefix": "app"
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

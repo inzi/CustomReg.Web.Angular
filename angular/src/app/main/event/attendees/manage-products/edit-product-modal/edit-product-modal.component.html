@@ -24,7 +24,7 @@
                             <div *ngIf="manualPricingEnabled; else salesPriceReadOnly"
                                 class="form-group form-md-line-input form-md-floating-label">
                                 <label for="salesPrice">Sales Price</label>
-                                <input type="number" class="form-control edited" #salesPriceInput id="salesPrice"
+                                <input type="number" class="form-control edited" ngModel #salesPriceInput="ngModel" id="salesPrice"
                                     name="salesPrice" [(ngModel)]="productSale.salesPrice" min="0" step="0.01" required
                                     pattern="^\d+\.?\d{0,2}$" [class.is-valid]="salesPriceInput.valid"
                                     [class.is-invalid]="salesPriceInput.invalid" />
@@ -51,7 +51,7 @@
                             <div *ngIf="manualPricingEnabled; else discountAmountReadOnly"
                                 class="form-group form-md-line-input form-md-floating-label">
                                 <label for="discountAmount">Discount</label>
-                                <input type="number" class="form-control edited" #discountAmountInput
+                                <input type="number" class="form-control edited" ngModel #discountAmountInput="ngModel"
                                     id="discountAmount" name="discountAmount" [(ngModel)]="productSale.discountAmount"
                                     min="0" step="0.01" required pattern="^\d+\.?\d{0,2}$" 
                                     [class.is-valid]="productSale.discountAmount && discountAmountInput.valid"

@@ -109,7 +109,7 @@ export class AppPreBootstrap {
                     return;
                 }
             }
-
+            
             AppConsts.applicationInsights_instrumentationKey = result.applicationInsights_instrumentationKey;
             AppConsts.spreedly_environment_key = result.spreedly_environment_key;
             AppConsts.stripe_publishable_api_key = result.stripe_publishable_api_key;

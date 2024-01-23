@@ -1,5 +1,6 @@
 import { Component, ViewChild, Injector, ElementRef, Input, Output, EventEmitter } from '@angular/core';
-import { ModalDirective, TypeaheadMatch } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
+import { TypeaheadMatch } from 'ngx-bootstrap/typeahead';
 import { RegistrantServiceProxy, RegistrantDto, RegistrantEditDto, RegistrantListDto, PhoneNumberEditDto, EmailAddressRelationship, EmailAddressEditDto, ExhibitingCompanyServiceProxy } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
@@ -18,8 +19,8 @@ export class EditRegistrantModalComponent extends AppComponentBase {
 
     @Output() modalSave: EventEmitter<RegistrantListDto> = new EventEmitter<RegistrantListDto>();
 
-    @ViewChild('modal', {static: false}) modal: ModalDirective;
-    @ViewChild('firstNameInput', {static: false}) firstNameInput: ElementRef;
+    @ViewChild('modal') modal: ModalDirective;
+    @ViewChild('firstNameInput') firstNameInput: ElementRef;
 
     registrationFormId = '';
     exhibitingCompanyId: string = undefined;
@@ -56,6 +57,7 @@ export class EditRegistrantModalComponent extends AppComponentBase {
         private _exhibitingCompanyService: ExhibitingCompanyServiceProxy,
     ) {
         super(injector);
+        
     }
 
     show(registrant: RegistrantDto): void {
@@ -136,7 +138,8 @@ export class EditRegistrantModalComponent extends AppComponentBase {
 
     save(): void {
         this.saving = true;
-        this._registrantService.putRegistrant(this.eventId, this.registrantId, this.registrant, this.exhibitingCompanyId, this.parentRegistrantId, this.relationshipToParentRegistrant)
+        //this._registrantService.putRegistrant(this.eventId, this.registrantId, this.registrant, this.exhibitingCompanyId, this.parentRegistrantId, this.relationshipToParentRegistrant)
+        this._registrantService.putRegistrant(this.eventId, this.registrantId, this.exhibitingCompanyId, this.parentRegistrantId, this.relationshipToParentRegistrant, this.registrant)
             .pipe(finalize(() => this.saving = false))
             .subscribe(result => {
                 this.notify.info(this.l('SavedSuccessfully'));

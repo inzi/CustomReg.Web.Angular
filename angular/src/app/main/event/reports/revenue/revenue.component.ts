@@ -4,7 +4,7 @@ import { fadeInOutAnimation } from '@shared/animations/componentTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ReportsServiceProxy, RevenueReportDto, JournalEntryType } from '@shared/service-proxies/service-proxies';
 
-import * as moment from 'moment';
+import { DateTime,Interval } from 'luxon';
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
 
@@ -77,9 +77,14 @@ export class RevenueComponent extends AppComponentBase implements OnInit {
 
         if (this.selectedDateRange) {
             this.dataFiltered = this.dataFiltered.filter(x =>
-                (x.transactionDate || x.creationTime).isBetween(
-                    moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
-                    moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
+                (
+                Interval.fromDateTimes(this.selectedDateRange[0],this.selectedDateRange[1]).contains(x.transactionDate)
+                ||
+                Interval.fromDateTimes(this.selectedDateRange[0],this.selectedDateRange[1]).contains(x.creationTime)
+                )
+                // (x.transactionDate || x.creationTime).isBetween(
+                //     moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
+                //     moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
             );
         }
     }

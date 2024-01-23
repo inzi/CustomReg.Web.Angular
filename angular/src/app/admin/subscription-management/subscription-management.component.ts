@@ -46,10 +46,11 @@ export class SubscriptionManagementComponent extends AppComponentBase implements
         private _paymentServiceProxy: PaymentServiceProxy,
         private _invoiceServiceProxy: InvoiceServiceProxy,
         private _subscriptionServiceProxy: SubscriptionServiceProxy,
-        private _activatedRoute: ActivatedRoute
+        // private _activatedRoute: ActivatedRoute
     ) {
         super(injector);
-        this.filterText = this._activatedRoute.snapshot.queryParams['filterText'] || '';
+///        this.filterText = this._activatedRoute.snapshot.queryParams['filterText'] || '';
+            this.filterText = this.activatedRoute.snapshot.queryParams['filterText'] || '';
     }
 
     ngOnInit(): void {

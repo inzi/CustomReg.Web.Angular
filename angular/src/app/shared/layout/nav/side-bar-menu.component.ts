@@ -45,7 +45,7 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
     }
 
     ngOnInit() {
-        this.menu = this._appNavigationService.getMenu(null);
+        this.menu = this._appNavigationService.getMenu();
 
         this.currentRouteUrl = this.router.url.split(/[?#]/)[0];
 

@@ -21,8 +21,6 @@ import { TreeNode, MenuItem } from 'primeng/api';
 import { ArrayToTreeConverterService } from '@shared/utils/array-to-tree-converter.service';
 import { TreeDataHelperService } from '@shared/utils/tree-data-helper.service';
 import { EntityTypeHistoryModalComponent } from '@app/shared/common/entityHistory/entity-type-history-modal.component';
-import { IEventsWithOrganizationUnit } from './events-with-organization-unit';
-import { IEventWithOrganizationUnit } from './event-with-organization-unit';
 
 export interface IOrganizationUnitOnTree extends IBasicOrganizationUnitInfo {
     id: number;

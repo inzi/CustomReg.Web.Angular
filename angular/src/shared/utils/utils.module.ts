@@ -25,15 +25,13 @@ import { DatePickerLuxonModifierDirective } from './date-time/date-picker-luxon-
 import { DateRangePickerLuxonModifierDirective } from './date-time/date-range-picker-luxon-modifier.directive';
 import { GuidGeneratorService } from './guid-generator.service';
 
-import { SplitByCasePipe } from './split-by-case.pipe';
-import { KeysPipe } from './keys.pipe';
-import { RangePipe } from './range.pipe';
-import { SafeUrlPipe, SafeHtmlPipe, SafeScriptPipe } from './safe.pipes';
 
-import { CurrencyPipe } from '@angular/common';
+import { SplitByCasePipe } from './split-by-case.pipe';
+import { RangePipe } from './range.pipe';
 import { PriceOrTextPipe } from './price-or-text.pipe';
 import { ProductPricePipe } from './product-price.pipe';
-
+import { KeysPipe } from './keys.pipe';
+import { SafeUrlPipe, SafeHtmlPipe, SafeScriptPipe } from './safe.pipes';
 
 @NgModule({
     imports: [CommonModule],
@@ -44,7 +42,8 @@ import { ProductPricePipe } from './product-price.pipe';
         StyleLoaderService,
         ArrayToTreeConverterService,
         TreeDataHelperService,
-        GuidGeneratorService
+        GuidGeneratorService,
+        PriceOrTextPipe
     ],
     declarations: [
         EqualValidator,
@@ -64,6 +63,15 @@ import { ProductPricePipe } from './product-price.pipe';
         DatePickerLuxonModifierDirective,
         DateRangePickerLuxonModifierDirective,
         PermissionAllPipe,
+
+        SplitByCasePipe,
+        KeysPipe,
+        RangePipe,
+        SafeUrlPipe,
+        SafeHtmlPipe,
+        SafeScriptPipe,
+        PriceOrTextPipe,
+        ProductPricePipe,
     ],
     exports: [
         EqualValidator,
@@ -83,6 +91,15 @@ import { ProductPricePipe } from './product-price.pipe';
         DatePickerLuxonModifierDirective,
         DateRangePickerLuxonModifierDirective,
         PermissionAllPipe,
+
+        SplitByCasePipe,
+        KeysPipe,
+        RangePipe,
+        SafeUrlPipe,
+        SafeHtmlPipe,
+        SafeScriptPipe,
+        PriceOrTextPipe,
+        ProductPricePipe,
     ],
 })
 export class UtilsModule { }

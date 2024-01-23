@@ -1,10 +1,11 @@
 import { Component, OnInit, ViewChild, Injector, Output, EventEmitter, Input } from '@angular/core';
-import { ModalDirective } from 'ngx-bootstrap';
+import { ModalDirective } from 'ngx-bootstrap/modal';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { JournalEntryEditDto, JournalEntryListDto, JournalEntryType, AddressDto } from '@shared/service-proxies/service-proxies';
 import { CreditCardModalComponent } from '@app/shared/common/credit-card-modal/credit-card-modal.component';
 
-import * as moment from 'moment';
+// import { DateTime } from 'luxon';
+import { DateTime } from 'luxon';
 
 @Component({
   selector: 'app-add-or-edit-payment-modal',
@@ -16,8 +17,8 @@ export class AddOrEditPaymentModalComponent extends AppComponentBase {
   @Input() name = '';
   @Input() address = new AddressDto();
 
-  @ViewChild('paymentModal', { static: false }) modal: ModalDirective;
-  @ViewChild('creditCardModal', { static: false }) creditCardModal: CreditCardModalComponent;
+  @ViewChild('paymentModal') modal: ModalDirective;
+  @ViewChild('creditCardModal') creditCardModal: CreditCardModalComponent;
 
   active = false;
   saving = false;
@@ -55,7 +56,8 @@ export class AddOrEditPaymentModalComponent extends AppComponentBase {
   edit(payment: JournalEntryListDto): void {
     this.id = payment.id;
     this.payment = JournalEntryEditDto.fromJS(payment);
-    (<any>this.payment).transactionDate = this.payment.transactionDate && this.payment.transactionDate.toDate();
+    // (<any>this.payment).transactionDate = this.payment.transactionDate && this.payment.transactionDate;
+    (<any>this.payment).transactionDate = this.payment.transactionDate && this.payment.transactionDate;
     this.active = true;
     this.modal.show();
   }
@@ -74,7 +76,7 @@ export class AddOrEditPaymentModalComponent extends AppComponentBase {
       description: this.payment.description,
       amount: this.payment.amount,
       currencyCode: this.payment.currencyCode,
-      transactionDate: this.payment.transactionDate ? moment(this.payment.transactionDate) : undefined,
+      transactionDate: this.payment.transactionDate ? this.payment.transactionDate : undefined,
     });
 
     if (this.id) {

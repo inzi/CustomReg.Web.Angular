@@ -7,7 +7,6 @@
   "stripe_client_id": "ca_D9lh80xCY1dT1BL1M9GawjWymj7k5xpy",
   "stripe_connected_url": "https://customreg-api-test.azurewebsites.net/StripeConnected/ReturnFromStripe",
   "printingBaseUrl": "https://printing.customreg.net",
-  "appconfigEnv": "qa",
   "localeMappings": {
     "angular": [
       {

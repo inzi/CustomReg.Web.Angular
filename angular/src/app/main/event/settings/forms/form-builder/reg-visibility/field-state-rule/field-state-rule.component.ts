@@ -28,9 +28,9 @@ export class FieldStateRuleComponent extends AppComponentBase implements OnChang
 
     }
 
-    private demographics = this.event.demographicItems;
-    private packages = this.event.packages;
-    private selections = this.event.selections;
+    public demographics = this.event.demographicItems;
+    public packages = this.event.packages;
+    public selections = this.event.selections;
 
     countries: Country[] = countries;
 

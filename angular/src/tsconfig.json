@@ -18,7 +18,10 @@
       "@shared/*": ["./shared/*"],
       "@node_modules/*": ["../node_modules/*"],
       "@angular/*": ["../node_modules/@angular/*"],
-      "@metronic/*": ["./assets/metronic/*"]
+      "@metronic/*": ["./assets/metronic/*"],
+      "jszip": [
+        "../node_modules/jszip/dist/jszip.min.js"
+      ]
     }
   },
   "angularCompilerOptions": {

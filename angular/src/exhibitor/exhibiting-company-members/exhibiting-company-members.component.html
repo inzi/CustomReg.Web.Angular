@@ -18,7 +18,7 @@
         </div>
         <div class="kt-portlet__head-toolbar" *ngIf="exhibitingCompanyDetails">
             <div class="kt-portlet__head-group">
-                <button class="btn btn-primary" (click)="addExhibitorModal.show(exhibitingCompanyDetails)">
+                <button class="btn btn-primary" (click)="addExhibitorModal.show()">
                     <i class="la la-plus">
                     </i> {{l("AddStaffMember")}}
                 </button>
@@ -142,9 +142,9 @@
                                     <span class="ui-column-title">{{l("CompanyName")}}</span>
                                     {{registrant.companyName}}
                                 </td>
-                                <td [tooltip]="registrant.creationTime | momentFormat: 'llll'" container="body">
+                                <td [tooltip]="registrant.creationTime | luxonFormat: 'llll'" container="body">
                                     <span class="ui-column-title">{{l("DayRegistered")}}</span>
-                                    {{registrant.creationTime | momentFormat: 'l'}}
+                                    {{registrant.creationTime | luxonFormat: 'l'}}
                                 </td>
                             </tr>
                         </ng-template>

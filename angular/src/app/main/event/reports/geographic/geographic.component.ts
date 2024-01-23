@@ -9,8 +9,9 @@ require('jqvmap/dist/jquery.vmap.min.js');
 require('jqvmap/dist/maps/jquery.vmap.world.js');
 require('jqvmap/dist/maps/jquery.vmap.usa.js');
 
-import * as moment from 'moment';
+import { DateTime,Interval } from 'luxon';
 import * as _ from 'lodash';
+import * as $ from 'jquery';
 import { finalize } from 'rxjs/operators';
 
 @Component({
@@ -32,13 +33,13 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
         { field: 'name', header: 'Country' },
         { field: 'count', header: 'Registrants' }
     ];
-    countryExportFileName = this.event.name + '-GeographicReport-Countries-' + moment().format('M-D-Y');
+    countryExportFileName = this.event.name + '-GeographicReport-Countries-' + DateTime.now().toFormat('M-D-Y');
 
     usStatesCols = [
         { field: 'name', header: 'State' },
         { field: 'count', header: 'Registrants' }
     ];
-    usStatesExportFileName = this.event.name + '-GeographicReport-States-' + moment().format('M-D-Y');
+    usStatesExportFileName = this.event.name + '-GeographicReport-States-' + DateTime.now().toFormat('M-D-Y');
 
     // Filters
     selectedDateRange: Date[] = undefined;
@@ -79,10 +80,11 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
         this.dataFiltered = this.data;
 
         if (this.selectedDateRange) {
-            this.dataFiltered = this.dataFiltered.filter(x => 
-                x.creationTime.isBetween(
-                    moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
-                    moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
+            this.dataFiltered = this.dataFiltered.filter(x =>
+                Interval.fromDateTimes(this.selectedDateRange[0],this.selectedDateRange[1]).contains(x.creationTime)
+                // x.creationTime.isBetween(
+                //     moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
+                //     moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
             );
         }
 
@@ -125,8 +127,8 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
                 .map(x => [x.iso2.toLowerCase(), x.count])
         );
 
-        jQuery('#worldMap').replaceWith('<div id="worldMap" class="mb-5" style="height: 500px; width: 100%;"></div>');
-        jQuery('#worldMap').vectorMap({
+        $('#worldMap').replaceWith('<div id="worldMap" class="mb-5" style="height: 500px; width: 100%;"></div>');
+        $('#worldMap').vectorMap({
             map: 'world_en',
             backgroundColor: '#fff',
             color: '#ffffff',
@@ -151,11 +153,11 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
                 let count = this.dataFiltered.filter(item => item.addressTwoLetterISORegionName && item.addressTwoLetterISORegionName === 'US' &&
                     item.addressAdministrativeDivision && item.addressAdministrativeDivision.localeCompare(s.name) === 0).length;
                 return [s.iso.toLowerCase(), count];
-            }).filter(x => x[1] > 0) //filter out zeros
+            }).filter((x:any) => x[1] > 0) //filter out zeros
         );
 
-        jQuery('#usMap').replaceWith('<div id="usMap" class="mb-5" style="height: 500px; width: 100%;"></div>');
-        jQuery('#usMap').vectorMap({
+        $('#usMap').replaceWith('<div id="usMap" class="mb-5" style="height: 500px; width: 100%;"></div>');
+        $('#usMap').vectorMap({
             map: 'usa_en',
             backgroundColor: '#fff',
             color: '#ffffff',

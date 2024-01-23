@@ -67,9 +67,9 @@ export class NamedPrintingMainComponent extends AppComponentBase implements OnIn
         background: url('/assets/common/images/show-logo-example.png') right bottom no-repeat, linear-gradient(to right, #757f9a, #d7dde8);
         }`;
     customCss = this.defaultCss;
-    @ViewChild('customCssWrapper', { static: false }) customCssWrapper: ElementRef;
+    @ViewChild('customCssWrapper') customCssWrapper: ElementRef;
 
-    @ViewChild('tlPrintIFrame', { static: false }) tlPrintIFrame: ElementRef;
+    @ViewChild('tlPrintIFrame') tlPrintIFrame: ElementRef;
 
     ngOnInit() {
         this._route

@@ -25,14 +25,14 @@ export class InventoryComponent extends AppComponentBase implements OnInit {
     loadingPackages = true;
     editPackagesEnabled = false;
     savingPackages = false;
-    @ViewChild('packagesForm', {static: false}) packagesForm: NgForm;
+    @ViewChild('packagesForm') packagesForm: NgForm;
 
     selections: ProductsInventoryListDto[] = [];
     selectionsSharedMaxEdited = false;
     loadingSelections = true;
     editSelectionsEnabled = false;
     savingSelections = false;
-    @ViewChild('selectionsForm', {static: false}) selectionsForm: NgForm;
+    @ViewChild('selectionsForm') selectionsForm: NgForm;
 
     constructor(
         private _eventService: EventServiceProxy,

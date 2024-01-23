@@ -1,5 +1,5 @@
 ﻿import { Component, ViewContainerRef, Injector, OnInit } from '@angular/core';
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import { ActivatedRoute } from '@angular/router';
 import { EventServiceProxy } from '@shared/service-proxies/service-proxies';
 
@@ -12,7 +12,7 @@ export class ExhibitorComponent implements OnInit {
 
     private viewContainerRef: ViewContainerRef;
 
-    currentYear: number = moment().year();
+    currentYear: number = DateTime.now().year; // moment().year();
 
     topContent;
     bottomContent;

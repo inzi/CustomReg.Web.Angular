@@ -3,7 +3,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 
 import { RegistrantServiceProxy, RegistrantDto, RegistrantStatus } from '@shared/service-proxies/service-proxies';
 
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 
 @Component({
     selector: 'registrant-status-label',
@@ -15,8 +15,8 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
     @Input() registrant: {
         id: string,
         status: RegistrantStatus,
-        verifiedTime: moment.Moment,
-        cancellationTime: moment.Moment
+        verifiedTime: DateTime, //moment.Moment,
+        cancellationTime: DateTime, //moment.Moment
     };
 
     @Output() onModified = new EventEmitter<RegistrantDto>();
@@ -50,7 +50,7 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
                 this.class = 'btn-danger';
                 this.icon = 'la la-minus';
                 if (this.registrant.cancellationTime) {
-                    this.tooltip = this.registrant.cancellationTime.local().format('llll');
+                    this.tooltip = this.registrant.cancellationTime.toFormat('llll');
                 }
                 break;
             }
@@ -101,7 +101,7 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
                 this.class = 'btn-brand';
                 this.icon = 'la la-certificate';
                 if (this.registrant.verifiedTime) {
-                    this.tooltip = this.registrant.verifiedTime.local().format('llll');
+                    this.tooltip = this.registrant.verifiedTime.toFormat('llll');
                 }
                 break;
             }
@@ -131,7 +131,7 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
             this.registrant.status === RegistrantStatus.Canceled ||
             this.registrant.status === RegistrantStatus.Verified) {
             this.message.confirm(
-                'Change Status?',
+                'Change Status?','',
                 isConfirmed => {
                     if (isConfirmed) {
                         doIt();

@@ -3,7 +3,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import { ReportsServiceProxy, JournalEntryType, PromoCodesReportDto } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
 import * as _ from 'lodash';
-import * as moment from 'moment';
+import { DateTime,Interval } from 'luxon';
 
 @Component({
   selector: 'app-promo-codes',
@@ -38,7 +38,7 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
     { field: 'description', header: this.l('Description') },
     { field: 'sales', header: this.l('TotalSales') }
   ];
-  promoCodeExportFileName = this.event.name + '-PromoCodesReport-' + moment().format('M-D-Y');
+  promoCodeExportFileName = this.event.name + '-PromoCodesReport-' + DateTime.now().toFormat('M-D-Y');
 
 
   // Filters
@@ -65,9 +65,10 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
 
     if (this.selectedDateRange) {
       filtered = filtered.filter(x =>
-          x.creationTime.isBetween(
-            moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
-            moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
+        Interval.fromDateTimes(this.selectedDateRange[0],this.selectedDateRange[1]).contains(x.creationTime)
+          // x.creationTime.isBetween(
+          //   moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
+          //   moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
       );
     }
 
