@@ -14,4 +14,11 @@ aspnet-core/test/JMeter/AspNetZeroDotNetCoreSimpleTest.jmx
 aspnet-core/DeleteBinsAndObjs.bat
 
 *.pubxml
-rough
+aspnet-core/src/CustomReg.Web.Host/healthchecksdb
+aspnet-core/src/CustomReg.Web.Public/healthchecksdb
+aspnet-core/src/CustomReg.Web.Mvc/healthchecksdb
+*.pfx
+
+# Ingore excel backup of audit logs
+aspnet-core/src/CustomReg.Web.Mvc/App_Data/AuditLogsBackups/*
+aspnet-core/src/CustomReg.Web.Host/App_Data/AuditLogsBackups/*
