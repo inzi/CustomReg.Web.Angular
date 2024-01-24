@@ -7,7 +7,7 @@ import { FlexGridFilter } from '@grapecity/wijmo.grid.filter';
 import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 
 import * as _ from 'lodash';
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 
 @Directive()
 export abstract class ExportComponentBase extends AppComponentBase {
@@ -30,7 +30,7 @@ export abstract class ExportComponentBase extends AppComponentBase {
     }
 
     //flexGrid dates were not being converted to the proper timezone when exported
-    flexGridDate(moment: moment.Moment | any): Date {
+    flexGridDate(moment: DateTime | any): Date {
         return moment ? new Date(moment.tz(abp.timing.timeZoneInfo.iana.timeZoneId).format('llll')) : null;
     }
 

@@ -4,7 +4,7 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import * as _ from 'lodash';
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import { v4 as uuidv4 } from 'uuid';
 
 @Component({
@@ -99,7 +99,8 @@ export class EditPromoCodeModalComponent extends AppComponentBase {
 
   save(): void {
     this.saving = true;
-    this.promoCode.activeUntil = this.promoCode.activeUntil && moment(this.promoCode.activeUntil);
+    //this.promoCode.activeUntil = this.promoCode.activeUntil && moment(this.promoCode.activeUntil);
+    this.promoCode.activeUntil =  this.promoCode.activeUntil && this.promoCode.activeUntil,
     this._eventService.putPromoCode(this.event.id, this.promoCode)
       .pipe(finalize(() => this.saving = false))
       .subscribe(() => {

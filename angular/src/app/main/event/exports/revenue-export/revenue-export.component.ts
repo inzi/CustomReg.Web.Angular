@@ -52,7 +52,7 @@ export class RevenueExportComponent extends ExportComponentBase implements OnIni
       )
       .subscribe((result) => {
         this.data = result.items.map(dto => {
-          (<any>dto.transactionDate) = dto.transactionDate ? dto.transactionDate.toDate() : '';
+          (<any>dto.transactionDate) = dto.transactionDate ? dto.transactionDate : '';
           return dto;
         });
         this.dataFiltered = this.data;

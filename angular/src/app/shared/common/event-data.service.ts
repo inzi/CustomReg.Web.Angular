@@ -4,7 +4,11 @@ import { Observable } from 'rxjs';
 import { BehaviorSubject } from 'rxjs';
 import { tap } from 'rxjs/operators';
 
-@Injectable()
+// @Injectable()
+@Injectable
+({ 
+    providedIn: 'root' 
+})
 export class EventDataService {
 
   constructor(
@@ -16,7 +20,7 @@ export class EventDataService {
 
   getEvent(id: number): Observable<EventDto> {
     return this.service.getEvent(id)
-      .pipe(tap(e => this.eventBasicDetails.next(e)));
+      .pipe(tap((e: EventDto) => this.eventBasicDetails.next(e)));
   }
 
   clearEvent() {

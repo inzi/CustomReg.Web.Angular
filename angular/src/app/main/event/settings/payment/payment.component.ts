@@ -24,7 +24,7 @@ export class PaymentComponent extends AppComponentBase implements OnInit {
     constructor(
         private _eventService: EventServiceProxy,
         private router: Router,
-        private activatedRoute: ActivatedRoute,
+        // private activatedRoute: ActivatedRoute,
         injector: Injector
     ) {
         super(injector);

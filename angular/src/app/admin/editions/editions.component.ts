@@ -11,28 +11,26 @@ import { finalize } from 'rxjs/operators';
 
 @Component({
     templateUrl: './editions.component.html',
-    animations: [appModuleAnimation()]
+    animations: [appModuleAnimation()],
 })
 export class EditionsComponent extends AppComponentBase {
+    @ViewChild('createEditionModal', { static: true }) createEditionModal: CreateEditionModalComponent;
+    @ViewChild('editEditionModal', { static: true }) editEditionModal: EditEditionModalComponent;
+    @ViewChild('moveTenantsToAnotherEditionModal', { static: true })
+        moveTenantsToAnotherEditionModal: MoveTenantsToAnotherEditionModalComponent;
+    @ViewChild('dataTable', { static: true }) dataTable: Table;
+    @ViewChild('paginator', { static: true }) paginator: Paginator;
 
-    @ViewChild('createEditionModal', {static: true}) createEditionModal: CreateEditionModalComponent;
-    @ViewChild('editEditionModal', {static: true}) editEditionModal: EditEditionModalComponent;
-    @ViewChild('moveTenantsToAnotherEditionModal', {static: true}) moveTenantsToAnotherEditionModal: MoveTenantsToAnotherEditionModalComponent;
-    @ViewChild('dataTable', {static: true}) dataTable: Table;
-    @ViewChild('paginator', {static: true}) paginator: Paginator;
-
-    constructor(
-        injector: Injector,
-        private _editionService: EditionServiceProxy
-    ) {
+    constructor(injector: Injector, private _editionService: EditionServiceProxy) {
         super(injector);
     }
 
     getEditions(): void {
         this.primengTableHelper.showLoadingIndicator();
-        this._editionService.getEditions()
+        this._editionService
+            .getEditions()
             .pipe(finalize(() => this.primengTableHelper.hideLoadingIndicator()))
-            .subscribe(result => {
+            .subscribe((result) => {
                 this.primengTableHelper.totalRecordsCount = result.items.length;
                 this.primengTableHelper.records = result.items;
                 this.primengTableHelper.hideLoadingIndicator();
@@ -47,7 +45,7 @@ export class EditionsComponent extends AppComponentBase {
         this.message.confirm(
             this.l('EditionDeleteWarningMessage', edition.displayName),
             this.l('AreYouSure'),
-            isConfirmed => {
+            (isConfirmed) => {
                 if (isConfirmed) {
                     this._editionService.deleteEdition(edition.id).subscribe(() => {
                         this.getEditions();

@@ -3,6 +3,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ProductSaleEditDto, RegistrantSeatsDto, SeatingServiceProxy } from '@shared/service-proxies/service-proxies';
 import * as _ from 'lodash';
+import * as $ from 'jquery';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { finalize } from 'rxjs/operators';
 

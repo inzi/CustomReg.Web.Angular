@@ -4,7 +4,6 @@ import { AppConsts } from '@shared/AppConsts';
 
 @Injectable()
 export class AppLocalizationService extends LocalizationService {
-
     l(key: string, ...args: any[]): string {
         args.unshift(key);
         args.unshift(AppConsts.localization.defaultLocalizationSourceName);

@@ -14,6 +14,7 @@ aspnet-core/test/JMeter/AspNetZeroDotNetCoreSimpleTest.jmx
 aspnet-core/DeleteBinsAndObjs.bat
 
 *.pubxml
+buildlog.txt
 aspnet-core/src/CustomReg.Web.Host/healthchecksdb
 aspnet-core/src/CustomReg.Web.Public/healthchecksdb
 aspnet-core/src/CustomReg.Web.Mvc/healthchecksdb

@@ -1,7 +1,9 @@
-import { AbpHttpInterceptor } from 'abp-ng2-module';
+import { AbpHttpInterceptor, RefreshTokenService, AbpHttpConfigurationService } from 'abp-ng2-module';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import * as ApiServiceProxies from './service-proxies';
+import { ZeroRefreshTokenService } from '@account/auth/zero-refresh-token.service';
+import { ZeroTemplateHttpConfigurationService } from './zero-template-http-configuration.service';
 
 @NgModule({
     providers: [
@@ -40,7 +42,17 @@ import * as ApiServiceProxies from './service-proxies';
         ApiServiceProxies.UiCustomizationSettingsServiceProxy,
         ApiServiceProxies.PayPalPaymentServiceProxy,
         ApiServiceProxies.StripePaymentServiceProxy,
-        ApiServiceProxies.EventServiceProxy,
+        ApiServiceProxies.DashboardCustomizationServiceProxy,
+        ApiServiceProxies.WebhookEventServiceProxy,
+        ApiServiceProxies.WebhookSubscriptionServiceProxy,
+        ApiServiceProxies.WebhookSendAttemptServiceProxy,
+        ApiServiceProxies.UserDelegationServiceProxy,
+        ApiServiceProxies.DynamicPropertyServiceProxy,
+        ApiServiceProxies.DynamicEntityPropertyDefinitionServiceProxy,
+        ApiServiceProxies.DynamicEntityPropertyServiceProxy,
+        ApiServiceProxies.DynamicPropertyValueServiceProxy,
+        ApiServiceProxies.DynamicEntityPropertyValueServiceProxy,
+ 		ApiServiceProxies.EventServiceProxy,
         ApiServiceProxies.EmailingServiceProxy,
         ApiServiceProxies.MembershipServiceProxy,
         ApiServiceProxies.RegistrantServiceProxy,
@@ -49,8 +61,11 @@ import * as ApiServiceProxies from './service-proxies';
         ApiServiceProxies.SessionScanningServiceProxy,
         ApiServiceProxies.ReportsServiceProxy,
         ApiServiceProxies.SeatingServiceProxy,
-        ApiServiceProxies.NamedPrintingServiceProxy,
-        { provide: HTTP_INTERCEPTORS, useClass: AbpHttpInterceptor, multi: true }
-    ]
+        ApiServiceProxies.NamedPrintingServiceProxy,        
+        ApiServiceProxies.TwitterServiceProxy,
+        { provide: RefreshTokenService, useClass: ZeroRefreshTokenService },
+        { provide: AbpHttpConfigurationService, useClass: ZeroTemplateHttpConfigurationService },
+        { provide: HTTP_INTERCEPTORS, useClass: AbpHttpInterceptor, multi: true },
+    ],
 })
-export class ServiceProxyModule { }
+export class ServiceProxyModule {}

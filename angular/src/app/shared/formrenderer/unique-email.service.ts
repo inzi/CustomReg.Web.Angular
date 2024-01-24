@@ -3,7 +3,7 @@ import { AsyncValidatorFn, AbstractControl } from '@angular/forms';
 import { RegistrantServiceProxy } from '@shared/service-proxies/service-proxies';
 import { ShoppingCartService } from './shopping-cart.service';
 
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import { Observable, timer, of } from 'rxjs';
 import { switchMap, map } from 'rxjs/operators';
 import * as _ from 'lodash';

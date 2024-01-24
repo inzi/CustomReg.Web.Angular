@@ -18,7 +18,7 @@
 
                 <ul class="list-group list-group-flush">
                     <li *ngFor="let registrant of registrants" class="list-group-item d-flex justify-content-between align-items-center">
-                        {{registrant.creationTime | momentFormat:'L'}}
+                        {{registrant.creationTime | luxonFormat:'L'}}
                         <span>
                             <i class="la la-user"></i>
                             {{registrant.firstName}} {{registrant.lastName}}

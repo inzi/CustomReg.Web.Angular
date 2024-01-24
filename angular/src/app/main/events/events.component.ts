@@ -5,7 +5,7 @@ import { EventServiceProxy, EventListDto } from '@shared/service-proxies/service
 
 import { finalize } from 'rxjs/operators';
 import * as _ from 'lodash';
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import { LazyLoadEvent } from 'primeng/api';
 import { Table } from 'primeng/table';
 
@@ -39,7 +39,7 @@ export class EventsComponent extends AppComponentBase {
     ) {
         super(injector);
 
-        let currentYear = moment().year();
+        let currentYear = DateTime.now().year; // moment().year();
         this.years = [currentYear + 2, currentYear + 1, currentYear, currentYear - 1, currentYear - 2, currentYear - 3, currentYear - 4];
     }
 

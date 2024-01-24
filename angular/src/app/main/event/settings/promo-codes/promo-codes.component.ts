@@ -7,7 +7,7 @@ import * as wjcGrid from '@grapecity/wijmo.grid';
 import { DataMap } from '@grapecity/wijmo.grid';
 import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import * as _ from 'lodash';
 import { finalize, tap } from 'rxjs/operators';
 
@@ -123,7 +123,7 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
                         uses: item.uses,
                         maximumUses: item.maximumUses || '',
                         active: item.isActive,
-                        expires: item.activeUntil ? item.activeUntil.toDate() : ''
+                        expires: item.activeUntil ? item.activeUntil : ''
                     };
                     item.packageDiscounts.forEach(p => {
                         row[p.productId + '-amount'] = p.amount;
@@ -190,7 +190,7 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
                 description: row.description,
                 maximumUses: row.maximumUses,
                 isActive: row.active,
-                activeUntil: row.expires ? moment(row.expires) : null,
+                activeUntil: row.expires ? row.expires: null,
                 packageDiscounts: packageDiscounts,
                 selectionDiscounts: selectionDiscounts
             });

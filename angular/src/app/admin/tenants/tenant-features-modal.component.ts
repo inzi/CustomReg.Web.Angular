@@ -7,11 +7,10 @@ import { finalize } from 'rxjs/operators';
 
 @Component({
     selector: 'tenantFeaturesModal',
-    templateUrl: './tenant-features-modal.component.html'
+    templateUrl: './tenant-features-modal.component.html',
 })
 export class TenantFeaturesModalComponent extends AppComponentBase {
-
-    @ViewChild('tenantFeaturesModal', {static: true}) modal: ModalDirective;
+    @ViewChild('tenantFeaturesModal', { static: true }) modal: ModalDirective;
     @ViewChild('featureTree') featureTree: FeatureTreeComponent;
 
     active = false;
@@ -22,10 +21,7 @@ export class TenantFeaturesModalComponent extends AppComponentBase {
     tenantName: string;
     featureEditData: any = null;
 
-    constructor(
-        injector: Injector,
-        private _tenantService: TenantServiceProxy
-    ) {
+    constructor(injector: Injector, private _tenantService: TenantServiceProxy) {
         super(injector);
     }
 
@@ -50,14 +46,14 @@ export class TenantFeaturesModalComponent extends AppComponentBase {
             return;
         }
 
-
         const input = new UpdateTenantFeaturesInput();
         input.id = this.tenantId;
         input.featureValues = this.featureTree.getGrantedFeatures();
 
         this.saving = true;
-        this._tenantService.updateTenantFeatures(input)
-            .pipe(finalize(() => this.saving = false))
+        this._tenantService
+            .updateTenantFeatures(input)
+            .pipe(finalize(() => (this.saving = false)))
             .subscribe(() => {
                 this.notify.info(this.l('SavedSuccessfully'));
                 this.close();
@@ -69,8 +65,9 @@ export class TenantFeaturesModalComponent extends AppComponentBase {
         input.id = this.tenantId;
 
         this.resettingFeatures = true;
-        this._tenantService.resetTenantSpecificFeatures(input)
-            .pipe(finalize(() => this.resettingFeatures = false))
+        this._tenantService
+            .resetTenantSpecificFeatures(input)
+            .pipe(finalize(() => (this.resettingFeatures = false)))
             .subscribe(() => {
                 this.notify.info(this.l('ResetSuccessfully'));
                 this.loadFeatures();

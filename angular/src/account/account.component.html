@@ -1,33 +1,71 @@
-<div [ngClass]="{'kt-grid kt-grid--ver kt-grid--root': !useFullWidthLayout(), 'kt-content': useFullWidthLayout() }" [style.text-align]="useFullWidthLayout() ? 'center' : 'left'">
-    <div [ngClass]="{'kt-grid kt-grid--hor kt-grid--root  kt-login kt-login--v1': !useFullWidthLayout(), 'row':useFullWidthLayout()}" id="kt_login">
-        <div [ngClass]="{'kt-grid__item kt-grid__item--fluid kt-grid kt-grid--desktop kt-grid--ver-desktop kt-grid--hor-tablet-and-mobile': !useFullWidthLayout(), 'col-md-12': useFullWidthLayout()}">
-            <div class="kt-grid__item kt-grid__item--order-tablet-and-mobile-2 kt-grid kt-grid--hor kt-login__aside" *ngIf="!useFullWidthLayout()" style="background-image: url('/assets/metronic/common/images/bg/bg-4.jpg');">
-                <div class="kt-grid__item">
-                    <a (click)="goToHome()" href="">
-                        <img *ngIf="!appSession.tenant || !appSession.tenant.logoId" [src]="appRootUrl() + 'assets/common/images/app-logo-on-dark.png'" alt="logo" height="38" />
-                        <img *ngIf="appSession.tenant && appSession.tenant.logoId" [src]="remoteServiceBaseUrl + '/TenantCustomization/GetTenantLogo?skin=light&tenantId=' + appSession.tenant.id + '&id=' + appSession.tenant.logoId" alt="logo" height="38" />
-                    </a>
+<div class="d-flex flex-column flex-root">
+    <div
+        class="
+            d-flex
+            flex-column flex-column-fluid
+            bgi-position-y-bottom
+            position-x-center
+            bgi-no-repeat bgi-size-contain bgi-attachment-fixed
+        "
+        style="background-image: url(/assets/metronic/assets/media/svg/illustrations/{{backgroundImageName}}.png)"
+    >
+        <div class="d-flex flex-center flex-column flex-column-fluid p-10"
+             [class.pb-lg-20]="!isSelectEditionPage()"
+             [class.pb-0]="isSelectEditionPage()">
+            <!--begin::Logo-->
+            <a (click)="goToHome()" href="" class="d-flex justify-content-center" [class.mb-12]="!isSelectEditionPage()">
+                <img
+                    *ngIf="!appSession.tenant || !appSession.tenant.logoId"
+                    [src]="defaultLogo"
+                    alt="logo"
+                    class="h-40px"
+                    [class.mb-20]="isSelectEditionPage()"
+                />
+                <img
+                    *ngIf="appSession.tenant && appSession.tenant.logoId"
+                    [src]="
+                        remoteServiceBaseUrl +
+                        '/TenantCustomization/GetTenantLogo?skin=light&tenantId=' +
+                        appSession.tenant.id +
+                        '&id=' +
+                        appSession.tenant.logoId
+                    "
+                    alt="logo"
+                    class="h-40px"
+                />
+            </a>
+            <!--end::Logo-->
+            <!--begin::Wrapper-->
+            <div *ngIf="isSelectEditionPage()"
+                 class="container-xxl mx-auto">
+                <div *ngIf="showTenantChange()" class="tenant-change-box mb-5 tenant-change-box">
+                    <tenant-change></tenant-change>
                 </div>
-                <div class="kt-grid__item kt-grid__item--fluid kt-grid kt-grid--ver">
-                    <div class="kt-grid__item kt-grid__item--middle">
-                        <h3 class="kt-login__title">CustomReg Backend</h3>
-                        <h4 class="kt-login__subtitle">Welcome Back</h4>
-                    </div>
-                </div>
+                <!--begin::Form-->
+                <router-outlet></router-outlet>
+                <!--end::Form-->
             </div>
-
-            <div class="kt-grid__item kt-grid__item--fluid  kt-grid__item--order-tablet-and-mobile-1  kt-login__wrapper d-block">
-                <div class="kt-login__head d-block mt-3 mr-auto ml-auto text-right">
-                    <language-switch></language-switch>
+            <div *ngIf="!isSelectEditionPage()"
+                class="w-lg-500px bg-body rounded shadow-sm p-10 p-lg-15 mx-auto">
+                <div *ngIf="showTenantChange()" class="tenant-change-box mb-5 tenant-change-box">
+                    <tenant-change></tenant-change>
                 </div>
-
-                <div class="kt-login__body d-block mt-3 mr-auto ml-auto">
-                    <div *ngIf="showTenantChange()" class="kt-login__signup-label tenant-change-box text-center">
-                        <tenant-change></tenant-change>
-                    </div>
-                    <router-outlet></router-outlet>
-                </div>
+                <!--begin::Form-->
+                <router-outlet></router-outlet>
+                <!--end::Form-->
             </div>
+            <!--end::Wrapper-->
         </div>
+        <!--end::Content-->
+        <!--begin::Footer-->
+        <div class="d-flex flex-center flex-column-auto p-10" [class.pt-0]="isSelectEditionPage()">
+            <!--begin::Links-->
+            <div class="d-flex align-items-center fw-bold fs-6">
+                <language-switch class="mx-auto"></language-switch>
+            </div>
+            <!--end::Links-->
+        </div>
+        <!--end::Footer-->
     </div>
+    <!--end::Authentication - Sign-in-->
 </div>

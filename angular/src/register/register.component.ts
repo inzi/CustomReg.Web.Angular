@@ -4,7 +4,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import { AppConsts } from '@shared/AppConsts';
 import { EventServiceProxy, FormForRenderDto } from '@shared/service-proxies/service-proxies';
 
-import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import { finalize } from 'rxjs/operators';
 
 @Component({
@@ -20,7 +20,7 @@ export class RegisterComponent extends AppComponentBase {
 
     formForRender: FormForRenderDto;
 
-    currentYear: number = moment().year();
+    currentYear: number = DateTime.now().year; //moment().year();
 
     invalidFormMessage: { header: string, body: string };
 
