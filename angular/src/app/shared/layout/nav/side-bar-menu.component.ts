@@ -8,6 +8,7 @@ import {
     Renderer2,
     AfterViewInit,
     Input,
+    ChangeDetectorRef
 } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AppMenu } from './app-menu';
@@ -22,13 +23,14 @@ import { MenuComponent, DrawerComponent, ToggleComponent, ScrollComponent } from
 @Component({
     templateUrl: './side-bar-menu.component.html',
     selector: 'side-bar-menu',
-    encapsulation: ViewEncapsulation.None,
+    encapsulation: ViewEncapsulation.None
 })
 export class SideBarMenuComponent extends AppComponentBase implements OnInit, AfterViewInit {
     @Input() iconMenu = false;
     @Input() menuClass = 'menu menu-column menu-rounded menu-sub-indention px-3';
 
     menu: AppMenu = null;
+
     currentRouteUrl = '';
     insideTm: any;
     outsideTm: any;
@@ -39,13 +41,14 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
         private router: Router,
         public permission: PermissionCheckerService,
         private _appNavigationService: AppNavigationService,
-        private render: Renderer2
+        private render: Renderer2,
+        private changeDetector: ChangeDetectorRef
     ) {
         super(injector);
     }
 
     ngOnInit() {
-        this.menu = this._appNavigationService.getMenu();
+        this.menu = this._appNavigationService.getMenu(null);
 
         this.currentRouteUrl = this.router.url.split(/[?#]/)[0];
 
@@ -53,10 +56,10 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
             .pipe(filter((event) => event instanceof NavigationEnd))
             .subscribe((event) => (this.currentRouteUrl = this.router.url.split(/[?#]/)[0]));
 
-        this.router.events
-            .pipe(filter((event) => event instanceof NavigationEnd || event instanceof NavigationCancel))
-            .subscribe((event) => {
-                this.reinitializeMenu();
+        this.eventDataService.$eventChanged
+            .subscribe(e => {
+                this.menu = this._appNavigationService.getMenu(e);
+                this.changeDetector.detectChanges(); //fixes a display bug when moving in between events.  Menu was not updating until you mouse over it
             });
     }
 
