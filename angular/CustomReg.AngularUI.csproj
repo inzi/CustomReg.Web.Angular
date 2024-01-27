@@ -18,7 +18,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Remove=".editorconfig" />
-    <None Remove=".gitignore" />
     <None Remove="npm-shrinkwrap.json" />
     <None Remove="yarn.lock" />
   </ItemGroup>
