@@ -22,7 +22,7 @@ export class Theme5BrandComponent extends AppComponentBase implements OnInit {
     ngOnInit(): void {
         this.defaultLogo =
         AppConsts.appBaseUrl +
-        '/assets/common/images/app-logo-on-' + this.skin + '.svg';
+        '/assets/common/images/app-logo-on-' + this.skin + '.png';
     }
 
 }

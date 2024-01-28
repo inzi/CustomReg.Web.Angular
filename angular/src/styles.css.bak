@@ -149,13 +149,14 @@ body.swal2-height-auto {
     -webkit-animation: fa-spin 1s infinite linear;
     animation: fa-spin 1s infinite linear;
 }
+
 ngx-spinner .loading-text {
     font-weight: bold;
     color: white;
     font-size: 1.3em;
 }
 
-bs-days-calendar-view + bs-days-calendar-view {
+bs-days-calendar-view+bs-days-calendar-view {
     margin-left: 10px;
 }
 
@@ -169,20 +170,21 @@ bs-days-calendar-view {
         margin-right: 0 !important;
         padding-right: 0 !important;
     }
+
+    /* Froala -- make z-index higher than modals */
+
+    .fr-toolbar.fr-inline {
+        z-index: 1060;
+    }
+
+    /* Spreedly -- Super important styles !!! -- */
+
+    .spreedly-modal-overlay {
+        z-index: 21000 !important;
+    }
+
+    #spreedly-wrapper {
+        top: 80px;
+    }
+
 }
-/* Froala -- make z-index higher than modals */
-
-.fr-toolbar.fr-inline {
-    z-index: 1060;
-}
-
-/* Spreedly -- Super important styles !!! -- */
-
-.spreedly-modal-overlay {
-    z-index: 21000 !important;
-}
-
-#spreedly-wrapper {
-    top: 80px;
-}
-

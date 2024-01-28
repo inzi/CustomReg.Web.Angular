@@ -30,7 +30,7 @@ export class DefaultLogoComponent extends AppComponentBase implements OnInit {
     }
 
     setLogoUrl(): void{
-        this.defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-' + this.skin + '.svg';
-        this.defaultSmallLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-' + this.skin + '-sm.svg';
+        this.defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-' + this.skin + '.png'; //'.svg';
+        this.defaultSmallLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-' + this.skin + '-sm.png'; //'-sm.svg';
     }
 }

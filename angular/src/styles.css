@@ -187,4 +187,27 @@ bs-days-calendar-view {
         top: 80px;
     }
 
+    .summary-component>.row {
+        padding-top: calc(0.65rem + 1px) !important;
+    }
+
+    .attendee-content-wrapper>.kt-portlet__body {
+        padding: 1em !important;
+    }
+
+    .summary-component>.row:nth-of-type(even) {
+
+        background-color: rgb(240, 240, 240);
+    }
+
+    .summary-component>.row:nth-of-type(odd) {
+        background-color: white;
+    }
+
+    .registration-form-wrapper,
+    .attendee-review-page form-field>div>label {
+        font-weight: bold;
+    }
+
+
 }

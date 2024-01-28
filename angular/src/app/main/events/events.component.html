@@ -1,179 +1,175 @@
 <div [@routerTransition]>
 
-  <div class="kt-subheader kt-grid__item">
-    <div class="kt-subheader__main">
-      <h3 class="kt-subheader__title">
-        <span>{{year}} {{"Events" | localize}}</span>
-      </h3>
-      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-      <span class="kt-subheader__desc" *ngIf="totalRecords > 0">
-        {{totalRecords}}
-      </span>
-    </div>
-    <div class="kt-subheader__toolbar">
-      <div class="kt-subheader__wrapper">
-        <ng-container *ngIf="selectedEvent && canEditEvents">
-          <a *ngIf="isGranted('Pages.Tenant.Events.Edit')" (click)="editEventModal.show(selectedEvent)"
-            title="{{l('Edit')}}" class="btn btn-sm btn-default d-print-none">
-            <i class="la la-edit"></i> {{l("Edit")}}
-          </a>
-          <a *ngIf="isGranted('Pages.Tenant.Events.Copy')" (click)="copyEvent(selectedEvent)" title="{{l('Copy')}}"
-            class="btn btn-sm btn-default d-print-none">
-            <i class="la la-copy"></i> {{l("Copy")}}
-          </a>
-          <a *ngIf="isGranted('Pages.Tenant.Events.Delete')" (click)="deleteEvent(selectedEvent)"
-            title="{{l('Delete')}}" class="btn btn-sm btn-default d-print-none">
-            <i class="la la-trash"></i> {{l("Delete")}}
-          </a>
-          <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-        </ng-container>
-        <div class="btn-group" dropdown>
-          <button dropdownToggle type="button" class="btn btn-secondary dropdown-toggle" aria-controls="dropdown-basic">
-            {{ year || ('Year' | localize)}} <span class="caret"></span>
-          </button>
-          <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu">
-            <li role="menuitem"><a class="dropdown-item" href="javascript:;" (click)="filterYear(undefined)">Any</a>
-            </li>
-            <li role="menuitem" *ngFor="let year of years"><a class="dropdown-item" href="javascript:;"
-                (click)="filterYear(year)">{{year}}</a></li>
-          </ul>
-        </div>
-        <button (click)="createEventModal.show()" *ngIf="isGranted('Pages.Tenant.Events.Create')"
-          class="btn btn-primary">
-          <i class="la la-plus"></i> {{l("CreateNewEvent")}}
+  <sub-header [title]="'Events' | localize" [description]=totalRecords>
+    <div role="actions">
+      <ng-container *ngIf="selectedEvent && canEditEvents">
+        <a *ngIf="isGranted('Pages.Tenant.Events.Edit')" (click)="editEventModal.show(selectedEvent)"
+          title="{{l('Edit')}}" class="btn btn-sm btn-default d-print-none">
+          <i class="la la-edit"></i> {{l("Edit")}}
+        </a>
+        <a *ngIf="isGranted('Pages.Tenant.Events.Copy')" (click)="copyEvent(selectedEvent)" title="{{l('Copy')}}"
+          class="btn btn-sm btn-default d-print-none">
+          <i class="la la-copy"></i> {{l("Copy")}}
+        </a>
+        <a *ngIf="isGranted('Pages.Tenant.Events.Delete')" (click)="deleteEvent(selectedEvent)" title="{{l('Delete')}}"
+          class="btn btn-sm btn-default d-print-none">
+          <i class="la la-trash"></i> {{l("Delete")}}
+        </a>
+        <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+      </ng-container>
+      <div class="btn-group" dropdown>
+        <button dropdownToggle type="button" class="btn btn-secondary btn-md dropdown-toggle" aria-haspopup="true"
+          aria-controls="dropdown-basic">
+          {{ year || ('Year' | localize)}} <span class="caret"></span>
         </button>
+        <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu">
+          <li role="menuitem"><a class="dropdown-item" href="javascript:;" (click)="filterYear(undefined)">Any</a>
+          </li>
+          <li role="menuitem" *ngFor="let year of years"><a class="dropdown-item" href="javascript:;"
+              (click)="filterYear(year)">{{year}}</a></li>
+        </ul>
       </div>
+      <button (click)="createEventModal.show()" *ngIf="isGranted('Pages.Tenant.Events.Create')" class="btn btn-primary">
+        <i class="la la-plus"></i>
+        <span>{{l("CreateNewEvent")}}</span>
+      </button>
     </div>
-  </div>
+  </sub-header>
 
-  <div class="kt-content">
+  <div [class]="containerClass">
+    <div class="card card-custom gutter-b">
+      <div class="card-body">
 
-    <div class="row">
-      <div class="col-xl-12">
+        <div class="row">
+          <div class="col-xl-12">
 
-        <div class="kt-portlet kt-portlet--tabs">
-          <div class="kt-portlet__body">
+            <div class="kt-portlet kt-portlet--tabs">
+              <div class="kt-portlet__body">
 
-            <p-table #eventsGrid [value]="events" [selectionMode]="canEditEvents ? 'single' : 'none'"
-              [(selection)]="selectedEvent" dataKey="id" styleClass="table table-hover" sortField="startDay"
-              sortOrder="-1" [lazy]="true" (onLazyLoad)="getEventsLazy($event)" [responsive]="true" [filterDelay]="600"
-              [scrollable]="true" [rows]="rows" [paginator]="true" [totalRecords]="totalRecords" [loading]="loading">
-              <ng-template pTemplate="header">
-                <tr>
-                  <th pSortableColumn="name">
-                    <p-sortIcon field="name"></p-sortIcon>
-                  </th>
-                  <th pSortableColumn="startDay" style="width:100px">{{l("StartDay")}}
-                    <p-sortIcon field="endDay"></p-sortIcon>
-                  </th>
-                </tr>
-                <tr>
-                  <th>
-                    <div class="kt-input-icon kt-input-icon--right">
-                      <input #nameFilter class="form-control kt-input" type="text"
-                        (input)="eventsGrid.filter($event.target.value, 'name', 'contains')">
-                      <span *ngIf="nameFilter.value"
-                        (click)="nameFilter.value = null; eventsGrid.filter(null, 'name', 'contains')"
-                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                        <span>
-                          <i class="la la-close"></i>
-                        </span>
-                      </span>
-                    </div>
-                  </th>
-                  <th></th>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="body" let-rowData let-event>
-                <tr [pSelectableRow]="rowData">
-                  <td>
+                <p-table #eventsGrid [value]="events" [selectionMode]="canEditEvents ? 'single' : 'none'"
+                  [(selection)]="selectedEvent" dataKey="id" styleClass="table table-hover cri-table" sortField="startDay"
+                  sortOrder="-1" [lazy]="true" (onLazyLoad)="getEventsLazy($event)" [responsive]="true"
+                  [filterDelay]="600" [scrollable]="true" [rows]="rows" [paginator]="true" [totalRecords]="totalRecords"
+                  [loading]="loading">
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th pSortableColumn="name" [style]="{'flex-grow':'100'}">
+                        <p-sortIcon field="name"></p-sortIcon>
+                      </th>
+                      <th pSortableColumn="startDay" [style]="{'width':'100px'}">{{l("StartDay")}}
+                        <p-sortIcon field="endDay"></p-sortIcon>
+                      </th>
+                    </tr>
+                    <tr>
+                      <th>
+                        <div class="kt-input-icon kt-input-icon--right">
+                          <input #nameFilter class="form-control kt-input" type="text"
+                            (input)="eventsGrid.filter($event.target.value, 'name', 'contains')">
+                          <span *ngIf="nameFilter.value"
+                            (click)="nameFilter.value = null; eventsGrid.filter(null, 'name', 'contains')"
+                            class="kt-input-icon__icon kt-input-icon__icon--right">
+                            <span>
+                              <i class="la la-close"></i>
+                            </span>
+                          </span>
+                        </div>
+                      </th>
+                      <th></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-rowData let-event>
+                    <tr [pSelectableRow]="rowData">
+                      <td [style]="{'flex-grow':'100'}">
 
-                    <div class="events-list-item">
-                      <div>
-                        <div class="media">
-                          <a [routerLink]="['/app/main/event/', event.id]" class="btn btn-lg btn-primary m-btn mr-4"
-                            (click)="navigatingToEvent = event.id" [class.disabled]="navigatingToEvent === event.id"
-                            [buttonBusy]="navigatingToEvent === event.id" [busyText]="l('LoadWithThreeDot')">
-                            <i class="mr-3 flaticon-calendar-1"></i>
-                            <span>{{l("Go")}}</span>
-                          </a>
-                          <div class="media-body">
-                            <h4 class="mt-3">{{event.name}}</h4>
-                            <div class="event-stats">
-                              <div *ngIf="event.pendingRegistrants" class="kt-font-warning">
-                                <span class="number">
-                                  {{event.pendingRegistrants }}
-                                </span>
-                                <br>
-                                <span class="label">
-                                  {{l("TotalPendingRegistrants")}}
-                                </span>
-                              </div>
-                              <div *ngIf="event.verifiedRegistrants" class="kt-font-primary">
-                                <span class="number">
-                                  {{event.verifiedRegistrants }}
-                                </span>
-                                <br>
-                                <span class="label">
-                                  {{l("TotalVerifiedRegistrants")}}
-                                </span>
-                              </div>
-                              <div *ngIf="event.registrantsTotal">
-                                <span class="number">
-                                  {{event.registrantsTotal }}
-                                </span>
-                                <br>
-                                <span class="label">
-                                  {{l("TotalRegistrants")}}
-                                </span>
-                              </div>
-                              <div *ngIf="event.salesTotal" class="kt-font-success">
-                                <span class="number">
-                                  {{event.salesTotal | currency: event.currencyCode }}
-                                </span>
-                                <br>
-                                <span class="label">
-                                  {{l("TotalSales")}}
-                                </span>
+                        <div class="events-list-item">
+                          <div>
+                            <div class="media">
+                              <a [routerLink]="['/app/main/event/', event.id]" class="btn btn-lg btn-primary m-btn mr-4"
+                                (click)="navigatingToEvent = event.id" [class.disabled]="navigatingToEvent === event.id"
+                                [buttonBusy]="navigatingToEvent === event.id" [busyText]="l('LoadWithThreeDot')">
+                                <i class="mr-3 flaticon-calendar-1"></i>
+                                <span>{{l("Go")}}</span>
+                              </a>
+                              <div class="media-body">
+                                <h4 class="mt-3">{{event.name}}</h4>
+                                <div class="event-stats">
+                                  <div *ngIf="event.pendingRegistrants" class="kt-font-warning">
+                                    <span class="number">
+                                      {{event.pendingRegistrants }}
+                                    </span>
+                                    <br>
+                                    <span class="label">
+                                      {{l("TotalPendingRegistrants")}}
+                                    </span>
+                                  </div>
+                                  <div *ngIf="event.verifiedRegistrants" class="kt-font-primary">
+                                    <span class="number">
+                                      {{event.verifiedRegistrants }}
+                                    </span>
+                                    <br>
+                                    <span class="label">
+                                      {{l("TotalVerifiedRegistrants")}}
+                                    </span>
+                                  </div>
+                                  <div *ngIf="event.registrantsTotal">
+                                    <span class="number">
+                                      {{event.registrantsTotal }}
+                                    </span>
+                                    <br>
+                                    <span class="label">
+                                      {{l("TotalRegistrants")}}
+                                    </span>
+                                  </div>
+                                  <div *ngIf="event.salesTotal" class="kt-font-success">
+                                    <span class="number">
+                                      {{event.salesTotal | currency: event.currencyCode }}
+                                    </span>
+                                    <br>
+                                    <span class="label">
+                                      {{l("TotalSales")}}
+                                    </span>
+                                  </div>
+                                </div>
                               </div>
                             </div>
                           </div>
                         </div>
-                      </div>
-                    </div>
 
-                  </td>
-                  <td style="width:100px">
-                    <span class="ui-column-title">{{l("StartDay")}}</span>
-                    <span class="mt-3">
-                      {{event.startDay | luxonFormat: 'L'}}
-                    </span>
-                  </td>
-                </tr>
-              </ng-template>
-              <ng-template pTemplate="emptymessage" let-columns>
-                <tr *ngIf="!loading">
-                  <td colspan="2">
-                    <div class="alert alert-info">
-                      <h3>{{l("NoEventsTitle")}}</h3>
-                    </div>
-                    <p class="alert alert-secondary" *ngIf="!year && isGranted('Pages.Tenant.Events.Create')">
-                      {{l("NoEventsMessage")}}
-                    </p>
-                  </td>
-                </tr>
-              </ng-template>
-            </p-table>
+                      </td>
+                      <td style="width:100px">
+                        <!-- <span class="ui-column-title">{{l("StartDay")}}</span> -->
+                        <span class="mt-3">
+                          {{event.startDay | luxonFormat: 'LL/dd/yyyy'}}
+                        </span>
+                      </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage" let-columns>
+                    <tr *ngIf="!loading">
+                      <td colspan="2">
+                        <div class="alert alert-info">
+                          <h3>{{l("NoEventsTitle")}}</h3>
+                        </div>
+                        <p class="alert alert-secondary" *ngIf="!year && isGranted('Pages.Tenant.Events.Create')">
+                          {{l("NoEventsMessage")}}
+                        </p>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
 
+
+              </div>
+
+            </div>
 
           </div>
 
         </div>
-
       </div>
-
     </div>
-
-    <createEventModal #createEventModal (modalSave)="refresh()"></createEventModal>
-    <editEventModal #editEventModal (modalSave)="refresh()"></editEventModal>
   </div>
+
+  <createEventModal #createEventModal (modalSave)="refresh()"></createEventModal>
+  <editEventModal #editEventModal (modalSave)="refresh()"></editEventModal>
+</div>

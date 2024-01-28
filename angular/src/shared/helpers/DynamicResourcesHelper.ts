@@ -33,6 +33,7 @@ export class DynamicResourcesHelper {
             '/css/style.bundle' +
             cssPostfix.replace('-', '.') +
             '.css',
+            AppConsts.appBaseUrl + '/assets/metronic/themes/' + theme + '/css/pages/general/wizard/wizard-3' + cssPostfix.replace('-', '.') + '.css', //important for CustomReg forms layout
             AppConsts.appBaseUrl +
             '/assets/metronic/themes/' +
             theme +

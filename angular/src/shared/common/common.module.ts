@@ -7,6 +7,7 @@ import { CookieConsentService } from './session/cookie-consent.service';
 
 import { SpreedlyExpressService } from '@shared/common/spreedly/spreedly-express-service';
 import { UtilsModule } from '@shared/utils/utils.module';
+import { DateTimeService } from '@app/shared/common/timing/date-time.service';
 
 @NgModule({
     imports: [CommonModule],
@@ -20,6 +21,8 @@ export class CustomRegCommonModule {
             CookieConsentService, 
             AppSessionService, 
             AppUrlService,
+            DateTimeService,
+            UtilsModule,
             
 			SpreedlyExpressService,
             ],

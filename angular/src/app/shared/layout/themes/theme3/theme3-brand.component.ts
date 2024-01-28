@@ -26,7 +26,7 @@ export class Theme3BrandComponent extends AppComponentBase implements OnInit {
             AppConsts.appBaseUrl +
             '/assets/common/images/app-logo-on-' + this.skin +
             (this.logoSize ? '-' + this.logoSize : '') +
-            '.svg';
+            '.png';
     }
 
     clickTopbarToggle(): void {

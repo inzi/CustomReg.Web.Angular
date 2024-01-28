@@ -13,7 +13,7 @@ export class Theme13BrandComponent extends AppComponentBase {
     @Input() imageClass = 'h-25px logo';
 
     defaultLogo = AppConsts.appBaseUrl +
-        '/assets/common/images/app-logo-on-dark.svg';
+        '/assets/common/images/app-logo-on-dark.png';
 
     remoteServiceBaseUrl: string = AppConsts.remoteServiceBaseUrl;
 

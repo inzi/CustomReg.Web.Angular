@@ -178,7 +178,8 @@ function initializeTenantResources(injector: Injector) {
                     abp.setting.get(
                         appSessionService.theme.baseSettings.theme + '.' + 'App.UiManagement.Left.AsideSkin'
                     ) +
-                    '.svg'
+                    // '.svg'
+                    '.png'
             );
         } else {
             metaImage.setAttribute(

@@ -22,6 +22,6 @@ export class Theme6BrandComponent extends AppComponentBase implements OnInit {
     }
 
     ngOnInit(): void {
-        this.defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-' + this.skin + '-sm.svg';
+        this.defaultLogo = AppConsts.appBaseUrl + '/assets/common/images/app-logo-on-' + this.skin + '-sm.png';
     }
 }
