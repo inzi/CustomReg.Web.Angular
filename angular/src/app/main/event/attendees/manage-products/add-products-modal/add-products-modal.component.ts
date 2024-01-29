@@ -73,15 +73,19 @@ export class AddProductsModalComponent extends AppComponentBase {
         }
     }
 
+    GetData() {
+        var _observablePackages = this._eventService.getPackagesForDisplay(this.event.id);
+        var _observableSelections = this._eventService.getSelectionsForDisplay(this.event.id);
+
+        return forkJoin([_observablePackages, _observableSelections]); 
+    }
+
     show(registrant: RegistrantDto): void {
         this.loading = true;
         this.active = true;
         this.modal.show();
 
-        forkJoin(
-            this._eventService.getPackagesForDisplay(this.event.id),
-            this._eventService.getSelectionsForDisplay(this.event.id)
-        )
+        this.GetData()
             .pipe(finalize(() => this.loading = false))
             .subscribe(([p, s]) => {
                 this.packages = p.sort((a, b) =>
