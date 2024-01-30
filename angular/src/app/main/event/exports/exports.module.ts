@@ -8,6 +8,7 @@ import { TooltipModule } from "ngx-bootstrap/tooltip";
 import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
+import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
 
 import { WjGridModule } from '@grapecity/wijmo.angular2.grid';
 import { WjGridFilterModule } from '@grapecity/wijmo.angular2.grid.filter';
@@ -27,6 +28,7 @@ import { RevenueExportComponent } from './revenue-export/revenue-export.componen
         ModalModule,
         AppCommonModule,
         UtilsModule,
+        SubheaderModule,
 
         TabsModule,
         TooltipModule,
