@@ -1,29 +1,22 @@
 <div [@routerTransition]>
-  <div class="kt-subheader kt-grid__item">
-      <div class="kt-subheader__main">
-          <h3 class="kt-subheader__title">
-              <span>{{l('Advanced Reports')}}</span>
-          </h3>
-          <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-          <span class="kt-subheader__desc d-print-none">
+    <sub-header [title]="'Advanced Reports' | localize">
+        <div role="actions">
+        </div>
+    </sub-header>
 
-          </span>
-      </div>
-      <div class="kt-subheader__toolbar d-print-none">
-          <div class="kt-subheader__wrapper">
-          </div>
-      </div>
-  </div>
+    <div [class]="containerClass">
+        <div class="card card-custom gutter-b">
+            <div class="card-body">
 
-  <div class="kt-content">
+                <div class="row">
+                    <div class="col-md-12">
 
-      <div class="row">
-        <div class="col-md-12">
+                        <app-powerbi-workspace></app-powerbi-workspace>
 
-        <app-powerbi-workspace></app-powerbi-workspace>
+                    </div>
+                </div>
+            </div>
 
         </div>
-      </div>
-  </div>
-
+    </div>
 </div>

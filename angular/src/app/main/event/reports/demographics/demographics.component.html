@@ -1,5 +1,8 @@
 <div [@routerTransition]>
-    <sub-header [title]="'DemographicsReport' | localize"></sub-header>
+    <sub-header [title]="'DemographicsReport' | localize">
+        <div role="actions">
+        </div>
+    </sub-header>
 
     <div [class]="containerClass" [busyIf]="loading">
         <div class="card card-custom gutter-b">
