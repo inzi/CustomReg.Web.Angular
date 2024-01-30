@@ -1,51 +1,49 @@
 <div [@routerTransition]>
 
     <sub-header [title]="'Attendees' | localize" [description]=totalRecords>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
-                <div class="btn-group" dropdown *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')">
-                    <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle"
-                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-right dropdown-excel-operations" *dropdownMenu>
-                        <!-- <a class="dropdown-item" id="ExportRegistrantsToExcelButton" (click)="exportToExcel()"
+        <div role="actions">
+            <div class="btn-group" dropdown *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')">
+                <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle"
+                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
+                </button>
+                <div class="dropdown-menu dropdown-menu-right dropdown-excel-operations" *dropdownMenu>
+                    <!-- <a class="dropdown-item" id="ExportRegistrantsToExcelButton" (click)="exportToExcel()"
                             href="javascript:;">
                             <i class="fa fa-download" style="font-size: 1rem;"></i>
                             {{'ExportToExcel' | localize}}
                         </a> -->
-                        <a href="javascript:;" *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')"
-                            class="no-padding">
-                            <span class="fileinput-button">
-                                <p-fileUpload customUpload="true" name="ExcelFileUpload" #ExcelFileUpload
-                                    maxFileSize="10000000" auto="auto" accept=".csv,.xls,.xlsx"
-                                    (uploadHandler)="uploadExcel($event)" (onError)="onUploadExcelError()"
-                                    chooseLabel="{{'ImportFromExcel' | localize}}">
-                                </p-fileUpload>
-                            </span>
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <span class="dropdown-item-text text-muted pl-3" href="#">
-                            <small
-                                [innerHTML]="l('ImportToExcelSampleFileDownloadInfo', '<a href=/assets/sampleFiles/ImportRegistrantsSampleFile.xlsx>' + l('ClickHere') + '</a>')"></small>
+                    <a href="javascript:;" *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')"
+                        class="no-padding">
+                        <span class="fileinput-button">
+                            <p-fileUpload customUpload="true" name="ExcelFileUpload" #ExcelFileUpload
+                                maxFileSize="10000000" auto="auto" accept=".csv,.xls,.xlsx"
+                                (uploadHandler)="uploadExcel($event)" (onError)="onUploadExcelError()"
+                                chooseLabel="{{'ImportFromExcel' | localize}}">
+                            </p-fileUpload>
                         </span>
-                    </div>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <span class="dropdown-item-text text-muted pl-3" href="#">
+                        <small
+                            [innerHTML]="l('ImportToExcelSampleFileDownloadInfo', '<a href=/assets/sampleFiles/ImportRegistrantsSampleFile.xlsx>' + l('ClickHere') + '</a>')"></small>
+                    </span>
                 </div>
+            </div>
 
-                <button class="kt-btn btn btn-secondary" type="button" [tooltip]="l('ResetSearch')" container="body"
-                    *ngIf="lazyRefreshEvent" (click)="reset()">
-                    <i class="la la-refresh"></i>
+            <button class="kt-btn btn btn-secondary" type="button" [tooltip]="l('ResetSearch')" container="body"
+                *ngIf="lazyRefreshEvent" (click)="reset()">
+                <i class="la la-refresh"></i>
+            </button>
+            <button class="kt-btn btn btn-secondary" type="button" [tooltip]="'Edit Columns'" container="body"
+                [class.active]="editingColumns" (click)="editingColumns = !editingColumns">
+                <i class="la la-columns"></i>
+            </button>
+            <div class="btn-group" role="group" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Create')">
+                <button class="btn btn-primary" type="button" (click)="addRegistrantModal.show()">
+                    <i class="la la-plus"></i>
+                    {{l("CreateNewRegistrant")}}
                 </button>
-                <button class="kt-btn btn btn-secondary" type="button" [tooltip]="'Edit Columns'" container="body"
-                    [class.active]="editingColumns" (click)="editingColumns = !editingColumns">
-                    <i class="la la-columns"></i>
-                </button>
-                <div class="btn-group" role="group" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Create')">
-                    <button class="btn btn-primary" type="button" (click)="addRegistrantModal.show()">
-                        <i class="la la-plus"></i>
-                        {{l("CreateNewRegistrant")}}
-                    </button>
-                </div>
             </div>
         </div>
     </sub-header>
@@ -310,58 +308,58 @@
                                     <ng-template pTemplate="body" let-registrant>
                                         <tr [pSelectableRow]="registrant">
                                             <td>
-                                                <span class="ui-column-title">{{l("FirstName")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("FirstName")}}</span> -->
                                                 {{registrant.firstName}}<ng-container *ngIf="registrant.firstNameAlias">
                                                     ({{registrant.firstNameAlias}})</ng-container>
                                             </td>
                                             <td>
-                                                <span class="ui-column-title">{{l("LastName")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("LastName")}}</span> -->
                                                 {{registrant.lastName}}<ng-container *ngIf="registrant.lastNameAlias">
                                                     ({{registrant.lastNameAlias}})</ng-container>
                                             </td>
                                             <td>
-                                                <span class="ui-column-title">{{l("CompanyName")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("CompanyName")}}</span> -->
                                                 {{registrant.companyName}}
                                             </td>
                                             <td [tooltip]="registrant.creationTime | luxonFormat: 'llll'"
                                                 container="body">
-                                                <span class="ui-column-title">{{l("DayRegistered")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("DayRegistered")}}</span> -->
                                                 {{registrant.creationTime | luxonFormat: 'l'}}
                                             </td>
                                             <td *ngIf="optionalColumns.packageName">
-                                                <span class="ui-column-title">{{l("Package")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("Package")}}</span> -->
                                                 {{registrant.packageName}}
                                             </td>
                                             <td *ngIf="optionalColumns.type">
-                                                <span class="ui-column-title">{{l("Type")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("Type")}}</span> -->
                                                 {{registrant.type}}
                                             </td>
                                             <td *ngIf="optionalColumns.status">
-                                                <span class="ui-column-title">{{l("Status")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("Status")}}</span> -->
                                                 {{getRegistrantStatusName(registrant.status)}}
                                             </td>
                                             <td *ngIf="optionalColumns.paymentStatus">
-                                                <span class="ui-column-title">{{l("PaymentStatus")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("PaymentStatus")}}</span> -->
                                                 {{getRegistrantPaymentStatusName(registrant.paymentStatus)}}
                                             </td>
                                             <td *ngIf="optionalColumns.confirmationNumber">
-                                                <span class="ui-column-title">{{l("ConfirmationNumber")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("ConfirmationNumber")}}</span> -->
                                                 {{registrant.confirmationNumber}}
                                             </td>
                                             <td *ngIf="optionalColumns.email">
-                                                <span class="ui-column-title">{{l("EmailAddress")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("EmailAddress")}}</span> -->
                                                 {{registrant.emailAddress}}
                                             </td>
                                             <td *ngIf="optionalColumns.clientId">
-                                                <span class="ui-column-title">{{l("ClientId")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("ClientId")}}</span> -->
                                                 {{registrant.clientId}}
                                             </td>
                                             <td *ngIf="optionalColumns.memberId">
-                                                <span class="ui-column-title">{{l("MemberId")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("MemberId")}}</span> -->
                                                 {{registrant.memberId}}
                                             </td>
                                             <td *ngIf="optionalColumns.promoCode">
-                                                <span class="ui-column-title">{{l("PromoCode")}}</span>
+                                                <!-- <span class="ui-column-title">{{l("PromoCode")}}</span> -->
                                                 {{registrant.promoCodeCode}}
                                             </td>
                                         </tr>

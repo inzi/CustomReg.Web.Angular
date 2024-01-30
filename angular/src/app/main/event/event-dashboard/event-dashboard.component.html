@@ -1,23 +1,20 @@
 <div [@routerTransition]>
 
     <sub-header [title]="'Dashboard' | localize">
-        <div class="kt-subheader__toolbar">
-            <div class="kt-subheader__wrapper">
-                <button name="RefreshButton"
-                    *ngIf="selectedDateRange[0] == defaultDateRange[0] && selectedDateRange[1] == defaultDateRange[1]"
-                    class="btn kt-subheader__btn-primary d-print-none" (click)="getEventStatistics(selectedDateRange)">
-                    <i class="la la-refresh"></i>{{l("Refresh")}}
-                </button>
-                <button name="resetSelectedDateRange"
-                    *ngIf="selectedDateRange[0] != defaultDateRange[0] && selectedDateRange[1] != defaultDateRange[1]"
-                    class="btn kt-subheader__btn-secondary d-print-none" (click)="reset()">
-                    <i class="la la-undo"></i>{{ "AllTime" | localize}}
-                </button>
-                <input type="text" class="btn kt-subheader__btn-primary date-range-filter"
-                    #dateRangePicker="bsDaterangepicker" [(ngModel)]="selectedDateRange"
-                    (ngModelChange)="getEventStatistics($event)" bsDaterangepicker
-                    [placeholder]="'AllTime' | localize" />
-            </div>
+        <div role="actions">
+            <button name="RefreshButton"
+                *ngIf="selectedDateRange[0] == defaultDateRange[0] && selectedDateRange[1] == defaultDateRange[1]"
+                class="btn kt-subheader__btn-primary d-print-none" (click)="getEventStatistics(selectedDateRange)">
+                <i class="la la-refresh"></i>{{l("Refresh")}}
+            </button>
+            <button name="resetSelectedDateRange"
+                *ngIf="selectedDateRange[0] != defaultDateRange[0] && selectedDateRange[1] != defaultDateRange[1]"
+                class="btn kt-subheader__btn-secondary d-print-none" (click)="reset()">
+                <i class="la la-undo"></i>{{ "AllTime" | localize}}
+            </button>
+            <input type="text" class="btn kt-subheader__btn-primary date-range-filter"
+                #dateRangePicker="bsDaterangepicker" [(ngModel)]="selectedDateRange"
+                (ngModelChange)="getEventStatistics($event)" bsDaterangepicker [placeholder]="'AllTime' | localize" />
         </div>
     </sub-header>
 

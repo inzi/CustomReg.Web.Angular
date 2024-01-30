@@ -1,17 +1,14 @@
 <div [@routerTransition]>
 
     <sub-header [title]="'Events' | localize" [description]=exhibitingCompanies?.exhibitingCompanies.length>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
-                <button name="RefreshButton" class="btn kt-subheader__btn-primary"
-                    (click)="exhibitingCompanies.reset()">
-                    <i class="la la-refresh"></i>{{l("Refresh")}}
-                </button>
-                <button *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.Create')"
-                    (click)="exhibitingCompanies.add()" class="btn btn-primary">
-                    <i class="la la-plus"></i> {{l("AddExhibitingCompany")}}
-                </button>
-            </div>
+        <div role="actions">
+            <button name="RefreshButton" class="btn kt-subheader__btn-primary" (click)="exhibitingCompanies.reset()">
+                <i class="la la-refresh"></i>{{l("Refresh")}}
+            </button>
+            <button *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.Create')"
+                (click)="exhibitingCompanies.add()" class="btn btn-primary">
+                <i class="la la-plus"></i> {{l("AddExhibitingCompany")}}
+            </button>
         </div>
     </sub-header>
 
