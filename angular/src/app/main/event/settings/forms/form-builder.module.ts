@@ -14,6 +14,7 @@ import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { DragulaModule } from 'ng2-dragula';
 import { ClipboardModule } from 'ngx-clipboard';
 import { ColorPickerModule } from 'primeng/colorpicker';
+import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
 
 import { FormBuilderService } from './form-builder/formbuilder.service';
 import { SelectedFieldService } from './form-builder/selected-field.service';
@@ -63,6 +64,7 @@ import { MultiToolTypeComponent } from './form-builder/reg-settings/multi-tool-t
         DragulaModule.forRoot(),
         ClipboardModule,
         ColorPickerModule,
+        SubheaderModule,
 
         FormBuilderRoutingModule,
 

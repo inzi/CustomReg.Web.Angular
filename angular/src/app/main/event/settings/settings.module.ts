@@ -14,6 +14,7 @@ import { TypeaheadModule } from "ngx-bootstrap/typeahead";
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { TableModule } from 'primeng/table';
+import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
 
 import { WjGridModule } from '@grapecity/wijmo.angular2.grid';
 import { WjGridFilterModule } from '@grapecity/wijmo.angular2.grid.filter';
@@ -68,6 +69,7 @@ import { FileUploadModule } from 'primeng/fileupload';
         AppCommonModule,
         UtilsModule,
         TableModule,
+        SubheaderModule,
         WjGridModule,
         WjGridFilterModule,
         WjGridSheetModule,

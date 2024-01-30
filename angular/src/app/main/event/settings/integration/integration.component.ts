@@ -12,6 +12,14 @@ import { JsonEditorComponent, JsonEditorOptions } from 'ang-jsoneditor';
     animations: [appModuleAnimation()]
 })
 export class IntegrationSettingsComponent extends AppComponentBase implements OnInit {
+    @ViewChild(JsonEditorComponent) editor: JsonEditorComponent;
+
+    editorOptions: JsonEditorOptions;
+    integrationType: IntegrationTypes;
+    integrationSettingsJSON: any;
+    integrationShowGroupName: string;
+
+    saving = false;
 
     constructor(
         injector: Injector,
@@ -19,13 +27,6 @@ export class IntegrationSettingsComponent extends AppComponentBase implements On
     ) {
         super(injector);
     }
-
-    @ViewChild(JsonEditorComponent) editor: JsonEditorComponent;
-
-    editorOptions: JsonEditorOptions;
-    integrationType: IntegrationTypes;
-    integrationSettingsJSON: any;
-    integrationShowGroupName: string;
 
     ngOnInit() {
         this.editorOptions = new JsonEditorOptions();
@@ -45,18 +46,17 @@ export class IntegrationSettingsComponent extends AppComponentBase implements On
 
         this.saveSettings();
     }
-    saving = false;
 
     saveSettings() {
         this.saving = true;
         this._eventService.updateAllSettings(this.event.id, this.event.settings)
             .pipe(finalize(() => this.saving = false))
             .subscribe((result) => {
-                this.notify.success(this.l("SuccessfullySaved"));
+                this.notify.success(this.l('SuccessfullySaved'));
                 this.eventDataService.refresh();
             },
                 () => {
-                    this.message.error(this.l("ErrorSaving"));
+                    this.message.error(this.l('ErrorSaving'));
                 });
     }
 

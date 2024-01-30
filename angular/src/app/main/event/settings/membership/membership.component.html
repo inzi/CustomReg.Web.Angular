@@ -1,92 +1,90 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>{{"MembershipSettings" | localize}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-                {{ "MembershipSettingsHeaderInfo" | localize}}
-            </span>
-        </div>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
+    <sub-header [title]="'MembershipSettings' | localize"
+        [description]="'MembershipSettingsHeaderInfo' | localize"></sub-header>
+
+    <div [class]="containerClass">
+        <div class="card card-custom gutter-b">
+            <div class="card-body">
+
+                <div class="kt-portlet kt-portlet--mobile" [busyIf]="loadingItems || saving">
+                    <div class="kt-portlet__body">
+
+                        <div *ngIf="!bulkEditEnabled">
+                            <div class="btn-group" dropdown>
+
+                                <button class="btn btn-outline-primary" (click)="editMemberModal.show()"
+                                    [disabled]="loadingItems">
+                                    <i class="la la-plus"></i> Add or Edit Single Member
+                                </button>
+
+                                <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right dropdown-excel-operations" *dropdownMenu>
+                                    <a class="dropdown-item" id="ExportRegistrantsToExcelButton"
+                                        (click)="exportToExcel()" href="javascript:;">
+                                        <i class="fa fa-download" style="font-size: 1rem;"></i>
+                                        {{'ExportToExcel' | localize}}
+                                    </a>
+                                    <a href="javascript:;"
+                                        *ngIf="isGranted('Pages.Tenant.Event.Settings.Membership.Edit')"
+                                        class="no-padding">
+                                        <span class="fileinput-button">
+                                            <p-fileUpload customUpload="true" name="ExcelFileUpload" #ExcelFileUpload
+                                                maxFileSize="10000000" auto="auto" accept=".csv,.xls,.xlsx"
+                                                (uploadHandler)="uploadExcel($event)" (onError)="onUploadExcelError()"
+                                                chooseLabel="{{'ImportFromExcel' | localize}}">
+                                            </p-fileUpload>
+                                        </span>
+                                    </a>
+                                    <div class="dropdown-divider"></div>
+                                    <span class="dropdown-item-text text-muted pl-3" href="#"
+                                        *ngIf="isGranted('Pages.Tenant.Event.Settings.Membership.Edit')">
+                                        <small
+                                            [innerHTML]="l('ImportToExcelSampleFileDownloadInfo', '<a href=/assets/sampleFiles/ImportMembersSampleFile.xlsx>' + l('ClickHere') + '</a>')"></small>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-outline-secondary"
+                                (click)="bulkEditEnabled = true; getMembers()">Bulk Edit</button>
+                        </div>
+
+                        <div *ngIf="bulkEditEnabled">
+                            <wj-flex-grid #flexGrid [itemsSource]="data" [frozenColumns]="1"
+                                [isReadOnly]="!isGranted('Pages.Tenant.Event.Settings.Membership.Edit')"
+                                (rowEditStarted)="editing = true" class="bordered" style="max-height: 60vh"
+                                [allowAddNew]="true" [allowDelete]="true" (deletedRow)="editing = true">
+                                <wj-flex-grid-filter #filter></wj-flex-grid-filter>
+                                <wj-flex-grid-column *ngFor="let col of columns" [binding]="col.binding"
+                                    [header]="col.header" [dataType]="col.dataType"
+                                    [isReadOnly]="col.readOnly"></wj-flex-grid-column>
+                            </wj-flex-grid>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <button class="btn btn-lg btn-success" (click)="saveFromEdit()"
+                                        *ngIf="!validationErrors?.length">{{l("Save")}}</button>
+                                    <button class="btn btn-secondary" (click)="cancelEdit();">{{l("Cancel")}}
+                                        <i class="la la-close"></i>
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="alert alert-danger" *ngFor="let error of validationErrors">{{error}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <app-membership-form (onSave)="getMembers()"></app-membership-form>
+
             </div>
         </div>
     </div>
-
-    <div class="kt-content">
-        <div class="kt-portlet kt-portlet--mobile" [busyIf]="loadingItems || saving">
-            <div class="kt-portlet__body">
-
-                <div *ngIf="!bulkEditEnabled">
-                    <div class="btn-group" dropdown>
-
-                        <button class="btn btn-outline-primary" (click)="editMemberModal.show()" [disabled]="loadingItems">
-                            <i class="la la-plus"></i> Add or Edit Single Member
-                        </button>
-
-                        <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
-                        </button>
-                        <div class="dropdown-menu dropdown-menu-right dropdown-excel-operations" *dropdownMenu>
-                            <a class="dropdown-item" id="ExportRegistrantsToExcelButton" (click)="exportToExcel()"
-                                href="javascript:;">
-                                <i class="fa fa-download" style="font-size: 1rem;"></i>
-                                {{'ExportToExcel' | localize}}
-                            </a>
-                            <a href="javascript:;" *ngIf="isGranted('Pages.Tenant.Event.Settings.Membership.Edit')"
-                                class="no-padding">
-                                <span class="fileinput-button">
-                                    <p-fileUpload customUpload="true" name="ExcelFileUpload" #ExcelFileUpload
-                                        maxFileSize="10000000" auto="auto" accept=".csv,.xls,.xlsx"
-                                        (uploadHandler)="uploadExcel($event)" (onError)="onUploadExcelError()"
-                                        chooseLabel="{{'ImportFromExcel' | localize}}">
-                                    </p-fileUpload>
-                                </span>
-                            </a>
-                            <div class="dropdown-divider"></div>
-                            <span class="dropdown-item-text text-muted pl-3" href="#" *ngIf="isGranted('Pages.Tenant.Event.Settings.Membership.Edit')">
-                                <small
-                                    [innerHTML]="l('ImportToExcelSampleFileDownloadInfo', '<a href=/assets/sampleFiles/ImportMembersSampleFile.xlsx>' + l('ClickHere') + '</a>')"></small>
-                            </span>
-                        </div>
-                    </div>
-
-                    <button class="btn btn-outline-secondary" (click)="bulkEditEnabled = true; getMembers()">Bulk Edit</button>
-                </div>
-
-                <div *ngIf="bulkEditEnabled">
-                    <wj-flex-grid #flexGrid [itemsSource]="data" [frozenColumns]="1"
-                        [isReadOnly]="!isGranted('Pages.Tenant.Event.Settings.Membership.Edit')"
-                        (rowEditStarted)="editing = true" class="bordered" style="max-height: 60vh" [allowAddNew]="true"
-                        [allowDelete]="true" (deletedRow)="editing = true">
-                        <wj-flex-grid-filter #filter></wj-flex-grid-filter>
-                        <wj-flex-grid-column *ngFor="let col of columns" [binding]="col.binding" [header]="col.header"
-                            [dataType]="col.dataType" [isReadOnly]="col.readOnly"></wj-flex-grid-column>
-                    </wj-flex-grid>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <button class="btn btn-lg btn-success" (click)="saveFromEdit()" *ngIf="!validationErrors?.length">{{l("Save")}}</button>
-                            <button class="btn btn-secondary" (click)="cancelEdit();">{{l("Cancel")}}
-                                <i class="la la-close"></i>
-                            </button>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="alert alert-danger" *ngFor="let error of validationErrors">{{error}}</div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <app-membership-form (onSave)="getMembers()"></app-membership-form>
-    </div>
-
-
-
 </div>
-<app-edit-member-modal #editMemberModal (modalSave)="notify.info('Refresh Page to see Changes')"></app-edit-member-modal>
+<app-edit-member-modal #editMemberModal
+    (modalSave)="notify.info('Refresh Page to see Changes')"></app-edit-member-modal>

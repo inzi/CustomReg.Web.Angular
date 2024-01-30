@@ -1,350 +1,361 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>{{"ProductsSettings" | localize}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-                {{ "ProductsSettingsHeaderInfo" | localize}}
-            </span>
+    <sub-header [title]="'ProductsSettings' | localize" [description]="'ProductsSettingsHeaderInfo' | localize">
+        <div role="actions">
+            <button role="button" class="btn btn-success" *ngIf="packagesForm.touched" [@fadeInOut]
+                [disabled]="packagesForm.invalid" [buttonBusy]="loadingPackages" (click)="savePackages()">
+                <span>
+                    <i class="la la-save"></i>
+                    <span>{{l("Save")}} {{l("Packages")}}</span>
+                </span>
+            </button>
+            <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched" [@fadeInOut]
+                [disabled]="selectionsForm.invalid" [buttonBusy]="loadingSelections" (click)="saveSelections()">
+                <span>
+                    <i class="la la-save"></i>
+                    <span>{{l("Save")}} {{l("Selections")}}</span>
+                </span>
+            </button>
+            <button class="btn kt-subheader__btn-primary" (click)="pricingPeriodsModal.show()">
+                <i class="la la-calendar"></i> {{l("PricingPeriods")}}
+            </button>
+            <button class="btn kt-subheader__btn-secondary"
+                *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')"
+                [class.active]="showAdvancedSettings" (click)="showAdvancedSettings = !showAdvancedSettings">
+                <i class="la la-gear"></i> {{l("ToggleAdvancedOptions")}}
+            </button>
         </div>
-        <div class="kt-subheader__toolbar d-print-none" *ngIf="!readonly && !loadingPackages && !loadingSelections">
-            <div class="kt-subheader__wrapper">
-                <button role="button" class="btn btn-success" *ngIf="packagesForm.touched" [@fadeInOut]
-                    [disabled]="packagesForm.invalid" [buttonBusy]="loadingPackages" (click)="savePackages()">
-                    <span>
-                        <i class="la la-save"></i>
-                        <span>{{l("Save")}} {{l("Packages")}}</span>
-                    </span>
-                </button>
-                <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched" [@fadeInOut]
-                    [disabled]="selectionsForm.invalid" [buttonBusy]="loadingSelections" (click)="saveSelections()">
-                    <span>
-                        <i class="la la-save"></i>
-                        <span>{{l("Save")}} {{l("Selections")}}</span>
-                    </span>
-                </button>
-                <button class="btn kt-subheader__btn-primary" (click)="pricingPeriodsModal.show()">
-                    <i class="la la-calendar"></i> {{l("PricingPeriods")}}
-                </button>
-                <button class="btn kt-subheader__btn-secondary"
-                    *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')"
-                    [class.active]="showAdvancedSettings" (click)="showAdvancedSettings = !showAdvancedSettings">
-                    <i class="la la-gear"></i> {{l("ToggleAdvancedOptions")}}
-                </button>
-            </div>
-        </div>
-    </div>
+    </sub-header>
 
-    <div class="kt-content" [busyIf]="loadingPackages || loadingSelections">
+    <div [class]="containerClass" [busyIf]="loadingPackages || loadingSelections">
+        <div class="card card-custom gutter-b">
+            <div class="card-body">
 
-        <div class="kt-portlet">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">
-                            {{l("Packages")}}
-                        </h3>
-                    </div>
-                </div>
-            </div>
-            <div class="kt-portlet__body">
-                <div class="kt-section">
-                    <div class="kt-section__sub">
-                        {{l("PackagesDescription")}}
-                    </div>
-                    <div class="kt-section__content">
-                        <form #packagesForm="ngForm" class="kt-form kt-form--state">
-                            <div class="table-responsive">
-                                <table class="table table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th *ngIf="!readonly">
-                                            </th>
-                                            <th class="product-name">
-                                                {{l("PackageName")}}
-                                            </th>
-                                            <th>
-                                                {{l("RegistrantType")}}
-                                            </th>
-                                            <th *ngIf="pricingPeriods.length">
-                                                <i class="la la-calendar-check-o" [tooltip]="l('UsePricingPeriods')"
-                                                    container="body"></i>
-                                            </th>
-                                            <th *ngFor="let pricingPeriod of pricingPeriods">
-                                                {{pricingPeriod.description}} </th>
-                                            <th *ngIf="!pricingPeriods?.length"></th>
-                                            <th *ngIf="showAdvancedSettings">
-                                                {{l("ZeroPriceDisplayText")}}
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr *ngFor="let package of packages">
-                                            <td *ngIf="!readonly">
-                                                <button class="btn btn-secondary btn-sm m-btn--icon-only"
-                                                    [tooltip]="l('MoveUp')" (click)="movePackageUp(package)"
-                                                    [disabled]="packages.indexOf(package) === 0">
-                                                    <i class="la la-arrow-up"></i></button>
-                                                <button class="btn btn-secondary btn-sm m-btn--icon-only"
-                                                    [tooltip]="l('MoveDown')" (click)="movePackageDown(package)"
-                                                    [disabled]="packages.indexOf(package) === packages.length - 1">
-                                                    <i class="la la-arrow-down"></i></button>
-                                                <button role="button"
-                                                    class="btn btn-secondary btn-sm m-btn--icon-only"
-                                                    [tooltip]="l('Delete')" container="body"
-                                                    (click)="deletePackage(package)">
-                                                    <i class="la la-trash"></i>
-                                                </button>
-                                            </td>
-                                            <td>
-                                                <div class="form group">
-                                                    <input type="text" class="form-control" #name="ngModel"
-                                                        name="name-{{package.id}}" [(ngModel)]="package.name" required
-                                                        maxlength="128" [disabled]="readonly"
-                                                        [class.is-invalid]="name.touched && name.invalid" />
-                                                    <span class="form-control-feedback" *ngIf="name.invalid">
-                                                        {{l("Required")}}
-                                                    </span>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="form-group">
-                                                    <input type="text" class="form-control" #registrantType="ngModel"
-                                                        name="registrantType-{{package.id}}"
-                                                        [(ngModel)]="package.registrantType" required maxlength="64"
-                                                        [typeahead]="otherRegistrantTypeNames(package.registrantType)"
-                                                        [disabled]="readonly"
-                                                        [class.is-invalid]="registrantType.touched && registrantType.invalid" />
-                                                    <span class="form-control-feedback"
-                                                        *ngIf="registrantType.touched && registrantType.invalid">
-                                                        {{l("Required")}}
-                                                    </span>
-                                                </div>
-                                            </td>
-                                            <td *ngIf="pricingPeriods.length || package.usePricingPeriods"
-                                                [class.active]="!package.usePricingPeriods">
-                                                <label class="kt-checkbox">
-                                                    <input type="checkbox" class="form-control"
-                                                        name="usePricingPeriods-{{package.id}}"
-                                                        [(ngModel)]="package.usePricingPeriods" [disabled]="readonly">
-                                                    <span></span>
-                                                </label>
-                                            </td>
-                                            <ng-container *ngIf="package.usePricingPeriods; else noPricingPeriods">
-                                                <td *ngFor="let pricingPeriodPrice of pricingPeriods; let i = index">
-                                                    <div class="form-group">
-                                                        <input type="number" min="0.01" step="1"
-                                                            class="form-control kt-input" #priceInput="ngModel"
-                                                            name="pricingPeriodPrice-{{package.id}}-{{i}}"
-                                                            [(ngModel)]="package.pricingPeriodPrices[i]" required
-                                                            placeholder="{{l('Price')}}" [disabled]="readonly"
-                                                            [class.is-invalid]="priceInput.invalid">
-                                                        <div class="form-control-feedback" *ngIf="priceInput.invalid">
-                                                            {{l("Required")}}
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </ng-container>
-                                            <ng-template #noPricingPeriods>
-                                                <td [attr.colspan]="pricingPeriods?.length" class="active">
-                                                    <div class="form-group">
-                                                        <input type="number" min="0.01" step="1"
-                                                            class="form-control kt-input" #basePrice="ngModel"
-                                                            name="basePrice-{{package.id}}"
-                                                            [(ngModel)]="package.basePrice" required
-                                                            placeholder="{{l('Price')}}" [disabled]="readonly"
-                                                            [class.is-invalid]="basePrice.invalid" />
-                                                        <div class=" form-control-feedback" *ngIf="basePrice.invalid">
-                                                            {{l("Required")}}
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </ng-template>
-                                            <td *ngIf="showAdvancedSettings">
-                                                <div class="form-group">
-                                                    <input type="text" class="form-control"
-                                                        name="zeroPriceDisplayText-{{package.id}}"
-                                                        [(ngModel)]="package.zeroPriceDisplayText" maxlength="300" />
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <h3 class="kt-portlet__head-title">
+                                    {{l("Packages")}}
+                                </h3>
                             </div>
-                        </form>
+                        </div>
                     </div>
-                </div>
-            </div>
-            <div class="kt-portlet__foot" *ngIf="!readonly">
-                <div class="row">
-                    <div class="col">
-                        <button role="button" class="btn btn-primary" (click)="addPackage()" *ngIf="!loadingPackages">
-                            <span>
-                                <i class="la la-plus"></i>
-                                <span>{{l("AddPackage")}}</span>
-                            </span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="kt-portlet">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">
-                            {{l("Selections")}}
-                        </h3>
-                    </div>
-                </div>
-            </div>
-            <div class="kt-portlet__body" [busyIf]="loadingSelections">
-                <div class="kt-section">
-                    <div class="kt-section__sub">
-                        {{l("SelectionsDescription")}}
-                    </div>
-                    <div class="kt-section__content">
-                        <form #selectionsForm="ngForm" class="kt-form kt-form--state">
-                            <div class="table-responsive">
-                                <table class="table table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th *ngIf="!readonly">
-                                            </th>
-                                            <th class="product-name">
-                                                {{l("SelectionName")}}
-                                            </th>
-                                            <th>
-                                                {{l("QuantityPerPersonAllowed")}}
-                                            </th>
-                                            <th *ngIf="pricingPeriods.length">
-                                                <i class="la la-calendar-check-o" [tooltip]="l('UsePricingPeriods')"
-                                                    container="body"></i>
-                                            </th>
-                                            <th *ngFor="let pricingPeriod of pricingPeriods">
-                                                {{pricingPeriod.description}} </th>
-                                            <th *ngIf="!pricingPeriods?.length"></th>
-                                            <th *ngIf="showAdvancedSettings">
-                                                {{l("ZeroPriceDisplayText")}}
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr *ngFor="let selection of selections">
-                                            <td *ngIf="!readonly">
-                                                <button class="btn btn-secondary btn-sm m-btn--icon-only"
-                                                [tooltip]="l('MoveUp')" (click)="moveSelectionUp(selection)"
-                                                [disabled]="selections.indexOf(selection) === 0">
-                                                <i class="la la-arrow-up"></i></button>
-                                            <button class="btn btn-secondary btn-sm m-btn--icon-only"
-                                                [tooltip]="l('MoveDown')" (click)="moveSelectionDown(selection)"
-                                                [disabled]="selections.indexOf(selection) === selections.length - 1">
-                                                <i class="la la-arrow-down"></i></button>
-                                                <button role="button"
-                                                    class="btn btn-secondary btn-sm m-btn--icon-only"
-                                                    [tooltip]="l('Delete')" container="body"
-                                                    (click)="deleteSelection(selection)">
-                                                    <i class="la la-trash"></i>
-                                                </button>
-                                            </td>
-                                            <td>
-                                                <div class="form group">
-                                                    <input type="text" class="form-control" #name="ngModel"
-                                                        name="name-{{selection.id}}" [(ngModel)]="selection.name"
-                                                        required maxlength="128" [disabled]="readonly"
-                                                        [class.is-invalid]="name.touched && name.invalid" />
-                                                    <span class="form-control-feedback" *ngIf="name.invalid">
-                                                        {{l("Required")}}
-                                                    </span>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="form-group">
-                                                    <input type="number" class="form-control"
-                                                        [name]="'quantityPerPersonAllowed-' + selection.id"
-                                                        #quantityPerPersonAllowed="ngModel"
-                                                        [(ngModel)]="selection.quantityPerPersonAllowed" required
-                                                        [disabled]="readonly" min="1"
-                                                        [class.is-invalid]="quantityPerPersonAllowed.touched && quantityPerPersonAllowed.invalid" />
-                                                    <span class="form-control-feedback"
-                                                        *ngIf="quantityPerPersonAllowed.touched && quantityPerPersonAllowed.invalid">
-                                                        {{l("MustBeOneOrGreater")}}
-                                                    </span>
-                                                </div>
-                                            </td>
-                                            <td *ngIf="pricingPeriods.length || selection.usePricingPeriods"
-                                                [class.active]="!selection.usePricingPeriods">
-                                                <label class="kt-checkbox">
-                                                    <input type="checkbox" class="form-control"
-                                                        name="usePricingPeriods-{{selection.id}}"
-                                                        [(ngModel)]="selection.usePricingPeriods" [disabled]="readonly">
-                                                    <span></span>
-                                                </label>
-                                            </td>
-                                            <ng-container *ngIf="selection.usePricingPeriods; else noPricingPeriods">
-                                                <td *ngFor="let pricingPeriodPrice of pricingPeriods; let i = index">
-                                                    <div class="form-group">
-                                                        <input type="number" min="0.01" step="1"
-                                                            class="form-control kt-input" #priceInput="ngModel"
-                                                            name="pricingPeriodPrice-{{selection.id}}-{{i}}"
-                                                            [(ngModel)]="selection.pricingPeriodPrices[i]" required
-                                                            placeholder="{{l('Price')}}" [disabled]="readonly"
-                                                            [class.is-invalid]="priceInput.invalid">
-                                                        <div class="form-control-feedback" *ngIf="priceInput.invalid">
-                                                            {{l("Required")}}
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </ng-container>
-                                            <ng-template #noPricingPeriods>
-                                                <td [attr.colspan]="pricingPeriods?.length" class="active">
-                                                    <div class="form-group">
-                                                        <input type="number" min="0.01" step="1"
-                                                            class="form-control kt-input" #basePrice="ngModel"
-                                                            name="basePrice-{{selection.id}}"
-                                                            [(ngModel)]="selection.basePrice" required
-                                                            placeholder="{{l('Price')}}" [disabled]="readonly"
-                                                            [class.is-invalid]="basePrice.invalid" />
-                                                        <div class="form-control-feedback" *ngIf="basePrice.invalid">
-                                                            {{l("Required")}}
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                            </ng-template>
-                                            <td *ngIf="showAdvancedSettings">
-                                                <div class="form-group">
-                                                    <input type="text" class="form-control"
-                                                        name="zeroPriceDisplayText-{{selection.id}}"
-                                                        [(ngModel)]="selection.zeroPriceDisplayText" maxlength="300" />
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                    <div class="kt-portlet__body">
+                        <div class="kt-section">
+                            <div class="kt-section__sub">
+                                {{l("PackagesDescription")}}
                             </div>
-                        </form>
+                            <div class="kt-section__content">
+                                <form #packagesForm="ngForm" class="kt-form kt-form--state">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th *ngIf="!readonly">
+                                                    </th>
+                                                    <th class="product-name">
+                                                        {{l("PackageName")}}
+                                                    </th>
+                                                    <th>
+                                                        {{l("RegistrantType")}}
+                                                    </th>
+                                                    <th *ngIf="pricingPeriods.length">
+                                                        <i class="la la-calendar-check-o"
+                                                            [tooltip]="l('UsePricingPeriods')" container="body"></i>
+                                                    </th>
+                                                    <th *ngFor="let pricingPeriod of pricingPeriods">
+                                                        {{pricingPeriod.description}} </th>
+                                                    <th *ngIf="!pricingPeriods?.length"></th>
+                                                    <th *ngIf="showAdvancedSettings">
+                                                        {{l("ZeroPriceDisplayText")}}
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let package of packages">
+                                                    <td *ngIf="!readonly">
+                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only"
+                                                            [tooltip]="l('MoveUp')" (click)="movePackageUp(package)"
+                                                            [disabled]="packages.indexOf(package) === 0">
+                                                            <i class="la la-arrow-up"></i></button>
+                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only"
+                                                            [tooltip]="l('MoveDown')" (click)="movePackageDown(package)"
+                                                            [disabled]="packages.indexOf(package) === packages.length - 1">
+                                                            <i class="la la-arrow-down"></i></button>
+                                                        <button role="button"
+                                                            class="btn btn-secondary btn-sm m-btn--icon-only"
+                                                            [tooltip]="l('Delete')" container="body"
+                                                            (click)="deletePackage(package)">
+                                                            <i class="la la-trash"></i>
+                                                        </button>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form group">
+                                                            <input type="text" class="form-control" #name="ngModel"
+                                                                name="name-{{package.id}}" [(ngModel)]="package.name"
+                                                                required maxlength="128" [disabled]="readonly"
+                                                                [class.is-invalid]="name.touched && name.invalid" />
+                                                            <span class="form-control-feedback" *ngIf="name.invalid">
+                                                                {{l("Required")}}
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control"
+                                                                #registrantType="ngModel"
+                                                                name="registrantType-{{package.id}}"
+                                                                [(ngModel)]="package.registrantType" required
+                                                                maxlength="64"
+                                                                [typeahead]="otherRegistrantTypeNames(package.registrantType)"
+                                                                [disabled]="readonly"
+                                                                [class.is-invalid]="registrantType.touched && registrantType.invalid" />
+                                                            <span class="form-control-feedback"
+                                                                *ngIf="registrantType.touched && registrantType.invalid">
+                                                                {{l("Required")}}
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td *ngIf="pricingPeriods.length || package.usePricingPeriods"
+                                                        [class.active]="!package.usePricingPeriods">
+                                                        <label class="kt-checkbox">
+                                                            <input type="checkbox" class="form-control"
+                                                                name="usePricingPeriods-{{package.id}}"
+                                                                [(ngModel)]="package.usePricingPeriods"
+                                                                [disabled]="readonly">
+                                                            <span></span>
+                                                        </label>
+                                                    </td>
+                                                    <ng-container
+                                                        *ngIf="package.usePricingPeriods; else noPricingPeriods">
+                                                        <td
+                                                            *ngFor="let pricingPeriodPrice of pricingPeriods; let i = index">
+                                                            <div class="form-group">
+                                                                <input type="number" min="0.01" step="1"
+                                                                    class="form-control kt-input" #priceInput="ngModel"
+                                                                    name="pricingPeriodPrice-{{package.id}}-{{i}}"
+                                                                    [(ngModel)]="package.pricingPeriodPrices[i]"
+                                                                    required placeholder="{{l('Price')}}"
+                                                                    [disabled]="readonly"
+                                                                    [class.is-invalid]="priceInput.invalid">
+                                                                <div class="form-control-feedback"
+                                                                    *ngIf="priceInput.invalid">
+                                                                    {{l("Required")}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </ng-container>
+                                                    <ng-template #noPricingPeriods>
+                                                        <td [attr.colspan]="pricingPeriods?.length" class="active">
+                                                            <div class="form-group">
+                                                                <input type="number" min="0.01" step="1"
+                                                                    class="form-control kt-input" #basePrice="ngModel"
+                                                                    name="basePrice-{{package.id}}"
+                                                                    [(ngModel)]="package.basePrice" required
+                                                                    placeholder="{{l('Price')}}" [disabled]="readonly"
+                                                                    [class.is-invalid]="basePrice.invalid" />
+                                                                <div class=" form-control-feedback"
+                                                                    *ngIf="basePrice.invalid">
+                                                                    {{l("Required")}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </ng-template>
+                                                    <td *ngIf="showAdvancedSettings">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control"
+                                                                name="zeroPriceDisplayText-{{package.id}}"
+                                                                [(ngModel)]="package.zeroPriceDisplayText"
+                                                                maxlength="300" />
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__foot" *ngIf="!readonly">
+                        <div class="row">
+                            <div class="col">
+                                <button role="button" class="btn btn-primary" (click)="addPackage()"
+                                    *ngIf="!loadingPackages">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>{{l("AddPackage")}}</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="kt-portlet__foot" *ngIf="!readonly">
-                <div class="row">
-                    <div class="col">
-                        <button role="button" class="btn btn-primary" (click)="addSelection()"
-                            *ngIf="!loadingSelections">
-                            <span>
-                                <i class="la la-plus"></i>
-                                <span>{{l("AddSelection")}}</span>
-                            </span>
-                        </button>
+
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <h3 class="kt-portlet__head-title">
+                                    {{l("Selections")}}
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body" [busyIf]="loadingSelections">
+                        <div class="kt-section">
+                            <div class="kt-section__sub">
+                                {{l("SelectionsDescription")}}
+                            </div>
+                            <div class="kt-section__content">
+                                <form #selectionsForm="ngForm" class="kt-form kt-form--state">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th *ngIf="!readonly">
+                                                    </th>
+                                                    <th class="product-name">
+                                                        {{l("SelectionName")}}
+                                                    </th>
+                                                    <th>
+                                                        {{l("QuantityPerPersonAllowed")}}
+                                                    </th>
+                                                    <th *ngIf="pricingPeriods.length">
+                                                        <i class="la la-calendar-check-o"
+                                                            [tooltip]="l('UsePricingPeriods')" container="body"></i>
+                                                    </th>
+                                                    <th *ngFor="let pricingPeriod of pricingPeriods">
+                                                        {{pricingPeriod.description}} </th>
+                                                    <th *ngIf="!pricingPeriods?.length"></th>
+                                                    <th *ngIf="showAdvancedSettings">
+                                                        {{l("ZeroPriceDisplayText")}}
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let selection of selections">
+                                                    <td *ngIf="!readonly">
+                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only"
+                                                            [tooltip]="l('MoveUp')" (click)="moveSelectionUp(selection)"
+                                                            [disabled]="selections.indexOf(selection) === 0">
+                                                            <i class="la la-arrow-up"></i></button>
+                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only"
+                                                            [tooltip]="l('MoveDown')"
+                                                            (click)="moveSelectionDown(selection)"
+                                                            [disabled]="selections.indexOf(selection) === selections.length - 1">
+                                                            <i class="la la-arrow-down"></i></button>
+                                                        <button role="button"
+                                                            class="btn btn-secondary btn-sm m-btn--icon-only"
+                                                            [tooltip]="l('Delete')" container="body"
+                                                            (click)="deleteSelection(selection)">
+                                                            <i class="la la-trash"></i>
+                                                        </button>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form group">
+                                                            <input type="text" class="form-control" #name="ngModel"
+                                                                name="name-{{selection.id}}"
+                                                                [(ngModel)]="selection.name" required maxlength="128"
+                                                                [disabled]="readonly"
+                                                                [class.is-invalid]="name.touched && name.invalid" />
+                                                            <span class="form-control-feedback" *ngIf="name.invalid">
+                                                                {{l("Required")}}
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="number" class="form-control"
+                                                                [name]="'quantityPerPersonAllowed-' + selection.id"
+                                                                #quantityPerPersonAllowed="ngModel"
+                                                                [(ngModel)]="selection.quantityPerPersonAllowed"
+                                                                required [disabled]="readonly" min="1"
+                                                                [class.is-invalid]="quantityPerPersonAllowed.touched && quantityPerPersonAllowed.invalid" />
+                                                            <span class="form-control-feedback"
+                                                                *ngIf="quantityPerPersonAllowed.touched && quantityPerPersonAllowed.invalid">
+                                                                {{l("MustBeOneOrGreater")}}
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td *ngIf="pricingPeriods.length || selection.usePricingPeriods"
+                                                        [class.active]="!selection.usePricingPeriods">
+                                                        <label class="kt-checkbox">
+                                                            <input type="checkbox" class="form-control"
+                                                                name="usePricingPeriods-{{selection.id}}"
+                                                                [(ngModel)]="selection.usePricingPeriods"
+                                                                [disabled]="readonly">
+                                                            <span></span>
+                                                        </label>
+                                                    </td>
+                                                    <ng-container
+                                                        *ngIf="selection.usePricingPeriods; else noPricingPeriods">
+                                                        <td
+                                                            *ngFor="let pricingPeriodPrice of pricingPeriods; let i = index">
+                                                            <div class="form-group">
+                                                                <input type="number" min="0.01" step="1"
+                                                                    class="form-control kt-input" #priceInput="ngModel"
+                                                                    name="pricingPeriodPrice-{{selection.id}}-{{i}}"
+                                                                    [(ngModel)]="selection.pricingPeriodPrices[i]"
+                                                                    required placeholder="{{l('Price')}}"
+                                                                    [disabled]="readonly"
+                                                                    [class.is-invalid]="priceInput.invalid">
+                                                                <div class="form-control-feedback"
+                                                                    *ngIf="priceInput.invalid">
+                                                                    {{l("Required")}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </ng-container>
+                                                    <ng-template #noPricingPeriods>
+                                                        <td [attr.colspan]="pricingPeriods?.length" class="active">
+                                                            <div class="form-group">
+                                                                <input type="number" min="0.01" step="1"
+                                                                    class="form-control kt-input" #basePrice="ngModel"
+                                                                    name="basePrice-{{selection.id}}"
+                                                                    [(ngModel)]="selection.basePrice" required
+                                                                    placeholder="{{l('Price')}}" [disabled]="readonly"
+                                                                    [class.is-invalid]="basePrice.invalid" />
+                                                                <div class="form-control-feedback"
+                                                                    *ngIf="basePrice.invalid">
+                                                                    {{l("Required")}}
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </ng-template>
+                                                    <td *ngIf="showAdvancedSettings">
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control"
+                                                                name="zeroPriceDisplayText-{{selection.id}}"
+                                                                [(ngModel)]="selection.zeroPriceDisplayText"
+                                                                maxlength="300" />
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__foot" *ngIf="!readonly">
+                        <div class="row">
+                            <div class="col">
+                                <button role="button" class="btn btn-primary" (click)="addSelection()"
+                                    *ngIf="!loadingSelections">
+                                    <span>
+                                        <i class="la la-plus"></i>
+                                        <span>{{l("AddSelection")}}</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
-
-
     </div>
 </div>
 <app-pricing-periods-modal #pricingPeriodsModal (modalSave)="pricingPeriodsChanged($event)">

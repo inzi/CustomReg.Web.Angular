@@ -1,141 +1,138 @@
 <div [@routerTransition]>
-  <div class="kt-subheader kt-grid__item">
-    <div class="kt-subheader__main">
-      <h3 class="kt-subheader__title">
-        <span>{{"GeneralSettings" | localize}}</span>
-      </h3>
-      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-      <span class="kt-subheader__desc d-print-none">
-        {{l("GeneralSettingsHeaderInfo")}}
-      </span>
-    </div>
-    <div class="kt-subheader__toolbar d-print-none">
+    <sub-header [title]="'GeneralSettings' | localize"
+        [description]="'GeneralSettingsHeaderInfo' | localize"></sub-header>
 
-    </div>
-  </div>
+    <div [class]="containerClass">
+        <div class="card card-custom gutter-b">
+            <div class="card-body">
 
-  <div class="kt-content">
-    <div class="row">
+                <div class="row">
+                    <div class="col-lg-6" *ngIf="event?.settings" [busyIf]="saving">
 
-      <div class="col-lg-6" *ngIf="event?.settings" [busyIf]="saving">
+                        <div class="kt-portlet kt-portlet--mobile">
+                            <div class="kt-portlet__body">
 
-        <div class="kt-portlet kt-portlet--mobile">
-          <div class="kt-portlet__body">
+                                <div class="form-group">
+                                    <div class="kt-checkbox-list">
+                                        <label class="kt-checkbox">
+                                            <input type="checkbox" class="form-control"
+                                                [(ngModel)]="event.settings.isQualificationEnabled"
+                                                (change)="saveSettings()" name="isQualificationEnabled" />
+                                            {{l("QualificationEnabled")}}
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                    <div class="alert alert-info" *ngIf="event.settings.isQualificationEnabled">
+                                        {{l('QualificationEnabledTooltip')}}</div>
+                                </div>
 
-            <div class="form-group">
-              <div class="kt-checkbox-list">
-                <label class="kt-checkbox">
-                  <input type="checkbox" class="form-control" [(ngModel)]="event.settings.isQualificationEnabled"
-                    (change)="saveSettings()" name="isQualificationEnabled" />
-                  {{l("QualificationEnabled")}}
-                  <span></span>
-                </label>
-              </div>
-              <div class="alert alert-info" *ngIf="event.settings.isQualificationEnabled">
-                {{l('QualificationEnabledTooltip')}}</div>
-            </div>
+                                <div class="form-group">
+                                    <div class="kt-checkbox-list">
+                                        <label class="kt-checkbox">
+                                            <input type="checkbox" class="form-control"
+                                                [(ngModel)]="event.settings.photoRequiredForCheckin"
+                                                (change)="saveSettings()" name="photoRequiredForCheckin" />
+                                            Photo Required for Check-In
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                    <div class="alert alert-info" *ngIf="event.settings.photoRequiredForCheckin">
+                                        Photo must be on the attendee's record before printing badge.
+                                    </div>
+                                </div>
 
-            <div class="form-group">
-              <div class="kt-checkbox-list">
-                <label class="kt-checkbox">
-                  <input type="checkbox" class="form-control" [(ngModel)]="event.settings.photoRequiredForCheckin"
-                    (change)="saveSettings()" name="photoRequiredForCheckin" />
-                  Photo Required for Check-In
-                  <span></span>
-                </label>
-              </div>
-              <div class="alert alert-info" *ngIf="event.settings.photoRequiredForCheckin">
-                Photo must be on the attendee's record before printing badge.
-              </div>
-            </div>
+                                <div class="form-group">
+                                    <div class="kt-checkbox-list">
+                                        <label class="kt-checkbox">
+                                            <input type="checkbox" class="form-control"
+                                                [(ngModel)]="event.settings.checkinEmailEnabled"
+                                                (change)="saveSettings()" name="checkinEmailEnabled" />
+                                            Check-In Email Enabled
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                    <div class="alert alert-info" *ngIf="event.settings.checkinEmailEnabled">
+                                        Attendee will be sent an email upon check-in. Can be used as a digital badge, to
+                                        relay information, or
+                                        for sponsorship material.
+                                    </div>
+                                </div>
 
-            <div class="form-group">
-              <div class="kt-checkbox-list">
-                <label class="kt-checkbox">
-                  <input type="checkbox" class="form-control" [(ngModel)]="event.settings.checkinEmailEnabled"
-                    (change)="saveSettings()" name="checkinEmailEnabled" />
-                  Check-In Email Enabled
-                  <span></span>
-                </label>
-              </div>
-              <div class="alert alert-info" *ngIf="event.settings.checkinEmailEnabled">
-                Attendee will be sent an email upon check-in. Can be used as a digital badge, to relay information, or
-                for sponsorship material.
-              </div>
-            </div>
+                                <div class="form-group">
+                                    <div class="kt-checkbox-list">
+                                        <label class="kt-checkbox">
+                                            <input type="checkbox" class="form-control"
+                                                [checked]="event.settings.multiRegEnabled" (change)="toggleMultiReg()"
+                                                name="multiRegEnabled" />{{l("MultiRegEnabled")}}
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group" *ngIf="event.settings.multiRegEnabled">
+                                    <div class="kt-portlet kt-portlet--mobile">
+                                        <div class="kt-portlet__body">
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <label for="multiRegLimit">{{l("MultiRegLimit")}}</label>
+                                                    <input type="number" class="form-control"
+                                                        [(ngModel)]="event.settings.multiRegLimit" min="2" max="10" />
+                                                    <button type="button" class="btn btn-primary"
+                                                        style="margin-top:20px;" (click)="saveMultiReg()">
+                                                        <i class="la la-save"></i> {{l("Save")}}
+                                                    </button>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div
+                                                        *ngFor="let multiDiscount of multiRegDiscounts | slice:0:event.settings.multiRegLimit-1">
+                                                        <input type="number" [(ngModel)]="multiDiscount.discountPercent"
+                                                            style="width:80px" min="0" max="100" step="0.01" />
+                                                        {{l("MultiRegPercentDiscountFor{0}",
+                                                        multiDiscount.quantity)}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
-            <div class="form-group">
-              <div class="kt-checkbox-list">
-                <label class="kt-checkbox">
-                  <input type="checkbox" class="form-control" [checked]="event.settings.multiRegEnabled"
-                    (change)="toggleMultiReg()" name="multiRegEnabled" />{{l("MultiRegEnabled")}}
-                  <span></span>
-                </label>
-              </div>
-            </div>
-            <div class="form-group" *ngIf="event.settings.multiRegEnabled">
-              <div class="kt-portlet kt-portlet--mobile">
-                <div class="kt-portlet__body">
-                  <div class="row">
-                    <div class="col-md-3">
-                      <label for="multiRegLimit">{{l("MultiRegLimit")}}</label>
-                      <input type="number" class="form-control" [(ngModel)]="event.settings.multiRegLimit" min="2"
-                        max="10" />
-                      <button type="button" class="btn btn-primary" style="margin-top:20px;" (click)="saveMultiReg()">
-                        <i class="la la-save"></i> {{l("Save")}}
-                      </button>
+                            </div>
+                        </div>
+
                     </div>
-                    <div class="col-md-9">
-                      <div *ngFor="let multiDiscount of multiRegDiscounts | slice:0:event.settings.multiRegLimit-1">
-                        <input type="number" [(ngModel)]="multiDiscount.discountPercent" style="width:80px" min="0"
-                          max="100" step="0.01" /> {{l("MultiRegPercentDiscountFor{0}",
-                        multiDiscount.quantity)}}
-                      </div>
+
+
+                    <div class="col-lg-6">
                     </div>
-                  </div>
+
                 </div>
-              </div>
+                <app-attendee-portal-settings></app-attendee-portal-settings>
+                <app-exhibitor-portal-settings></app-exhibitor-portal-settings>
+
+
+                <div class="kt-portlet kt-portlet--mobile" [busyIf]="saving">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            Advanced Reports
+                        </div>
+                    </div>
+
+                    <div class="kt-portlet__body">
+
+                        <div class="form-group">
+                            <label>PowerBI WorkspaceId</label>
+                            <input type="text" class="form-control" #powerBIWorkspaceIdInput="ngModel" name="lastName"
+                                [(ngModel)]="event.settings.powerBIWorkspaceId" maxlength="128" />
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" (disabled)="!powerBIWorkspaceIdInput.touched"
+                                (click)="setPowerBIWorkspaceId()" [busyIf]="saving">{{l('Save')}}</button>
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
-
-          </div>
         </div>
-
-      </div>
-
-
-      <div class="col-lg-6">
-      </div>
-
     </div>
-    <app-attendee-portal-settings></app-attendee-portal-settings>
-    <app-exhibitor-portal-settings></app-exhibitor-portal-settings>
-
-
-    <div class="kt-portlet kt-portlet--mobile" [busyIf]="saving">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          Advanced Reports
-        </div>
-      </div>
-
-      <div class="kt-portlet__body">
-
-        <div class="form-group">
-          <label>PowerBI WorkspaceId</label>
-          <input type="text" class="form-control" #powerBIWorkspaceIdInput="ngModel" name="lastName"
-            [(ngModel)]="event.settings.powerBIWorkspaceId" maxlength="128" />
-        </div>
-        <div>
-          <button class="btn btn-primary" 
-          (disabled)="!powerBIWorkspaceIdInput.touched"
-          (click)="setPowerBIWorkspaceId()"
-          [busyIf]="saving"
-          >{{l('Save')}}</button>
-        </div>
-
-      </div>
-    </div>
-
-  </div>
 
 </div>
