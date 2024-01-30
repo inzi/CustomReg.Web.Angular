@@ -1,4 +1,4 @@
-import { Component, OnInit, Injector } from '@angular/core';
+import { Component, OnInit, Injector, AfterViewInit } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ReportsServiceProxy, GeographicReportDto, RegistrantStatus } from '@shared/service-proxies/service-proxies';
@@ -9,7 +9,7 @@ require('jqvmap/dist/jquery.vmap.min.js');
 require('jqvmap/dist/maps/jquery.vmap.world.js');
 require('jqvmap/dist/maps/jquery.vmap.usa.js');
 
-import { DateTime,Interval } from 'luxon';
+import { DateTime, Interval } from 'luxon';
 import * as _ from 'lodash';
 import * as $ from 'jquery';
 import { finalize } from 'rxjs/operators';
@@ -20,12 +20,12 @@ import { finalize } from 'rxjs/operators';
     styleUrls: ['./geographic.component.css'],
     animations: [appModuleAnimation()]
 })
-export class GeographicComponent extends AppComponentBase implements OnInit {
+export class GeographicComponent extends AppComponentBase implements OnInit, AfterViewInit {
 
     data: GeographicReportDto[];
     dataFiltered: GeographicReportDto[];
-    countries: { name: string, iso2: string, count: number }[] = [];
-    usStates: { name: string, count: number }[] = [];
+    countries: { name: string; iso2: string; count: number }[] = [];
+    usStates: { name: string; count: number }[] = [];
 
     //cols
 
@@ -47,6 +47,7 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
     registrantTypes = this.event.registrantTypes;
     registrantType = '';
     status: RegistrantStatus;
+    loading = false;
 
     constructor(
         injector: Injector,
@@ -55,7 +56,6 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
         super(injector);
     }
 
-    loading = false;
 
     ngOnInit() {
         this.loading = true;
@@ -68,6 +68,9 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
             });
     }
 
+    ngAfterViewInit() {
+
+    }
 
     resetFilters() {
         this.selectedDateRange = undefined;
@@ -81,7 +84,7 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
 
         if (this.selectedDateRange) {
             this.dataFiltered = this.dataFiltered.filter(x =>
-                Interval.fromDateTimes(this.selectedDateRange[0],this.selectedDateRange[1]).contains(x.creationTime)
+                Interval.fromDateTimes(this.selectedDateRange[0], this.selectedDateRange[1]).contains(x.creationTime)
                 // x.creationTime.isBetween(
                 //     moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
                 //     moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
@@ -128,6 +131,7 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
         );
 
         $('#worldMap').replaceWith('<div id="worldMap" class="mb-5" style="height: 500px; width: 100%;"></div>');
+        // #TODO: This is failing with .vectorMap is not a function. Need to look at alternate change
         $('#worldMap').vectorMap({
             map: 'world_en',
             backgroundColor: '#fff',
@@ -153,7 +157,7 @@ export class GeographicComponent extends AppComponentBase implements OnInit {
                 let count = this.dataFiltered.filter(item => item.addressTwoLetterISORegionName && item.addressTwoLetterISORegionName === 'US' &&
                     item.addressAdministrativeDivision && item.addressAdministrativeDivision.localeCompare(s.name) === 0).length;
                 return [s.iso.toLowerCase(), count];
-            }).filter((x:any) => x[1] > 0) //filter out zeros
+            }).filter((x: any) => x[1] > 0) //filter out zeros
         );
 
         $('#usMap').replaceWith('<div id="usMap" class="mb-5" style="height: 500px; width: 100%;"></div>');

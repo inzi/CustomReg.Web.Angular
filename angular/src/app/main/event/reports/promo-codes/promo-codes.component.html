@@ -1,84 +1,75 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>{{"PromoCodesReport" | localize}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
+    <sub-header [title]="'PromoCodesReport' | localize"></sub-header>
 
-            </span>
-        </div>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
+    <div [class]="containerClass" [busyIf]="loading">
+        <div class="card card-custom gutter-b">
+            <div class="card-body">
 
-            </div>
-        </div>
-    </div>
-
-    <div class="kt-content" [busyIf]="loading">
-        <div class="row" *ngIf="!loading">
-            <div class="col-md-6">
-                <div class="kt-portlet kt-portlet--mobile">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <span class="kt-portlet__head-icon">
-                                    <i class="la la-filter"></i>
-                                </span>
-                                <h3 class="kt-portlet__head-title">
-                                    {{l("ReportFilters")}}
-                                </h3>
+                <div class="row" *ngIf="!loading">
+                    <div class="col-md-6">
+                        <div class="kt-portlet kt-portlet--mobile">
+                            <div class="kt-portlet__head">
+                                <div class="kt-portlet__head-label">
+                                    <div class="kt-portlet__head-label">
+                                        <span class="kt-portlet__head-icon">
+                                            <i class="la la-filter"></i>
+                                        </span>
+                                        <h3 class="kt-portlet__head-title">
+                                            {{l("ReportFilters")}}
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="kt-portlet__head-toolbar d-print-none">
+                                    <div class="kt-portlet__head-group">
+                                        <button type="button" class="btn btn-circle btn-secondary"
+                                            (click)="resetFilters()">
+                                            <i class="la la-undo"></i> {{l("Reset")}}</button>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="kt-portlet__head-toolbar d-print-none">
-                            <div class="kt-portlet__head-group">
-                                <button type="button" class="btn btn-circle btn-secondary" (click)="resetFilters()">
-                                    <i class="la la-undo"></i> {{l("Reset")}}</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="kt-portlet__body">
-                        <div class="form-group row">
-                            <label class="col-md-3 control-label">{{l("DateRange")}}</label>
-                            <div class="col-md-9">
-                                <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
-                                    (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
+                            <div class="kt-portlet__body">
+                                <div class="form-group row">
+                                    <label class="col-md-3 control-label">{{l("DateRange")}}</label>
+                                    <div class="col-md-9">
+                                        <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
+                                            (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="kt-portlet kt-portlet--mobile">
-                    <div class="kt-portlet__body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="kt-portlet kt-portlet--mobile">
+                            <div class="kt-portlet__body">
 
-                        <p-table #promoCodesDT [value]="dataFiltered" [columns]="promoCodeCols" [responsive]="true"
-                            sortField="code" stateStorage="local" stateKey="promoCodes-local"
-                            [exportFilename]="promoCodeExportFileName">
-                            <ng-template pTemplate="header" let-columns>
-                                <tr>
-                                    <th *ngFor="let col of columns" [pSortableColumn]="col.field">{{col.header}}
-                                        <p-sortIcon [field]="col.field"></p-sortIcon>
-                                    </th>
-                                </tr>
-                            </ng-template>
-                            <ng-template pTemplate="body" let-rowData let-columns="columns">
-                                <tr>
-                                    <td *ngFor="let col of columns">
-                                        {{rowData[col.field]}}
-                                    </td>
-                                </tr>
-                            </ng-template>
-                        </p-table>
+                                <p-table #promoCodesDT [value]="dataFiltered" [columns]="promoCodeCols"
+                                    [responsive]="true" sortField="code" stateStorage="local"
+                                    stateKey="promoCodes-local" [exportFilename]="promoCodeExportFileName">
+                                    <ng-template pTemplate="header" let-columns>
+                                        <tr>
+                                            <th *ngFor="let col of columns" [pSortableColumn]="col.field">{{col.header}}
+                                                <p-sortIcon [field]="col.field"></p-sortIcon>
+                                            </th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-rowData let-columns="columns">
+                                        <tr>
+                                            <td *ngFor="let col of columns">
+                                                {{rowData[col.field]}}
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+                                </p-table>
 
+                            </div>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
-
     </div>
 
 </div>

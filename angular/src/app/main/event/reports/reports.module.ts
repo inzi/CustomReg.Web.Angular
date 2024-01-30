@@ -5,6 +5,7 @@ import { RouterModule } from '@angular/router';
 
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
+import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
 
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
@@ -38,6 +39,7 @@ import { StatusComponent } from './filters/status/status.component';
 
         AppCommonModule,
         UtilsModule,
+        SubheaderModule,
 
         TooltipModule,
         BsDropdownModule,
