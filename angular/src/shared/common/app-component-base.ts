@@ -23,7 +23,8 @@ import { TrackingService } from '@shared/common/tracking/tracking.service';
 import { Title } from '../../../node_modules/@angular/platform-browser';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { ActivatedRoute } from '@angular/router';
-// import { Observable } from 'rxjs';
+import { CriService } from '@shared/common/cri/cri.service';
+import { LuxFormatEnum } from '@shared/AppEnums';
 
 interface AbpEventSubscription {
     eventName: string;
@@ -59,6 +60,9 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
     activatedRoute: ActivatedRoute;
     private ngxSpinnerTextService: NgxSpinnerTextService;
     
+    criService: CriService;
+    public LuxFormatEnum: typeof LuxFormatEnum;
+
     ngOnInit(): void {
         console.log('app component base', this.activatedRoute.data);
     }
@@ -107,7 +111,8 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
             let title = e ? (e.name + ' | CustomReg') : 'CustomReg';
             this.setTitle(title);
         });
-        
+        this.criService= injector.get(CriService);
+        this.LuxFormatEnum= LuxFormatEnum;
     }
 
     get currentTheme(): UiCustomizationSettingsDto {
