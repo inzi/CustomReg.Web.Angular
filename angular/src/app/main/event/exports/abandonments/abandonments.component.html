@@ -1,15 +1,13 @@
 <div [@routerTransition]>
     <sub-header [title]="'Abandonments' | localize" [description]=flexGrid?.collectionView?.items?.length>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
-                <button class="btn btn-outline-secondary" *ngIf="this.flexGrid?.selectedItems[0]"
-                    (click)="delete(this.flexGrid.selectedItems[0].emailAddress)" [buttonBusy]="exporting"
-                    [busyText]="l('SavingWithThreeDot')">
-                    <i class="la la-trash"></i> {{l("Delete")}}</button>
-                <button class="btn btn-outline-success" *ngIf="this.flexGrid?.itemsSource.length" (click)="export()"
-                    [disabled]="!data?.length" [buttonBusy]="exporting" [busyText]="l('SavingWithThreeDot')">
-                    <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
-            </div>
+        <div role="actions">
+            <button class="btn btn-outline-secondary" *ngIf="this.flexGrid?.selectedItems[0]"
+                (click)="delete(this.flexGrid.selectedItems[0].emailAddress)" [buttonBusy]="exporting"
+                [busyText]="l('SavingWithThreeDot')">
+                <i class="la la-trash"></i> {{l("Delete")}}</button>
+            <button class="btn btn-outline-success" *ngIf="this.flexGrid?.itemsSource.length" (click)="export()"
+                [disabled]="!data?.length" [buttonBusy]="exporting" [busyText]="l('SavingWithThreeDot')">
+                <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
         </div>
     </sub-header>
 

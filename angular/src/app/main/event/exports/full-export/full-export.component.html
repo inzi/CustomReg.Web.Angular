@@ -1,6 +1,6 @@
 <div [@routerTransition]>
     <sub-header [title]="'FullExport' | localize" [description]=flexGrid?.collectionView?.items?.length>
-        <div class="kt-subheader__toolbar d-print-none">
+        <div role="actions">
             <button type="button" class="btn btn-secondary btn-icon" *ngIf="selectedDefinition"
                 (click)="deleteDefinition(selectedDefinition)">
                 <i class="la la-trash"></i>
