@@ -21,6 +21,7 @@ export class RootComponent {
         // googleTagManager: Angulartics2GoogleTagManager
         ) {
         this.ngxSpinnerText = ngxSpinnerText;
+        
 		// googleAnalytics.startTracking();
         // googleTagManager.startTracking();
     }

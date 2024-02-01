@@ -3,7 +3,7 @@ import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { EventServiceProxy, IntegrationTypes } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { finalize } from 'rxjs/operators';
-import { JsonEditorComponent, JsonEditorOptions } from 'ang-jsoneditor';
+import { JsonEditorComponent, JsonEditorOptions } from "@maaxgr/ang-jsoneditor";
 
 @Component({
     selector: 'integration-settings',
@@ -21,21 +21,25 @@ export class IntegrationSettingsComponent extends AppComponentBase implements On
 
     saving = false;
 
+
     constructor(
         injector: Injector,
         private _eventService: EventServiceProxy
     ) {
         super(injector);
+        this.editorOptions = new JsonEditorOptions();
+        this.editorOptions.modes = ['code', 'text', 'tree', 'view']; // set all allowed modes
+        this.editorOptions.mode = 'tree';
+        this.editorOptions.statusBar = false;
+
     }
 
     ngOnInit() {
-        this.editorOptions = new JsonEditorOptions();
-        this.editorOptions.mode = 'tree';
-        this.editorOptions.modes = ['code', 'text', 'tree', 'view']; // set all allowed modes
-        this.editorOptions.statusBar = false;
+
+        this.integrationSettingsJSON = JSON.parse(this.event.settings.integrationSettingsJson);
         this.integrationType = this.event.settings.integration;
         this.integrationShowGroupName = this.event.settings.integrationShowGroupName;
-        this.integrationSettingsJSON = JSON.parse(this.event.settings.integrationSettingsJson);
+
     }
 
     saveIntegrationSettings(): void {
