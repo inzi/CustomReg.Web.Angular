@@ -59,7 +59,7 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
 
     activatedRoute: ActivatedRoute;
     private ngxSpinnerTextService: NgxSpinnerTextService;
-    
+
     criService: CriService;
     public LuxFormatEnum: typeof LuxFormatEnum;
 
@@ -103,8 +103,9 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
         this.spinnerService = injector.get(NgxSpinnerService);
         this.ngxSpinnerTextService = injector.get(NgxSpinnerTextService);
         this.activatedRoute = injector.get(ActivatedRoute);
+        this.tracking = injector.get(TrackingService);
         this.titleService = injector.get(Title)
-        
+
         this.eventDataService = injector.get(EventDataService);
         this.eventDataService.$eventChanged.subscribe(e => this.event = e);
         this.eventDataService.$eventChanged.subscribe(e => {
@@ -195,7 +196,7 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
     hideMainSpinner(text?: string): void {
         this.spinnerService.hide();
     }
-    
+
     setTitle(title: string): void {
         this.titleService.setTitle(title);
     }
