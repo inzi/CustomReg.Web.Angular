@@ -11,8 +11,10 @@ require('jqvmap/dist/maps/jquery.vmap.usa.js');
 
 import { DateTime, Interval } from 'luxon';
 import * as _ from 'lodash';
-import * as $ from 'jquery';
+// import * as $ from 'jquery';
 import { finalize } from 'rxjs/operators';
+
+declare let $: any;
 
 @Component({
     selector: 'report-geographic',
