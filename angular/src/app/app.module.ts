@@ -78,7 +78,7 @@ import { ActiveDelegatedUsersComboComponent } from './shared/layout/topbar/activ
 
 import { DefaultLogoComponent } from './shared/layout/themes/default/default-logo.component';
 
-import { Angulartics2Module,Angulartics2GoogleAnalytics } from 'angulartics2';
+import { Angulartics2Module, Angulartics2GoogleAnalytics } from 'angulartics2';
 
 // Metronic
 import {

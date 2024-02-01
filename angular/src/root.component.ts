@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { NgxSpinnerTextService } from '@app/shared/ngx-spinner-text.service';
-// import { Angulartics2Module } from 'angulartics2';
-// import { Angulartics2GoogleAnalytics,Angulartics2GoogleTagManager } from 'angulartics2';
+import { Angulartics2Module } from 'angulartics2';
+import { Angulartics2GoogleAnalytics, Angulartics2GoogleTagManager } from 'angulartics2';
 
 @Component({
     selector: 'app-root',
@@ -17,13 +17,13 @@ export class RootComponent {
 
     constructor(
     	ngxSpinnerText: NgxSpinnerTextService,
-        // googleAnalytics: Angulartics2GoogleAnalytics,
-        // googleTagManager: Angulartics2GoogleTagManager
+        googleAnalytics: Angulartics2GoogleAnalytics,
+        googleTagManager: Angulartics2GoogleTagManager
         ) {
         this.ngxSpinnerText = ngxSpinnerText;
-        
-		// googleAnalytics.startTracking();
-        // googleTagManager.startTracking();
+
+		googleAnalytics.startTracking();
+        googleTagManager.startTracking();
     }
 
     getSpinnerText(): string {
