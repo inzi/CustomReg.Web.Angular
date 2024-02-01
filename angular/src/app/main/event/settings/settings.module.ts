@@ -19,7 +19,7 @@ import { WjGridModule } from '@grapecity/wijmo.angular2.grid';
 import { WjGridFilterModule } from '@grapecity/wijmo.angular2.grid.filter';
 import { WjGridSheetModule } from '@grapecity/wijmo.angular2.grid.sheet';
 
-import { NgJsonEditorModule } from 'ang-jsoneditor';
+import { AngJsoneditorModule } from '@maaxgr/ang-jsoneditor'
 
 import { SettingsRoutingModule } from '@app/main/event/settings/settings-routing.module';
 
@@ -74,7 +74,7 @@ import { FileUploadModule } from 'primeng/fileupload';
         FileUploadModule,
         SettingsRoutingModule,
         // TagInputModule,
-        NgJsonEditorModule,
+        AngJsoneditorModule
     ],
     declarations: [
         GeneralSettingsComponent,

@@ -299,7 +299,7 @@
               "node_modules/jquery/dist/jquery.js",
               "src/assets/jQuery-Seat-Charts/jquery.seat-charts-1.1.5.min.js",
               "node_modules/froala-editor/js/froala_editor.pkgd.min.js",
-              "node_modules/jszip/dist/jszip.min.js"
+              "node_modules/jszip/dist/jszip.min.js",
 
               "src/assets/metronic/common/js/components/menu.js",
               "src/assets/metronic/common/js/components/offcanvas.js",
