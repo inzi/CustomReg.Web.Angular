@@ -18,4 +18,5 @@ import 'core-js/es/reflect';
 import { finalize } from 'rxjs/operators';
 import 'zone.js';
 
+// required for ng-dragula
 (window as any).global = window;
