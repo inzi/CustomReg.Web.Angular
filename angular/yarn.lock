@@ -2715,11 +2715,6 @@
   dependencies:
     "@types/d3-path" "^2"
 
-"@types/dragula@^2.1.34":
-  version "2.1.39"
-  resolved "https://registry.yarnpkg.com/@types/dragula/-/dragula-2.1.39.tgz#adf718ac78594f33562651d591f22a2575559b18"
-  integrity sha512-MC6C61MJ1+RZjyFujDXgLoslsFnY19Zoo5p13PNDU5X/t+gPychd2onam9IGHSc3Al36yw3jd4mcIaTX95RQCA==
-
 "@types/eslint-scope@^3.7.3":
   version "3.7.4"
   resolved "https://registry.yarnpkg.com/@types/eslint-scope/-/eslint-scope-3.7.4.tgz#37fc1223f0786c39627068a12e94d6e6fc61de16"
@@ -5177,7 +5172,7 @@ domutils@^2.8.0:
     domelementtype "^2.2.0"
     domhandler "^4.2.0"
 
-dragula@^3.7.2:
+dragula@^3.7.3:
   version "3.7.3"
   resolved "https://registry.yarnpkg.com/dragula/-/dragula-3.7.3.tgz#909460fd0b4acba5409c6dbb1b64d24f5bc9efb6"
   integrity sha512-/rRg4zRhcpf81TyDhaHLtXt6sEywdfpv1cRUMeFFy7DuypH2U0WUL0GTdyAQvXegviT4PJK4KuMmOaIDpICseQ==
@@ -8625,13 +8620,12 @@ ng-recaptcha@^11.0.0:
     "@types/grecaptcha" "^3.0.3"
     tslib "^2.2.0"
 
-ng2-dragula@^2.1.1:
-  version "2.1.1"
-  resolved "https://registry.yarnpkg.com/ng2-dragula/-/ng2-dragula-2.1.1.tgz#350e78978b6f7e1ea0b16c61ba78161c84ec6386"
-  integrity sha512-PSo6N2Ja894KDogVLLBI0Hzpylikay7L1hWqp+qQmW+qsNsNT9J/6J2Qim9XwGzK4VQZjAwBJaJjgJ/TijRkLQ==
+ng2-dragula@^3.2.0:
+  version "3.2.0"
+  resolved "https://registry.yarnpkg.com/ng2-dragula/-/ng2-dragula-3.2.0.tgz#aae24335a448a3028415314ad62dbdf040e6c475"
+  integrity sha512-+By83ZGcumnKdAk5fEv8w92S85z3VpParJt/PDDuAOpkErdIq/DjUy4j5/5SymJ30SWADbd+Onie0UKgyxiiOA==
   dependencies:
-    "@types/dragula" "^2.1.34"
-    dragula "^3.7.2"
+    tslib "^2.3.0"
 
 ng2-file-upload@^1.4.0:
   version "1.4.0"
