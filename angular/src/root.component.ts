@@ -7,8 +7,8 @@ import { Angulartics2GoogleAnalytics, Angulartics2GoogleTagManager } from 'angul
     selector: 'app-root',
     template: `
         <router-outlet></router-outlet>
-        <ngx-spinner type="ball-clip-rotate" size="medium" color="#5ba7ea">
-            <p *ngIf="ngxSpinnerText">{{ getSpinnerText() }}</p>
+        <ngx-spinner bdColor = "rgba(0, 0, 0, 0.8)" size = "large" color = "#fff" type = "ball-clip-rotate-multiple" [fullScreen] = "true">
+            <p style="color: white" *ngIf="ngxSpinnerText">{{ getSpinnerText() }}</p>
         </ngx-spinner>
     `,
 })
