@@ -24,7 +24,7 @@ import { Title } from '../../../node_modules/@angular/platform-browser';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { ActivatedRoute } from '@angular/router';
 import { CriService } from '@shared/common/cri/cri.service';
-import { LuxFormatEnum } from '@shared/AppEnums';
+import { criDTFormats } from '@shared/AppEnums';
 
 interface AbpEventSubscription {
     eventName: string;
@@ -61,7 +61,7 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
     private ngxSpinnerTextService: NgxSpinnerTextService;
 
     criService: CriService;
-    public LuxFormatEnum: typeof LuxFormatEnum;
+    public criDTFormats: typeof criDTFormats;
 
     ngOnInit(): void {
         console.log('app component base', this.activatedRoute.data);
@@ -113,7 +113,7 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
             this.setTitle(title);
         });
         this.criService= injector.get(CriService);
-        this.LuxFormatEnum= LuxFormatEnum;
+        this.criDTFormats= criDTFormats;
     }
 
     get currentTheme(): UiCustomizationSettingsDto {
