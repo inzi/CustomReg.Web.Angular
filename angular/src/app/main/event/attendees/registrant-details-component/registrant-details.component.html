@@ -1,21 +1,20 @@
-<div class="kt-portlet">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="la la-user"></i>
-                </span>
-                <h3 class="kt-portlet__head-title">
+<div class="card px-4 border border-primary">
+    <div class="card-body">
+        <div class="row text-center">
+            <span class="col">
+                <i class="la la-user"></i>
+            </span>
+            <span class="col">
+                <span class="h3">
                     {{registrant?.firstName}}
                     {{registrant?.lastName}}
-                    <ng-container *ngIf="registrantDetails?.firstNameAlias || registrantDetails?.lastNameAlias">
-                        ({{registrantDetails.firstNameAlias}} {{registrantDetails.lastNameAlias}}) </ng-container>
-                    <small *ngIf="registrant?.type">{{registrant?.type}}</small>
-                </h3>
-            </div>
-        </div>
-        <div class="kt-portlet__head-toolbar d-print-none" *ngIf="registrantDetails" [@fadeInOut]>
-            <div class="kt-portlet__head-group">
+                </span>
+
+                <ng-container *ngIf="registrantDetails?.firstNameAlias || registrantDetails?.lastNameAlias">
+                    ({{registrantDetails.firstNameAlias}} {{registrantDetails.lastNameAlias}}) </ng-container>
+                <small *ngIf="registrant?.type">{{registrant?.type}}</small>
+            </span>
+            <span class="col" *ngIf="registrantDetails" [@fadeInOut]>
                 <button class="btn btn-sm btn-clean btn-icon" *ngIf="entityHistoryEnabled" (click)="showHistory()"
                     [tooltip]="l('History')" container="body">
                     <i class="la la-history"></i>
@@ -24,11 +23,10 @@
                     container="body" *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
                     <i class="la la-edit"></i>
                 </button>
-            </div>
+            </span>
         </div>
     </div>
-    <div class="kt-portlet__body" [busyIf]="loading">
-
+    <div class="card" [busyIf]="loading">
         <div class="top-section mb-3 clearfix d-print-none">
             <div class="pull-left" *ngIf="registrantDetails && !loading" [@fadeInOut]>
                 <div class="btn-group">
@@ -36,7 +34,8 @@
                     </registrant-status-label>
                 </div>
             </div>
-            <div class="actions pull-right d-print-none" *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+            <div class="actions pull-right d-print-none"
+                *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                 <registrant-print-button [registrant]="registrantDetails" (onPrinted)="printed()">
                 </registrant-print-button>
             </div>
@@ -48,8 +47,8 @@
         </div>
 
         <div class="btn-group mb-4 d-print-none" dropdown>
-            <button id="button-basic" dropdownToggle type="button" class="btn btn-default dropdown-toggle">
-                <i class="la la-gear"></i> {{"Actions" | localize}}
+            <button id="button-basic" dropdownToggle type="button" class="btn btn-primary dropdown-toggle">
+                <i class="la la-gear"></i> {{"Actions" | localize}}<span class="caret"></span>
             </button>
             <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu">
                 <li role="menuitem" *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
@@ -67,7 +66,8 @@
                 <li role="menuitem">
                     <a class="dropdown-item" href="javascript:;" (click)="sendConfirmationEmail()">
                         <i class="la la-send"></i>
-                        {{ registrantDetails?.emailLogs.length ? l("ResendConfirmationEmail") : l("SendConfirmationEmail") }}
+                        {{ registrantDetails?.emailLogs.length ? l("ResendConfirmationEmail") :
+                        l("SendConfirmationEmail") }}
                     </a>
                 </li>
                 <li role="menuitem">
@@ -76,8 +76,7 @@
                         Send Confirmation To Me
                     </a>
                 </li>
-                <li role="menuitem"
-                    *ngIf="isGranted('Pages.Tenant.Event.Attendees.Create')">
+                <li role="menuitem" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Create')">
                     <a class="dropdown-item" href="javascript:;" (click)="clone()">
                         <i class="la la-users"></i>
                         {{l("Clone")}}
@@ -103,24 +102,24 @@
 
             <div class="details-section margin-top-20">
 
-                <div *ngIf="registrantDetails?.photoBase64">
+                <div class="row" *ngIf="registrantDetails?.photoBase64">
                     <img [src]="'data:image/jpeg;base64,' + registrantDetails.photoBase64" alt="Attendee Photo"
                         class="img-fluid" />
                 </div>
 
-                <dl *ngIf="registrantDetails?.seats.length">
+                <dl class="row" *ngIf="registrantDetails?.seats.length">
                     <dt>Seats</dt>
                     <dd *ngFor="let seat of registrantDetails.seats">
                         {{seat.sectionName}} - Row {{seat.rowName}} - Seat {{seat.seatName}}
                     </dd>
                 </dl>
 
-                <dl>
+                <dl class="row">
                     <dt *ngIf="registrantDetails.companyName">{{l("CompanyName")}}</dt>
                     <dd *ngIf="registrantDetails.companyName">{{ registrantDetails.companyName }}</dd>
                 </dl>
 
-                <dl>
+                <dl class="row">
                     <dt *ngIf="registrantDetails.emailAddress">{{l("EmailAddress")}}</dt>
                     <dd *ngIf="registrantDetails.emailAddress">{{ registrantDetails.emailAddress }}</dd>
                     <dt *ngIf="registrantDetails.emailCC">{{l("CCEmailAddress")}}</dt>
@@ -131,11 +130,12 @@
                     </ng-container>
                 </dl>
 
-                <div class="email-section" *ngIf="registrantDetails.emailAddress || registrantDetails.emailLogs.length">
+                <div class="row email-section"
+                    *ngIf="registrantDetails.emailAddress || registrantDetails.emailLogs.length">
                     <email-logs [logs]="registrantDetails.emailLogs"></email-logs>
                 </div>
 
-                <div class="files-section" *ngIf="registrantDetails.fileUploads?.length">
+                <div class="row files-section" *ngIf="registrantDetails.fileUploads?.length">
                     <button class="btn btn-default" [class.active]="!fileUploadsCollapsed"
                         (click)="fileUploadsCollapsed = !fileUploadsCollapsed">
                         <i class="la la-files-o"></i>
@@ -152,7 +152,7 @@
                     </div>
                 </div>
 
-                <dl>
+                <dl class="row">
                     <dt *ngIf="registrantDetails.clientId">{{l("Id")}}</dt>
                     <dd *ngIf="registrantDetails.clientId">{{ registrantDetails.clientId }}</dd>
                     <dt *ngIf="registrantDetails.memberId">{{l("MemberNumber")}}</dt>
@@ -161,7 +161,7 @@
                     <dd *ngIf="registrantDetails.confirmationNumber">{{ registrantDetails.confirmationNumber }}</dd>
                 </dl>
 
-                <dl>
+                <dl class="row">
                     <dt *ngIf="registrantDetails.prefix">{{l("Prefix")}}</dt>
                     <dd *ngIf="registrantDetails.prefix">{{ registrantDetails.prefix }}</dd>
                     <dt *ngIf="registrantDetails.credentials">{{l("Credentials")}}</dt>
@@ -170,13 +170,14 @@
                     <dd *ngIf="registrantDetails.title">{{ registrantDetails.title }}</dd>
                 </dl>
 
-                <dl>
+                <dl class="row">
                     <dt *ngIf="registrantDetails.dateOfBirth">{{l("DateOfBirth")}}</dt>
-                    <dd *ngIf="registrantDetails.dateOfBirth">{{ registrantDetails.dateOfBirth | luxonFormat: 'LL' }}
+                    <dd *ngIf="registrantDetails.dateOfBirth">{{ registrantDetails.dateOfBirth | luxonFormat: 'LL'
+                        }}
                     </dd>
                 </dl>
 
-                <dl>
+                <dl class="row">
                     <dt *ngIf="registrantDetails.address && registrantDetails.address.line1">{{l("Address")}}</dt>
                     <dd *ngIf="registrantDetails.address && registrantDetails.address.line1">
                         <app-address-display [address]="registrantDetails.address"></app-address-display>
@@ -201,23 +202,25 @@
                     <dt *ngIf="registrantDetails.adaRequirements">ADA Req.</dt>
                     <dd *ngIf="registrantDetails.adaRequirements">{{ registrantDetails.adaRequirements }}</dd>
                     <dt *ngIf="registrantDetails.dietaryRestrictions">Dietary Req.</dt>
-                    <dd *ngIf="registrantDetails.dietaryRestrictions">{{ registrantDetails.dietaryRestrictions }}</dd>
+                    <dd *ngIf="registrantDetails.dietaryRestrictions">{{ registrantDetails.dietaryRestrictions }}
+                    </dd>
                 </dl>
 
-                <dl>
+                <dl class="row">
                     <ng-container *ngFor="let field of registrantDetails.otherFields">
                         <dt>{{ field.key }}</dt>
                         <dd>{{ field.value }}</dd>
                     </ng-container>
                 </dl>
 
-                <dl>
+                <dl class="row">
                     <dt *ngIf="registrantDetails.registrationFormUrl">
                         <a target="_blank" class="kt-link"
                             [href]="registrantDetails.registrationFormUrl">{{registrantDetails.registrationFormName}}
                             <i class="la la-external-link"></i></a>
                     </dt>
-                    <dt *ngIf="registrantDetails.attendeePortalUrl && feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                    <dt
+                        *ngIf="registrantDetails.attendeePortalUrl && feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                         <a target="_blank" class="kt-link d-print-none"
                             [href]="registrantDetails.attendeePortalUrl">{{l("AttendeePortal")}}
                             <i class="la la-external-link"></i></a>
@@ -226,7 +229,7 @@
 
             </div>
 
-            <div>
+            <div class="row">
                 <dt>{{ "PromoCode" | localize }}
                     <button type="button" class="btn btn-icon"
                         *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Edit') && !editingPromoCode"
@@ -252,29 +255,32 @@
                 </ng-template>
             </div>
 
-            <registrant-manage-products *ngIf="
+            <div class="row">
+                <registrant-manage-products *ngIf="
                                 isGranted('Pages.Tenant.Event.Attendees.Payment')" [registrant]="registrantDetails"
-                (salesChanged)="getRegistrant()"></registrant-manage-products>
-
-            <app-manage-payments [payments]="registrantDetails.salesLedger.entriesIncludingGroupEntries"
-                (paymentsChange)="reCalculateSalesLedger($event)"
-                [defaultPaymentAmount]="this.registrantDetails.salesLedger.balanceDue"
-                [name]="registrantDetails.firstLastName" [address]="registrantDetails.address"
-                [onAdd]="addPayment(registrant)" [onEdit]="editPayment(registrant)"
-                [onDelete]="deletePayment(registrant)" [onVoid]="voidPayment(registrant)"
-                [onRefund]="refundPayment(registrant)" [onRefundPartial]="refundPartialPayment(registrant)"
-                [onCaptureAuthorization]="capturePaymentAuthorization(registrant)"></app-manage-payments>
-
-            <div class="sales-ledger-summary-section clearfix mx-4 my-3">
-                <div *ngIf="registrantDetails.salesLedger?.balanceDue === 0" class="pull-right lead text-success">
+                    (salesChanged)="getRegistrant()"></registrant-manage-products>
+            </div>
+            <div class="row">
+                <app-manage-payments [payments]="registrantDetails.salesLedger.entriesIncludingGroupEntries"
+                    (paymentsChange)="reCalculateSalesLedger($event)"
+                    [defaultPaymentAmount]="this.registrantDetails.salesLedger.balanceDue"
+                    [name]="registrantDetails.firstLastName" [address]="registrantDetails.address"
+                    [onAdd]="addPayment(registrant)" [onEdit]="editPayment(registrant)"
+                    [onDelete]="deletePayment(registrant)" [onVoid]="voidPayment(registrant)"
+                    [onRefund]="refundPayment(registrant)" [onRefundPartial]="refundPartialPayment(registrant)"
+                    [onCaptureAuthorization]="capturePaymentAuthorization(registrant)"></app-manage-payments>
+            </div>
+            <div class="card-footer sales-ledger-summary-section clearfix mx-4 my-3">
+                <div *ngIf="registrantDetails.salesLedger?.balanceDue === 0"
+                    class="pull-right lead text-success fw-bold">
                     {{l("PaymentStatusPaidInFull")}}
                     <i class="la la-check"></i>
                 </div>
-                <div *ngIf="registrantDetails.salesLedger?.balanceDue > 0" class="pull-right lead text-danger">
+                <div *ngIf="registrantDetails.salesLedger?.balanceDue > 0" class="pull-right lead text-danger fw-bold">
                     {{l("PaymentStatusBalanceOwed")}}:
                     {{registrantDetails.salesLedger.balanceDue | currency: event.settings.currencyCode }}
                 </div>
-                <div *ngIf="registrantDetails.salesLedger?.balanceDue < 0" class="pull-right lead text-danger">
+                <div *ngIf="registrantDetails.salesLedger?.balanceDue < 0" class="pull-right lead text-danger fw-bold">
                     {{l("PaymentStatusRefundDue")}}:
                     {{-registrantDetails.salesLedger.balanceDue | currency: event.settings.currencyCode }}
                 </div>
@@ -283,7 +289,7 @@
         </div>
 
     </div>
-
-    <app-edit-registrant-modal #editRegistrantModal [eventId]="event?.id" (modalSave)="modifiedDetails($event)">
-    </app-edit-registrant-modal>
-    <entityTypeHistoryModal #entityTypeHistoryModal></entityTypeHistoryModal>
+</div>
+<app-edit-registrant-modal #editRegistrantModal [eventId]="event?.id" (modalSave)="modifiedDetails($event)">
+</app-edit-registrant-modal>
+<entityTypeHistoryModal #entityTypeHistoryModal></entityTypeHistoryModal>
