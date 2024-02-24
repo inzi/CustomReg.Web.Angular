@@ -6,7 +6,9 @@
   "scripts": {
     "ng": "ng",
     "publish": "gulp build && ng build --configuration production",
-    "build": "node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build",
+    "builddev": "gulp build && node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --configuration dev",
+    "buildqa": "gulp build && node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --configuration dev",
+    "buildprod": "gulp build && node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build --configuration dev",
     "lint": "eslint -c .eslintrc.js --ext .ts src",
     "post-publish": "shx cp -r ./wwwroot/dist/. ./wwwroot/",
     "publish-k8s": "gulp build && ng build --configuration k8s --verbose",
