@@ -40,23 +40,23 @@ jobs:
         Arguments: 
 
     - task: Yarn@2
-      displayName: 'Building'
+      displayName: 'Building- running run publish$(Build.SourceBranchName)'
       inputs:
         ProjectDirectory: 'angular'
-        Arguments: 'run publish'
+        Arguments: 'run publish$(Build.SourceBranchName)'
 
-    - task: PowerShell@2
-      displayName: 'Update appconfig for branch $(ng.configuration)'
-      inputs:
-        targetType: inline
-        script: Move-Item -Path 'angular/dist/assets/appconfig.$(ng.configuration).json' -Destination 'angular/dist/assets/appconfig.json' -Force
+    # - task: PowerShell@2
+      # displayName: 'Update appconfig for branch $(ng.configuration)'
+      # inputs:
+        # targetType: inline
+        # script: Move-Item -Path 'angular/dist/assets/appconfig.$(ng.configuration).json' -Destination 'angular/dist/assets/appconfig.json' -Force
 
-    - task: PowerShell@2
-      displayName: 'There can be only one... configuration'
-      inputs:
-        targetType: inline
-        script: |
-          Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
+    # - task: PowerShell@2
+      # displayName: 'There can be only one... configuration'
+      # inputs:
+        # targetType: inline
+        # script: |
+          # Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
 
     - task: CopyFiles@2
       displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
