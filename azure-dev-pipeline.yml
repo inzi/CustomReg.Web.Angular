@@ -43,10 +43,10 @@ jobs:
       displayName: 'Building'
       inputs:
         ProjectDirectory: 'angular'
-        Arguments: 'run build'
+        Arguments: 'run publish'
 
     - task: PowerShell@2
-      displayName: 'Update appconfig for environment $(ng.configuration)'
+      displayName: 'Update appconfig for branch $(ng.configuration)'
       inputs:
         targetType: inline
         script: Move-Item -Path 'angular/dist/assets/appconfig.$(ng.configuration).json' -Destination 'angular/dist/assets/appconfig.json' -Force
