@@ -43,7 +43,7 @@ jobs:
       displayName: 'Building'
       inputs:
         ProjectDirectory: 'angular'
-        Arguments: 'run build'
+        Arguments: 'run builddev'
 
     - task: PowerShell@2
       displayName: 'Update appconfig for environment $(ng.configuration)'
