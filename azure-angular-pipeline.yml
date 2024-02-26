@@ -1,14 +1,16 @@
 trigger:
 - release/dev
+- release/qa
+- release/prod
 
 pool:
   name: Azure Pipelines
 
 variables:
   - name: ARTIFACT_NAME
-    value: 'angular-client'
+    value: 'angular-client-$(Build.SourceBranchName)'
   - name: REPO_ID
-    value: 'customreg.web.angular'
+    value: 'customreg.web.angular-$(Build.SourceBranchName)'
   - name: ng.configuration
     value: $(Build.SourceBranchName)
 
@@ -40,23 +42,10 @@ jobs:
         Arguments: 
 
     - task: Yarn@2
-      displayName: 'Building'
+      displayName: 'Building- running run publish$(Build.SourceBranchName)'
       inputs:
         ProjectDirectory: 'angular'
-        Arguments: 'run builddev'
-
-    - task: PowerShell@2
-      displayName: 'Update appconfig for environment $(ng.configuration)'
-      inputs:
-        targetType: inline
-        script: Move-Item -Path 'angular/dist/assets/appconfig.$(ng.configuration).json' -Destination 'angular/dist/assets/appconfig.json' -Force
-
-    - task: PowerShell@2
-      displayName: 'There can be only one... configuration'
-      inputs:
-        targetType: inline
-        script: |
-          Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
+        Arguments: 'run publish$(Build.SourceBranchName)'
 
     - task: CopyFiles@2
       displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
