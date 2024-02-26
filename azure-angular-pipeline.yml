@@ -14,7 +14,7 @@ variables:
   - name: ng.configuration
     value: $(Build.SourceBranchName)
   - name: TARGET_FOLDER
-    value = '$(Build.ArtifactStagingDirectory)/customreg.web.angular/$(Build.SourceBranchName)/customreg.web.angular'
+    value: '$(Build.ArtifactStagingDirectory)/customreg.web.angular/$(Build.SourceBranchName)/customreg.web.angular'
 
 jobs:
   - job: AngularDevbuild
