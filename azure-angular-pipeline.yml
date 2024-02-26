@@ -8,11 +8,13 @@ pool:
 
 variables:
   - name: ARTIFACT_NAME
-    value: 'angular-client'
+    value: 'angular-client-$(Build.SourceBranchName)'
   - name: REPO_ID
     value: 'customreg.web.angular'
   - name: ng.configuration
     value: $(Build.SourceBranchName)
+  - name: TARGET_FOLDER
+    value = '$(Build.ArtifactStagingDirectory)/customreg.web.angular/$(Build.SourceBranchName)/customreg.web.angular'
 
 jobs:
   - job: AngularDevbuild
@@ -22,7 +24,8 @@ jobs:
         echo 'SourceBranch =  $(Build.SourceBranch)'
         echo 'SourceBranchName =  $(Build.SourceBranchName)'
         echo 'ARTIFACT_NAME = $(ARTIFACT_NAME)'
-        echo 'Build.TARGET_FOLDER = $(TARGET_FOLDER)'
+        echo 'TARGET_FOLDER = $(TARGET_FOLDER)'
+        echo 'ArtifactStagingDirectory = $(Build.ArtifactStagingDirectory)'
       displayName: 'Log variables'
 
     - task: NodeTool@0
@@ -64,22 +67,22 @@ jobs:
           # Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
 
     - task: CopyFiles@2
-      displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
+      displayName: 'Copying artifact to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
       inputs:
         SourceFolder: 'angular/dist'
         Contents: '**'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
+        TargetFolder: '$(TARGET_FOLDER)/$(ARTIFACT_NAME)'
         cleanTargetFolder: true
 
     - task: CopyFiles@2
-      displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
+      displayName: 'Copying web.config to to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
       inputs:
         SourceFolder: 'angular'
         Contents: 'web.config'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
+        TargetFolder: '$(TARGET_FOLDER)/$(ARTIFACT_NAME)'
 
     - task: PublishBuildArtifacts@1
-      displayName: 'Publish Artifact: $(ARTIFACT_NAME) TO $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
+      displayName: 'Publish Artifact: $(ARTIFACT_NAME) TO $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
+        PathtoPublish: '$(TARGET_FOLDER)/$(ARTIFACT_NAME)'
         ArtifactName: '$(ARTIFACT_NAME)'        
