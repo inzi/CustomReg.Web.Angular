@@ -66,7 +66,7 @@ jobs:
         # script: |
           # Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
           
-   - task: CopyFiles@2
+    - task: CopyFiles@2
       displayName: 'Copying web.config to to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
       inputs:
         SourceFolder: 'angular'
