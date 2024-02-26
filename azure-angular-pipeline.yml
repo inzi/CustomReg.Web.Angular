@@ -8,17 +8,21 @@ pool:
 
 variables:
   - name: ARTIFACT_NAME
-    value: 'angular-client-$(Build.SourceBranchName)'
+    value: 'angular-client'
   - name: REPO_ID
     value: 'customreg.web.angular-$(Build.SourceBranchName)'
   - name: ng.configuration
     value: $(Build.SourceBranchName)
+  - name: TARGET_FOLDER
+    value: $(Build.ArtifactStagingDirectory)/customreg.web.angular-$(Build.SourceBranchName)/angular-client  
 
 jobs:
   - job: AngularDevbuild
     displayName: 'Angular build'
     steps:
     - script: echo $(Build.SourceBranchName)
+    
+    - script: echo 'TARGET_FOLDER $(TARGET_FOLDER)'
     
     - script: echo 'Setting up node'
 
@@ -48,22 +52,22 @@ jobs:
         Arguments: 'run publish$(Build.SourceBranchName)'
 
     - task: CopyFiles@2
-      displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
+      displayName: 'Copying artifact to location $(TARGET_FOLDER)'
       inputs:
         SourceFolder: 'angular/dist'
         Contents: '**'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
+        TargetFolder: '$(TARGET_FOLDER)'
         cleanTargetFolder: true
 
     - task: CopyFiles@2
-      displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
+      displayName: 'Copying web.config to to location $(TARGET_FOLDER)'
       inputs:
         SourceFolder: 'angular'
         Contents: 'web.config'
-        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
+        TargetFolder: '$(TARGET_FOLDER)'
 
     - task: PublishBuildArtifacts@1
-      displayName: 'Publish Artifact: $(ARTIFACT_NAME) TO $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
+      displayName: 'Publish Artifact: $(ARTIFACT_NAME) TO $(TARGET_FOLDER)'
       inputs:
-        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(ARTIFACT_NAME)'
+        PathtoPublish: '$(TARGET_FOLDER)'
         ArtifactName: '$(ARTIFACT_NAME)'        
