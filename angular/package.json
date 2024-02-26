@@ -7,6 +7,8 @@
     "ng": "ng",
     "publish": "gulp build && ng build --configuration production",
     "publishdev": "gulp build && ng build --configuration dev",
+    "publishqa": "gulp build && ng build --configuration qa",
+    "publishprod": "gulp build && ng build --configuration production",
     "build": "gulp build && node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build",
     "lint": "eslint -c .eslintrc.js --ext .ts src",
     "post-publish": "shx cp -r ./wwwroot/dist/. ./wwwroot/",
