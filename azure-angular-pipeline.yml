@@ -10,11 +10,11 @@ variables:
   - name: ARTIFACT_NAME
     value: 'angular-client-$(Build.SourceBranchName)'
   - name: REPO_ID
-    value: 'customreg.web.angular'
+    value: 'customreg.web.angular-$(Build.SourceBranchName)'
   - name: ng.configuration
     value: $(Build.SourceBranchName)
   - name: TARGET_FOLDER
-    value: '$(Build.ArtifactStagingDirectory)/customreg.web.angular/$(Build.SourceBranchName)/customreg.web.angular'
+    value: '$(Build.ArtifactStagingDirectory)/customreg.web.angular-$(Build.SourceBranchName)'
 
 jobs:
   - job: AngularDevbuild
@@ -65,15 +65,22 @@ jobs:
         # targetType: inline
         # script: |
           # Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
-
+          
+   - task: CopyFiles@2
+      displayName: 'Copying web.config to to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
+      inputs:
+        SourceFolder: 'angular'
+        Contents: 'web.config'
+        TargetFolder: '$(TARGET_FOLDER)/$(ARTIFACT_NAME)'
+        cleanTargetFolder: true
+        
     - task: CopyFiles@2
       displayName: 'Copying artifact to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
       inputs:
         SourceFolder: 'angular/dist'
         Contents: '**'
         TargetFolder: '$(TARGET_FOLDER)/$(ARTIFACT_NAME)'
-        cleanTargetFolder: true
-
+        
     - task: CopyFiles@2
       displayName: 'Copying web.config to to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
       inputs:
