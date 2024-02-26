@@ -53,328 +53,347 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-lg-8 d-print-none">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__body" [collapse]="!editingColumns">
-                                <h3>Edit Columns</h3>
-                                <div class="kt-checkbox-list">
-                                    <label class="kt-checkbox">
-                                        <input type="checkbox" [ngModel]="optionalColumns.packageName"
-                                            (ngModelChange)="optionalColumns.packageName = $event; saveOptionalColumns()">
-                                        {{l("Package")}}
-                                        <span></span>
-                                    </label>
-                                    <label class="kt-checkbox">
-                                        <input type="checkbox" [ngModel]="optionalColumns.type"
-                                            (ngModelChange)="optionalColumns.type = $event; saveOptionalColumns()">
-                                        {{l("Type")}}
-                                        <span></span>
-                                    </label>
-                                    <label class="kt-checkbox">
-                                        <input type="checkbox" [ngModel]="optionalColumns.status"
-                                            (ngModelChange)="optionalColumns.status = $event; saveOptionalColumns()">
-                                        {{l("Status")}}
-                                        <span></span>
-                                    </label>
-                                    <label class="kt-checkbox">
-                                        <input type="checkbox" [ngModel]="optionalColumns.paymentStatus"
-                                            (ngModelChange)="optionalColumns.paymentStatus = $event; saveOptionalColumns()">
-                                        {{l("PaymentStatus")}}
-                                        <span></span>
-                                    </label>
-                                    <label class="kt-checkbox">
-                                        <input type="checkbox" [ngModel]="optionalColumns.confirmationNumber"
-                                            (ngModelChange)="optionalColumns.confirmationNumber = $event; saveOptionalColumns()">
-                                        {{l("ConfirmationNumber")}}
-                                        <span></span>
-                                    </label>
-                                    <label class="kt-checkbox">
-                                        <input type="checkbox" [ngModel]="optionalColumns.email"
-                                            (ngModelChange)="optionalColumns.email = $event; saveOptionalColumns()">
-                                        {{l("EmailAddress")}}
-                                        <span></span>
-                                    </label>
-                                    <label class="kt-checkbox"
-                                        *ngIf="optionalColumns.clientId ||feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
-                                        <input type="checkbox" [ngModel]="optionalColumns.clientId"
-                                            (ngModelChange)="optionalColumns.clientId = $event; saveOptionalColumns()">
-                                        {{l("Id")}}
-                                        <span></span>
-                                    </label>
-                                    <label class="kt-checkbox"
-                                        *ngIf="optionalColumns.memberId ||feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
-                                        <input type="checkbox" [ngModel]="optionalColumns.memberId"
-                                            (ngModelChange)="optionalColumns.memberId = $event; saveOptionalColumns()">
-                                        {{l("MemberNumber")}}
-                                        <span></span>
-                                    </label>
-                                    <label class="kt-checkbox">
-                                        <input type="checkbox" [ngModel]="optionalColumns.promoCode"
-                                            (ngModelChange)="optionalColumns.promoCode = $event; saveOptionalColumns()">
-                                        {{l("PromoCode")}}
-                                        <span></span>
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="kt-portlet__body">
-
-                                <p-table #registrantsGrid [value]="registrants" selectionMode="single"
-                                    [selection]="selectedRegistrant"
-                                    (selectionChange)="selectedRegistrantChange($event)" styleClass="table table-hover"
-                                    sortField="creationTime" sortOrder="-1" [lazy]="true"
-                                    (onLazyLoad)="getRegistrantsLazy($event)" [paginator]="true" [responsive]="true"
-                                    [filterDelay]="600" (onFilter)="selectedRegistrant = null" [rows]="rows"
-                                    [totalRecords]="totalRecords" [loading]="(loading$ | async) || loadingRegistrant">
-                                    <ng-template pTemplate="header">
-                                        <tr>
-                                            <th pSortableColumn="firstName">{{l("FirstName")}}
-                                                <p-sortIcon field="firstName"></p-sortIcon>
-                                            </th>
-                                            <th pSortableColumn="lastName">{{l("LastName")}}
-                                                <p-sortIcon field="lastName"></p-sortIcon>
-                                            </th>
-                                            <th pSortableColumn="companyName">{{l("CompanyName")}}
-                                                <p-sortIcon field="companyName"></p-sortIcon>
-                                            </th>
-                                            <th pSortableColumn="creationTime">{{l("DayRegistered")}}
-                                                <p-sortIcon field="creationTime"></p-sortIcon>
-                                            </th>
-                                            <th *ngIf="optionalColumns.packageName">{{l("Package")}}
-                                            </th>
-                                            <th *ngIf="optionalColumns.type" pSortableColumn="type">{{l("Type")}}
-                                                <p-sortIcon field="type"></p-sortIcon>
-                                            </th>
-                                            <th *ngIf="optionalColumns.status" pSortableColumn="status">{{l("Status")}}
-                                                <p-sortIcon field="status"></p-sortIcon>
-                                            </th>
-                                            <th *ngIf="optionalColumns.paymentStatus"
-                                                pSortableColumn="salesLedger.paymentStatus">{{l("PaymentStatus")}}
-                                                <p-sortIcon field="salesLedger.paymentStatus"></p-sortIcon>
-                                            </th>
-                                            <th *ngIf="optionalColumns.confirmationNumber"
-                                                pSortableColumn="confirmationNumber">
+                        <div class="card px-4">
+                            <div class="card-body">
+                                <div class="kt-portlet kt-portlet--mobile">
+                                    <div class="row" [collapse]="!editingColumns">
+                                        <h3>Edit Columns</h3>
+                                        <div class="kt-checkbox-list">
+                                            <label class="kt-checkbox">
+                                                <input type="checkbox" [ngModel]="optionalColumns.packageName"
+                                                    (ngModelChange)="optionalColumns.packageName = $event; saveOptionalColumns()">
+                                                {{l("Package")}}
+                                                <span></span>
+                                            </label>
+                                            <label class="kt-checkbox">
+                                                <input type="checkbox" [ngModel]="optionalColumns.type"
+                                                    (ngModelChange)="optionalColumns.type = $event; saveOptionalColumns()">
+                                                {{l("Type")}}
+                                                <span></span>
+                                            </label>
+                                            <label class="kt-checkbox">
+                                                <input type="checkbox" [ngModel]="optionalColumns.status"
+                                                    (ngModelChange)="optionalColumns.status = $event; saveOptionalColumns()">
+                                                {{l("Status")}}
+                                                <span></span>
+                                            </label>
+                                            <label class="kt-checkbox">
+                                                <input type="checkbox" [ngModel]="optionalColumns.paymentStatus"
+                                                    (ngModelChange)="optionalColumns.paymentStatus = $event; saveOptionalColumns()">
+                                                {{l("PaymentStatus")}}
+                                                <span></span>
+                                            </label>
+                                            <label class="kt-checkbox">
+                                                <input type="checkbox" [ngModel]="optionalColumns.confirmationNumber"
+                                                    (ngModelChange)="optionalColumns.confirmationNumber = $event; saveOptionalColumns()">
                                                 {{l("ConfirmationNumber")}}
-                                                <p-sortIcon field="confirmationNumber"></p-sortIcon>
-                                            </th>
-                                            <th *ngIf="optionalColumns.email" pSortableColumn="emailAddress">
+                                                <span></span>
+                                            </label>
+                                            <label class="kt-checkbox">
+                                                <input type="checkbox" [ngModel]="optionalColumns.email"
+                                                    (ngModelChange)="optionalColumns.email = $event; saveOptionalColumns()">
                                                 {{l("EmailAddress")}}
-                                                <p-sortIcon field="emailAddress"></p-sortIcon>
-                                            </th>
-                                            <th *ngIf="optionalColumns.clientId" pSortableColumn="clientId">
+                                                <span></span>
+                                            </label>
+                                            <label class="kt-checkbox"
+                                                *ngIf="optionalColumns.clientId ||feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                                                <input type="checkbox" [ngModel]="optionalColumns.clientId"
+                                                    (ngModelChange)="optionalColumns.clientId = $event; saveOptionalColumns()">
                                                 {{l("Id")}}
-                                                <p-sortIcon field="clientId"></p-sortIcon>
-                                            </th>
-                                            <th *ngIf="optionalColumns.memberId" pSortableColumn="memberId">
+                                                <span></span>
+                                            </label>
+                                            <label class="kt-checkbox"
+                                                *ngIf="optionalColumns.memberId ||feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                                                <input type="checkbox" [ngModel]="optionalColumns.memberId"
+                                                    (ngModelChange)="optionalColumns.memberId = $event; saveOptionalColumns()">
                                                 {{l("MemberNumber")}}
-                                                <p-sortIcon field="memberId"></p-sortIcon>
-                                            </th>
-                                            <th *ngIf="optionalColumns.promoCode" pSortableColumn="promoCode.code">
+                                                <span></span>
+                                            </label>
+                                            <label class="kt-checkbox">
+                                                <input type="checkbox" [ngModel]="optionalColumns.promoCode"
+                                                    (ngModelChange)="optionalColumns.promoCode = $event; saveOptionalColumns()">
                                                 {{l("PromoCode")}}
-                                                <p-sortIcon field="promoCode.code"></p-sortIcon>
-                                            </th>
-                                        </tr>
-                                        <tr>
-                                            <th>
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #firstNameFilter class="form-control kt-input" type="text"
-                                                        (input)="registrantsGrid.filter($event.target.value, 'firstName', 'startsWith')">
-                                                    <span *ngIf="firstNameFilter.value"
-                                                        (click)="firstNameFilter.value = null; registrantsGrid.filter(null, 'firstName', 'startsWith')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </th>
-                                            <th>
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #lastNameFilter class="form-control kt-input" type="text"
-                                                        (input)="registrantsGrid.filter($event.target.value, 'lastName', 'startsWith')">
-                                                    <span *ngIf="lastNameFilter.value"
-                                                        (click)="lastNameFilter.value = null; registrantsGrid.filter(null, 'lastName', 'startsWith')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </th>
-                                            <th>
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #companyNameFilter class="form-control kt-input" type="text"
-                                                        (input)="registrantsGrid.filter($event.target.value, 'companyName', 'startsWith')">
-                                                    <span *ngIf="companyNameFilter.value"
-                                                        (click)="companyNameFilter.value = null; registrantsGrid.filter(null, 'companyName', 'startsWith')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </th>
-                                            <th></th>
-                                            <th *ngIf="optionalColumns.packageName">
-                                                <p-multiSelect [options]="packageIds" [style]="{'width':'100%'}"
-                                                    defaultLabel=""
-                                                    (onChange)="registrantsGrid.filter($event.value, 'packageIds', 'in')">
-                                                </p-multiSelect>
-                                            </th>
-                                            <th *ngIf="optionalColumns.type">
-                                                <p-multiSelect [options]="types" [style]="{'width':'100%'}"
-                                                    defaultLabel=""
-                                                    (onChange)="registrantsGrid.filter($event.value, 'type', 'in')">
-                                                </p-multiSelect>
-                                            </th>
-                                            <th *ngIf="optionalColumns.status">
-                                                <p-multiSelect [options]="registrantStatusNames"
-                                                    [style]="{'width':'100%'}" defaultLabel=""
-                                                    (onChange)="registrantsGrid.filter($event.value, 'status', 'in')">
-                                                </p-multiSelect>
-                                            </th>
-                                            <th *ngIf="optionalColumns.paymentStatus">
-                                                <p-multiSelect [options]="registrantPaymentStatusNames"
-                                                    [style]="{'width':'100%'}" defaultLabel=""
-                                                    (onChange)="registrantsGrid.filter($event.value, 'paymentStatus', 'in')">
-                                                </p-multiSelect>
-                                            </th>
-                                            <th *ngIf="optionalColumns.confirmationNumber">
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #confirmationNumberFilter class="form-control kt-input"
-                                                        type="text"
-                                                        (input)="registrantsGrid.filter($event.target.value, 'confirmationNumber', 'startsWith')">
-                                                    <span *ngIf="confirmationNumberFilter.value"
-                                                        (click)="confirmationNumberFilter.value = null; registrantsGrid.filter(null, 'confirmationNumber', 'startsWith')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </th>
-                                            <th *ngIf="optionalColumns.email">
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #emailFilter class="form-control kt-input" type="text"
-                                                        (input)="registrantsGrid.filter($event.target.value, 'emailAddress', 'startsWith')">
-                                                    <span *ngIf="emailFilter.value"
-                                                        (click)="emailFilter.value = null; registrantsGrid.filter(null, 'emailAddress', 'startsWith')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </th>
-                                            <th *ngIf="optionalColumns.clientId">
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #clientIdFilter class="form-control kt-input" type="text"
-                                                        (input)="registrantsGrid.filter($event.target.value, 'clientId', 'startsWith')">
-                                                    <span *ngIf="clientIdFilter.value"
-                                                        (click)="clientIdFilter.value = null; registrantsGrid.filter(null, 'clientId', 'startsWith')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </th>
-                                            <th *ngIf="optionalColumns.memberId">
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #memberIdFilter class="form-control kt-input" type="text"
-                                                        (input)="registrantsGrid.filter($event.target.value, 'memberId', 'startsWith')">
-                                                    <span *ngIf="memberIdFilter.value"
-                                                        (click)="memberIdFilter.value = null; registrantsGrid.filter(null, 'memberId', 'startsWith')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </th>
-                                            <th *ngIf="optionalColumns.promoCode">
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #promoCodeFilter class="form-control kt-input" type="text"
-                                                        (input)="registrantsGrid.filter($event.target.value, 'promoCode', 'startsWith')">
-                                                    <span *ngIf="promoCodeFilter.value"
-                                                        (click)="promoCodeFilter.value = null; registrantsGrid.filter(null, 'promoCode', 'startsWith')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </th>
-                                        </tr>
-                                    </ng-template>
-                                    <ng-template pTemplate="body" let-registrant>
-                                        <tr [pSelectableRow]="registrant">
-                                            <td>
-                                                <!-- <span class="ui-column-title">{{l("FirstName")}}</span> -->
-                                                {{registrant.firstName}}<ng-container *ngIf="registrant.firstNameAlias">
-                                                    ({{registrant.firstNameAlias}})</ng-container>
-                                            </td>
-                                            <td>
-                                                <!-- <span class="ui-column-title">{{l("LastName")}}</span> -->
-                                                {{registrant.lastName}}<ng-container *ngIf="registrant.lastNameAlias">
-                                                    ({{registrant.lastNameAlias}})</ng-container>
-                                            </td>
-                                            <td>
-                                                <!-- <span class="ui-column-title">{{l("CompanyName")}}</span> -->
-                                                {{registrant.companyName}}
-                                            </td>
-                                            <td [tooltip]="registrant.creationTime | luxonFormat: 'llll'"
-                                                container="body">
-                                                <!-- <span class="ui-column-title">{{l("DayRegistered")}}</span> -->
-                                                {{registrant.creationTime | luxonFormat: 'l'}}
-                                            </td>
-                                            <td *ngIf="optionalColumns.packageName">
-                                                <!-- <span class="ui-column-title">{{l("Package")}}</span> -->
-                                                {{registrant.packageName}}
-                                            </td>
-                                            <td *ngIf="optionalColumns.type">
-                                                <!-- <span class="ui-column-title">{{l("Type")}}</span> -->
-                                                {{registrant.type}}
-                                            </td>
-                                            <td *ngIf="optionalColumns.status">
-                                                <!-- <span class="ui-column-title">{{l("Status")}}</span> -->
-                                                {{getRegistrantStatusName(registrant.status)}}
-                                            </td>
-                                            <td *ngIf="optionalColumns.paymentStatus">
-                                                <!-- <span class="ui-column-title">{{l("PaymentStatus")}}</span> -->
-                                                {{getRegistrantPaymentStatusName(registrant.paymentStatus)}}
-                                            </td>
-                                            <td *ngIf="optionalColumns.confirmationNumber">
-                                                <!-- <span class="ui-column-title">{{l("ConfirmationNumber")}}</span> -->
-                                                {{registrant.confirmationNumber}}
-                                            </td>
-                                            <td *ngIf="optionalColumns.email">
-                                                <!-- <span class="ui-column-title">{{l("EmailAddress")}}</span> -->
-                                                {{registrant.emailAddress}}
-                                            </td>
-                                            <td *ngIf="optionalColumns.clientId">
-                                                <!-- <span class="ui-column-title">{{l("ClientId")}}</span> -->
-                                                {{registrant.clientId}}
-                                            </td>
-                                            <td *ngIf="optionalColumns.memberId">
-                                                <!-- <span class="ui-column-title">{{l("MemberId")}}</span> -->
-                                                {{registrant.memberId}}
-                                            </td>
-                                            <td *ngIf="optionalColumns.promoCode">
-                                                <!-- <span class="ui-column-title">{{l("PromoCode")}}</span> -->
-                                                {{registrant.promoCodeCode}}
-                                            </td>
-                                        </tr>
-                                    </ng-template>
-                                    <ng-template pTemplate="emptymessage" let-columns>
-                                        <tr *ngIf="!(loading$ | async)">
-                                            <td colspan="4">
-                                                <div class="alert alert-info">
-                                                    <h4>{{l("NoAttendeesFound")}}</h4>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </ng-template>
-                                </p-table>
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="row">
 
+                                        <p-table #registrantsGrid [value]="registrants" selectionMode="single"
+                                            [selection]="selectedRegistrant"
+                                            (selectionChange)="selectedRegistrantChange($event)"
+                                            styleClass="table table-hover" sortField="creationTime" sortOrder="-1"
+                                            [lazy]="true" (onLazyLoad)="getRegistrantsLazy($event)" [paginator]="true"
+                                            [responsive]="true" [filterDelay]="600"
+                                            (onFilter)="selectedRegistrant = null" [rows]="rows"
+                                            [totalRecords]="totalRecords"
+                                            [loading]="(loading$ | async) || loadingRegistrant">
+                                            <ng-template pTemplate="header">
+                                                <tr>
+                                                    <th pSortableColumn="firstName">{{l("FirstName")}}
+                                                        <p-sortIcon field="firstName"></p-sortIcon>
+                                                    </th>
+                                                    <th pSortableColumn="lastName">{{l("LastName")}}
+                                                        <p-sortIcon field="lastName"></p-sortIcon>
+                                                    </th>
+                                                    <th pSortableColumn="companyName">{{l("CompanyName")}}
+                                                        <p-sortIcon field="companyName"></p-sortIcon>
+                                                    </th>
+                                                    <th pSortableColumn="creationTime">{{l("DayRegistered")}}
+                                                        <p-sortIcon field="creationTime"></p-sortIcon>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.packageName">{{l("Package")}}
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.type" pSortableColumn="type">
+                                                        {{l("Type")}}
+                                                        <p-sortIcon field="type"></p-sortIcon>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.status" pSortableColumn="status">
+                                                        {{l("Status")}}
+                                                        <p-sortIcon field="status"></p-sortIcon>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.paymentStatus"
+                                                        pSortableColumn="salesLedger.paymentStatus">
+                                                        {{l("PaymentStatus")}}
+                                                        <p-sortIcon field="salesLedger.paymentStatus"></p-sortIcon>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.confirmationNumber"
+                                                        pSortableColumn="confirmationNumber">
+                                                        {{l("ConfirmationNumber")}}
+                                                        <p-sortIcon field="confirmationNumber"></p-sortIcon>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.email" pSortableColumn="emailAddress">
+                                                        {{l("EmailAddress")}}
+                                                        <p-sortIcon field="emailAddress"></p-sortIcon>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.clientId" pSortableColumn="clientId">
+                                                        {{l("Id")}}
+                                                        <p-sortIcon field="clientId"></p-sortIcon>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.memberId" pSortableColumn="memberId">
+                                                        {{l("MemberNumber")}}
+                                                        <p-sortIcon field="memberId"></p-sortIcon>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.promoCode"
+                                                        pSortableColumn="promoCode.code">
+                                                        {{l("PromoCode")}}
+                                                        <p-sortIcon field="promoCode.code"></p-sortIcon>
+                                                    </th>
+                                                </tr>
+                                                <tr>
+                                                    <th>
+                                                        <div class="kt-input-icon kt-input-icon--right">
+                                                            <input #firstNameFilter class="form-control kt-input"
+                                                                type="text"
+                                                                (input)="registrantsGrid.filter($event.target.value, 'firstName', 'startsWith')">
+                                                            <span *ngIf="firstNameFilter.value"
+                                                                (click)="firstNameFilter.value = null; registrantsGrid.filter(null, 'firstName', 'startsWith')"
+                                                                class="kt-input-icon__icon kt-input-icon__icon--right">
+                                                                <span>
+                                                                    <i class="la la-close"></i>
+                                                                </span>
+                                                            </span>
+                                                        </div>
+                                                    </th>
+                                                    <th>
+                                                        <div class="kt-input-icon kt-input-icon--right">
+                                                            <input #lastNameFilter class="form-control kt-input"
+                                                                type="text"
+                                                                (input)="registrantsGrid.filter($event.target.value, 'lastName', 'startsWith')">
+                                                            <span *ngIf="lastNameFilter.value"
+                                                                (click)="lastNameFilter.value = null; registrantsGrid.filter(null, 'lastName', 'startsWith')"
+                                                                class="kt-input-icon__icon kt-input-icon__icon--right">
+                                                                <span>
+                                                                    <i class="la la-close"></i>
+                                                                </span>
+                                                            </span>
+                                                        </div>
+                                                    </th>
+                                                    <th>
+                                                        <div class="kt-input-icon kt-input-icon--right">
+                                                            <input #companyNameFilter class="form-control kt-input"
+                                                                type="text"
+                                                                (input)="registrantsGrid.filter($event.target.value, 'companyName', 'startsWith')">
+                                                            <span *ngIf="companyNameFilter.value"
+                                                                (click)="companyNameFilter.value = null; registrantsGrid.filter(null, 'companyName', 'startsWith')"
+                                                                class="kt-input-icon__icon kt-input-icon__icon--right">
+                                                                <span>
+                                                                    <i class="la la-close"></i>
+                                                                </span>
+                                                            </span>
+                                                        </div>
+                                                    </th>
+                                                    <th></th>
+                                                    <th *ngIf="optionalColumns.packageName">
+                                                        <p-multiSelect [options]="packageIds" [style]="{'width':'100%'}"
+                                                            defaultLabel=""
+                                                            (onChange)="registrantsGrid.filter($event.value, 'packageIds', 'in')">
+                                                        </p-multiSelect>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.type">
+                                                        <p-multiSelect [options]="types" [style]="{'width':'100%'}"
+                                                            defaultLabel=""
+                                                            (onChange)="registrantsGrid.filter($event.value, 'type', 'in')">
+                                                        </p-multiSelect>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.status">
+                                                        <p-multiSelect [options]="registrantStatusNames"
+                                                            [style]="{'width':'100%'}" defaultLabel=""
+                                                            (onChange)="registrantsGrid.filter($event.value, 'status', 'in')">
+                                                        </p-multiSelect>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.paymentStatus">
+                                                        <p-multiSelect [options]="registrantPaymentStatusNames"
+                                                            [style]="{'width':'100%'}" defaultLabel=""
+                                                            (onChange)="registrantsGrid.filter($event.value, 'paymentStatus', 'in')">
+                                                        </p-multiSelect>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.confirmationNumber">
+                                                        <div class="kt-input-icon kt-input-icon--right">
+                                                            <input #confirmationNumberFilter
+                                                                class="form-control kt-input" type="text"
+                                                                (input)="registrantsGrid.filter($event.target.value, 'confirmationNumber', 'startsWith')">
+                                                            <span *ngIf="confirmationNumberFilter.value"
+                                                                (click)="confirmationNumberFilter.value = null; registrantsGrid.filter(null, 'confirmationNumber', 'startsWith')"
+                                                                class="kt-input-icon__icon kt-input-icon__icon--right">
+                                                                <span>
+                                                                    <i class="la la-close"></i>
+                                                                </span>
+                                                            </span>
+                                                        </div>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.email">
+                                                        <div class="kt-input-icon kt-input-icon--right">
+                                                            <input #emailFilter class="form-control kt-input"
+                                                                type="text"
+                                                                (input)="registrantsGrid.filter($event.target.value, 'emailAddress', 'startsWith')">
+                                                            <span *ngIf="emailFilter.value"
+                                                                (click)="emailFilter.value = null; registrantsGrid.filter(null, 'emailAddress', 'startsWith')"
+                                                                class="kt-input-icon__icon kt-input-icon__icon--right">
+                                                                <span>
+                                                                    <i class="la la-close"></i>
+                                                                </span>
+                                                            </span>
+                                                        </div>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.clientId">
+                                                        <div class="kt-input-icon kt-input-icon--right">
+                                                            <input #clientIdFilter class="form-control kt-input"
+                                                                type="text"
+                                                                (input)="registrantsGrid.filter($event.target.value, 'clientId', 'startsWith')">
+                                                            <span *ngIf="clientIdFilter.value"
+                                                                (click)="clientIdFilter.value = null; registrantsGrid.filter(null, 'clientId', 'startsWith')"
+                                                                class="kt-input-icon__icon kt-input-icon__icon--right">
+                                                                <span>
+                                                                    <i class="la la-close"></i>
+                                                                </span>
+                                                            </span>
+                                                        </div>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.memberId">
+                                                        <div class="kt-input-icon kt-input-icon--right">
+                                                            <input #memberIdFilter class="form-control kt-input"
+                                                                type="text"
+                                                                (input)="registrantsGrid.filter($event.target.value, 'memberId', 'startsWith')">
+                                                            <span *ngIf="memberIdFilter.value"
+                                                                (click)="memberIdFilter.value = null; registrantsGrid.filter(null, 'memberId', 'startsWith')"
+                                                                class="kt-input-icon__icon kt-input-icon__icon--right">
+                                                                <span>
+                                                                    <i class="la la-close"></i>
+                                                                </span>
+                                                            </span>
+                                                        </div>
+                                                    </th>
+                                                    <th *ngIf="optionalColumns.promoCode">
+                                                        <div class="kt-input-icon kt-input-icon--right">
+                                                            <input #promoCodeFilter class="form-control kt-input"
+                                                                type="text"
+                                                                (input)="registrantsGrid.filter($event.target.value, 'promoCode', 'startsWith')">
+                                                            <span *ngIf="promoCodeFilter.value"
+                                                                (click)="promoCodeFilter.value = null; registrantsGrid.filter(null, 'promoCode', 'startsWith')"
+                                                                class="kt-input-icon__icon kt-input-icon__icon--right">
+                                                                <span>
+                                                                    <i class="la la-close"></i>
+                                                                </span>
+                                                            </span>
+                                                        </div>
+                                                    </th>
+                                                </tr>
+                                            </ng-template>
+                                            <ng-template pTemplate="body" let-registrant>
+                                                <tr [pSelectableRow]="registrant">
+                                                    <td>
+                                                        <!-- <span class="ui-column-title">{{l("FirstName")}}</span> -->
+                                                        {{registrant.firstName}}<ng-container
+                                                            *ngIf="registrant.firstNameAlias">
+                                                            ({{registrant.firstNameAlias}})</ng-container>
+                                                    </td>
+                                                    <td>
+                                                        <!-- <span class="ui-column-title">{{l("LastName")}}</span> -->
+                                                        {{registrant.lastName}}<ng-container
+                                                            *ngIf="registrant.lastNameAlias">
+                                                            ({{registrant.lastNameAlias}})</ng-container>
+                                                    </td>
+                                                    <td>
+                                                        <!-- <span class="ui-column-title">{{l("CompanyName")}}</span> -->
+                                                        {{registrant.companyName}}
+                                                    </td>
+                                                    <td [tooltip]="registrant.creationTime | luxonFormat: 'llll'"
+                                                        container="body">
+                                                        <!-- <span class="ui-column-title">{{l("DayRegistered")}}</span> -->
+                                                        {{registrant.creationTime | luxonFormat: 'l'}}
+                                                    </td>
+                                                    <td *ngIf="optionalColumns.packageName">
+                                                        <!-- <span class="ui-column-title">{{l("Package")}}</span> -->
+                                                        {{registrant.packageName}}
+                                                    </td>
+                                                    <td *ngIf="optionalColumns.type">
+                                                        <!-- <span class="ui-column-title">{{l("Type")}}</span> -->
+                                                        {{registrant.type}}
+                                                    </td>
+                                                    <td *ngIf="optionalColumns.status">
+                                                        <!-- <span class="ui-column-title">{{l("Status")}}</span> -->
+                                                        {{getRegistrantStatusName(registrant.status)}}
+                                                    </td>
+                                                    <td *ngIf="optionalColumns.paymentStatus">
+                                                        <!-- <span class="ui-column-title">{{l("PaymentStatus")}}</span> -->
+                                                        {{getRegistrantPaymentStatusName(registrant.paymentStatus)}}
+                                                    </td>
+                                                    <td *ngIf="optionalColumns.confirmationNumber">
+                                                        <!-- <span class="ui-column-title">{{l("ConfirmationNumber")}}</span> -->
+                                                        {{registrant.confirmationNumber}}
+                                                    </td>
+                                                    <td *ngIf="optionalColumns.email">
+                                                        <!-- <span class="ui-column-title">{{l("EmailAddress")}}</span> -->
+                                                        {{registrant.emailAddress}}
+                                                    </td>
+                                                    <td *ngIf="optionalColumns.clientId">
+                                                        <!-- <span class="ui-column-title">{{l("ClientId")}}</span> -->
+                                                        {{registrant.clientId}}
+                                                    </td>
+                                                    <td *ngIf="optionalColumns.memberId">
+                                                        <!-- <span class="ui-column-title">{{l("MemberId")}}</span> -->
+                                                        {{registrant.memberId}}
+                                                    </td>
+                                                    <td *ngIf="optionalColumns.promoCode">
+                                                        <!-- <span class="ui-column-title">{{l("PromoCode")}}</span> -->
+                                                        {{registrant.promoCodeCode}}
+                                                    </td>
+                                                </tr>
+                                            </ng-template>
+                                            <ng-template pTemplate="emptymessage" let-columns>
+                                                <tr *ngIf="!(loading$ | async)">
+                                                    <td colspan="4">
+                                                        <div class="alert alert-info">
+                                                            <h4>{{l("NoAttendeesFound")}}</h4>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </ng-template>
+                                        </p-table>
+
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
