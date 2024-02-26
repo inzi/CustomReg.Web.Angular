@@ -65,14 +65,6 @@ jobs:
         # targetType: inline
         # script: |
           # Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
-          
-    - task: CopyFiles@2
-      displayName: 'Copying web.config to to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
-      inputs:
-        SourceFolder: 'angular'
-        Contents: 'web.config'
-        TargetFolder: '$(TARGET_FOLDER)/$(ARTIFACT_NAME)'
-        cleanTargetFolder: true
         
     - task: CopyFiles@2
       displayName: 'Copying artifact to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
@@ -80,6 +72,7 @@ jobs:
         SourceFolder: 'angular/dist'
         Contents: '**'
         TargetFolder: '$(TARGET_FOLDER)/$(ARTIFACT_NAME)'
+        cleanTargetFolder: true
         
     - task: CopyFiles@2
       displayName: 'Copying web.config to to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
