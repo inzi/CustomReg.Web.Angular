@@ -1,0 +1,73 @@
+trigger:
+- release/dev
+- release/qa
+- release/prod
+
+pool:
+  name: Azure Pipelines
+
+variables:
+  - name: ARTIFACT_NAME
+    value: 'angular-client'
+  - name: REPO_ID
+    value: 'customreg.web.angular-$(Build.SourceBranchName)'
+  - name: ng.configuration
+    value: $(Build.SourceBranchName)
+  - name: TARGET_FOLDER
+    value: $(Build.ArtifactStagingDirectory)/customreg.web.angular-$(Build.SourceBranchName)/angular-client  
+
+jobs:
+  - job: AngularDevbuild
+    displayName: 'Angular build'
+    steps:
+    - script: echo $(Build.SourceBranchName)
+    
+    - script: echo 'TARGET_FOLDER $(TARGET_FOLDER)'
+    
+    - script: echo 'Setting up node'
+
+    - task: NodeTool@0
+      displayName: 'Setting up node'
+      inputs:
+        versionSource: 'spec'
+        versionSpec: '16.x'
+        checkLatest: true
+
+    - task: YarnInstaller@3
+      displayName: 'Installing Yarn'
+      inputs:
+        versionSpec: '1.x'
+        checkLatest: true
+
+    - task: Yarn@2
+      displayName: 'Running Yarn'
+      inputs:
+        ProjectDirectory: 'angular'
+        Arguments: 
+
+    - task: Yarn@2
+      displayName: 'Building- running run publish$(Build.SourceBranchName)'
+      inputs:
+        ProjectDirectory: 'angular'
+        Arguments: 'run publish$(Build.SourceBranchName)'
+
+    - task: CopyFiles@2
+      displayName: 'Copying artifact to location $(TARGET_FOLDER)'
+      inputs:
+        SourceFolder: 'angular/dist'
+        Contents: '**'
+        TargetFolder: '$(TARGET_FOLDER)'
+        cleanTargetFolder: true
+
+    - task: CopyFiles@2
+      displayName: 'Copying web.config to to location $(TARGET_FOLDER)'
+      inputs:
+        SourceFolder: 'angular'
+        Contents: 'web.config'
+        TargetFolder: '$(TARGET_FOLDER)'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Artifact: $(ARTIFACT_NAME) TO $(TARGET_FOLDER)'
+      inputs:
+        PathtoPublish: '$(TARGET_FOLDER)'
+        ArtifactName: '$(ARTIFACT_NAME)'        
