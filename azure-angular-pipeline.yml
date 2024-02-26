@@ -8,23 +8,22 @@ pool:
 
 variables:
   - name: ARTIFACT_NAME
-    value: 'angular-client-$(Build.SourceBranchName)'
+    value: 'angular-client'
   - name: REPO_ID
-    value: 'customreg.web.angular-$(Build.SourceBranchName)'
+    value: 'customreg.web.angular'
   - name: ng.configuration
-    value: '$(Build.SourceBranchName)'
-  - name: TARGET_FOLDER
-    value: '$(Build.ArtifactStagingDirectory)/customreg.web.angular-$(Build.SourceBranchName)/angular-client-$(Build.SourceBranchName)'
+    value: $(Build.SourceBranchName)
 
 jobs:
   - job: AngularDevbuild
     displayName: 'Angular build'
     steps:
-    - script: echo $(Build.SourceBranchName)
-    
-    - script: echo 'TARGET_FOLDER $(TARGET_FOLDER)'
-    
-    - script: echo 'Setting up node'
+    - script: |
+        echo 'SourceBranch =  $(Build.SourceBranch)'
+        echo 'SourceBranchName =  $(Build.SourceBranchName)'
+        echo 'ARTIFACT_NAME = $(ARTIFACT_NAME)'
+        echo 'Build.TARGET_FOLDER = $(TARGET_FOLDER)'
+      displayName: 'Log variables'
 
     - task: NodeTool@0
       displayName: 'Setting up node'
@@ -51,23 +50,36 @@ jobs:
         ProjectDirectory: 'angular'
         Arguments: 'run publish$(Build.SourceBranchName)'
 
+    # - task: PowerShell@2
+      # displayName: 'Update appconfig for branch $(ng.configuration)'
+      # inputs:
+        # targetType: inline
+        # script: Move-Item -Path 'angular/dist/assets/appconfig.$(ng.configuration).json' -Destination 'angular/dist/assets/appconfig.json' -Force
+
+    # - task: PowerShell@2
+      # displayName: 'There can be only one... configuration'
+      # inputs:
+        # targetType: inline
+        # script: |
+          # Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
+
     - task: CopyFiles@2
-      displayName: 'Copying artifact to location $(TARGET_FOLDER)'
+      displayName: 'Copying artifact to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
       inputs:
         SourceFolder: 'angular/dist'
         Contents: '**'
-        TargetFolder: '$(TARGET_FOLDER)'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
         cleanTargetFolder: true
 
     - task: CopyFiles@2
-      displayName: 'Copying web.config to to location $(TARGET_FOLDER)'
+      displayName: 'Copying web.config to to location $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
       inputs:
         SourceFolder: 'angular'
         Contents: 'web.config'
-        TargetFolder: '$(TARGET_FOLDER)'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
 
     - task: PublishBuildArtifacts@1
-      displayName: 'Publish Artifact: $(ARTIFACT_NAME) TO $(TARGET_FOLDER)'
+      displayName: 'Publish Artifact: $(ARTIFACT_NAME) TO $(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
       inputs:
-        PathtoPublish: '$(TARGET_FOLDER)'
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/$(REPO_ID)/$(Build.SourceBranchName)/$(ARTIFACT_NAME)'
         ArtifactName: '$(ARTIFACT_NAME)'        
