@@ -8,13 +8,13 @@ pool:
 
 variables:
   - name: ARTIFACT_NAME
-    value: 'angular-client'
+    value: 'angular-client-$(Build.SourceBranchName)'
   - name: REPO_ID
     value: 'customreg.web.angular-$(Build.SourceBranchName)'
   - name: ng.configuration
-    value: $(Build.SourceBranchName)
+    value: '$(Build.SourceBranchName)'
   - name: TARGET_FOLDER
-    value: $(Build.ArtifactStagingDirectory)/customreg.web.angular-$(Build.SourceBranchName)/angular-client  
+    value: '$(Build.ArtifactStagingDirectory)/customreg.web.angular-$(Build.SourceBranchName)/angular-client-$(Build.SourceBranchName)'
 
 jobs:
   - job: AngularDevbuild
