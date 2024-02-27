@@ -1,0 +1,133 @@
+{
+    "title": "Stop Client Impersonation",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 2005,
+            "height": 1305,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "http://localhost:4200/app/main/event/142/dashboard",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "http://localhost:4200/app/main/event/142/dashboard",
+                    "title": "Your Event 2024 | CustomReg"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/user"
+                ],
+                [
+                    "#kt_quick_user_toggle img"
+                ],
+                [
+                    "xpath///*[@id=\"kt_quick_user_toggle\"]/div/img"
+                ],
+                [
+                    "pierce/#kt_quick_user_toggle img"
+                ]
+            ],
+            "offsetY": 26,
+            "offsetX": 16.6666259765625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Back to my account"
+                ],
+                [
+                    "#UserProfileBackToMyAccountButton > a"
+                ],
+                [
+                    "xpath///*[@id=\"UserProfileBackToMyAccountButton\"]/a"
+                ],
+                [
+                    "pierce/#UserProfileBackToMyAccountButton > a"
+                ],
+                [
+                    "text/Back to my account"
+                ]
+            ],
+            "offsetY": 24.59375,
+            "offsetX": 169.75,
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "http://localhost:4200/index.html?impersonationToken=4497fe16-8cb8-4a55-8990-a9da685dfc84",
+                    "title": ""
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/user"
+                ],
+                [
+                    "#kt_quick_user_toggle img"
+                ],
+                [
+                    "xpath///*[@id=\"kt_quick_user_toggle\"]/div/img"
+                ],
+                [
+                    "pierce/#kt_quick_user_toggle img"
+                ]
+            ],
+            "offsetY": 25,
+            "offsetX": 21.6666259765625
+        },
+        {
+            "type": "waitForElement",
+            "selectors": [
+                [
+                    ".cls"
+                ]
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/jlavin@jimlavin.net"
+                ],
+                [
+                    "user-menu div.px-3 a"
+                ],
+                [
+                    "xpath///*[@id=\"kt_app_header_wrapper\"]/div[2]/user-menu/div/div[2]/div[1]/div/div[2]/a"
+                ],
+                [
+                    "pierce/user-menu div.px-3 a"
+                ],
+                [
+                    "text/jlavin@jimlavin.net"
+                ]
+            ],
+            "offsetY": 8.666664123535156,
+            "offsetX": 26.25,
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "http://localhost:4200/#",
+                    "title": ""
+                }
+            ]
+        }
+    ]
+}

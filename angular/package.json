@@ -17,7 +17,9 @@
     "e2e": "gulp buildDev && protractor",
     "create-dynamic-bundles": "gulp buildDev",
     "nswag": "cd nswag/ && refresh.bat && cd ..",
-    "macnswag": "cd nswag/ && ../node_modules/.bin/nswag run && cd .."
+    "macnswag": "cd nswag/ && ../node_modules/.bin/nswag run && cd ..",
+    "cypress:open": "cypress open",
+    "cypress:convert-scripts": "npx @cypress/chrome-recorder ./cypress/recorder-scripts/*.json --output=./cypress/e2e"
   },
   "private": false,
   "dependencies": {
@@ -113,6 +115,7 @@
     "@typescript-eslint/eslint-plugin": "^5.23.0",
     "@typescript-eslint/parser": "^5.23.0",
     "codelyzer": "^6.0.2",
+    "cypress": "^13.6.6",
     "eslint": "^8.15.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-prettier": "^4.0.0",

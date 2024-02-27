@@ -1,0 +1,181 @@
+{
+    "title": "Login to Admin Site",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 2005,
+            "height": 1305,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "http://localhost:4200/account/login",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "http://localhost:4200/account/login",
+                    "title": "CustomReg"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/User name or email *"
+                ],
+                [
+                    "div:nth-of-type(1) > input"
+                ],
+                [
+                    "xpath//html/body/app-root/ng-component/div/div/div[1]/div/ng-component/div[1]/form/div[1]/input"
+                ],
+                [
+                    "pierce/div:nth-of-type(1) > input"
+                ]
+            ],
+            "offsetY": 28.40625,
+            "offsetX": 42.58331298828125
+        },
+        {
+            "type": "change",
+            "value": "jim",
+            "selectors": [
+                [
+                    "aria/User name or email *"
+                ],
+                [
+                    "div:nth-of-type(1) > input"
+                ],
+                [
+                    "xpath//html/body/app-root/ng-component/div/div/div[1]/div/ng-component/div[1]/form/div[1]/input"
+                ],
+                [
+                    "pierce/div:nth-of-type(1) > input"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "Tab"
+        },
+        {
+            "type": "keyUp",
+            "key": "Tab",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "123qwe",
+            "selectors": [
+                [
+                    "aria/Password *"
+                ],
+                [
+                    "div:nth-of-type(2) > input"
+                ],
+                [
+                    "xpath//html/body/app-root/ng-component/div/div/div[1]/div/ng-component/div[1]/form/div[2]/input"
+                ],
+                [
+                    "pierce/div:nth-of-type(2) > input"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Log in[role=\"button\"]"
+                ],
+                [
+                    "button"
+                ],
+                [
+                    "xpath//html/body/app-root/ng-component/div/div/div[1]/div/ng-component/div[1]/form/div[4]/button"
+                ],
+                [
+                    "pierce/button"
+                ]
+            ],
+            "offsetY": 29.61456298828125,
+            "offsetX": 186.58331298828125,
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "http://localhost:4200/",
+                    "title": ""
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/user"
+                ],
+                [
+                    "#kt_quick_user_toggle img"
+                ],
+                [
+                    "xpath///*[@id=\"kt_quick_user_toggle\"]/div/img"
+                ],
+                [
+                    "pierce/#kt_quick_user_toggle img"
+                ]
+            ],
+            "offsetY": 29,
+            "offsetX": 15.6666259765625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "div.px-3 > div > div.d-flex > div"
+                ],
+                [
+                    "xpath///*[@id=\"kt_app_header_wrapper\"]/div[2]/user-menu/div/div[2]/div[1]/div/div[2]/div"
+                ],
+                [
+                    "pierce/div.px-3 > div > div.d-flex > div"
+                ],
+                [
+                    "text/\\ Jim"
+                ]
+            ],
+            "offsetY": 15.083328247070312,
+            "offsetX": 10.25
+        },
+        {
+            "type": "waitForElement",
+            "target": "main",
+            "selectors": [
+                "div.px-3 > div > div.d-flex > div",
+                "xpath///*[@id=\"kt_app_header_wrapper\"]/div[2]/user-menu/div/div[2]/div[1]/div/div[2]/div",
+                "pierce/div.px-3 > div > div.d-flex > div",
+                "text/\\ Jim"
+            ]
+        },
+        {
+            "type": "waitForElement",
+            "target": "main",
+            "selectors": [
+                "aria/jlavin@jimlavin.net",
+                "user-menu div.px-3 a",
+                "xpath///*[@id=\"kt_app_header_wrapper\"]/div[2]/user-menu/div/div[2]/div[1]/div/div[2]/a",
+                "pierce/user-menu div.px-3 a",
+                "text/jlavin@jimlavin.net"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,151 @@
+{
+    "title": "Impersonate Client",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 2005,
+            "height": 1305,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "http://localhost:4200/app/admin/hostDashboard",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "http://localhost:4200/app/admin/hostDashboard",
+                    "title": "CustomReg"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#\\#kt_app_sidebar_menu > div:nth-of-type(2) span.menu-title"
+                ],
+                [
+                    "xpath///*[@id=\"#kt_app_sidebar_menu\"]/div[2]/a/span[3]"
+                ],
+                [
+                    "pierce/#\\#kt_app_sidebar_menu > div:nth-of-type(2) span.menu-title"
+                ],
+                [
+                    "text/Clients"
+                ]
+            ],
+            "offsetY": 13.0625,
+            "offsetX": 31.260414123535156
+        },
+        {
+            "type": "waitForElement",
+            "target": "main",
+            "selectors": [
+                "aria/Giant",
+                "tr:nth-of-type(3) > td:nth-of-type(2)",
+                "xpath///*[@id=\"pr_id_11-table\"]/tbody/tr[3]/td[2]",
+                "pierce/tr:nth-of-type(3) > td:nth-of-type(2)",
+                "text/Client code name Giant"
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "tr:nth-of-type(3) button"
+                ],
+                [
+                    "xpath///*[@id=\"dropdownButton\"]"
+                ],
+                [
+                    "pierce/tr:nth-of-type(3) button"
+                ]
+            ],
+            "offsetY": 19.71875,
+            "offsetX": 92
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Login as this client[role=\"link\"]"
+                ],
+                [
+                    "li:nth-of-type(1) > a"
+                ],
+                [
+                    "xpath///*[@id=\"dropdownMenu\"]/li[1]/a"
+                ],
+                [
+                    "pierce/li:nth-of-type(1) > a"
+                ],
+                [
+                    "text/Login as this"
+                ]
+            ],
+            "offsetY": 8.3541259765625,
+            "offsetX": 68.25
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "commonlookupmodal tr:nth-of-type(2) i"
+                ],
+                [
+                    "xpath///*[@id=\"pr_id_12-table\"]/tbody/tr[2]/td[1]/button/i"
+                ],
+                [
+                    "pierce/commonlookupmodal tr:nth-of-type(2) i"
+                ]
+            ],
+            "offsetY": 9.78125,
+            "offsetX": 9.1666259765625,
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "http://localhost:4200/index.html?impersonationToken=17d0706f-b38a-43ab-8354-54a9e615d8c7&tenantId=17",
+                    "title": ""
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/user"
+                ],
+                [
+                    "#kt_quick_user_toggle img"
+                ],
+                [
+                    "xpath///*[@id=\"kt_quick_user_toggle\"]/div/img"
+                ],
+                [
+                    "pierce/#kt_quick_user_toggle img"
+                ]
+            ],
+            "offsetY": 31,
+            "offsetX": 24.333251953125
+        },
+        {
+            "type": "waitForElement",
+            "target": "main",
+            "selectors": [
+                "aria/customregtim@gmail.com",
+                "user-menu div.px-3 a",
+                "xpath///*[@id=\"kt_app_header_wrapper\"]/div[2]/user-menu/div/div[2]/div[1]/div/div[2]/a",
+                "pierce/user-menu div.px-3 a",
+                "text/customregtim@gmail.com"
+            ]
+        }
+    ]
+}
