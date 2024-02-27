@@ -1,12 +1,15 @@
 {
-  "name": "abp-zero-template",
+  "name": "customreg-web-client",
   "version": "11.4.0",
   "license": "MIT",
   "angular-cli": {},
   "scripts": {
     "ng": "ng",
     "publish": "gulp build && ng build --configuration production",
-    "build": "node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build",
+    "publishdev": "gulp build && ng build --configuration dev",
+    "publishqa": "gulp build && ng build --configuration qa",
+    "publishprod": "gulp build && ng build --configuration production",
+    "build": "gulp build && node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build",
     "lint": "eslint -c .eslintrc.js --ext .ts src",
     "post-publish": "shx cp -r ./wwwroot/dist/. ./wwwroot/",
     "publish-k8s": "gulp build && ng build --configuration k8s --verbose",

@@ -64,7 +64,7 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
     public criDTFormats: typeof criDTFormats;
 
     ngOnInit(): void {
-        console.log('app component base', this.activatedRoute.data);
+        //console.log('app component base', this.activatedRoute.data);
     }
 
     getPaymentStatus(balanceDue: number): PaymentStatus {

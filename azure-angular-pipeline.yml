@@ -1,0 +1,88 @@
+trigger:
+- release/dev
+- release/qa
+- release/prod
+
+pool:
+  name: Azure Pipelines
+
+variables:
+  - name: ARTIFACT_NAME
+    value: 'angular-client-$(Build.SourceBranchName)'
+  - name: REPO_ID
+    value: 'customreg.web.angular-$(Build.SourceBranchName)'
+  - name: ng.configuration
+    value: $(Build.SourceBranchName)
+  - name: TARGET_FOLDER
+    value: '$(Build.ArtifactStagingDirectory)/customreg.web.angular-$(Build.SourceBranchName)'
+
+jobs:
+  - job: AngularDevbuild
+    displayName: 'Angular build'
+    steps:
+    - script: |
+        echo 'SourceBranch =  $(Build.SourceBranch)'
+        echo 'SourceBranchName =  $(Build.SourceBranchName)'
+        echo 'ARTIFACT_NAME = $(ARTIFACT_NAME)'
+        echo 'TARGET_FOLDER = $(TARGET_FOLDER)'
+        echo 'ArtifactStagingDirectory = $(Build.ArtifactStagingDirectory)'
+      displayName: 'Log variables'
+
+    - task: NodeTool@0
+      displayName: 'Setting up node'
+      inputs:
+        versionSource: 'spec'
+        versionSpec: '16.x'
+        checkLatest: true
+
+    - task: YarnInstaller@3
+      displayName: 'Installing Yarn'
+      inputs:
+        versionSpec: '1.x'
+        checkLatest: true
+
+    - task: Yarn@2
+      displayName: 'Running Yarn'
+      inputs:
+        ProjectDirectory: 'angular'
+        Arguments: 
+
+    - task: Yarn@2
+      displayName: 'Building- running run publish$(Build.SourceBranchName)'
+      inputs:
+        ProjectDirectory: 'angular'
+        Arguments: 'run publish$(Build.SourceBranchName)'
+
+    # - task: PowerShell@2
+      # displayName: 'Update appconfig for branch $(ng.configuration)'
+      # inputs:
+        # targetType: inline
+        # script: Move-Item -Path 'angular/dist/assets/appconfig.$(ng.configuration).json' -Destination 'angular/dist/assets/appconfig.json' -Force
+
+    # - task: PowerShell@2
+      # displayName: 'There can be only one... configuration'
+      # inputs:
+        # targetType: inline
+        # script: |
+          # Remove-Item -Path 'angular/dist/assets/appconfig.*.json' -Force
+        
+    - task: CopyFiles@2
+      displayName: 'Copying artifact to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
+      inputs:
+        SourceFolder: 'angular/dist'
+        Contents: '**'
+        TargetFolder: '$(TARGET_FOLDER)/$(ARTIFACT_NAME)'
+        cleanTargetFolder: true
+        
+    - task: CopyFiles@2
+      displayName: 'Copying web.config to to location $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
+      inputs:
+        SourceFolder: 'angular'
+        Contents: 'web.config'
+        TargetFolder: '$(TARGET_FOLDER)/$(ARTIFACT_NAME)'
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Artifact: $(ARTIFACT_NAME) TO $(TARGET_FOLDER)/$(ARTIFACT_NAME)'
+      inputs:
+        PathtoPublish: '$(TARGET_FOLDER)/$(ARTIFACT_NAME)'
+        ArtifactName: '$(ARTIFACT_NAME)'        
