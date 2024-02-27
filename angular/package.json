@@ -22,7 +22,8 @@
     "nswag": "cd nswag/ && refresh.bat && cd ..",
     "macnswag": "cd nswag/ && ../node_modules/.bin/nswag run && cd ..",
     "cypress:open": "cypress open",
-    "cypress:convert-scripts": "npx @cypress/chrome-recorder ./cypress/recorder-scripts/*.json --output=./cypress/e2e"
+    "cypress:convert-scripts": "npx @cypress/chrome-recorder ./cypress/recorder-scripts/*.json --output=./cypress/e2e/event-admin",
+    "cypress:run-all": "npx cypress run"
   },
   "private": false,
   "dependencies": {
