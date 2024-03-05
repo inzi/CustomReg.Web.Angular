@@ -48,36 +48,41 @@
                         <div class="kt-portlet kt-portlet--tabs">
                             <div class="kt-portlet__body">
 
-                                <p-table #eventsGrid [value]="events"
+                                <p-table #eventsGrid [value]="events" class="cri-table"
                                     [selectionMode]="canEditEvents ? 'single' : 'none'" [(selection)]="selectedEvent"
-                                    dataKey="id" styleClass="table table-hover cri-table" sortField="startDay"
-                                    sortOrder="-1" [lazy]="true" (onLazyLoad)="getEventsLazy($event)"
-                                    [responsive]="true" [filterDelay]="600" [scrollable]="true" [rows]="rows"
-                                    [paginator]="true" [totalRecords]="totalRecords" [loading]="loading">
+                                    dataKey="id" styleClass="p-datatable-gridlines p-datatable-striped"
+                                    sortField="startDay" sortOrder="-1" [lazy]="true"
+                                    (onLazyLoad)="getEventsLazy($event)" [responsive]="true" [filterDelay]="600"
+                                    [scrollable]="true" [rows]="rows" [paginator]="true"  [totalRecords]="totalRecords"
+                                    [loading]="loading" [rowsPerPageOptions]="[5, 10, 20]" [showCurrentPageReport]="true">
                                     <ng-template pTemplate="header">
                                         <tr>
                                             <th pSortableColumn="name" [style]="{'flex-grow':'100'}">
                                                 <p-sortIcon field="name"></p-sortIcon>
                                             </th>
                                             <th pSortableColumn="startDay" [style]="{'width':'100px'}">{{l("StartDay")}}
-                                                <p-sortIcon field="endDay"></p-sortIcon>
+                                                <p-sortIcon field="startDay"></p-sortIcon>
                                             </th>
                                         </tr>
                                         <tr>
-                                            <th>
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #nameFilter class="form-control kt-input" type="text"
-                                                        (input)="eventsGrid.filter($event.target.value, 'name', 'contains')">
-                                                    <span *ngIf="nameFilter.value"
-                                                        (click)="nameFilter.value = null; eventsGrid.filter(null, 'name', 'contains')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
+                                            <th colspan="2">
+                                                <div class="container-fluid">
+                                                    <div class="row align-items-center">
+                                                        <div class="col-sm-10">
+                                                            <input #nameFilter class="form-control form-control-sm"
+                                                                type="text" [style]="{'flex-grow':'100'}"
+                                                                (input)="eventsGrid.filter($event.target.value, 'name', 'contains')">
+                                                        </div>
+                                                        <div class="col-sm-2">
+                                                            <span *ngIf="nameFilter.value"  (click)="nameFilter.value = null; eventsGrid.filter(null, 'name', 'contains')">
+                                                                <span class="btn btn-primary">
+                                                                    <i class="flaticon-close"></i>
+                                                                </span>
+                                                            </span>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </th>
-                                            <th></th>
                                         </tr>
                                     </ng-template>
                                     <ng-template pTemplate="body" let-rowData let-event>
