@@ -1,6 +1,6 @@
-<div class="kt-portlet kt-portlet--mobile" [busyIf]="loading$ | async">
+<div class="card m-3 p-3 shadow-sm" [busyIf]="loading$ | async">
 
-    <div class="kt-portlet__body">
+    <div class="card-body">
 
         <app-exhibiting-companies-bulk-edit *ngIf="bulkEditEnabled; else readOnly" (onSave)="reset()"
             (onCancel)="reset()"></app-exhibiting-companies-bulk-edit>

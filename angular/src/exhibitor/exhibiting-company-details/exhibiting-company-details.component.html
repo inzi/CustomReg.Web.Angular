@@ -1,127 +1,128 @@
-<div class="kt-portlet">
-  <div class="kt-portlet__head">
-    <div class="kt-portlet__head-label">
-      <div class="kt-portlet__head-label">
-        <span class="kt-portlet__head-icon">
-          <i class="flaticon-suitcase"></i>
-        </span>
-        <h3 class="kt-portlet__head-title">
-          <span *ngIf="showCompanyNameInHeader; else simpleHeader">
-            {{l("DetailsFor")}}
-            <span
-              *ngIf="!loading && exhibitingCompanyDetails && permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails')">
-              <a target="_blank" [href]="exhibitingCompanyDetails.ssoExhibitorUrl" target="_blank"
-                class="kt-link ml-2">{{exhibitingCompany?.companyName || 'Company'}} <i
-                  class="la la-external-link"></i></a>
+<div class="card m-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="kt-portlet__head-icon">
+                <i class="flaticon-suitcase"></i>&nbsp;
             </span>
-            <ng-template #readOnlyName>
-              <span>{{exhibitingCompany?.companyName}}</span>
-            </ng-template>
-          </span>
-          <ng-template #simpleHeader>
-            <span>{{l("Details")}}</span>
-          </ng-template>
-        </h3>
-      </div>
-    </div>
-    <div class="kt-portlet__head-toolbar" *ngIf="!loading && exhibitingCompanyDetails">
-      <div class="kt-portlet__head-group">
-        <button class="btn btn-sm btn-clean btn-icon" *ngIf="entityHistoryEnabled" (click)="showHistory()"
-          [tooltip]="l('History')" container="body">
-          <i class="la la-history"></i>
-        </button>
-        <button class="btn btn-sm btn-secondary btn-icon" [tooltip]="l('Edit')" container="body"
-          *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails')"
-          (click)="editExhibitingCompanyModal.title = null; editExhibitingCompanyModal.show(exhibitingCompanyDetails)">
-          <i class="la la-edit"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-  <div class="kt-portlet__body" [busyIf]="loading">
-    <div *ngIf="!exhibitingCompany" class="alert alert-info">
-      {{l("ClickExhibitingCompanyToSeeDetailsInstructions")}}
-    </div>
-
-    <div class="row" *ngIf="exhibitingCompanyDetails">
-
-      <div class="col-md-6">
-        <dl>
-          <dt>{{l("BoothNumber")}}</dt>
-          <dd>{{exhibitingCompanyDetails.boothNumber}}</dd>
-          <dt>{{l("Email")}}</dt>
-          <dd>{{exhibitingCompanyDetails.emailAddress}}</dd>
-        </dl>
-        <dl>
-          <dt *ngIf="exhibitingCompanyDetails.address && exhibitingCompanyDetails.address.line1">{{l("Address")}}</dt>
-          <dd *ngIf="exhibitingCompanyDetails.address && exhibitingCompanyDetails.address.line1">
-            <app-address-display [address]="exhibitingCompanyDetails.address"></app-address-display>
-          </dd>
-          <dt *ngIf="exhibitingCompanyDetails.phoneNumber?.dialedFromUS">Phone</dt>
-          <dd *ngIf="exhibitingCompanyDetails.phoneNumber?.dialedFromUS">
-            {{
-                    exhibitingCompanyDetails.phoneNumber?.dialedFromUS
-                    }}
-          </dd>
-        </dl>
-
-        <button type="button" class="btn btn-sm btn-secondary mt-3"
-          *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.Delete')"
-          (click)="delete(exhibitingCompany)">
-          <i class="la la-trash"></i> {{l('Delete')}}
-        </button>
-
-        <button type="button" class="btn btn-sm btn-secondary mt-3" (click)="sendGroupEmail()">
-          Send Group Confirmation
-        </button>
-
-
-      </div>
-
-      <div class="col-md-6">
-
-        <div class="alert alert-warning" *ngIf="!allotmentsConfigured; else emailSection">
-          {{l("ExhibitingCompanyPackageAllotmentsNotConfigured")}}</div>
-        <ng-template #emailSection>
-
-          <div class="email-section" *ngIf="exhibitingCompanyDetails?.emailAddress; else noEmailAddress">
-
-
-
-            <div class="send-welcome-email"
-              *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.SendWelcomeEmail')">
-              <span>{{l("WelcomeEmailSent")}}: </span>
-              <span
-                class="text-uppercase bold">{{ exhibitingCompanyDetails.welcomeEmailSent ? l("Yes") : l("No") }}</span>
-              <div>
-                <button class="btn btn-secondary"
-                  *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.SendWelcomeEmail')"
-                  (click)="sendWelcomeEmail()">
-                  <i [class]="exhibitingCompanyDetails.welcomeEmailSent ? 'la la-send' : 'la la-send-o'">
-                  </i>{{ exhibitingCompanyDetails.welcomeEmailSent ? l("ReSendWelcomeEmail") : l("SendWelcomeEmail")}}
+            <h3>
+                <span *ngIf="showCompanyNameInHeader; else simpleHeader">
+                    {{l("DetailsFor")}}
+                    <span
+                        *ngIf="!loading && exhibitingCompanyDetails && permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails')">
+                        <a target="_blank" [href]="exhibitingCompanyDetails.ssoExhibitorUrl" target="_blank"
+                            class="kt-link ml-2">{{exhibitingCompany?.companyName || 'Company'}} <i
+                                class="la la-external-link"></i></a>
+                    </span>
+                    <ng-template #readOnlyName>
+                        <span>{{exhibitingCompany?.companyName}}</span>
+                    </ng-template>
+                </span>
+                <ng-template #simpleHeader>
+                    <span>{{l("Details")}}</span>
+                </ng-template>
+            </h3>
+            <div>
+                <button class="btn btn-sm btn-clean btn-icon" *ngIf="entityHistoryEnabled" (click)="showHistory()"
+                    [tooltip]="l('History')" container="body">
+                    <i class="la la-history"></i>
                 </button>
-              </div>
+                <button class="btn btn-sm btn-secondary btn-icon" [tooltip]="l('Edit')" container="body"
+                    *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails')"
+                    (click)="editExhibitingCompanyModal.title = null; editExhibitingCompanyModal.show(exhibitingCompanyDetails)">
+                    <i class="la la-edit"></i>
+                </button>
             </div>
-
-            <div class="mb-5" *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EmailLogs')">
-              <email-logs [logs]="exhibitingCompanyDetails.emailLogs"></email-logs>
-            </div>
-
-          </div>
-          <ng-template #noEmailAddress>
-            <div class="alert alert-warning">{{l("NoEmailAddressYet")}}</div>
-          </ng-template>
-
-        </ng-template>
-
-        <div *ngIf="exhibitingCompanyDetails.exhibitorPortalMessage"
-          [froalaView]="exhibitingCompanyDetails.exhibitorPortalMessage"></div>
-
-      </div>
-
-
+        </div>
     </div>
-  </div>
+    <div class="card-body" [busyIf]="loading">
+        <div *ngIf="!exhibitingCompany" class="alert alert-info">
+            {{l("ClickExhibitingCompanyToSeeDetailsInstructions")}}
+        </div>
+
+        <div class="row" *ngIf="exhibitingCompanyDetails">
+
+            <div class="col-md-6">
+                <dl>
+                    <dt>{{l("BoothNumber")}}</dt>
+                    <dd>{{exhibitingCompanyDetails.boothNumber}}</dd>
+                    <dt>{{l("Email")}}</dt>
+                    <dd>{{exhibitingCompanyDetails.emailAddress}}</dd>
+                </dl>
+                <dl>
+                    <dt *ngIf="exhibitingCompanyDetails.address && exhibitingCompanyDetails.address.line1">
+                        {{l("Address")}}
+                    </dt>
+                    <dd *ngIf="exhibitingCompanyDetails.address && exhibitingCompanyDetails.address.line1">
+                        <app-address-display [address]="exhibitingCompanyDetails.address"></app-address-display>
+                    </dd>
+                    <dt *ngIf="exhibitingCompanyDetails.phoneNumber?.dialedFromUS">Phone</dt>
+                    <dd *ngIf="exhibitingCompanyDetails.phoneNumber?.dialedFromUS">
+                        {{
+                        exhibitingCompanyDetails.phoneNumber?.dialedFromUS
+                        }}
+                    </dd>
+                </dl>
+
+                <button type="button" class="btn btn-sm btn-secondary mt-3"
+                    *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.Delete')"
+                    (click)="delete(exhibitingCompany)">
+                    <i class="la la-trash"></i> {{l('Delete')}}
+                </button>
+
+                <button type="button" class="btn btn-sm btn-secondary mt-3" (click)="sendGroupEmail()">
+                    Send Group Confirmation
+                </button>
+
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="alert alert-warning" *ngIf="!allotmentsConfigured; else emailSection">
+                    {{l("ExhibitingCompanyPackageAllotmentsNotConfigured")}}</div>
+                <ng-template #emailSection>
+
+                    <div class="email-section" *ngIf="exhibitingCompanyDetails?.emailAddress; else noEmailAddress">
+
+
+
+                        <div class="send-welcome-email"
+                            *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.SendWelcomeEmail')">
+                            <span>{{l("WelcomeEmailSent")}}: </span>
+                            <span class="text-uppercase bold">{{ exhibitingCompanyDetails.welcomeEmailSent ? l("Yes") :
+                                l("No") }}</span>
+                            <div>
+                                <button class="btn btn-secondary"
+                                    *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.SendWelcomeEmail')"
+                                    (click)="sendWelcomeEmail()">
+                                    <i
+                                        [class]="exhibitingCompanyDetails.welcomeEmailSent ? 'la la-send' : 'la la-send-o'">
+                                    </i>{{ exhibitingCompanyDetails.welcomeEmailSent ? l("ReSendWelcomeEmail") :
+                                    l("SendWelcomeEmail")}}
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-5"
+                            *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EmailLogs')">
+                            <email-logs [logs]="exhibitingCompanyDetails.emailLogs"></email-logs>
+                        </div>
+
+                    </div>
+                    <ng-template #noEmailAddress>
+                        <div class="alert alert-warning">{{l("NoEmailAddressYet")}}</div>
+                    </ng-template>
+
+                </ng-template>
+
+                <div *ngIf="exhibitingCompanyDetails.exhibitorPortalMessage"
+                    [froalaView]="exhibitingCompanyDetails.exhibitorPortalMessage"></div>
+
+            </div>
+
+
+        </div>
+    </div>
 </div>
 <editExhibitingCompanyModal #editExhibitingCompanyModal (modalSave)="modified($event);"></editExhibitingCompanyModal>
 <entityTypeHistoryModal #entityTypeHistoryModal></entityTypeHistoryModal>
