@@ -1,91 +1,81 @@
-<div class="kt-portlet kt-portlet--height-fluid">
-    <div class="kt-portlet__body kt-portlet__body--fit">
-        <div class="row m-row--no-padding m-row--col-separator-xl">
-            <div class="col-md-12 col-lg-6 col-xl-3" *ngIf="event.settings.isQualificationEnabled && eventStatistics">
-                <div class="kt-widget24">
-                    <div class="kt-widget24__details">
-                        <div class="kt-widget24__info">
-                            <h4 class="kt-widget24__title">
-                                {{l("TotalPendingRegistrants")}}
-                            </h4>
-                            <span class="kt-widget24__desc">
-                                {{l("TotalPendingRegistrantsDescription")}}
-                            </span>
-                        </div>
-                        <span class="kt-widget24__stats kt-font-warning" counto [step]="30" [duration]="1"
-                            [countFrom]="0" [countTo]="eventStatistics.pendingRegistrants"
-                            (countoChange)="pendingRegistrantsCounter = $event">
-                            {{pendingRegistrantsCounter.toFixed(0)}}
-                        </span>
-                    </div>
-                </div>
+<div class="card m-3 p-3 shadow-sm">
+    <div class="card-body">
+        <div class="row" *ngIf="event.settings.isQualificationEnabled && eventStatistics">
+            <div class="col-md-12 col-lg-6 col-xl-3">
+                <h4 class="lead">
+                    {{l("TotalPendingRegistrants")}}
+                </h4>
+                <span>
+                    {{l("TotalPendingRegistrantsDescription")}}
+                </span>
             </div>
-            <div class="col-md-12 col-lg-6 col-xl-3" *ngIf="eventStatistics?.verifiedRegistrants">
-                <div class="kt-widget24">
-                    <div class="kt-widget24__details">
-                        <div class="kt-widget24__info">
-                            <h4 class="kt-widget24__title">
-                                {{l("TotalVerifiedRegistrants")}}
-                            </h4>
-                            <span class="kt-widget24__desc">
+            <div class="col-md-4 col-lg-4 col-xl-1">
+                <span class="text-end">
+                    <span counto [step]="30" [duration]="1" [countFrom]="0"
+                        [countTo]="eventStatistics.pendingRegistrants"
+                        (countoChange)="pendingRegistrantsCounter = $event" class="item-value">
+                        {{pendingRegistrantsCounter.toFixed(0)}}
+                    </span>
+                </span>
+            </div>
+        </div>
+        <div class="row" *ngIf="eventStatistics?.verifiedRegistrants">
+            <div class="col-md-12 col-lg-6 col-xl-3">
+                <h4 class="lead">
+                    {{l("TotalVerifiedRegistrants")}}
+                </h4>
+                <span>
 
-                            </span>
-                        </div>
-                        <span class="kt-widget24__stats kt-font-primary">
-                            <span counto [step]="30" [duration]="1" [countFrom]="0"
-                                [countTo]="eventStatistics.verifiedRegistrants"
-                                (countoChange)="verifiedRegistrantsCounter = $event">
-                                {{verifiedRegistrantsCounter.toFixed(0)}}
-                            </span>
-                        </span>
-                    </div>
-                    <div>
-                        <progressbar [max]="eventStatistics.registrantsTotal"
-                            [value]="eventStatistics.verifiedRegistrants"></progressbar>
-                    </div>
+                </span>
+            </div>
+            <div class="col-md-4 col-lg-4 col-xl-1">
+                <span class="text-end">
+                    <span counto [step]="30" [duration]="1" [countFrom]="0"
+                        [countTo]="eventStatistics.verifiedRegistrants"
+                        (countoChange)="verifiedRegistrantsCounter = $event" class="item-value">
+                        {{verifiedRegistrantsCounter.toFixed(0)}}
+                    </span>
+                </span>
+                <div>
+                    <progressbar [max]="eventStatistics.registrantsTotal" [value]="eventStatistics.verifiedRegistrants">
+                    </progressbar>
                 </div>
             </div>
-            <div class="col-md-12 col-lg-6 col-xl-3" *ngIf="eventStatistics?.registrantsTotal">
-                <div class="kt-widget24">
-                    <div class="kt-widget24__details">
-                        <div class="kt-widget24__info">
-                            <h4 class="kt-widget24__title">
-                                {{l("TotalRegistrants")}}
-                            </h4>
-                            <span class="kt-widget24__desc">
-                                {{l("TotalRegistrantsDescription")}}
-                            </span>
-                        </div>
-                        <span class="kt-widget24__stats">
-                            <span counto [step]="30" [duration]="1" [countFrom]="0"
-                                [countTo]="eventStatistics.registrantsTotal"
-                                (countoChange)="registrantsTotalCounter = $event">
-                                {{registrantsTotalCounter.toFixed(0)}}
-                            </span>
-                        </span>
-                    </div>
-                </div>
+        </div>
+        <div class="row" *ngIf="eventStatistics?.registrantsTotal">
+            <div class="col-md-12 col-lg-6 col-xl-3">
+                <h4 class="lead">
+                    {{l("TotalRegistrants")}}
+                </h4>
+                <span>
+                    {{l("TotalRegistrantsDescription")}}
+                </span>
             </div>
-            <div class="col-md-12 col-lg-6 col-xl-3" *ngIf="eventStatistics?.salesTotal">
-                <div class="kt-widget24">
-                    <div class="kt-widget24__details">
-                        <div class="kt-widget24__info">
-                            <h4 class="kt-widget24__title">
-                                {{l("TotalSales")}}
-                            </h4>
-                            <br>
-                            <span class="kt-widget24__desc">
+            <div class="col-md-4 col-lg-4 col-xl-1">
+                <span class="text-end">
+                    <span counto [step]="30" [duration]="1" [countFrom]="0" [countTo]="eventStatistics.registrantsTotal"
+                        (countoChange)="registrantsTotalCounter = $event" class="item-value">
+                        {{registrantsTotalCounter.toFixed(0)}}
+                    </span>
+                </span>
+            </div>
+        </div>
+        <div class="row" *ngIf="eventStatistics?.salesTotal">
+            <div class="col-md-12 col-lg-6 col-xl-3">
+                <h4 class="lead">
+                    {{l("TotalSales")}}
+                </h4>
+                <span>
 
-                            </span>
-                        </div>
-                        <span class="kt-widget24__stats kt-font-success">
-                            <span counto [step]="30" [duration]="1" [countFrom]="0"
-                                [countTo]="eventStatistics.salesTotal" (countoChange)="salesTotalCounter = $event">
-                                {{salesTotalCounter.toFixed(2) | currency: event.settings.currencyCode}}
-                            </span>
-                        </span>
-                    </div>
-                </div>
+                </span>
+            </div>
+            <div class="col-md-4 col-lg-4 col-xl-1">
+                <span class="text-end">
+                    <span counto [step]="30" [duration]="1" [countFrom]="0" [countTo]="eventStatistics.salesTotal"
+                        (countoChange)="salesTotalCounter = $event" class="item-value">
+                        {{salesTotalCounter.toFixed(2) | currency: event.settings.currencyCode}}
+                    </span>
+                </span>
             </div>
         </div>
     </div>
