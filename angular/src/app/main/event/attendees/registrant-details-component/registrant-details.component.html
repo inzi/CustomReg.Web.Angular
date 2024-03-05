@@ -1,34 +1,30 @@
 <div class="card card-strech gutter-b m-3 p-3 shadow-sm">
     <div class="card-header">
         <div class="card-title">
-            <div class="row">
-                <div class="col-10 m-1">
-                    <span>
-                        <i class="la la-user"></i>
-                    </span>
-                    <span>
-                        <span class="h3">
-                            {{registrant?.firstName}}
-                            {{registrant?.lastName}}
-                        </span>
-                        <ng-container *ngIf="registrantDetails?.firstNameAlias || registrantDetails?.lastNameAlias">
-                            ({{registrantDetails.firstNameAlias}} {{registrantDetails.lastNameAlias}}) </ng-container>
-                        <small *ngIf="registrant?.type">{{registrant?.type}}</small>
-                    </span>
-                </div>
-                <div class="col-1 m-1 position-relative end-0">
-                    <span *ngIf="registrantDetails" [@fadeInOut]>
-                        <button class="btn btn-sm btn-clean btn-icon" *ngIf="entityHistoryEnabled"
-                            (click)="showHistory()" [tooltip]="l('History')" container="body">
-                            <i class="la la-history"></i>
-                        </button>
-                        <button class="btn btn-sm btn-secondary btn-icon" (click)="editDetails()" [tooltip]="l('Edit')"
-                            container="body" *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
-                            <i class="la la-edit"></i>
-                        </button>
-                    </span>
-                </div>
-            </div>
+            <span>
+                <i class="la la-user"></i>&nbsp;
+            </span>
+            <span>
+                <span class="h3">
+                    {{registrant?.firstName}}
+                    {{registrant?.lastName}}
+                </span>
+                <ng-container *ngIf="registrantDetails?.firstNameAlias || registrantDetails?.lastNameAlias">
+                    ({{registrantDetails.firstNameAlias}} {{registrantDetails.lastNameAlias}}) </ng-container>
+                <small *ngIf="registrant?.type">{{registrant?.type}}</small>
+            </span>
+        </div>
+        <div class="card-toolbar">
+            <span *ngIf="registrantDetails" [@fadeInOut]>
+                <button class="btn btn-sm btn-clean btn-icon" *ngIf="entityHistoryEnabled" (click)="showHistory()"
+                    [tooltip]="l('History')" container="body">
+                    <i class="la la-history"></i>
+                </button>
+                <button class="btn btn-sm btn-secondary btn-icon" (click)="editDetails()" [tooltip]="l('Edit')"
+                    container="body" *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
+                    <i class="la la-edit"></i>
+                </button>
+            </span>
         </div>
     </div>
     <div class="card-body">
