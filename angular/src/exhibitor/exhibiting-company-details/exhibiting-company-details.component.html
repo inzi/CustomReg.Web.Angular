@@ -21,17 +21,17 @@
                     <span>{{l("Details")}}</span>
                 </ng-template>
             </h3>
-            <div>
-                <button class="btn btn-sm btn-clean btn-icon" *ngIf="entityHistoryEnabled" (click)="showHistory()"
-                    [tooltip]="l('History')" container="body">
-                    <i class="la la-history"></i>
-                </button>
-                <button class="btn btn-sm btn-secondary btn-icon" [tooltip]="l('Edit')" container="body"
-                    *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails')"
-                    (click)="editExhibitingCompanyModal.title = null; editExhibitingCompanyModal.show(exhibitingCompanyDetails)">
-                    <i class="la la-edit"></i>
-                </button>
-            </div>
+        </div>
+        <div class="card-toolbar">
+            <button class="btn btn-sm btn-clean btn-icon" *ngIf="entityHistoryEnabled" (click)="showHistory()"
+                [tooltip]="l('History')" container="body">
+                <i class="la la-history"></i>
+            </button>
+            <button class="btn btn-sm btn-secondary btn-icon" [tooltip]="l('Edit')" container="body"
+                *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails')"
+                (click)="editExhibitingCompanyModal.title = null; editExhibitingCompanyModal.show(exhibitingCompanyDetails)">
+                <i class="la la-edit"></i>
+            </button>
         </div>
     </div>
     <div class="card-body" [busyIf]="loading">
