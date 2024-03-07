@@ -3,14 +3,14 @@
         [description]="'GeneralSettingsHeaderInfo' | localize"></sub-header>
 
     <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
 
                 <div class="row">
                     <div class="col-lg-6" *ngIf="event?.settings" [busyIf]="saving">
 
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__body">
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-body">
 
                                 <div class="form-group">
                                     <div class="kt-checkbox-list">
@@ -69,8 +69,8 @@
                                     </div>
                                 </div>
                                 <div class="form-group" *ngIf="event.settings.multiRegEnabled">
-                                    <div class="kt-portlet kt-portlet--mobile">
-                                        <div class="kt-portlet__body">
+                                    <div class="card m-3 p-3 shadow-sm">
+                                        <div class="card-body">
                                             <div class="row">
                                                 <div class="col-md-3">
                                                     <label for="multiRegLimit">{{l("MultiRegLimit")}}</label>
@@ -109,14 +109,14 @@
                 <app-exhibitor-portal-settings></app-exhibitor-portal-settings>
 
 
-                <div class="kt-portlet kt-portlet--mobile" [busyIf]="saving">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
+                <div class="card m-3 p-3 shadow-sm" [busyIf]="saving">
+                    <div class="card-header">
+                        <div class="card-title">
                             Advanced Reports
                         </div>
                     </div>
 
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
 
                         <div class="form-group">
                             <label>PowerBI WorkspaceId</label>

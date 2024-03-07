@@ -1,17 +1,15 @@
 <div class="row">
   <div class="col-md-6">
 
-    <div class="kt-portlet">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
+    <div class="card m-3 p-3 shadow-sm">
+      <div class="card-header">
+        <div class="card-title">
+            <h3>
               Fields
             </h3>
-          </div>
         </div>
       </div>
-      <div class="kt-portlet__body">
+      <div class="card-body">
         <div class="kt-section">
           <div class="kt-section__sub">
           </div>
@@ -43,18 +41,16 @@
       </div>
     </div>
 
-    
-    <div class="kt-portlet">
-        <div class="kt-portlet__head">
-          <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-              <h3 class="kt-portlet__head-title">
+
+    <div class="card m-3 p-3 shadow-sm">
+        <div class="card-header">
+          <div class="card-title">
+              <h3>
                 Products
               </h3>
-            </div>
           </div>
         </div>
-        <div class="kt-portlet__body">
+        <div class="card-body">
           <div class="kt-section">
             <div class="kt-section__content">
               <div class="form-group">
@@ -92,7 +88,7 @@
             </div>
           </div>
         </div>
-        <div class="kt-portlet__foot d-print-none">
+        <div class="card-footer d-print-none">
           <button role="button" class="btn btn-success" (click)="saveSelections()" [buttonBusy]="savingSelections"
             [busyText]="l('SavingWithThreeDot')">
             <span>
@@ -106,38 +102,34 @@
   </div>
   <div class="col-md-4">
 
-    <div class="kt-portlet">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
+    <div class="card m-3 p-3 shadow-sm">
+      <div class="card-header">
+        <div class="card-title">
+            <h3>
               Special Characters
             </h3>
-          </div>
         </div>
       </div>
-      <div class="kt-portlet__body">
+      <div class="card-body">
         <p><span class="badge badge-success">Start Marker</span> ASCII Decimal 123, HEX 0x7B</p>
         <p><span class="badge badge-danger">End Marker</span> ASCII Decimal 125, HEX 0x7D</p>
         <p><span class="badge badge-secondary">Field Separator</span> ASCII Decimal 126, HEX 0x7E</p>
       </div>
     </div>
 
-    <div class="kt-portlet">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
+    <div class="card m-3 p-3 shadow-sm">
+      <div class="card-header">
+        <div class="card-title">
+            <h3>
               Example Barcodes
             </h3>
-          </div>
         </div>
       </div>
-      <div class="kt-portlet__body">
+      <div class="card-body">
         <div *ngFor="let example of exampleBarcodes" class="p-5 text-center">
           <printing-example-barcode></printing-example-barcode>
         </div>
-        <button type="button" class="btn btn-lg d-print-none" (click)="exampleBarcodes.push('')"><i class="la la-plus"></i></button> 
+        <button type="button" class="btn btn-lg d-print-none" (click)="exampleBarcodes.push('')"><i class="la la-plus"></i></button>
       </div>
     </div>
 
@@ -147,22 +139,20 @@
 <div class="row d-print-none">
   <div class="col-md-6">
 
-    <div class="kt-portlet d-print-none">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
+    <div class="card m-3 p-3 shadow-sm d-print-none">
+      <div class="card-header">
+        <div class="card-title">
+            <h3>
               Demographics
             </h3>
-          </div>
         </div>
-        <div class="kt-portlet__head-toolbar">
+        <div class="card-toolbar">
           <button class="btn btn-secondary" (click)="getDemoExport()" [buttonBusy]="loadingDemoExport"
             *ngIf="demos.length">
             Export</button>
         </div>
       </div>
-      <div class="kt-portlet__body">
+      <div class="card-body">
         <div class="kt-section">
           <div class="kt-section__sub">
           </div>
@@ -189,7 +179,7 @@
           </div>
         </div>
       </div>
-      <div class="kt-portlet__foot">
+      <div class="card-footer">
         <button role="button" class="btn btn-success" [buttonBusy]="savingDemographics" (click)="saveDemographics()">
           <span>
             <i class="la la-save"></i>
@@ -199,17 +189,15 @@
       </div>
     </div>
 
-    <div class="kt-portlet" *ngIf="demoExport?.length">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
+    <div class="card m-3 p-3 shadow-sm" *ngIf="demoExport?.length">
+      <div class="card-header">
+        <div class="card-title">
+            <h3>
               Demo Fields Export
             </h3>
-          </div>
         </div>
       </div>
-      <div class="kt-portlet__body">
+      <div class="card-body">
         <table>
           <thead>
             <tr>
@@ -250,17 +238,15 @@
   </div>
   <div class="col-md-6">
 
-    <div class="kt-portlet" *ngIf="demos?.length">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
+    <div class="card m-3 p-3 shadow-sm" *ngIf="demos?.length">
+      <div class="card-header">
+        <div class="card-title">
+            <h3>
               Demographic Special Characters
             </h3>
-          </div>
         </div>
       </div>
-      <div class="kt-portlet__body">
+      <div class="card-body">
         <div class="kt-section">
           <div class="kt-section__sub">
           </div>

@@ -27,20 +27,18 @@
     </sub-header>
 
     <div [class]="containerClass" [busyIf]="loadingPackages || loadingSelections">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
 
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    {{l("Packages")}}
-                                </h3>
-                            </div>
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>
+                                {{l("Packages")}}
+                            </h3>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <div class="kt-section">
                             <div class="kt-section__sub">
                                 {{l("PackagesDescription")}}
@@ -177,7 +175,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__foot" *ngIf="!readonly">
+                    <div class="card-footer" *ngIf="!readonly">
                         <div class="row">
                             <div class="col">
                                 <button role="button" class="btn btn-primary" (click)="addPackage()"
@@ -192,17 +190,15 @@
                     </div>
                 </div>
 
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    {{l("Selections")}}
-                                </h3>
-                            </div>
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>
+                                {{l("Selections")}}
+                            </h3>
                         </div>
                     </div>
-                    <div class="kt-portlet__body" [busyIf]="loadingSelections">
+                    <div class="card-body" [busyIf]="loadingSelections">
                         <div class="kt-section">
                             <div class="kt-section__sub">
                                 {{l("SelectionsDescription")}}
@@ -339,7 +335,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__foot" *ngIf="!readonly">
+                    <div class="card-footer" *ngIf="!readonly">
                         <div class="row">
                             <div class="col">
                                 <button role="button" class="btn btn-primary" (click)="addSelection()"

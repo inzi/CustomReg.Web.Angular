@@ -2,14 +2,14 @@
     <sub-header [title]="'PaymentSettings' | localize"></sub-header>
 
     <div [class]="containerClass" [busyIf]="saving">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
 
 
                 <div class="row" *ngIf="!feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                     <div class="col-lg-4">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__body" [busyIf]="saving">
+                        <div class="card m-3 p-3 shaow-sm">
+                            <div class="card-body" [busyIf]="saving">
 
                                 <div class="form-group">
                                     <label>How would you like to be billed?</label>
@@ -32,7 +32,7 @@
                                 </div>
 
                             </div>
-                            <div class="kt-portlet__foot">
+                            <div class="card-footer">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
                                         <button class="btn btn-success" type="button" (click)="save()">
@@ -44,8 +44,8 @@
                         </div>
                     </div>
                     <div class="col-lg-4" *ngIf="billMeApplicationFee">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__body">
+                        <div class="card m-3 p-3 shaow-sm">
+                            <div class="card-body">
 
                                 <form #billMeSettings="ngForm">
                                     <div>
@@ -70,8 +70,8 @@
                         </div>
                     </div>
                     <!-- <div class="col-lg-4" *ngIf="billMeApplicationFee">
-        <div class="kt-portlet kt-portlet--mobile">
-          <div class="kt-portlet__body">
+        <div class="card m-3 p-3 shaow-sm">
+          <div class="card-body">
 
             <p>Current Charges</p>
             <p>$someamount will be billed to your Card on somedate</p>
@@ -80,8 +80,8 @@
         </div>
       </div> -->
                     <div class="col-lg-4" *ngIf="!billMeApplicationFee && selectedUserWithStripeAccount">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__body">
+                        <div class="card m-3 p-3 shaow-sm">
+                            <div class="card-body">
 
                                 <form #stripeSettings="ngForm">
                                     <div>
@@ -109,7 +109,7 @@
                                 </form>
 
                             </div>
-                            <div class="kt-portlet__foot">
+                            <div class="card-footer">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
                                         <button class="btn btn-success" type="button" (click)="saveStripeSettings()"
@@ -126,17 +126,15 @@
 
                 <div class="row">
                     <div class="col-lg-9">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <h3 class="kt-portlet__head-title">
-                                            <i class="fab fa-stripe" style="font-size: 3rem;"></i>
-                                        </h3>
-                                    </div>
+                        <div class="card m-3 p-3 shaow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <h3>
+                                        <i class="fab fa-stripe" style="font-size: 3rem;"></i>
+                                    </h3>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body" [busyIf]="saving || finalizingStripeConnection">
+                            <div class="card-body" [busyIf]="saving || finalizingStripeConnection">
 
                                 <p>CustomReg uses Stripe to get you paid quickly and keep your personal and payment
                                     information secure.
@@ -174,7 +172,7 @@
                                 </div>
 
                             </div>
-                            <div class="kt-portlet__foot"
+                            <div class="card-footer"
                                 *ngIf="selectedUserWithStripeAccount && isGranted('Pages.Tenant.Event.Settings.Payment.EditPaymentGateway')">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
@@ -192,20 +190,18 @@
                 <div class="row"
                     *ngIf="!selectedUserWithStripeAccount && !finalizingStripeConnection && (isGranted('Pages.Tenant.Event.Settings.Payment.EditPaymentGateway') || billMeApplicationFee)">
                     <div class="col-lg-6">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <span class="kt-portlet__head-icon">
-                                            <i class="la la-cc"></i>
-                                        </span>
-                                        <h3 class="kt-portlet__head-title">
-                                            {{l("PaymentGateway")}}
-                                        </h3>
-                                    </div>
+                        <div class="card m-3 p-3 shaow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1">
+                                        <i class="la la-cc"></i>
+                                    </span>
+                                    <h3 class="fs-6">
+                                        {{l("PaymentGateway")}}
+                                    </h3>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body" [busyIf]="saving">
+                            <div class="card-body" [busyIf]="saving">
 
                                 <div class="form-group">
                                     <div class="kt-radio-list">
@@ -229,7 +225,7 @@
                                 </div>
 
                             </div>
-                            <div class="kt-portlet__foot">
+                            <div class="card-footer">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
                                         <button class="btn btn-success" type="button" (click)="savePaymentGateway()"
@@ -242,17 +238,15 @@
                         </div>
                     </div>
                     <div class="col-lg-3">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <h3 class="kt-portlet__head-title">
-                                            Currency
-                                        </h3>
-                                    </div>
+                        <div class="card m-3 p-3 shaow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <h3>
+                                        Currency
+                                    </h3>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body" [busyIf]="saving">
+                            <div class="card-body" [busyIf]="saving">
 
                                 <div class="form-group">
                                     <select class="form-control" name="currencyCode" [(ngModel)]="currencyCode"

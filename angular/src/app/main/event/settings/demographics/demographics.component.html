@@ -34,24 +34,18 @@
     </sub-header>
 
     <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
 
-                <div class="kt-portlet" [busyIf]="loadingDemographics">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
+                <div class="card m-3 p-3 shadow-sm" [busyIf]="loadingDemographics">
+                    <div class="card-header">
+                        <div class="card-title">
+                                <h3 class="fs-6">
                                     {{l("DemographicQuestions")}}
                                 </h3>
-                            </div>
-                        </div>
-                        <div class="kt-portlet__head-toolbar">
-                            <div class="kt-portlet__head-group">
-                            </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <div class="alert alert-info" *ngIf="!loadingDemographics && !demographicQuestions?.length">
                             {{l("NoDemographicsYet")}}</div>
 

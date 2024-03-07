@@ -1,31 +1,29 @@
-<div class="kt-portlet" [busyIf]="loading">
-  <div class="kt-portlet__head">
-    <div class="kt-portlet__head-label">
-      <div class="kt-portlet__head-label">
-        <span class="kt-portlet__head-icon">
-          <i class="la la-briefcase"></i>
-        </span>
-        <h3 class="kt-portlet__head-title">
-          {{l("ExhibitorPortal")}}
-        </h3>
-      </div>
+<div class="card m-3 p-3 shadow-sm" [busyIf]="loading">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="fs-1">
+                <i class="la la-briefcase"></i>
+            </span>
+            <h3 class="fs-6">
+                {{l("ExhibitorPortal")}}
+            </h3>
+        </div>
+        <div class="card-toolbar">
+            <button role="button" class="btn btn-brand" (click)="saveSettings()">
+                <i class="la la-save"></i> {{l("Save")}}
+            </button>
+        </div>
     </div>
-    <div class="kt-portlet__head-toolbar">
-      <button role="button" class="btn btn-brand" (click)="saveSettings()">
-        <i class="la la-save"></i> {{l("Save")}}
-      </button>
+    <div class="card-body" *ngIf="settings">
+
+        <h4>Top Content</h4>
+        <app-wysiwyg name="topContent" [(ngModel)]="settings.topContent"></app-wysiwyg>
+
+        <br />
+        <br />
+
+        <h4>Bottom Content</h4>
+        <app-wysiwyg name="bottomContent" [(ngModel)]="settings.bottomContent"></app-wysiwyg>
+
     </div>
-  </div>
-  <div class="kt-portlet__body" *ngIf="settings">
-
-    <h4>Top Content</h4>
-    <app-wysiwyg name="topContent" [(ngModel)]="settings.topContent"></app-wysiwyg>
-
-    <br />
-    <br />
-
-    <h4>Bottom Content</h4>
-    <app-wysiwyg name="bottomContent" [(ngModel)]="settings.bottomContent"></app-wysiwyg>
-
-  </div>
 </div>

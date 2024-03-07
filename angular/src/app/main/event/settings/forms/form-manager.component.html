@@ -42,12 +42,12 @@
     </sub-header>
 
     <div [class]="containerClass" [busyIf]="loading || saving">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
 
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="card mb-3" *ngFor="let form of forms" [class.border-success]="form.active"
+                        <div class="card m-3 p-3 shadow-sm" *ngFor="let form of forms" [class.border-success]="form.active"
                             [class.greyout]="editingDetailsFor && editingDetailsFor !== form">
                             <div class="card-body">
                                 <h5 class="card-title">
@@ -112,17 +112,16 @@
                         </div>
                     </div>
                     <div class="col-md-6" *ngIf="editingDetailsFor">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <h3 class="kt-portlet__head-title kt-font-primary"
-                                        *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <h3 *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
                                         <input type="text" class="form-control todo-taskbody-tasktitle" name="name"
                                             [(ngModel)]="modelToSave.name" placeholder="Form Name...">
                                     </h3>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
 
                                 <div class="form-group"
                                     *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">

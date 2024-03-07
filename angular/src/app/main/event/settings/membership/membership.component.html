@@ -3,11 +3,11 @@
         [description]="'MembershipSettingsHeaderInfo' | localize"></sub-header>
 
     <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
 
-                <div class="kt-portlet kt-portlet--mobile" [busyIf]="loadingItems || saving">
-                    <div class="kt-portlet__body">
+                <div class="card m-3 p-3 shadow-sm" [busyIf]="loadingItems || saving">
+                    <div class="card-body">
 
                         <div *ngIf="!bulkEditEnabled">
                             <div class="btn-group" dropdown>

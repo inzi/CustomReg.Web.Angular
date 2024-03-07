@@ -1,16 +1,14 @@
 <div class="row">
     <div class="col-md-9">
-        <div class="kt-portlet">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">
-                            {{l("Packages")}}
-                        </h3>
-                    </div>
+        <div class="card m-3 p-3 shadow-sm">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        {{l("Packages")}}
+                    </h3>
                 </div>
             </div>
-            <div class="kt-portlet__body" [busyIf]="loadingPackages">
+            <div class="card-body" [busyIf]="loadingPackages">
                 <div class="kt-section">
                     <div class="kt-section__sub">
                         <!-- {{l("PackagesTagsDescription")}} -->
@@ -63,7 +61,7 @@
                     </div>
                 </div>
             </div>
-            <div class="kt-portlet__foot text-right"
+            <div class="card-footer text-right"
                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
                 <span *ngIf="packagesForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
                 <button role="button" class="btn btn-success" *ngIf="packagesForm.touched"
@@ -75,17 +73,15 @@
                 </button>
             </div>
         </div>
-        <div class="kt-portlet">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">
-                            {{l("Guest")}}
-                        </h3>
-                    </div>
+        <div class="card m-3 p-3 shadow-sm">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        {{l("Guest")}}
+                    </h3>
                 </div>
             </div>
-            <div class="kt-portlet__body" [busyIf]="loadingGuestTickets">
+            <div class="card-body" [busyIf]="loadingGuestTickets">
                 <div class="kt-section">
                     <div class="kt-section__sub">
                         <!-- {{l("SelectionsTagsDescription")}} -->
@@ -127,7 +123,8 @@
                                             <td>
                                                 <button class="btn btn-secondary d-print-none"
                                                     *ngIf="!guestTickets.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
-                                                    (click)="guestTickets.editEnabled = true">{{"Edit" | localize}}</button>
+                                                    (click)="guestTickets.editEnabled = true">{{"Edit" |
+                                                    localize}}</button>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -137,7 +134,7 @@
                     </div>
                 </div>
             </div>
-            <div class="kt-portlet__foot text-right"
+            <div class="card-footer text-right"
                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
                 <span *ngIf="guestTicketsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
                 <button role="button" class="btn btn-success" *ngIf="guestTicketsForm.touched"
@@ -150,17 +147,15 @@
                 </button>
             </div>
         </div>
-        <div class="kt-portlet">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">
-                            {{l("Selections")}}
-                        </h3>
-                    </div>
+        <div class="card m-3 p-3 shadow-sm">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        {{l("Selections")}}
+                    </h3>
                 </div>
             </div>
-            <div class="kt-portlet__body" [busyIf]="loadingSelections">
+            <div class="card-body" [busyIf]="loadingSelections">
                 <div class="kt-section">
                     <div class="kt-section__sub">
                         <!-- {{l("SelectionsTagsDescription")}} -->
@@ -204,7 +199,8 @@
                                             <td>
                                                 <button class="btn btn-secondary d-print-none"
                                                     *ngIf="!selection.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
-                                                    (click)="selection.editEnabled = true">{{"Edit" | localize}}</button>
+                                                    (click)="selection.editEnabled = true">{{"Edit" |
+                                                    localize}}</button>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -214,7 +210,7 @@
                     </div>
                 </div>
             </div>
-            <div class="kt-portlet__foot text-right"
+            <div class="card-footer text-right"
                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
                 <span *ngIf="selectionsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
                 <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched"
@@ -229,20 +225,18 @@
     </div>
     <div class="col-md-3"
         *ngIf="event.tickets.length || isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Create')">
-        <div class="kt-portlet" [busyIf]="creatingTicket">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <span class="kt-portlet__head-icon">
+        <div class="card m-3 p-3 shadow-sm" [busyIf]="creatingTicket">
+            <div class="card-header">
+                <div class="card-title dflex">
+                        <span class="fs-1">
                             <i class="la la-ticket"></i>
                         </span>
-                        <h3 class="kt-portlet__head-title">
+                        <h3 class="fs-2">
                             {{l("Tickets")}}
                         </h3>
-                    </div>
                 </div>
             </div>
-            <div class="kt-portlet__body">
+            <div class="card-body">
                 <div class="form-group">
                     <div *ngFor="let ticket of event.tickets">
                         <button class="btn btn-sm btn-secondary mr-2 d-print-none"
@@ -252,7 +246,8 @@
                     </div>
                 </div>
             </div>
-            <div class="kt-portlet__foot d-print-none" *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Create')">
+            <div class="card-footer d-print-none"
+                *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Create')">
                 <form (ngSubmit)="addTicket(createTicketName)">
                     <div class="form-group">
                         <label>{{l('CreateTicket')}}</label>
