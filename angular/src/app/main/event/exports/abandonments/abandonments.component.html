@@ -12,25 +12,23 @@
     </sub-header>
 
     <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
 
                 <div class="row">
                     <div class="col-lg-4" [busyIf]="loading || exporting">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <span class="kt-portlet__head-icon">
-                                            <i class="la la-filter"></i>
-                                        </span>
-                                        <h3 class="kt-portlet__head-title">
-                                            {{l("Filters")}}
-                                        </h3>
-                                    </div>
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1">
+                                        <i class="la la-filter"></i>
+                                    </span>
+                                    <h3 class="fs-6">
+                                        {{l("Filters")}}
+                                    </h3>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
                                 <div class="alert alert-info" *ngIf="!loading && !forms.length">No Forms Yet</div>
 
                                 <div class="form-group">
@@ -47,14 +45,16 @@
                 </div>
 
                 <div class="row">
-                    <div class="col-md-12" *ngIf="selectedFormId" [busyIf]="loading || exporting" [@fadeInOut]>
-                        <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="max-height: 60vh"
-                            [selectionMode]="3">
-                            <wj-flex-grid-filter #filter></wj-flex-grid-filter>
-                            <wj-flex-grid-column *ngFor="let col of columns" [binding]="col.binding"
-                                [header]="col.header" [dataType]="col.dataType" [format]="col.format">
-                            </wj-flex-grid-column>
-                        </wj-flex-grid>
+                    <div class="card m-3 p-3 shadow-sm" *ngIf="selectedFormId">
+                        <div class="card-body" [busyIf]="loading || exporting" [@fadeInOut]>
+                            <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="max-height: 60vh"
+                                [selectionMode]="3">
+                                <wj-flex-grid-filter #filter></wj-flex-grid-filter>
+                                <wj-flex-grid-column *ngFor="let col of columns" [binding]="col.binding"
+                                    [header]="col.header" [dataType]="col.dataType" [format]="col.format">
+                                </wj-flex-grid-column>
+                            </wj-flex-grid>
+                        </div>
                     </div>
                 </div>
             </div>
