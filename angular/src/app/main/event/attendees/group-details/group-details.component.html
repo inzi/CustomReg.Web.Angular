@@ -45,31 +45,24 @@
 
             <div class="m-4 edit-group-details" *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
                 <div class="mb-3">
-                    <label for="groupName">{{l('GroupName')}}</label>
-                    <div class="input-group">
-                        <input type="text" maxlength="128" class="form-control" name="groupName"
-                            [(ngModel)]="groupDetails.groupName">
-                    </div>
+                    <label class="form-label" for="groupName">{{l('GroupName')}}</label>
+                    <input type="text" maxlength="128" class="form-control" name="groupName"
+                        [(ngModel)]="groupDetails.groupName">
                 </div>
                 <div class="mb-3">
-                    <label for="emailAddress">{{l('EmailAddress')}}</label>
-                    <div class="input-group">
-                        <input type="text" email maxlength="128" class="form-control" #emailAddress="ngModel"
-                            name="emailAddress" [(ngModel)]="groupDetails.emailAddress">
-                    </div>
+                    <label class="form-label" for="emailAddress">{{l('EmailAddress')}}</label>
+                    <input type="text" email maxlength="128" class="form-control" #emailAddress="ngModel"
+                        name="emailAddress" [(ngModel)]="groupDetails.emailAddress">
                     <span class="form-control-feedback"
                         *ngIf="emailAddress.touched && emailAddress.hasError('email')">{{l("InvalidEmailAddress")}}</span>
                 </div>
                 <div class="mb-3">
-                    <label for="notes">{{l('Notes')}}</label>
-                    <div class="input-group">
-                        <textarea class="form-control" name="notes" [(ngModel)]="groupDetails.notes"></textarea>
-                    </div>
+                    <label class="form-label" for="notes">{{l('Notes')}}</label>
+                    <textarea class="form-control" name="notes" [(ngModel)]="groupDetails.notes"></textarea>
                 </div>
                 <div clas="mt-3">
                     <button class="btn btn-primary" type="button" (click)="saveDetails()">{{l('Save')}}</button>
                 </div>
-
             </div>
 
             <div class="mb-3">

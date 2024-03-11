@@ -1,177 +1,169 @@
 <div class="card m-3 p-3 shadow-sm" [busyIf]="loading">
-  <div class="card-header">
-    <div class="card-title">
-        <span class="fs-1">
-          <i class="la la-user"></i>
-        </span>
-        <h3 class="fs-6">
-          {{l("AttendeePortal")}}
-        </h3>
+    <div class="card-header">
+        <div class="card-title">
+            <span class="fs-1">
+                <i class="la la-user"></i>
+            </span>
+            <h3 class="fs-6">
+                {{l("AttendeePortal")}}
+            </h3>
+        </div>
+        <div class="card-toolbar">
+            <button role="button" class="btn btn-brand" (click)="saveSettings()">
+                <i class="la la-save"></i> {{l("Save")}}
+            </button>
+        </div>
     </div>
-    <div class="card-toolbar">
-      <button role="button" class="btn btn-brand" (click)="saveSettings()">
-        <i class="la la-save"></i> {{l("Save")}}
-      </button>
-    </div>
-  </div>
-  <div class="card-body" *ngIf="settings">
+    <div class="card-body" *ngIf="settings">
 
-    <h4>Top Content</h4>
-    <app-wysiwyg name="topContent" [(ngModel)]="settings.topContent"></app-wysiwyg>
+        <h4>Top Content</h4>
+        <app-wysiwyg name="topContent" [(ngModel)]="settings.topContent"></app-wysiwyg>
 
-    <br />
-    <br />
+        <br />
+        <br />
 
-    <h4>Products</h4>
+        <h4>Products</h4>
 
-    <div class="form-group">
-      <div class="kt-checkbox-list">
-        <label class="kt-checkbox">
-          <input type="checkbox" class="form-control" [(ngModel)]="settings.addSelectionsEnabled"
-            name="addSelectionsEnabled" />
-          Add Selections Enabled
-          <span></span>
-        </label>
-      </div>
-    </div>
-    <div class="form-group">
-      <div class="kt-checkbox-list">
-        <label class="kt-checkbox">
-          <input type="checkbox" class="form-control" [(ngModel)]="settings.canAddSelectionsAfterVerified"
-            name="canAddSelectionsAfterVerified" />
-            Can Add Selections After Verified
-          <span></span>
-        </label>
-      </div>
-    </div>
-    <div class="form-group">
-      <div class="kt-checkbox-list">
-        <label class="kt-checkbox">
-          <input type="checkbox" class="form-control" [(ngModel)]="settings.removeFreeSelectionsEnabled"
-            name="removeFreeSelectionsEnabled" />
-          Remove Free Selections Enabled
-          <span></span>
-        </label>
-      </div>
-    </div>
+        <div class="mb-3">
+            <label class="form-check form-switch form-check-custom form-check-solid">
+                <input type="checkbox" class="form-check-input" [(ngModel)]="settings.addSelectionsEnabled"
+                    name="addSelectionsEnabled" />
+                <span class="form-check-label">Add Selections Enabled</span>
+            </label>
+        </div>
+        <div class="mb-3">
+            <label class="form-check form-switch form-check-custom form-check-solid">
+                <input type="checkbox" class="form-check-input" [(ngModel)]="settings.canAddSelectionsAfterVerified"
+                    name="canAddSelectionsAfterVerified" />
+                <span class="form-check-label">Can Add Selections After Verified</span>
+            </label>
+        </div>
+        <div class="mb-3">
+            <label class="form-check form-switch form-check-custom form-check-solid">
+                <input type="checkbox" class="form-check-input" [(ngModel)]="settings.removeFreeSelectionsEnabled"
+                    name="removeFreeSelectionsEnabled" />
+                <span class="form-check-label">Remove Free Selections Enabled</span>
+            </label>
+        </div>
 
-    <br />
-    <br />
+        <br />
+        <br />
 
-    <h4>Documents</h4>
+        <h4>Documents</h4>
 
-    <div class="form-group">
-      <div class="kt-checkbox-list">
-        <label class="kt-checkbox">
-          <input type="checkbox" class="form-control" [(ngModel)]="settings.visaLetterEnabled"
-            (change)="toggleVisaLetterEnabled()" name="visaLetterEnabled" />
-          {{l("VisaLetter")}}
-          <span></span>
-        </label>
-      </div>
-    </div>
-    <div *ngIf="settings.visaLetterEnabled">
-      <label>Show for Attendees outside of:</label>
-      <div class="form-group">
-        <select class="form-control" [(ngModel)]="settings.visaLetterExcludeCountry">
-          <!-- <option value="" *ngIf="!rule.country"></option> -->
-          <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
-        </select>
-      </div>
+        <div class="mb-3">
+            <label class="form-check form-switch form-check-custom form-check-solid">
+                <input type="checkbox" class="form-check-input" [(ngModel)]="settings.visaLetterEnabled"
+                    (change)="toggleVisaLetterEnabled()" name="visaLetterEnabled" />
+                <span class="form-check-label">{{l("VisaLetter")}}</span>
+            </label>
+        </div>
+        <div *ngIf="settings.visaLetterEnabled">
+            <label>Show for Attendees outside of:</label>
+            <div class="form-group">
+                <select class="form-control" [(ngModel)]="settings.visaLetterExcludeCountry">
+                    <!-- <option value="" *ngIf="!rule.country"></option> -->
+                    <option *ngFor="let country of countries" [ngValue]="country.name">{{ country.name }}</option>
+                </select>
+            </div>
 
-      <app-pdf-editor [(ngModel)]="settings.visaLetterDefinition"></app-pdf-editor>
+            <app-pdf-editor [(ngModel)]="settings.visaLetterDefinition"></app-pdf-editor>
 
-      <h4>{{l("TemplatePlaceholders")}}</h4>
-      <dl>
-        <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
-        <dd>&nbsp;</dd>
-        <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}TITLE{{ '}' }}</dd>
-        <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}EMAIL_ADDRESS{{ '}' }}</dd>
-        <dd>{{ '{' }}PHONE_NUMBER{{ '}' }}</dd>
-        <dd>{{ '{' }}DOB{{ '}' }}</dd>
-        <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
-        <dd>{{ '{' }}ADDRESS_COUNTRY{{ '}' }}</dd>
-        <dd>{{ '{' }}GUESTS{{ '}' }}</dd>
-        <dd>{{ '{' }}CONFIRMATION_NUMBER{{ '}' }}</dd>
-        <dd>{{ '{' }}PASSPORT_NUMBER{{ '}' }} (Must capture using a text field on a form)</dd>
-      </dl>
+            <h4>{{l("TemplatePlaceholders")}}</h4>
+            <dl>
+                <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
+                <dd>&nbsp;</dd>
+                <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}TITLE{{ '}' }}</dd>
+                <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}EMAIL_ADDRESS{{ '}' }}</dd>
+                <dd>{{ '{' }}PHONE_NUMBER{{ '}' }}</dd>
+                <dd>{{ '{' }}DOB{{ '}' }}</dd>
+                <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
+                <dd>{{ '{' }}ADDRESS_COUNTRY{{ '}' }}</dd>
+                <dd>{{ '{' }}GUESTS{{ '}' }}</dd>
+                <dd>{{ '{' }}CONFIRMATION_NUMBER{{ '}' }}</dd>
+                <dd>{{ '{' }}PASSPORT_NUMBER{{ '}' }} (Must capture using a text field on a form)</dd>
+            </dl>
 
-    </div>
+        </div>
 
 
-    <button class="btn btn-secondary" *ngIf="!settings.document2Enabled" (click)="addDocument2()">Add Document</button>
+        <button class="btn btn-secondary" *ngIf="!settings.document2Enabled" (click)="addDocument2()">Add
+            Document</button>
 
-    <div class="form-group" *ngIf="settings.document2Enabled">
-      <button class="btn btn-danger" *ngIf="settings.document2Enabled" (click)="removeDocument2()">Delete {{settings.document2Title}}</button>
+        <div class="form-group" *ngIf="settings.document2Enabled">
+            <button class="btn btn-danger" *ngIf="settings.document2Enabled" (click)="removeDocument2()">Delete
+                {{settings.document2Title}}</button>
 
-      <input type="text" [(ngModel)]="settings.document2Title" class="form-control" />
+            <input type="text" [(ngModel)]="settings.document2Title" class="form-control" />
 
-      <app-pdf-editor [(ngModel)]="settings.document2Definition"></app-pdf-editor>
+            <app-pdf-editor [(ngModel)]="settings.document2Definition"></app-pdf-editor>
 
-      <h4>{{l("TemplatePlaceholders")}}</h4>
-      <dl>
-        <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
-        <dd>&nbsp;</dd>
-        <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}TITLE{{ '}' }}</dd>
-        <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}EMAIL_ADDRESS{{ '}' }}</dd>
-        <dd>{{ '{' }}PHONE_NUMBER{{ '}' }}</dd>
-        <dd>{{ '{' }}DOB{{ '}' }}</dd>
-        <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
-        <dd>{{ '{' }}ADDRESS_COUNTRY{{ '}' }}</dd>
-        <dd>{{ '{' }}GUESTS{{ '}' }}</dd>
-        <dd>{{ '{' }}CONFIRMATION_NUMBER{{ '}' }}</dd>
-        <dd>{{ '{' }}PASSPORT_NUMBER{{ '}' }} (Must capture using a text field on a form)</dd>
-      </dl>
+            <h4>{{l("TemplatePlaceholders")}}</h4>
+            <dl>
+                <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
+                <dd>&nbsp;</dd>
+                <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}TITLE{{ '}' }}</dd>
+                <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}EMAIL_ADDRESS{{ '}' }}</dd>
+                <dd>{{ '{' }}PHONE_NUMBER{{ '}' }}</dd>
+                <dd>{{ '{' }}DOB{{ '}' }}</dd>
+                <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
+                <dd>{{ '{' }}ADDRESS_COUNTRY{{ '}' }}</dd>
+                <dd>{{ '{' }}GUESTS{{ '}' }}</dd>
+                <dd>{{ '{' }}CONFIRMATION_NUMBER{{ '}' }}</dd>
+                <dd>{{ '{' }}PASSPORT_NUMBER{{ '}' }} (Must capture using a text field on a form)</dd>
+            </dl>
 
-    </div>
-
-
-    <button class="btn btn-secondary" *ngIf="settings.document2Enabled && !settings.document3Enabled" (click)="addDocument3()">Add Document</button>
+        </div>
 
 
-    <div class="form-group" *ngIf="settings.document3Enabled">
-      <button class="btn btn-danger" *ngIf="settings.document3Enabled" (click)="removeDocument3()">Delete {{settings.document3Title}}</button>
+        <button class="btn btn-secondary" *ngIf="settings.document2Enabled && !settings.document3Enabled"
+            (click)="addDocument3()">Add Document</button>
 
-      <input type="text" [(ngModel)]="settings.document3Title" class="form-control" />
 
-      <app-pdf-editor [(ngModel)]="settings.document3Definition"></app-pdf-editor>
+        <div class="form-group" *ngIf="settings.document3Enabled">
+            <button class="btn btn-danger" *ngIf="settings.document3Enabled" (click)="removeDocument3()">Delete
+                {{settings.document3Title}}</button>
 
-      <h4>{{l("TemplatePlaceholders")}}</h4>
-      <dl>
-        <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
-        <dd>&nbsp;</dd>
-        <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}TITLE{{ '}' }}</dd>
-        <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
-        <dd>{{ '{' }}EMAIL_ADDRESS{{ '}' }}</dd>
-        <dd>{{ '{' }}PHONE_NUMBER{{ '}' }}</dd>
-        <dd>{{ '{' }}DOB{{ '}' }}</dd>
-        <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
-        <dd>{{ '{' }}ADDRESS_COUNTRY{{ '}' }}</dd>
-        <dd>{{ '{' }}GUESTS{{ '}' }}</dd>
-        <dd>{{ '{' }}CONFIRMATION_NUMBER{{ '}' }}</dd>
-        <dd>{{ '{' }}PASSPORT_NUMBER{{ '}' }} (Must capture using a text field on a form)</dd>
-      </dl>
+            <input type="text" [(ngModel)]="settings.document3Title" class="form-control" />
+
+            <app-pdf-editor [(ngModel)]="settings.document3Definition"></app-pdf-editor>
+
+            <h4>{{l("TemplatePlaceholders")}}</h4>
+            <dl>
+                <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
+                <dd>&nbsp;</dd>
+                <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}TITLE{{ '}' }}</dd>
+                <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
+                <dd>{{ '{' }}EMAIL_ADDRESS{{ '}' }}</dd>
+                <dd>{{ '{' }}PHONE_NUMBER{{ '}' }}</dd>
+                <dd>{{ '{' }}DOB{{ '}' }}</dd>
+                <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
+                <dd>{{ '{' }}ADDRESS_COUNTRY{{ '}' }}</dd>
+                <dd>{{ '{' }}GUESTS{{ '}' }}</dd>
+                <dd>{{ '{' }}CONFIRMATION_NUMBER{{ '}' }}</dd>
+                <dd>{{ '{' }}PASSPORT_NUMBER{{ '}' }} (Must capture using a text field on a form)</dd>
+            </dl>
+
+        </div>
+
+
+        <br />
+        <br />
+
+        <h4>Bottom Content</h4>
+        <app-wysiwyg name="bottomContent" [(ngModel)]="settings.bottomContent"></app-wysiwyg>
+
 
     </div>
-
-
-    <br />
-    <br />
-
-    <h4>Bottom Content</h4>
-    <app-wysiwyg name="bottomContent" [(ngModel)]="settings.bottomContent"></app-wysiwyg>
-
-
-  </div>
 </div>
