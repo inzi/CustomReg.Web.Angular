@@ -17,10 +17,10 @@
     </div>
     <div class="kt-portlet__body">
         <div *ngFor="let validation of field?.validations">
-            <label class="kt-checkbox">
-                <input [name]="validation.type" class="md-check" type="checkbox" [(ngModel)]="validation.enabled"
-                    [checked]="validation.enabled"> {{validation.type | splitByCase}}
-                <span></span>
+            <label class="form-check form-switch form-check-custom form-check-solid">
+                <input [name]="validation.type" class="form-check-input" type="checkbox" [(ngModel)]="validation.enabled"
+                    [checked]="validation.enabled">
+                <span class="form-check-label">{{validation.type | splitByCase}}</span>
             </label>
             <div class="form-group">
                 <label>{{l("ErrorMessage")}}</label>

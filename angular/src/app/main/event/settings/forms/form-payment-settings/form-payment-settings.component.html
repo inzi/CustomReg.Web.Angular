@@ -1,55 +1,51 @@
-<div class="kt-portlet">
-  <div class="kt-portlet__head">
-    <div class="kt-portlet__head-label">
-      <div class="kt-portlet__head-label">
-        <span class="kt-portlet__head-icon">
-          <i class="flaticon-coins"></i>
-        </span>
-        <h3 class="kt-portlet__head-title">
-          {{l("PaymentSettings")}}
-        </h3>
-      </div>
+<div class="card m-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="fs-1">
+                <i class="flaticon-coins"></i>
+            </span>
+            <h3 class="fs-6">
+                {{l("PaymentSettings")}}
+            </h3>
+        </div>
+        <div class="card-toolbar">
+            <button class="btn btn-sm btn-secondary" *ngIf="!editEnabled"
+                (click)="editEnabled = true;">{{l("Edit")}}</button>
+            <button class="btn btn-sm btn-secondary active" *ngIf="editEnabled"
+                (click)="editEnabled = false;">{{l("Cancel")}}</button>
+        </div>
     </div>
-    <div class="kt-portlet__head-toolbar">
-      <div class="kt-portlet__head-group">
-        <button class="btn btn-sm btn-secondary" *ngIf="!editEnabled"
-          (click)="editEnabled = true;">{{l("Edit")}}</button>
-        <button class="btn btn-sm btn-secondary active" *ngIf="editEnabled"
-          (click)="editEnabled = false;">{{l("Cancel")}}</button>
-      </div>
+    <div class="card-body" [busyIf]="saving">
+
+        <ng-template #readOnly>
+            <p *ngIf="form?.paymentSettings.acceptCC">
+                <i class="la la-credit-card"></i> {{l("CreditCard")}}
+            </p>
+            <p *ngIf="form?.paymentSettings.acceptPO">
+                <i class="la la-file-text"></i> {{l("PurchaseOrder")}}
+            </p>
+        </ng-template>
+
+        <div *ngIf="editEnabled; else readOnly">
+            <div class="mb-3">
+                <label class="form-check form-switch form-check-custom form-check-solid">
+                    <input class="form-check-input" id="AcceptCC" type="checkbox" name="AcceptCC"
+                        [(ngModel)]="updateDto.acceptCC">
+                    <span class="form-check-label">{{l("CreditCard")}}</span>
+                </label>
+
+                <label class="form-check form-switch form-check-custom form-check-solid">
+                    <input class="form-check-input" id="AcceptPO" type="checkbox" name="AcceptPO"
+                        [(ngModel)]="updateDto.acceptPO">
+                    <span class="form-check-label">{{l("PurchaseOrder")}}</span>
+                </label>
+            </div>
+        </div>
+
     </div>
-  </div>
-  <div class="kt-portlet__body" [busyIf]="saving">
-
-    <ng-template #readOnly>
-      <p *ngIf="form?.paymentSettings.acceptCC">
-        <i class="la la-credit-card"></i> {{l("CreditCard")}}
-      </p>
-      <p *ngIf="form?.paymentSettings.acceptPO">
-        <i class="la la-file-text"></i> {{l("PurchaseOrder")}}
-      </p>
-    </ng-template>
-
-    <div *ngIf="editEnabled; else readOnly">
-      <div class="kt-checkbox-list">
-        <label for="AcceptCC" class="kt-checkbox">
-          <input id="AcceptCC" type="checkbox" name="AcceptCC" [(ngModel)]="updateDto.acceptCC">
-          {{l("CreditCard")}}
-          <span></span>
-        </label>
-
-        <label for="AcceptPO" class="kt-checkbox">
-          <input id="AcceptPO" type="checkbox" name="AcceptPO" [(ngModel)]="updateDto.acceptPO">
-          {{l("PurchaseOrder")}}
-          <span></span>
-        </label>
-      </div>
+    <div class="card-footer text-right" *ngIf="editEnabled">
+        <button class="btn btn-brand" type="button" (click)="save()">
+            {{l("Save")}}
+        </button>
     </div>
-
-  </div>
-  <div class="kt-portlet__foot text-right" *ngIf="editEnabled">
-    <button class="btn btn-brand" type="button" (click)="save()">
-      {{l("Save")}}
-    </button>
-  </div>
 </div>

@@ -116,8 +116,8 @@
                                                     </td>
                                                     <td *ngIf="pricingPeriods.length || package.usePricingPeriods"
                                                         [class.active]="!package.usePricingPeriods">
-                                                        <label class="kt-checkbox">
-                                                            <input type="checkbox" class="form-control"
+                                                        <label class="form-check form-switch form-check-custom form-check-solid">
+                                                            <input type="checkbox" class="form-check-input"
                                                                 name="usePricingPeriods-{{package.id}}"
                                                                 [(ngModel)]="package.usePricingPeriods"
                                                                 [disabled]="readonly">
@@ -276,8 +276,8 @@
                                                     </td>
                                                     <td *ngIf="pricingPeriods.length || selection.usePricingPeriods"
                                                         [class.active]="!selection.usePricingPeriods">
-                                                        <label class="kt-checkbox">
-                                                            <input type="checkbox" class="form-control"
+                                                        <label class="form-check form-switch form-check-custom form-check-solid">
+                                                            <input type="checkbox" class="form-check-input"
                                                                 name="usePricingPeriods-{{selection.id}}"
                                                                 [(ngModel)]="selection.usePricingPeriods"
                                                                 [disabled]="readonly">

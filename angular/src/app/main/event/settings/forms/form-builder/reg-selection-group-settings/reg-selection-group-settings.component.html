@@ -92,14 +92,14 @@
 
         <div class="price-display-options" *ngIf="field.type == 'products-radio'">
           <label>{{l("FuturePastPricesDescription")}}</label>
-          <div class="kt-checkbox-list">
-            <label class="kt-checkbox">
-              <input type="checkbox" [(ngModel)]="field.showFuturePrices" name="showFuturePrices"> {{l("FuturePrices")}}
-              <span></span>
+          <div class="mb-3">
+            <label class="form-check form-switch form-check-custom form-check-solid">
+              <input class="form-check-input" type="checkbox" [(ngModel)]="field.showFuturePrices" name="showFuturePrices">
+              <span class="form-check-label">{{l("FuturePrices")}}</span>
             </label>
-            <label class="kt-checkbox">
-              <input type="checkbox" [(ngModel)]="field.showPastPrices" name="showPastPrices"> {{l("PastPrices")}}
-              <span></span>
+            <label class="form-check form-switch form-check-custom form-check-solid">
+              <input class="form-check-input" type="checkbox" [(ngModel)]="field.showPastPrices" name="showPastPrices">
+              <span class="form-check-label">{{l("PastPrices")}}</span>
             </label>
           </div>
         </div>
