@@ -22,7 +22,7 @@
                     <div class="form-group" *ngIf="registrant && packages?.length && packageSale">
                         <label>{{l("Package")}}</label>
                         <div class="row" *ngFor="let package of packages">
-                            <div class="col-md-10 mb-3">
+                            <div class="col-md-6 mb-3">
                                 <label class="form-check form-switch form-check-custom form-check-solid">
                                     <input class="form-check-input" type="radio"
                                            name="package"
@@ -34,7 +34,7 @@
                                         <span class="form-check-label">{{package.name}} <ng-container *ngIf="package.maximumCapacityReached"> - {{l('SoldOut')}}</ng-container></span>
                                 </label>
                             </div>
-                            <div class="col-md-2"
+                            <div class="col-md-6 text-end"
                                  [class.bold]="packageSale?.productId == package.id"
                                  [class.kt-font-metal]="package.maximumCapacityReached">
                                 {{package | productPrice: event.settings.currencyCode}}
@@ -46,7 +46,7 @@
                         <label>{{l("Selections")}}</label>
                         <div class="mb-3">
                             <div class="row selection-row" *ngFor="let selection of selections">
-                                <div class="col-md-7">
+                                <div class="col-md-6">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
                                         <input class="form-check-input" type="checkbox" id="selection-{{selection.id}}"
                                                [checked]="isSelected(selection.id)"
@@ -64,10 +64,10 @@
                                         <!--<label for="selection-quantity-{{selection.id}}">Quantity</label>-->
                                     </div>
                                 </div>
-                                <div class="col-md-1 bold" *ngIf="isSelected(selection.id); else notSelected"
+                                <div class="col-md-3 bold text-end" *ngIf="isSelected(selection.id); else notSelected"
                                      [class.kt-font-metal]="selection.maximumCapacityReached">{{ { currentPrice: selectionSale(selection.id)?.salesPrice, zeroPriceDisplayText: selection.zeroPriceDisplayText } | productPrice: event.settings.currencyCode : selectionSale(selection.id)?.quantity || 1}}</div>
                                 <ng-template #notSelected>
-                                    <div class="col-md-1"
+                                    <div class="col-md-3 text-end"
                                         [class.kt-font-metal]="selection.maximumCapacityReached">{{ selection | productPrice: event.settings.currencyCode }}</div>
                                 </ng-template>
                             </div>
