@@ -22,24 +22,24 @@
                     <div class="row margin-top-40 margin-bottom-40" *ngIf="productSale">
                         <div class="col-md-3">
                             <div *ngIf="manualPricingEnabled; else salesPriceReadOnly"
-                                class="form-group form-md-line-input form-md-floating-label">
-                                <label for="salesPrice">Sales Price</label>
+                                class="mb-3 form-md-line-input form-md-floating-label">
+                                <label class="form-label" for="salesPrice">Sales Price</label>
                                 <input type="number" class="form-control edited" ngModel #salesPriceInput="ngModel" id="salesPrice"
                                     name="salesPrice" [(ngModel)]="productSale.salesPrice" min="0" step="0.01" required
                                     pattern="^\d+\.?\d{0,2}$" [class.is-valid]="salesPriceInput.valid"
                                     [class.is-invalid]="salesPriceInput.invalid" />
                             </div>
                             <ng-template #salesPriceReadOnly>
-                                <div class="form-group form-md-line-input">
-                                    <label for="salesPriceReadOnly">Sales Price</label>
+                                <div class="mb-3 form-md-line-input">
+                                    <label class="form-label" for="salesPriceReadOnly">Sales Price</label>
                                     <div id="salesPriceReadOnly" class="form-control form-control-static">
                                         {{ productSale.salesPrice | currency: event.settings.currencyCode }}</div>
                                 </div>
                             </ng-template>
                         </div>
                         <div class="col-md-2" *ngIf="hasQuantityDropdown">
-                            <div class="form-group form-md-line-input form-md-floating-label">
-                                <label for="quantity">Quantity</label>
+                            <div class="mb-3 form-md-line-input form-md-floating-label">
+                                <label class="form-label" for="quantity">Quantity</label>
                                 <select class="form-control edited" id="quantity" name="quantity"
                                     [(ngModel)]="productSale.quantity">
                                     <option *ngFor="let value of (1 | range : selection.quantityPerPersonAllowed)"
@@ -49,25 +49,25 @@
                         </div>
                         <div class="col-md-3">
                             <div *ngIf="manualPricingEnabled; else discountAmountReadOnly"
-                                class="form-group form-md-line-input form-md-floating-label">
-                                <label for="discountAmount">Discount</label>
+                                class="mb-3 form-md-line-input form-md-floating-label">
+                                <label class="form-label" for="discountAmount">Discount</label>
                                 <input type="number" class="form-control edited" ngModel #discountAmountInput="ngModel"
                                     id="discountAmount" name="discountAmount" [(ngModel)]="productSale.discountAmount"
-                                    min="0" step="0.01" required pattern="^\d+\.?\d{0,2}$" 
+                                    min="0" step="0.01" required pattern="^\d+\.?\d{0,2}$"
                                     [class.is-valid]="productSale.discountAmount && discountAmountInput.valid"
                                     [class.is-invalid]="discountAmountInput.invalid" />
                             </div>
                             <ng-template #discountAmountReadOnly>
-                                <div class="form-group form-md-line-input">
-                                    <label for="discountAmountReadOnly">Discount</label>
+                                <div class="mb-3 form-md-line-input">
+                                    <label class="form-label" for="discountAmountReadOnly">Discount</label>
                                     <div id="discountAmountReadOnly" class="form-control form-control-static">
                                         {{ productSale.discountAmount | currency: event.settings.currencyCode }}</div>
                                 </div>
                             </ng-template>
                         </div>
                         <div class="col-md-offset-1 col-md-3">
-                            <div class="form-group form-md-line-input" [class.is-valid]="productForm.valid">
-                                <label for="total">Total Price</label>
+                            <div class="mb-3 form-md-line-input" [class.is-valid]="productForm.valid">
+                                <label class="form-label" for="total">Total Price</label>
                                 <div id="total" class="form-control form-control-static">{{ totalPrice | currency: event.settings.currencyCode }}
                                 </div>
                             </div>
