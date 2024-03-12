@@ -4,7 +4,7 @@ import { AppComponent } from './app.component';
 import { AppRouteGuard } from './shared/common/auth/auth-route-guard';
 import { NotificationsComponent } from './shared/layout/notifications/notifications.component';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { Angulartics2Module,Angulartics2GoogleAnalytics } from 'angulartics2';
+import { Angulartics2Module, Angulartics2GoogleAnalytics } from 'angulartics2';
 import { EventResolver } from 'app/main/event/event-resolver';
 import { CanDeactivateEvent } from 'app/main/event/CanDeactivateEvent';
 

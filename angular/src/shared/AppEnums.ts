@@ -3,6 +3,6 @@ export class AppEditionExpireAction {
     static AssignToAnotherEdition = 'AssignToAnotherEdition';
 }
 
-export enum LuxFormatEnum {
+export enum criDTFormats {
     paddedLocal = 'LL/dd/yyyy'
 }

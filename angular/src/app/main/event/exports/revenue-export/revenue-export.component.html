@@ -1,38 +1,33 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>Revenue / Financial Transactions</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-                {{flexGrid?.collectionView?.items?.length}}
-            </span>
+    <sub-header [title]="'Revenue / Financial Transactions' | localize"
+        [description]=flexGrid?.collectionView?.items?.length>
+        <div class="kt-subheader__wrapper">
+            <button class="btn btn-outline-success" (click)="export()"
+                [disabled]="!flexGrid?.collectionView?.items?.length" [buttonBusy]="exporting"
+                [busyText]="l('SavingWithThreeDot')">
+                <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
         </div>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
-                <button class="btn btn-outline-success" (click)="export()"
-                    [disabled]="!flexGrid?.collectionView?.items?.length" [buttonBusy]="exporting"
-                    [busyText]="l('SavingWithThreeDot')">
-                    <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
+    </sub-header>
+
+    <div [class]="containerClass">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
+            <div class="card-body">
+
+                <div class="row">
+                    <div class="col-lg-12" [busyIf]="loading || exporting || flexGrid.isUpdating"
+                        *ngIf="enabledColumns?.length">
+                        <wj-flex-grid #flexGrid [itemsSource]="dataFiltered" [isReadOnly]="true"
+                            style="max-height: 75vh">
+                            <wj-flex-grid-filter #filter></wj-flex-grid-filter>
+                            <wj-flex-grid-column *ngFor="let col of enabledColumns" [binding]="col.binding"
+                                [header]="col.header" [dataType]="col.dataType" [format]="col.format"
+                                [dataMap]="col.dataMap">
+                            </wj-flex-grid-column>
+                        </wj-flex-grid>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
-
-    <div class="kt-content">
-
-        <div class="row">
-            <div class="col-lg-12" [busyIf]="loading || exporting || flexGrid.isUpdating"
-                *ngIf="enabledColumns?.length">
-                <wj-flex-grid #flexGrid [itemsSource]="dataFiltered" [isReadOnly]="true" style="max-height: 75vh">
-                    <wj-flex-grid-filter #filter></wj-flex-grid-filter>
-                    <wj-flex-grid-column *ngFor="let col of enabledColumns" [binding]="col.binding"
-                        [header]="col.header" [dataType]="col.dataType" [format]="col.format" [dataMap]="col.dataMap">
-                    </wj-flex-grid-column>
-                </wj-flex-grid>
-            </div>
-        </div>
-
-    </div>
-
 </div>

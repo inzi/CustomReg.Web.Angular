@@ -1,11 +1,15 @@
 {
-  "name": "abp-zero-template",
+  "name": "customreg-web-client",
   "version": "11.4.0",
   "license": "MIT",
   "angular-cli": {},
   "scripts": {
     "ng": "ng",
     "publish": "gulp build && ng build --configuration production",
+    "publishdev": "gulp build && ng build --configuration dev",
+    "publishqa": "gulp build && ng build --configuration qa",
+    "publishprod": "gulp build && ng build --configuration production",
+    "build": "gulp build && node --max_old_space_size=8192 node_modules/@angular/cli/bin/ng build",
     "lint": "eslint -c .eslintrc.js --ext .ts src",
     "post-publish": "shx cp -r ./wwwroot/dist/. ./wwwroot/",
     "publish-k8s": "gulp build && ng build --configuration k8s --verbose",
@@ -16,7 +20,10 @@
     "e2e": "gulp buildDev && protractor",
     "create-dynamic-bundles": "gulp buildDev",
     "nswag": "cd nswag/ && refresh.bat && cd ..",
-    "macnswag": "cd nswag/ && ../node_modules/.bin/nswag run && cd .."
+    "macnswag": "cd nswag/ && ../node_modules/.bin/nswag run && cd ..",
+    "cypress:open": "cypress open",
+    "cypress:convert-scripts": "npx @cypress/chrome-recorder ./cypress/recorder-scripts/*.json --output=./cypress/e2e/event-admin",
+    "cypress:run-all": "npx cypress run"
   },
   "private": false,
   "dependencies": {
@@ -56,6 +63,7 @@
     "cookieconsent": "^3.1.1",
     "core-js": "^3.18.1",
     "core-util-is": "^1.0.3",
+    "dragula": "^3.7.3",
     "eslint-plugin-import": "^2.26.0",
     "famfamfam-flags": "^1.0.0",
     "intl-tel-input": "^15.1.0",
@@ -68,7 +76,7 @@
     "lodash-es": "^4.17.21",
     "luxon": "^3.0.1",
     "ng-recaptcha": "^11.0.0",
-    "ng2-dragula": "^2.1.1",
+    "ng2-dragula": "^3.2.0",
     "ng2-file-upload": "^1.4.0",
     "ngx-bootstrap": "^9.0.0",
     "ngx-captcha": "^11.0.0",
@@ -111,6 +119,7 @@
     "@typescript-eslint/eslint-plugin": "^5.23.0",
     "@typescript-eslint/parser": "^5.23.0",
     "codelyzer": "^6.0.2",
+    "cypress": "^13.6.6",
     "eslint": "^8.15.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-prettier": "^4.0.0",

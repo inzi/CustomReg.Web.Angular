@@ -6,7 +6,6 @@
   "scripts": {
     "build:jest": "npx tsc -p tsconfig.jest.json",
     "codegen:angular": "npx playwright-cli codegen http://localhost:4200",
-    
     "test": "npm run build:jest && npx jest -i",
     "test:ci": "npm run build:jest && npx cross-env NODE_ENV=production npx jest -i",
     "lint": "eslint . --ext .ts"
@@ -40,8 +39,10 @@
     "simple-git": "^3.7.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.42.0",
     "@types/fs-extra": "^9.0.2",
     "@types/jest": "^26.0.14",
+    "@types/node": "^20.11.22",
     "@types/pixelmatch": "^5.2.2",
     "@types/pngjs": "^3.4.2",
     "@typescript-eslint/eslint-plugin": "^4.4.0",

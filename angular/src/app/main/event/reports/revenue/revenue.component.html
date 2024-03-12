@@ -1,170 +1,170 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>{{"RevenueReport" | localize}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-
-            </span>
+    <sub-header [title]="'RevenueReport' | localize">
+        <div role="actions">
         </div>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
+    </sub-header>
 
-            </div>
-        </div>
-    </div>
+    <div [class]="containerClass" [busyIf]="loading">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
+            <div class="card-body">
 
-    <div class="kt-content" [busyIf]="loading">
-        <div class="row" *ngIf="!loading">
-            <div class="col-md-6">
-                <div class="kt-portlet kt-portlet--mobile">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <span class="kt-portlet__head-icon">
-                                    <i class="la la-filter"></i>
-                                </span>
-                                <h3 class="kt-portlet__head-title">
-                                    {{l("ReportFilters")}}
-                                </h3>
+                <div class="row" *ngIf="!loading">
+                    <div class="col-md-6">
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                    <div class="card-title">
+                                        <span class="fs-1">
+                                            <i class="la la-filter"></i>
+                                        </span>
+                                        <h3 class="fs-6">
+                                            {{l("ReportFilters")}}
+                                        </h3>
+                                    </div>
+                                <div class="card-toolbar d-print-none">
+                                    <div class="kt-portlet__head-group">
+                                        <button type="button" class="btn btn-circle btn-secondary"
+                                            (click)="resetFilters()">
+                                            <i class="la la-undo"></i> {{l("Reset")}}</button>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="kt-portlet__head-toolbar d-print-none">
-                            <div class="kt-portlet__head-group">
-                                <button type="button" class="btn btn-circle btn-secondary" (click)="resetFilters()">
-                                    <i class="la la-undo"></i> {{l("Reset")}}</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="kt-portlet__body">
-                        <div class="form-group row">
-                            <label class="col-md-3 control-label">{{l("DateRange")}}</label>
-                            <div class="col-md-9">
-                                <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
-                                    (ngModelChange)="filter()"
-                                    [placeholder]="'AllTime' | localize">
+                            <div class="card-body">
+                                <div class="form-group row">
+                                    <label class="col-md-3 control-label">{{l("DateRange")}}</label>
+                                    <div class="col-md-9">
+                                        <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
+                                            (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="kt-portlet kt-portlet--mobile">
-                    <div class="kt-portlet__body">
-                        <div class="table-scrollable">
-                            <table class="table table-hover">
-                                <thead>
-                                    <tr *ngIf="paymentTotal() > 0">
-                                        <th> {{l("PaymentType")}} </th>
-                                        <th> {{l("TotalRevenue")}} </th>
-                                        <th> </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngIf="paymentTotalForCreditCards() > 0">
-                                        <td> {{l("JournalEntryCreditCard")}} </td>
-                                        <td> {{paymentTotalForCreditCards() | currency: event.settings.currencyCode}} </td>
-                                        <td>
-                                            <div class="btn-group d-print-none">
-                                                <button type="button" class="btn btn-default btn-sm"
-                                                    [class.active]="showCreditCardBreakdown"
-                                                    (click)="showCreditCardBreakdown = !showCreditCardBreakdown"
-                                                    tooltip="Expand By Credit Card Type" container="body">
-                                                    <i class="la la-credit-card"></i>
-                                                </button>
-                                                <!--<button type="button" class="btn btn-default">Show Details</button>-->
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr *ngIf="paymentTotalForType(paymentTypes.Cash)">
-                                        <td> {{l("JournalEntryCash")}} </td>
-                                        <td> {{paymentTotalForType(paymentTypes.Cash) | currency: event.settings.currencyCode}} </td>
-                                        <td>
-                                            <div class="btn-group">
-                                                <!--<button type="button" class="btn btn-default">Show Details</button>-->
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr *ngIf="paymentTotalForType(paymentTypes.Check)">
-                                        <td> {{l("JournalEntryCheck")}} </td>
-                                        <td> {{paymentTotalForType(paymentTypes.Check) | currency: event.settings.currencyCode}} </td>
-                                        <td>
-                                            <div class="btn-group">
-                                                <!--<button type="button" class="btn btn-default">Show Details</button>-->
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr *ngIf="paymentTotalForType(paymentTypes.PurchaseOrder)">
-                                        <td> {{l("JournalEntryPurchaseOrder")}} </td>
-                                        <td> {{paymentTotalForType(paymentTypes.PurchaseOrder) | currency: event.settings.currencyCode}}
-                                        </td>
-                                        <td>
-                                            <div class="btn-group">
-                                                <!--<button type="button" class="btn btn-default">Show Details</button>-->
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr *ngIf="paymentTotalForType(paymentTypes.Other)">
-                                        <td> {{l("JournalEntryOther")}} </td>
-                                        <td> {{paymentTotalForType(paymentTypes.Other) | currency: event.settings.currencyCode}} </td>
-                                        <td>
-                                            <div class="btn-group">
-                                                <!--<button type="button" class="btn btn-default">Show Details</button>-->
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr *ngIf="paymentTotalForType(paymentTypes.Unknown)">
-                                        <td> {{l("JournalEntryUnknown")}} </td>
-                                        <td> {{paymentTotalForType(paymentTypes.Unknown) | currency: event.settings.currencyCode}} </td>
-                                        <td>
-                                            <div class="btn-group">
-                                                <!--<button type="button" class="btn btn-default">Show Details</button>-->
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="font-weight-bold text-uppercase">
-                                        <td> {{l("Total")}} </td>
-                                        <td> {{paymentTotal() | currency: event.settings.currencyCode}} </td>
-                                        <td></td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-body">
+                                <div class="table-scrollable">
+                                    <table class="table table-hover table-striped">
+                                        <thead>
+                                            <tr *ngIf="paymentTotal() > 0">
+                                                <th> {{l("PaymentType")}} </th>
+                                                <th> {{l("TotalRevenue")}} </th>
+                                                <th> </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngIf="paymentTotalForCreditCards() > 0">
+                                                <td> {{l("JournalEntryCreditCard")}} </td>
+                                                <td> {{paymentTotalForCreditCards() | currency:
+                                                    event.settings.currencyCode}} </td>
+                                                <td>
+                                                    <div class="btn-group d-print-none">
+                                                        <button type="button" class="btn btn-default btn-sm"
+                                                            [class.active]="showCreditCardBreakdown"
+                                                            (click)="showCreditCardBreakdown = !showCreditCardBreakdown"
+                                                            tooltip="Expand By Credit Card Type" container="body">
+                                                            <i class="la la-credit-card"></i>
+                                                        </button>
+                                                        <!--<button type="button" class="btn btn-default">Show Details</button>-->
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr *ngIf="paymentTotalForType(paymentTypes.Cash)">
+                                                <td> {{l("JournalEntryCash")}} </td>
+                                                <td> {{paymentTotalForType(paymentTypes.Cash) | currency:
+                                                    event.settings.currencyCode}} </td>
+                                                <td>
+                                                    <div class="btn-group">
+                                                        <!--<button type="button" class="btn btn-default">Show Details</button>-->
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr *ngIf="paymentTotalForType(paymentTypes.Check)">
+                                                <td> {{l("JournalEntryCheck")}} </td>
+                                                <td> {{paymentTotalForType(paymentTypes.Check) | currency:
+                                                    event.settings.currencyCode}} </td>
+                                                <td>
+                                                    <div class="btn-group">
+                                                        <!--<button type="button" class="btn btn-default">Show Details</button>-->
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr *ngIf="paymentTotalForType(paymentTypes.PurchaseOrder)">
+                                                <td> {{l("JournalEntryPurchaseOrder")}} </td>
+                                                <td> {{paymentTotalForType(paymentTypes.PurchaseOrder) | currency:
+                                                    event.settings.currencyCode}}
+                                                </td>
+                                                <td>
+                                                    <div class="btn-group">
+                                                        <!--<button type="button" class="btn btn-default">Show Details</button>-->
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr *ngIf="paymentTotalForType(paymentTypes.Other)">
+                                                <td> {{l("JournalEntryOther")}} </td>
+                                                <td> {{paymentTotalForType(paymentTypes.Other) | currency:
+                                                    event.settings.currencyCode}} </td>
+                                                <td>
+                                                    <div class="btn-group">
+                                                        <!--<button type="button" class="btn btn-default">Show Details</button>-->
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr *ngIf="paymentTotalForType(paymentTypes.Unknown)">
+                                                <td> {{l("JournalEntryUnknown")}} </td>
+                                                <td> {{paymentTotalForType(paymentTypes.Unknown) | currency:
+                                                    event.settings.currencyCode}} </td>
+                                                <td>
+                                                    <div class="btn-group">
+                                                        <!--<button type="button" class="btn btn-default">Show Details</button>-->
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr class="font-weight-bold text-uppercase">
+                                                <td> {{l("Total")}} </td>
+                                                <td> {{paymentTotal() | currency: event.settings.currencyCode}} </td>
+                                                <td></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card m-3 p-3 shadow-sm" *ngIf="showCreditCardBreakdown" [@fadeInOut]>
+                            <div class="card-body">
+                                <div class="table-scrollable">
+                                    <table class="table table-hover table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th> {{l("CreditCardType")}} </th>
+                                                <th> {{l("TotalRevenue")}} </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let cardType of cardTypes">
+                                                <td> {{cardType}} </td>
+                                                <td> {{paymentTotalForCreditCardType(cardType) | currency:
+                                                    event.settings.currencyCode}} </td>
+                                            </tr>
+                                            <tr *ngIf="paymentTotalForCreditCards()"
+                                                class="font-weight-bold text-uppercase">
+                                                <td> {{l("Total")}} </td>
+                                                <td> {{paymentTotalForCreditCards() | currency:
+                                                    event.settings.currencyCode}} </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-6">
-                <div class="kt-portlet kt-portlet--mobile" *ngIf="showCreditCardBreakdown" [@fadeInOut]>
-                    <div class="kt-portlet__body">
-                        <div class="table-scrollable">
-                            <table class="table table-hover">
-                                <thead>
-                                    <tr>
-                                        <th> {{l("CreditCardType")}} </th>
-                                        <th> {{l("TotalRevenue")}} </th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor="let cardType of cardTypes">
-                                        <td> {{cardType}} </td>
-                                        <td> {{paymentTotalForCreditCardType(cardType) | currency: event.settings.currencyCode}} </td>
-                                    </tr>
-                                    <tr *ngIf="paymentTotalForCreditCards()" class="font-weight-bold text-uppercase">
-                                        <td> {{l("Total")}} </td>
-                                        <td> {{paymentTotalForCreditCards() | currency: event.settings.currencyCode}} </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
+            </div>
+        </div>
     </div>
 
 </div>

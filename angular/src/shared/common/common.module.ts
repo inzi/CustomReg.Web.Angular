@@ -5,6 +5,7 @@ import { AppUiCustomizationService } from './ui/app-ui-customization.service';
 import { AppSessionService } from './session/app-session.service';
 import { CookieConsentService } from './session/cookie-consent.service';
 
+import { TrackingService } from '@shared/common/tracking/tracking.service';
 import { SpreedlyExpressService } from '@shared/common/spreedly/spreedly-express-service';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { DateTimeService } from '@app/shared/common/timing/date-time.service';
@@ -17,13 +18,13 @@ export class CustomRegCommonModule {
         return {
             ngModule: CommonModule,
             providers: [
-            AppUiCustomizationService, 
-            CookieConsentService, 
-            AppSessionService, 
+            AppUiCustomizationService,
+            CookieConsentService,
+            AppSessionService,
             AppUrlService,
             DateTimeService,
             UtilsModule,
-            
+            TrackingService,
 			SpreedlyExpressService,
             ],
         };

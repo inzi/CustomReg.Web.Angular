@@ -1,178 +1,160 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>{{"GeographicReport" | localize}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-
-            </span>
+    <sub-header [title]="'GeographicReport' | localize">
+        <div role="actions">
         </div>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
+    </sub-header>
 
-            </div>
-        </div>
-    </div>
+    <div [class]="containerClass" [busyIf]="loading">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
+            <div class="card-body">
 
-    <div class="kt-content" [busyIf]="loading">
-        <div class="row" *ngIf="!loading">
-            <div class="col-lg-6">
-                <div class="kt-portlet kt-portlet--mobile">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <span class="kt-portlet__head-icon">
-                                    <i class="la la-filter"></i>
-                                </span>
-                                <h3 class="kt-portlet__head-title">
-                                    {{l("ReportFilters")}}
-                                </h3>
+                <div class="row" *ngIf="!loading">
+                    <div class="col-lg-6">
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1">
+                                        <i class="la la-filter"></i>
+                                    </span>
+                                    <h3 class="fs-6">
+                                        {{l("ReportFilters")}}
+                                    </h3>
+                                </div>
+                                <div class="card-toolbar d-print-none">
+                                    <button type="button" class="btn btn-circle btn-secondary" (click)="resetFilters()">
+                                        <i class="la la-undo"></i> {{l("Reset")}}</button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="kt-portlet__head-toolbar d-print-none">
-                            <div class="kt-portlet__head-group">
-                                <button type="button" class="btn btn-circle btn-secondary" (click)="resetFilters()">
-                                    <i class="la la-undo"></i> {{l("Reset")}}</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="kt-portlet__body">
-                        <div class="form-group row">
-                            <label class="col-md-3 control-label">{{l("DateRange")}}</label>
-                            <div class="col-md-9">
-                                <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
-                                    (ngModelChange)="filter()"
-                                    [placeholder]="'AllTime' | localize">
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <label class="col-md-3 control-label">{{l("Type")}}</label>
-                            <div class="col-md-9" *ngIf="!loading">
-                                <select [(ngModel)]="registrantType" (ngModelChange)="filter()" class="form-control">
-                                    <option [value]="''">Any {{l("Type")}}</option>
-                                    <option [value]="type" *ngFor="let type of registrantTypes">{{type}}</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <label class="col-md-3 control-label">{{l("Status")}}</label>
-                            <div class="col-md-9" *ngIf="!loading">
-                                <report-filter-status [(status)]="status" (statusChange)="filter()">
-                                </report-filter-status>
+                            <div class="card-body">
+                                <div class="form-group row">
+                                    <label class="col-md-3 control-label">{{l("DateRange")}}</label>
+                                    <div class="col-md-9">
+                                        <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
+                                            (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-md-3 control-label">{{l("Type")}}</label>
+                                    <div class="col-md-9" *ngIf="!loading">
+                                        <select [(ngModel)]="registrantType" (ngModelChange)="filter()"
+                                            class="form-control">
+                                            <option [value]="''">Any {{l("Type")}}</option>
+                                            <option [value]="type" *ngFor="let type of registrantTypes">{{type}}
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-md-3 control-label">{{l("Status")}}</label>
+                                    <div class="col-md-9" *ngIf="!loading">
+                                        <report-filter-status [(status)]="status" (statusChange)="filter()">
+                                        </report-filter-status>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-6">
-                <div class="kt-portlet kt-portlet--mobile">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <span class="kt-portlet__head-icon">
-                                    <!-- <i class="la la-filter"></i> -->
-                                </span>
-                                <h3 class="kt-portlet__head-title">
-                                    Countries <span *ngIf="!loading"
-                                        class="badge badge-secondary ml-2">{{countries.length}}</span>
-                                </h3>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1">
+                                        <!-- <i class="la la-filter"></i> -->
+                                    </span>
+                                    <h3 class="fs-6">
+                                        Countries <span *ngIf="!loading"
+                                            class="badge badge-secondary ml-2">{{countries.length}}</span>
+                                    </h3>
+                                </div>
+                                <div class="card-toolbar d-print-none">
+                                    <button type="button" class="btn btn-outline-success" style="float:left"
+                                        (click)="countriesDT.exportCSV()">
+                                        <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}
+                                    </button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="kt-portlet__head-toolbar d-print-none">
-                            <div class="kt-portlet__head-group">
-                                <button type="button" class="btn btn-outline-success" style="float:left"
-                                    (click)="countriesDT.exportCSV()">
-                                    <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="kt-portlet__body">
+                            <div class="card-body">
 
-                        <p-table #countriesDT [value]="countries" [columns]="countryCols" [responsive]="true"
-                            sortField="name" stateStorage="local" stateKey="geographicReport-local"
-                            [exportFilename]="countryExportFileName">
-                            <ng-template pTemplate="header" let-columns>
-                                <tr>
-                                    <th *ngFor="let col of columns" [pSortableColumn]="col.field">{{col.header}}
-                                        <p-sortIcon [field]="col.field"></p-sortIcon>
-                                    </th>
-                                </tr>
-                            </ng-template>
-                            <ng-template pTemplate="body" let-rowData let-columns="columns">
-                                <tr>
-                                    <td *ngFor="let col of columns">
-                                        {{rowData[col.field]}}
-                                    </td>
-                                </tr>
-                            </ng-template>
-                        </p-table>
+                                <p-table #countriesDT [value]="countries" [columns]="countryCols" [responsive]="true"
+                                    sortField="name" stateStorage="local" stateKey="geographicReport-local"
+                                    [exportFilename]="countryExportFileName">
+                                    <ng-template pTemplate="header" let-columns>
+                                        <tr>
+                                            <th *ngFor="let col of columns" [pSortableColumn]="col.field">{{col.header}}
+                                                <p-sortIcon [field]="col.field"></p-sortIcon>
+                                            </th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-rowData let-columns="columns">
+                                        <tr>
+                                            <td *ngFor="let col of columns">
+                                                {{rowData[col.field]}}
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+                                </p-table>
 
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div id="worldMap" class="mb-5" style="height: 500px; width: 100%;"></div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-lg-6">
-                <div class="kt-portlet kt-portlet--mobile">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <span class="kt-portlet__head-icon">
-                                    <!-- <i class="la la-filter"></i> -->
-                                </span>
-                                <h3 class="kt-portlet__head-title">
-                                    US States <span *ngIf="!loading"
-                                        class="badge badge-secondary ml-2">{{usStates.length}}</span>
-                                </h3>
-                            </div>
-                        </div>
-                        <div class="kt-portlet__head-toolbar d-print-none">
-                            <div class="kt-portlet__head-group">
-                                <button type="button" class="btn btn-outline-success" style="float:left"
-                                    (click)="usStatesDT.exportCSV()">
-                                    <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}
-                                </button>
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
-
-                        <p-table #usStatesDT [value]="usStates" [columns]="usStatesCols" [responsive]="true"
-                            sortField="name" stateStorage="local" stateKey="geographicReportStates-local"
-                            [exportFilename]="usStatesExportFileName">
-                            <ng-template pTemplate="header" let-columns>
-                                <tr>
-                                    <th *ngFor="let col of columns" [pSortableColumn]="col.field">{{col.header}}
-                                        <p-sortIcon [field]="col.field"></p-sortIcon>
-                                    </th>
-                                </tr>
-                            </ng-template>
-                            <ng-template pTemplate="body" let-rowData let-columns="columns">
-                                <tr>
-                                    <td *ngFor="let col of columns">
-                                        {{rowData[col.field]}}
-                                    </td>
-                                </tr>
-                            </ng-template>
-                        </p-table>
-
+                    <div class="col-lg-6">
+                        <div id="worldMap" class="mb-5" style="height: 500px; width: 100%;"></div>
                     </div>
                 </div>
-            </div>
-            <div class="col-lg-6">
-                <div id="usMap" class="mb-5" style="height: 500px; width: 100%;"></div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1">
+                                        <!-- <i class="la la-filter"></i> -->
+                                    </span>
+                                    <h3 class="fs-6">
+                                        US States <span *ngIf="!loading"
+                                            class="badge badge-secondary ml-2">{{usStates.length}}</span>
+                                    </h3>
+                                </div>
+                                <div class="card-toolbar d-print-none">
+                                    <button type="button" class="btn btn-outline-success" style="float:left"
+                                        (click)="usStatesDT.exportCSV()">
+                                        <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+
+                                <p-table #usStatesDT [value]="usStates" [columns]="usStatesCols" [responsive]="true"
+                                    sortField="name" stateStorage="local" stateKey="geographicReportStates-local"
+                                    [exportFilename]="usStatesExportFileName">
+                                    <ng-template pTemplate="header" let-columns>
+                                        <tr>
+                                            <th *ngFor="let col of columns" [pSortableColumn]="col.field">{{col.header}}
+                                                <p-sortIcon [field]="col.field"></p-sortIcon>
+                                            </th>
+                                        </tr>
+                                    </ng-template>
+                                    <ng-template pTemplate="body" let-rowData let-columns="columns">
+                                        <tr>
+                                            <td *ngFor="let col of columns">
+                                                {{rowData[col.field]}}
+                                            </td>
+                                        </tr>
+                                    </ng-template>
+                                </p-table>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div id="usMap" class="mb-5" style="height: 500px; width: 100%;"></div>
+                    </div>
+                </div>
+
             </div>
         </div>
-
     </div>
 
 </div>

@@ -1,25 +1,24 @@
-<div class="kt-portlet kt-portlet--bordered kt-portlet--bordered-semi kt-portlet--rounded" [busyIf]="saving">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="flaticon-coins"></i>
-                </span>
-                <h3 class="kt-portlet__head-title">
-                    {{l("Payment")}}
-                </h3>
-            </div>
+<div class="card m-3 p-3 shadow-sm" [busyIf]="saving">
+    <div class="card-header">
+        <div class="card-title">
+            <span>
+                <i class="flaticon-coins"></i>&nbsp;
+            </span>
+            <span>
+                {{l("Payment")}}
+            </span>
         </div>
     </div>
-    <div class="kt-portlet__body">
+    <div class="card-body">
         <ng-template #noPayments>
-            <p>{{l("NoPaymentsYet")}}</p>
+            <p class="fw-bold">{{l("NoPaymentsYet")}}</p>
         </ng-template>
         <table class="table" *ngIf="payments?.length; else noPayments">
             <thead>
                 <tr>
-                    <th> {{l("Payment")}} </th>
-                    <th class="text-right"> {{l("Amount")}} </th>
+                    <th scope="col">&nbsp;</th>
+                    <th scope="col"> {{l("Payment")}} </th>
+                    <th scope="col" class="text-right"> {{l("Amount")}} </th>
                 </tr>
             </thead>
             <tbody>
@@ -35,14 +34,13 @@
                             <dd>{{entry.amount | currency: entry.currencyCode }}</dd>
                         </dl>
                     </ng-template>
-                    <tr [popover]="popTemplate"
+                    <tr scope="row" [popover]="popTemplate"
                         [popoverTitle]="(entry.transactionDate || entry.creationTime) | luxonFormat:'lll'"
                         triggers="mouseenter:mouseleave" container="body">
                         <td>
                             <div dropdown container="body" (click)="false"
                                 class="dropdown dropdown-inline d-print-none">
-                                <ng-container
-                                    *ngIf="isCreditCardTransaction(entry.type); else manualPayment">
+                                <ng-container *ngIf="isCreditCardTransaction(entry.type); else manualPayment">
                                     <ng-container [ngSwitch]="entry.type">
                                         <ng-container *ngSwitchCase="journalEntryTypes.CreditCardPurchase">
                                             <a dropdownToggle
@@ -162,22 +160,21 @@
                                     </ul>
                                 </ng-template>
                             </div>
+                        </td>
+                        <td>
                             {{getPaymentTypeName(entry.type)}}
                         </td>
-
                         <td class="amount text-right" [class.text-muted]="entry.amountAuthorized">
                             {{(entry.amount || entry.amountAuthorized) | currency: entry.currencyCode}}
                         </td>
-
                     </tr>
                 </ng-container>
             </tbody>
         </table>
     </div>
-    <div class="kt-portlet__foot">
+    <div class="card-footer">
         <div class="row align-items-center">
             <div class="col-lg-6 d-print-none">
-
                 <div class="btn-group" dropdown [dropup]="true" *ngIf="onAdd">
                     <button dropdownToggle type="button" class="btn btn-primary">
                         {{l("Pay")}}
@@ -199,7 +196,8 @@
                             </a>
                         </li>
                         <li>
-                            <a (click)="addPayment(journalEntryTypes.PurchaseOrder)" *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                            <a (click)="addPayment(journalEntryTypes.PurchaseOrder)"
+                                *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                 <i class="la la-bank"></i> with {{l("JournalEntryTypePurchaseOrder")}}
                             </a>
                         </li>
@@ -211,7 +209,7 @@
                     </ul>
                 </div>
             </div>
-            <div class="col-lg-6 text-right lead">
+            <div class="col-lg-6 text-right lead fw-bold">
                 {{l("TotalPaid")}}: {{totalPaid | currency: event.settings.currencyCode }}
             </div>
         </div>
@@ -231,8 +229,8 @@
                 <div class="form-group">
                     <label>{{l("Amount")}}</label>
                     <input type="number" step="0.01" min="0.01" gte="0.01" class="form-control"
-                    #refundThisPartialAmountInput="ngModel" [(ngModel)]="refundThisPartialAmount"
-                    [placeholder]='l("Amount")' />
+                        #refundThisPartialAmountInput="ngModel" [(ngModel)]="refundThisPartialAmount"
+                        [placeholder]='l("Amount")' />
                 </div>
             </div>
         </div>
@@ -246,7 +244,7 @@
     </div>
 </ng-template>
 
-<app-add-or-edit-payment-modal #addOrEditPaymentModal [name]="name" [address]="address" (onAdd)="addPaymentSubmit($event)"
-    (onEdit)="editPaymentSubmit($event)"></app-add-or-edit-payment-modal>
+<app-add-or-edit-payment-modal #addOrEditPaymentModal [name]="name" [address]="address"
+    (onAdd)="addPaymentSubmit($event)" (onEdit)="editPaymentSubmit($event)"></app-add-or-edit-payment-modal>
 
 <app-recharge-payment-modal #rechargeModal (onRecharge)="addPaymentSubmit($event)"></app-recharge-payment-modal>

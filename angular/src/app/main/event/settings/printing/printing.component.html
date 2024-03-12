@@ -1,26 +1,19 @@
 <div [@routerTransition] style="height:100%;">
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>{{"PrintingSettings" | localize}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-                {{ "PrintingSettingsHeaderInfo" | localize }}
-            </span>
+    <sub-header [title]="'PrintingSettings' | localize" [description]="'PrintingSettingsHeaderInfo' | localize">
+        <div role="actions">
+            <button class="btn btn-secondary" *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.BulkPrint')"
+                (click)="bulkPrintModal.show()"><i class="la la-industry"></i> {{l("BulkPrint")}}</button>
         </div>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
-                <button class="btn btn-secondary" *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.BulkPrint')"
-                    (click)="bulkPrintModal.show()"><i class="la la-industry"></i> {{l("BulkPrint")}}</button>
+    </sub-header>
+
+    <div [class]="containerClass">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
+            <div class="card-body">
+
+                <printing-tickets></printing-tickets>
+
             </div>
         </div>
-    </div>
-
-    <div class="kt-content">
-
-        <printing-tickets></printing-tickets>
-
     </div>
 
 </div>

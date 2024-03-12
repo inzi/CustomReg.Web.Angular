@@ -24,7 +24,7 @@ import { Title } from '../../../node_modules/@angular/platform-browser';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { ActivatedRoute } from '@angular/router';
 import { CriService } from '@shared/common/cri/cri.service';
-import { LuxFormatEnum } from '@shared/AppEnums';
+import { criDTFormats } from '@shared/AppEnums';
 
 interface AbpEventSubscription {
     eventName: string;
@@ -59,12 +59,12 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
 
     activatedRoute: ActivatedRoute;
     private ngxSpinnerTextService: NgxSpinnerTextService;
-    
+
     criService: CriService;
-    public LuxFormatEnum: typeof LuxFormatEnum;
+    public criDTFormats: typeof criDTFormats;
 
     ngOnInit(): void {
-        console.log('app component base', this.activatedRoute.data);
+        //console.log('app component base', this.activatedRoute.data);
     }
 
     getPaymentStatus(balanceDue: number): PaymentStatus {
@@ -103,8 +103,9 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
         this.spinnerService = injector.get(NgxSpinnerService);
         this.ngxSpinnerTextService = injector.get(NgxSpinnerTextService);
         this.activatedRoute = injector.get(ActivatedRoute);
+        this.tracking = injector.get(TrackingService);
         this.titleService = injector.get(Title)
-        
+
         this.eventDataService = injector.get(EventDataService);
         this.eventDataService.$eventChanged.subscribe(e => this.event = e);
         this.eventDataService.$eventChanged.subscribe(e => {
@@ -112,7 +113,7 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
             this.setTitle(title);
         });
         this.criService= injector.get(CriService);
-        this.LuxFormatEnum= LuxFormatEnum;
+        this.criDTFormats= criDTFormats;
     }
 
     get currentTheme(): UiCustomizationSettingsDto {
@@ -195,7 +196,7 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
     hideMainSpinner(text?: string): void {
         this.spinnerService.hide();
     }
-    
+
     setTitle(title: string): void {
         this.titleService.setTitle(title);
     }

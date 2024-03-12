@@ -1,16 +1,7 @@
 <div [@routerTransition]>
     <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>{{"EmailSettings" | localize}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-                {{l("EmailSettingsHeaderInfo")}}
-            </span>
-        </div>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
+        <sub-header [title]="'EmailSettings' | localize" [description]="'EmailSettings' | localize">
+            <div role="actions">
                 <a class="btn btn-outline-secondary" [routerLink]="['../product-summary']">
                     <span>
                         <i class="la la-list"></i>
@@ -18,286 +9,293 @@
                     </span>
                 </a>
             </div>
-        </div>
-    </div>
+        </sub-header>
 
-    <div class="kt-content">
+        <div [class]="containerClass">
+            <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
+                <div class="card-body">
 
-        <div class="row">
+                    <div class="row">
 
-            <div class="col-md-9">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    {{l("EditEmailTemplates")}}
-                                </h3>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="kt-portlet__body">
-                        <select class="form-control" name="selectedEmail" [(ngModel)]="activeTab">
-                            <option [value]="null" *ngIf="activeTab === null">-- Choose an Email Template --</option>
-                            <option [value]="0" *ngIf="event.settings.isQualificationEnabled">
-                                {{l('RegistrantPendingQualificationEmail')}}</option>
-                            <option [value]="1">{{l('ConfirmationEmail')}}</option>
-                            <option [value]="2"
-                                *ngIf="event?.settings?.multiRegEnabled && event?.settings?.isQualificationEnabled">
-                                {{l('GroupRegistrationPendingQualificationEmail')}}</option>
-                            <option [value]="3" *ngIf="event?.settings?.multiRegEnabled">{{l('GroupRegistrationEmail')}}
-                            </option>
-                            <option [value]="4" *ngIf="isGranted('Pages.Tenant.Event.Exhibitors')">
-                                {{l('ExhibitorWelcomeEmail')}}</option>
-                            <option [value]="5"
-                                *ngIf="isGranted('Pages.Tenant.Event.Exhibitors') && event?.settings?.multiRegEnabled">
-                                {{l('ExhibitorGroupEmail')}}</option>
-                            <option [value]="6" *ngIf="event?.settings?.checkinEmailEnabled">{{l('CheckinEmail')}}
-                            </option>
-                        </select>
-                        <div class="card" *ngIf="email">
-                            <div [ngSwitch]="activeTab" class="card-body">
-                                <div *ngSwitchCase="0" class="mb-3">{{l("PendingQualificationEmailsDescription")}}</div>
-                                <div *ngSwitchCase="1">
+                        <div class="col-md-9">
+                            <div class="card m-3 p-3 shadow-sm">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                        <h3>
+                                            {{l("EditEmailTemplates")}}
+                                        </h3>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <select class="form-control" name="selectedEmail" [(ngModel)]="activeTab">
+                                        <option [value]="null" *ngIf="activeTab === null">-- Choose an Email Template --
+                                        </option>
+                                        <option [value]="0" *ngIf="event.settings.isQualificationEnabled">
+                                            {{l('RegistrantPendingQualificationEmail')}}</option>
+                                        <option [value]="1">{{l('ConfirmationEmail')}}</option>
+                                        <option [value]="2"
+                                            *ngIf="event?.settings?.multiRegEnabled && event?.settings?.isQualificationEnabled">
+                                            {{l('GroupRegistrationPendingQualificationEmail')}}</option>
+                                        <option [value]="3" *ngIf="event?.settings?.multiRegEnabled">
+                                            {{l('GroupRegistrationEmail')}}
+                                        </option>
+                                        <option [value]="4" *ngIf="isGranted('Pages.Tenant.Event.Exhibitors')">
+                                            {{l('ExhibitorWelcomeEmail')}}</option>
+                                        <option [value]="5"
+                                            *ngIf="isGranted('Pages.Tenant.Event.Exhibitors') && event?.settings?.multiRegEnabled">
+                                            {{l('ExhibitorGroupEmail')}}</option>
+                                        <option [value]="6" *ngIf="event?.settings?.checkinEmailEnabled">
+                                            {{l('CheckinEmail')}}
+                                        </option>
+                                    </select>
+                                    <div class="card m-3 p-3 shadow-sm" *ngIf="email">
+                                        <div [ngSwitch]="activeTab" class="card-body">
+                                            <div *ngSwitchCase="0" class="mb-3">
+                                                {{l("PendingQualificationEmailsDescription")}}</div>
+                                            <div *ngSwitchCase="1">
 
-                                    <div class="">{{l("ConfirmationEmailsDescription")}}</div>
-                                    <div class="form">
-                                        <div class="form-group">
-                                            <select class="form-control" [(ngModel)]="selectedPackage"
-                                                (change)="getConfirmationEmailForPackage()">
-                                                <option [ngValue]="null">{{l("DefaultConfirmationEmail")}}</option>
-                                                <option *ngFor="let package of packages" [ngValue]="package">
-                                                    {{l("Package")}}: {{package.name}}
-                                                </option>
-                                            </select>
+                                                <div class="">{{l("ConfirmationEmailsDescription")}}</div>
+                                                <div class="form">
+                                                    <div class="form-group">
+                                                        <select class="form-control" [(ngModel)]="selectedPackage"
+                                                            (change)="getConfirmationEmailForPackage()">
+                                                            <option [ngValue]="null">{{l("DefaultConfirmationEmail")}}
+                                                            </option>
+                                                            <option *ngFor="let package of packages"
+                                                                [ngValue]="package">
+                                                                {{l("Package")}}: {{package.name}}
+                                                            </option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div *ngSwitchCase="2" class="">
+                                                {{l("GroupRegistrationPendingQualificationEmailDescription")}}</div>
+                                            <div *ngSwitchCase="3" class="">{{l("GroupRegistrationEmailDescription")}}
+                                            </div>
+                                            <div *ngSwitchCase="4" class="">{{l("ExhibitorWelcomeEmailDescription")}}
+                                            </div>
+                                            <div *ngSwitchCase="5" class="">{{l("ExhibitorGroupEmail")}}</div>
+                                            <div *ngSwitchCase="6">
+
+                                                <div class="">Attendee will be sent this email upon check-in. Can be
+                                                    used as a
+                                                    digital badge, to relay information, or for sponsorship material.
+                                                </div>
+                                                <div class="form">
+                                                    <div class="form-group">
+                                                        <select class="form-control" [(ngModel)]="selectedPackage"
+                                                            (change)="getCheckinEmailForPackage()">
+                                                            <option [ngValue]="null">Default Check-In Email</option>
+                                                            <option *ngFor="let package of packages"
+                                                                [ngValue]="package">
+                                                                {{l("Package")}}: {{package.name}}
+                                                            </option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                            </div>
                                         </div>
                                     </div>
 
                                 </div>
-                                <div *ngSwitchCase="2" class="">
-                                    {{l("GroupRegistrationPendingQualificationEmailDescription")}}</div>
-                                <div *ngSwitchCase="3" class="">{{l("GroupRegistrationEmailDescription")}}</div>
-                                <div *ngSwitchCase="4" class="">{{l("ExhibitorWelcomeEmailDescription")}}</div>
-                                <div *ngSwitchCase="5" class="">{{l("ExhibitorGroupEmail")}}</div>
-                                <div *ngSwitchCase="6">
+                            </div>
+                        </div>
 
-                                    <div class="">Attendee will be sent this email upon check-in. Can be used as a
-                                        digital badge, to relay information, or for sponsorship material.
-                                    </div>
-                                    <div class="form">
-                                        <div class="form-group">
-                                            <select class="form-control" [(ngModel)]="selectedPackage"
-                                                (change)="getCheckinEmailForPackage()">
-                                                <option [ngValue]="null">Default Check-In Email</option>
-                                                <option *ngFor="let package of packages" [ngValue]="package">
-                                                    {{l("Package")}}: {{package.name}}
-                                                </option>
-                                            </select>
-                                        </div>
-                                    </div>
+                    </div>
 
+                    <div class="row" *ngIf="email" [busyIf]="loadingEmail">
+
+                        <div class="col-md-9">
+                            <div class="card m-3 p-3 shadow-sm">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                            <h3>
+                                                {{emailName}}
+                                            </h3>
+                                    </div>
+                                    <div class="card-toolbar">
+                                            <button class="btn btn-primary" (click)="save()" *ngIf="!readonly">
+                                                <span>
+                                                    <i class="la la-save"></i>
+                                                    <span>{{l("Save")}}</span>
+                                                </span>
+                                            </button>
+                                    </div>
+                                </div>
+                                <div class="card-body" *ngIf="email">
+
+                                    <div class="form-group">
+                                        <label>{{l("EmailSubject")}}</label>
+                                        <input class="form-control" type="text" name="subject"
+                                            [(ngModel)]="email.subject" maxlength="128" [disabled]="readonly">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{l("EmailBody")}}</label>
+                                        <app-wysiwyg *ngIf="!readonly; else readonlyBody" name="emailBody"
+                                            [isEmail]="true" [(ngModel)]="email.body"></app-wysiwyg>
+                                        <ng-template #readonlyBody>
+                                            <div [froalaView]="email.body"></div>
+                                        </ng-template>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{l("Bcc")}}</label>
+                                        <input class="form-control" type="text" name="subject" [(ngModel)]="email.bcc"
+                                            maxlength="500" [disabled]="readonly">
+                                        <div class="form-text text-muted">Use a comma to seperate multiple email
+                                            addresses</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
+
+                        <div class="col-md-3" *ngIf="!readonly">
+                            <div class="card m-3 p-3 shadow-sm">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                            <h3>
+                                                {{l("TemplatePlaceholders")}}
+                                            </h3>
+                                    </div>
+                                </div>
+                                <div class="card-body" [ngSwitch]="activeTab">
+
+                                    <!-- Pending Qualification Email-->
+                                    <dl *ngSwitchCase="0">
+                                        <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}FULL_NAME{{ '}' }} (Eg. "Dr. Bob Marley, DDS")</dd>
+                                        <dd>{{ '{' }}TITLE{{ '}' }}</dd>
+                                        <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}SUMMARY_TABLE{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}PACKAGE_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}REGISTRANT_TYPE{{ '}' }}</dd>
+                                    </dl>
+
+                                    <!-- Confirmation Email-->
+                                    <dl *ngSwitchCase="1">
+                                        <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}FULL_NAME{{ '}' }} (Eg. "Dr. Bob Marley, DDS")</dd>
+                                        <dd>{{ '{' }}TITLE{{ '}' }}</dd>
+                                        <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}EMAIL_ADDRESS{{ '}' }}</dd>
+                                        <dd>{{ '{' }}PHONE_NUMBER{{ '}' }}</dd>
+                                        <dd>{{ '{' }}ADA_REQUIREMENTS{{ '}' }}</dd>
+                                        <dd>{{ '{' }}DIETARY_RESTRICTIONS{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
+                                        <dd>{{ '{' }}GUESTS{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}SUMMARY_TABLE{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}PACKAGE_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}REGISTRANT_TYPE{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}PAYMENT_TABLE{{ '}' }}</dd>
+                                        <dd>{{ '{' }}PAYMENT_STATUS{{ '}' }}</dd>
+                                        <dd>{{ '{' }}SALES_TOTAL{{ '}' }}</dd>
+                                        <dd>{{ '{' }}TOTAL_PAID{{ '}' }}</dd>
+                                        <dd>{{ '{' }}BALANCE_DUE{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}LOGIN_URL{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}CONFIRMATION_NUMBER{{ '}' }} <span
+                                                class="badge badge-secondary">{{l("Required")}}</span></dd>
+                                        <dd>{{ '{' }}BARCODE{{ '}' }} <span
+                                                class="badge badge-secondary">{{l("Required")}}</span>
+                                        </dd>
+                                    </dl>
+
+                                    <!-- Group Pending Email -->
+                                    <dl *ngSwitchCase="2">
+                                        <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}SUMMARY_TABLE{{ '}' }}</dd>
+                                    </dl>
+
+                                    <!-- Group Receipt -->
+                                    <dl *ngSwitchCase="3">
+                                        <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}SUMMARY_TABLE{{ '}' }}</dd>
+                                        <dd>{{ '{' }}PAYMENT_TABLE{{ '}' }}</dd>
+                                        <dd>{{ '{' }}PAYMENT_STATUS{{ '}' }}</dd>
+                                        <dd>{{ '{' }}SALES_TOTAL{{ '}' }}</dd>
+                                        <dd>{{ '{' }}TOTAL_PAID{{ '}' }}</dd>
+                                        <dd>{{ '{' }}BALANCE_DUE{{ '}' }}</dd>
+                                    </dl>
+
+                                    <!-- Exhibitor Welcome-->
+                                    <dl *ngSwitchCase="4">
+                                        <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}LOGIN_URL{{ '}' }}</dd>
+                                    </dl>
+
+                                    <!-- Exhibitor Group-->
+                                    <dl *ngSwitchCase="5">
+                                        <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}LOGIN_URL{{ '}' }}</dd>
+                                        <dd>{{ '{' }}EXHBITOR_STAFF_GRID{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}PAYMENT_TABLE{{ '}' }}</dd>
+                                        <dd>{{ '{' }}PAYMENT_STATUS{{ '}' }}</dd>
+                                        <dd>{{ '{' }}SALES_TOTAL{{ '}' }}</dd>
+                                        <dd>{{ '{' }}TOTAL_PAID{{ '}' }}</dd>
+                                        <dd>{{ '{' }}BALANCE_DUE{{ '}' }}</dd>
+                                    </dl>
+
+                                    <!-- Checkin -->
+                                    <dl *ngSwitchCase="6">
+                                        <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}FULL_NAME{{ '}' }} (Eg. "Dr. Bob Marley, DDS")</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}TITLE{{ '}' }}</dd>
+                                        <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}CONFIRMATION_NUMBER{{ '}' }}</dd>
+                                        <dd>{{ '{' }}BARCODE{{ '}' }}</dd>
+                                        <dd>{{ '{' }}SUMMARY_TABLE{{ '}' }}</dd>
+                                        <dd>&nbsp;</dd>
+                                        <dd>{{ '{' }}PACKAGE_NAME{{ '}' }}</dd>
+                                        <dd>{{ '{' }}REGISTRANT_TYPE{{ '}' }}</dd>
+                                    </dl>
+
+                                    <dl *ngSwitchDefault>
+                                        <dt>No Placeholders</dt>
+                                    </dl>
+                                </div>
+                            </div>
+
+                        </div>
+
                     </div>
+
                 </div>
             </div>
-
-        </div>
-
-        <div class="row" *ngIf="email" [busyIf]="loadingEmail">
-
-            <div class="col-md-9">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    {{emailName}}
-                                </h3>
-                            </div>
-                        </div>
-                        <div class="kt-portlet__head-toolbar">
-                            <div class="kt-portlet__head-group">
-                                <button class="btn btn-primary" (click)="save()" *ngIf="!readonly">
-                                    <span>
-                                        <i class="la la-save"></i>
-                                        <span>{{l("Save")}}</span>
-                                    </span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="kt-portlet__body" *ngIf="email">
-
-                        <div class="form-group">
-                            <label>{{l("EmailSubject")}}</label>
-                            <input class="form-control" type="text" name="subject" [(ngModel)]="email.subject"
-                                maxlength="128" [disabled]="readonly">
-                        </div>
-                        <div class="form-group">
-                            <label>{{l("EmailBody")}}</label>
-                            <app-wysiwyg *ngIf="!readonly; else readonlyBody" name="emailBody" [isEmail]="true"
-                                [(ngModel)]="email.body"></app-wysiwyg>
-                            <ng-template #readonlyBody>
-                                <div [froalaView]="email.body"></div>
-                            </ng-template>
-                        </div>
-                        <div class="form-group">
-                            <label>{{l("Bcc")}}</label>
-                            <input class="form-control" type="text" name="subject" [(ngModel)]="email.bcc"
-                                maxlength="500" [disabled]="readonly">
-                            <div class="form-text text-muted">Use a comma to seperate multiple email addresses</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="col-md-3" *ngIf="!readonly">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    {{l("TemplatePlaceholders")}}
-                                </h3>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="kt-portlet__body" [ngSwitch]="activeTab">
-
-                        <!-- Pending Qualification Email-->
-                        <dl *ngSwitchCase="0">
-                            <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}FULL_NAME{{ '}' }} (Eg. "Dr. Bob Marley, DDS")</dd>
-                            <dd>{{ '{' }}TITLE{{ '}' }}</dd>
-                            <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}SUMMARY_TABLE{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}PACKAGE_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}REGISTRANT_TYPE{{ '}' }}</dd>
-                        </dl>
-
-                        <!-- Confirmation Email-->
-                        <dl *ngSwitchCase="1">
-                            <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}FULL_NAME{{ '}' }} (Eg. "Dr. Bob Marley, DDS")</dd>
-                            <dd>{{ '{' }}TITLE{{ '}' }}</dd>
-                            <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}EMAIL_ADDRESS{{ '}' }}</dd>
-                            <dd>{{ '{' }}PHONE_NUMBER{{ '}' }}</dd>
-                            <dd>{{ '{' }}ADA_REQUIREMENTS{{ '}' }}</dd>
-                            <dd>{{ '{' }}DIETARY_RESTRICTIONS{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
-                            <dd>{{ '{' }}GUESTS{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}SUMMARY_TABLE{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}PACKAGE_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}REGISTRANT_TYPE{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}PAYMENT_TABLE{{ '}' }}</dd>
-                            <dd>{{ '{' }}PAYMENT_STATUS{{ '}' }}</dd>
-                            <dd>{{ '{' }}SALES_TOTAL{{ '}' }}</dd>
-                            <dd>{{ '{' }}TOTAL_PAID{{ '}' }}</dd>
-                            <dd>{{ '{' }}BALANCE_DUE{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}LOGIN_URL{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}CONFIRMATION_NUMBER{{ '}' }} <span
-                                    class="badge badge-secondary">{{l("Required")}}</span></dd>
-                            <dd>{{ '{' }}BARCODE{{ '}' }} <span class="badge badge-secondary">{{l("Required")}}</span>
-                            </dd>
-                        </dl>
-
-                        <!-- Group Pending Email -->
-                        <dl *ngSwitchCase="2">
-                            <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}SUMMARY_TABLE{{ '}' }}</dd>
-                        </dl>
-
-                        <!-- Group Receipt -->
-                        <dl *ngSwitchCase="3">
-                            <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}SUMMARY_TABLE{{ '}' }}</dd>
-                            <dd>{{ '{' }}PAYMENT_TABLE{{ '}' }}</dd>
-                            <dd>{{ '{' }}PAYMENT_STATUS{{ '}' }}</dd>
-                            <dd>{{ '{' }}SALES_TOTAL{{ '}' }}</dd>
-                            <dd>{{ '{' }}TOTAL_PAID{{ '}' }}</dd>
-                            <dd>{{ '{' }}BALANCE_DUE{{ '}' }}</dd>
-                        </dl>
-
-                        <!-- Exhibitor Welcome-->
-                        <dl *ngSwitchCase="4">
-                            <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}LOGIN_URL{{ '}' }}</dd>
-                        </dl>
-
-                        <!-- Exhibitor Group-->
-                        <dl *ngSwitchCase="5">
-                            <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}LOGIN_URL{{ '}' }}</dd>
-                            <dd>{{ '{' }}EXHBITOR_STAFF_GRID{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}PAYMENT_TABLE{{ '}' }}</dd>
-                            <dd>{{ '{' }}PAYMENT_STATUS{{ '}' }}</dd>
-                            <dd>{{ '{' }}SALES_TOTAL{{ '}' }}</dd>
-                            <dd>{{ '{' }}TOTAL_PAID{{ '}' }}</dd>
-                            <dd>{{ '{' }}BALANCE_DUE{{ '}' }}</dd>
-                        </dl>
-
-                        <!-- Checkin -->
-                        <dl *ngSwitchCase="6">
-                            <dd>{{ '{' }}EVENT_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}SHORTDATE{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}FIRST_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}LAST_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}FULL_NAME{{ '}' }} (Eg. "Dr. Bob Marley, DDS")</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}TITLE{{ '}' }}</dd>
-                            <dd>{{ '{' }}COMPANY_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}ADDRESS{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}CONFIRMATION_NUMBER{{ '}' }}</dd>
-                            <dd>{{ '{' }}BARCODE{{ '}' }}</dd>
-                            <dd>{{ '{' }}SUMMARY_TABLE{{ '}' }}</dd>
-                            <dd>&nbsp;</dd>
-                            <dd>{{ '{' }}PACKAGE_NAME{{ '}' }}</dd>
-                            <dd>{{ '{' }}REGISTRANT_TYPE{{ '}' }}</dd>
-                        </dl>
-
-                        <dl *ngSwitchDefault>
-                            <dt>No Placeholders</dt>
-                        </dl>
-                    </div>
-                </div>
-
-            </div>
-
         </div>
 
     </div>
-
-</div>

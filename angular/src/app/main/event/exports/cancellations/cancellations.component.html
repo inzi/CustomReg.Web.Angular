@@ -1,15 +1,6 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>{{"Cancellations" | localize}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-                {{flexGrid?.collectionView?.items?.length}}
-            </span>
-        </div>
-        <div class="kt-subheader__toolbar d-print-none">
+    <sub-header [title]="'Cancellations' | localize" [description]=flexGrid?.collectionView?.items?.length>
+        <div role="actions">
             <button type="button" class="btn btn-secondary btn-icon" *ngIf="selectedDefinition"
                 (click)="deleteDefinition(selectedDefinition)">
                 <i class="la la-trash"></i>
@@ -43,201 +34,185 @@
                     <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
             </div>
         </div>
-    </div>
+    </sub-header>
 
-    <div class="kt-content">
-        <div class="row" [busyIf]="loading || exporting">
-            <div class="col-md-4">
-                <div class="kt-portlet kt-portlet--mobile">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <span class="kt-portlet__head-icon">
-                                    <i class="flaticon-list"></i>
-                                </span>
-                                <h3 class="kt-portlet__head-title">
-                                    Columns
-                                </h3>
+    <div [class]="containerClass">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
+            <div class="card-body">
+                <div class="row" [busyIf]="loading || exporting">
+                    <div class="col-md-4">
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1">
+                                        <i class="flaticon-list"></i>
+                                    </span>
+                                    <h3 class="fs-6">
+                                        Columns
+                                    </h3>
+                                </div>
+                                <div class="card-toolbar" *ngIf="!loading">
+                                    <button class="btn btn-sm btn-secondary" (click)="selectAll()"
+                                        [tooltip]="'Select All Columns'" container="body">All</button>
+                                    <button class="btn btn-sm btn-secondary" (click)="selectNone()"
+                                        [tooltip]="'Select No Columns'" container="body">None</button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="kt-portlet__head-toolbar" *ngIf="!loading">
-                            <div class="kt-portlet__head-group">
-                                <button class="btn btn-sm btn-secondary" (click)="selectAll()"
-                                    [tooltip]="'Select All Columns'" container="body">All</button>
-                                <button class="btn btn-sm btn-secondary" (click)="selectNone()"
-                                    [tooltip]="'Select No Columns'" container="body">None</button>
+                            <div class="card-body" *ngIf="!loading" [@fadeInOut]>
+                                <div class="row">
+
+                                    <div class="col-md-6">
+                                        <label class="form-check m-3" *ngFor="let col of contactColumns">
+                                            <input class="form-check-input" type="checkbox" [(ngModel)]="col.enabled">
+                                            <span class="form-check-label">{{col.header}}</span>
+                                        </label>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="card m-3 p-3 shadow-sm">
+                                            <div class="card-header">
+                                                <div class="card-title">
+                                                    <!-- <span class="fs-1">
+                                                    <i class="flaticon-list"></i>
+                                                </span> -->
+                                                    <h3 class="fs-6">
+                                                        {{l("SalesLedger")}}
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <label class="form-check m-3" *ngFor="let col of salesLedgerColumns">
+                                                    <input class="form-check-input" type="checkbox"
+                                                        [(ngModel)]="col.enabled">
+                                                    <span class="form-check-label">{{col.header}}</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="card m-3 p-3 shadow-sm" *ngIf="packageColumns">
+                                            <div class="card-header">
+                                                <div class="card-title">
+                                                    <!-- <span class="fs-1">
+                                                    <i class="flaticon-list"></i>
+                                                </span> -->
+                                                    <h3 class="fs-6">
+                                                        {{l("Package")}}
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <label class="form-check m-3" *ngFor="let col of packageColumns">
+                                                    <input class="form-check-input" type="checkbox"
+                                                        [(ngModel)]="col.enabled">
+                                                    <span class="form-check-label">{{col.header}}</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="card m-3 p-3 shadow-sm" *ngIf="selectionColumns?.length">
+                                            <div class="card-header">
+                                                <div class="card-title">
+                                                    <!-- <span class="fs-1">
+                                                    <i class="flaticon-list"></i>
+                                                </span> -->
+                                                    <h3 class="fs-6">
+                                                        {{l("Selections")}}
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <label class="form-check m-3">
+                                                    <input class="form-check-input" type="checkbox" [(ngModel)]="selectionColumnName"
+                                                        (ngModelChange)="selectionColumnsChanged()">
+                                                    <span class="form-check-label">Name</span>
+                                                </label>
+                                                <label class="form-check m-3">
+                                                    <input class="form-check-input" type="checkbox" [(ngModel)]="selectionColumnQuantity"
+                                                        (ngModelChange)="selectionColumnsChanged()">
+                                                    <span class="form-check-label">Quantity</span>
+                                                </label>
+                                                <label class="form-check m-3">
+                                                    <input class="form-check-input" type="checkbox" [(ngModel)]="selectionColumnSalesPrice"
+                                                        (ngModelChange)="selectionColumnsChanged()">
+                                                    <span class="form-check-label">Sales Price</span>
+                                                </label>
+                                                <label class="form-check m-3">
+                                                    <input class="form-check-input" type="checkbox" [(ngModel)]="selectionColumnDiscountAmount"
+                                                        (ngModelChange)="selectionColumnsChanged()">
+                                                    <span class="form-check-label">Discount Amount</span>
+                                                </label>
+                                                <label class="form-check m-3">
+                                                    <input class="form-check-input" type="checkbox" [(ngModel)]="selectionColumnTotalPrice"
+                                                        (ngModelChange)="selectionColumnsChanged()">
+                                                    <span class="form-check-label">Total Price</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="card m-3 p-3 shadow-sm" *ngIf="demographicColumns?.length">
+                                            <div class="card-header">
+                                                <div class="card-title">
+                                                    <!-- <span class="fs-1">
+                                                    <i class="flaticon-list"></i>
+                                                </span> -->
+                                                    <h3 class="fs-6">
+                                                        {{l("Demographics")}}
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="m-3">
+                                                    <label class="form-check form-switch form-check-custom form-check-solid">
+                                                        <input class="form-check-input" type="checkbox" [(ngModel)]="demographicsPrompt"
+                                                            (ngModelChange)="demographicsColumnsChanged()">
+                                                        <span class="form-check-label">Demographic Answers</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card m-3 p-3 shadow-sm" *ngIf="otherFieldsColumns?.length">
+                                            <div class="card-header">
+                                                <div class="card-title">
+                                                    <!-- <span class="fs-1">
+                                                    <i class="flaticon-list"></i>
+                                                </span> -->
+                                                    <h3 class="fs-6">
+                                                        Other Fields
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="m-3">
+                                                    <label class="form-check form-switch form-check-custom form-check-solid"
+                                                        *ngFor="let otherField of otherFieldsColumns">
+                                                        <input class="form-check-input" type="checkbox" [(ngModel)]="otherField.enabled">
+                                                        <span class="form-check-label">{{otherField.header}}</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body" *ngIf="!loading" [@fadeInOut]>
-                        <div class="row">
-
-                            <div class="col-md-6">
-                                <div class="kt-checkbox-list">
-                                    <label class="kt-checkbox" *ngFor="let col of contactColumns">
-                                        <input type="checkbox" [(ngModel)]="col.enabled"> {{col.header}}
-                                        <span></span>
-                                    </label>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="kt-portlet">
-                                    <div class="kt-portlet__head">
-                                        <div class="kt-portlet__head-label">
-                                            <div class="kt-portlet__head-label">
-                                                <!-- <span class="kt-portlet__head-icon">
-                                                    <i class="flaticon-list"></i>
-                                                </span> -->
-                                                <h3 class="kt-portlet__head-title">
-                                                    {{l("SalesLedger")}}
-                                                </h3>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="kt-portlet__body">
-                                        <div class="kt-checkbox-list">
-                                            <label class="kt-checkbox" *ngFor="let col of salesLedgerColumns">
-                                                <input type="checkbox" [(ngModel)]="col.enabled"> {{col.header}}
-                                                <span></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="kt-portlet" *ngIf="packageColumns">
-                                    <div class="kt-portlet__head">
-                                        <div class="kt-portlet__head-label">
-                                            <div class="kt-portlet__head-label">
-                                                <!-- <span class="kt-portlet__head-icon">
-                                                    <i class="flaticon-list"></i>
-                                                </span> -->
-                                                <h3 class="kt-portlet__head-title">
-                                                    {{l("Package")}}
-                                                </h3>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="kt-portlet__body">
-                                        <div class="kt-checkbox-list">
-                                            <label class="kt-checkbox" *ngFor="let col of packageColumns">
-                                                <input type="checkbox" [(ngModel)]="col.enabled"> {{col.header}}
-                                                <span></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="kt-portlet" *ngIf="selectionColumns?.length">
-                                    <div class="kt-portlet__head">
-                                        <div class="kt-portlet__head-label">
-                                            <div class="kt-portlet__head-label">
-                                                <!-- <span class="kt-portlet__head-icon">
-                                                    <i class="flaticon-list"></i>
-                                                </span> -->
-                                                <h3 class="kt-portlet__head-title">
-                                                    {{l("Selections")}}
-                                                </h3>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="kt-portlet__body">
-                                        <div class="kt-checkbox-list">
-                                            <label class="kt-checkbox">
-                                                <input type="checkbox" [(ngModel)]="selectionColumnName"
-                                                    (ngModelChange)="selectionColumnsChanged()"> Name
-                                                <span></span>
-                                            </label>
-                                            <label class="kt-checkbox">
-                                                <input type="checkbox" [(ngModel)]="selectionColumnQuantity"
-                                                    (ngModelChange)="selectionColumnsChanged()"> Quantity
-                                                <span></span>
-                                            </label>
-                                            <label class="kt-checkbox">
-                                                <input type="checkbox" [(ngModel)]="selectionColumnSalesPrice"
-                                                    (ngModelChange)="selectionColumnsChanged()"> Sales Price
-                                                <span></span>
-                                            </label>
-                                            <label class="kt-checkbox">
-                                                <input type="checkbox" [(ngModel)]="selectionColumnDiscountAmount"
-                                                    (ngModelChange)="selectionColumnsChanged()"> Discount Amount
-                                                <span></span>
-                                            </label>
-                                            <label class="kt-checkbox">
-                                                <input type="checkbox" [(ngModel)]="selectionColumnTotalPrice"
-                                                    (ngModelChange)="selectionColumnsChanged()"> Total Price
-                                                <span></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="kt-portlet" *ngIf="demographicColumns?.length">
-                                    <div class="kt-portlet__head">
-                                        <div class="kt-portlet__head-label">
-                                            <div class="kt-portlet__head-label">
-                                                <!-- <span class="kt-portlet__head-icon">
-                                                    <i class="flaticon-list"></i>
-                                                </span> -->
-                                                <h3 class="kt-portlet__head-title">
-                                                    {{l("Demographics")}}
-                                                </h3>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="kt-portlet__body">
-                                        <div class="kt-checkbox-list">
-                                            <label class="kt-checkbox">
-                                                <input type="checkbox" [(ngModel)]="demographicsPrompt"
-                                                    (ngModelChange)="demographicsColumnsChanged()"> Demographic Answers
-                                                <span></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="kt-portlet" *ngIf="otherFieldsColumns?.length">
-                                    <div class="kt-portlet__head">
-                                        <div class="kt-portlet__head-label">
-                                            <div class="kt-portlet__head-label">
-                                                <!-- <span class="kt-portlet__head-icon">
-                                                    <i class="flaticon-list"></i>
-                                                </span> -->
-                                                <h3 class="kt-portlet__head-title">
-                                                    Other Fields
-                                                </h3>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="kt-portlet__body">
-                                        <div class="kt-checkbox-list">
-                                            <label class="kt-checkbox" *ngFor="let otherField of otherFieldsColumns">
-                                                <input type="checkbox" [(ngModel)]="otherField.enabled">
-                                                {{otherField.header}}
-                                                <span></span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
+                    <div class="col-md-8" [hidden]="loading || !enabledColumns?.length">
+                        <div class="alert alert-warning"
+                            *ngIf="flexGrid?.collectionView?.items?.length * enabledColumns?.length > 500000">
+                            <!-- This number is from loading testing in Chrome.  When chrome tabe consumes 1.2 to 1.3 GB Memory, this export fails. https://github.com/Stuk/jszip/issues/492 -->
+                            <h4 class="block">Large File Warning</h4>
+                            <p>Your browser may have a hard time exporting this much data.</p>
+                            <p>{{flexGrid?.collectionView?.items?.length}} rows, {{enabledColumns?.length}} columns</p>
                         </div>
+
+                        <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="max-height: 75vh">
+                            <wj-flex-grid-filter #filter></wj-flex-grid-filter>
+                            <wj-flex-grid-column *ngFor="let col of enabledColumns" [binding]="col.binding"
+                                [header]="col.header" [dataType]="col.dataType" [format]="col.format"
+                                [dataMap]="col.dataMap">
+                            </wj-flex-grid-column>
+                        </wj-flex-grid>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-8" [hidden]="loading || !enabledColumns?.length">
-                <div class="alert alert-warning"
-                    *ngIf="flexGrid?.collectionView?.items?.length * enabledColumns?.length > 500000">
-                    <!-- This number is from loading testing in Chrome.  When chrome tabe consumes 1.2 to 1.3 GB Memory, this export fails. https://github.com/Stuk/jszip/issues/492 -->
-                    <h4 class="block">Large File Warning</h4>
-                    <p>Your browser may have a hard time exporting this much data.</p>
-                    <p>{{flexGrid?.collectionView?.items?.length}} rows, {{enabledColumns?.length}} columns</p>
-                </div>
-
-                <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="max-height: 75vh">
-                    <wj-flex-grid-filter #filter></wj-flex-grid-filter>
-                    <wj-flex-grid-column *ngFor="let col of enabledColumns" [binding]="col.binding"
-                        [header]="col.header" [dataType]="col.dataType" [format]="col.format" [dataMap]="col.dataMap">
-                    </wj-flex-grid-column>
-                </wj-flex-grid>
             </div>
         </div>
     </div>
-
 </div>

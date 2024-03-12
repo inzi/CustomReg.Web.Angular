@@ -1,175 +1,170 @@
 <div [@routerTransition]>
-  <div class="kt-subheader kt-grid__item">
-    <div class="kt-subheader__main">
-      <h3 class="kt-subheader__title">
-        <span>{{"DemographicsSettings" | localize}}</span>
-      </h3>
-      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-      <span class="kt-subheader__desc d-print-none">
-        {{l("DemographicsSettingsHeaderInfo")}}
-      </span>
-    </div>
-    <div class="kt-subheader__toolbar d-print-none" *ngIf="isGranted('Pages.Tenant.Event.Settings.Demographics.Edit')">
-      <div class="kt-subheader__wrapper">
-        <ng-template #notEditingActions>
-          <button type="button" class="btn btn-secondary" (click)="editEnabled = true"
-            *ngIf="demographicQuestions?.length">
-            <span>
-              <i class="la la-edit"></i>
-              <span>{{l("Edit")}}</span>
-            </span>
-          </button>
-          <button type="button" class="btn btn-primary" (click)="addDemographicItem()"
-            *ngIf="!demographicQuestions?.length">
-            <i class="la la-plus"></i> {{l("AddADemographicQuestion")}}
-          </button>
-        </ng-template>
-        <ng-container *ngIf="editEnabled; else notEditingActions">
-          <button type="button" class="btn btn-secondary mr-5" (click)="cancelEdit();">
-            <span>
-              <i class="la la-undo"></i>
-              <span>{{l("Cancel")}}</span>
-            </span>
-          </button>
-          <button type="button" class="btn btn-primary" (click)="addDemographicItem()">
-            <i class="la la-plus"></i> {{l("AddADemographicQuestion")}}
-          </button>
-          <button role="button" class="btn btn-success" [disabled]="demographicsForm.invalid"
-            [buttonBusy]="loadingDemographics" (click)="saveChanges()">
-            <i class="la la-save"></i>
-            <span>{{l("Save")}}</span>
-          </button>
-        </ng-container>
-      </div>
-    </div>
-  </div>
-
-  <div class="kt-content">
-    <div class="kt-portlet" [busyIf]="loadingDemographics">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-              {{l("DemographicQuestions")}}
-            </h3>
-          </div>
+    <sub-header [title]="'DemographicsSettings' | localize" [description]="'DemographicsSettingsHeaderInfo' | localize">
+        <div role="actions">
+            <ng-template #notEditingActions>
+                <button type="button" class="btn btn-secondary" (click)="editEnabled = true"
+                    *ngIf="demographicQuestions?.length">
+                    <span>
+                        <i class="la la-edit"></i>
+                        <span>{{l("Edit")}}</span>
+                    </span>
+                </button>
+                <button type="button" class="btn btn-primary" (click)="addDemographicItem()"
+                    *ngIf="!demographicQuestions?.length">
+                    <i class="la la-plus"></i> {{l("AddADemographicQuestion")}}
+                </button>
+            </ng-template>
+            <ng-container *ngIf="editEnabled; else notEditingActions">
+                <button type="button" class="btn btn-secondary mr-5" (click)="cancelEdit();">
+                    <span>
+                        <i class="la la-undo"></i>
+                        <span>{{l("Cancel")}}</span>
+                    </span>
+                </button>
+                <button type="button" class="btn btn-primary" (click)="addDemographicItem()">
+                    <i class="la la-plus"></i> {{l("AddADemographicQuestion")}}
+                </button>
+                <button role="button" class="btn btn-success" [disabled]="demographicsForm.invalid"
+                    [buttonBusy]="loadingDemographics" (click)="saveChanges()">
+                    <i class="la la-save"></i>
+                    <span>{{l("Save")}}</span>
+                </button>
+            </ng-container>
         </div>
-        <div class="kt-portlet__head-toolbar">
-          <div class="kt-portlet__head-group">
-          </div>
-        </div>
-      </div>
-      <div class="kt-portlet__body">
-        <div class="alert alert-info" *ngIf="!loadingDemographics && !demographicQuestions?.length">
-          {{l("NoDemographicsYet")}}</div>
+    </sub-header>
 
-        <form #demographicsForm="ngForm" class="kt-checkboxform kt-form--state">
-          <ng-template #readOnly>
-            <table class="table table-hover" *ngIf="demographicQuestions?.length">
-              <thead>
-                <tr>
-                  <th>
-                    {{l("QuestionPrompt")}}
-                  </th>
-                  <th>{{l("DemographicAnswer")}}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <ng-container *ngFor="let demographicQuestion of demographicQuestions; let i = index">
-                  <tr *ngFor="let option of demographicQuestion.options; let j = index">
-                    <td>
-                      <strong *ngIf="j === 0">{{demographicQuestion.prompt}}</strong>
-                    </td>
-                    <td>{{option.value}}</td>
-                  </tr>
-                </ng-container>
-              </tbody>
-            </table>
-          </ng-template>
-          <div *ngIf="editEnabled; else readOnly">
-            <div class="card" *ngFor="let demographicQuestion of demographicQuestions; let i = index">
-              <div class="card-body">
-                <h5 class="card-title">{{l("QuestionPrompt")}}</h5>
-                <p class="card-text">
-                  <input type="text" class="form-control" name="prompt-{{i}}" [(ngModel)]="demographicQuestion.prompt"
-                    required placeholder="{{l('DemographicPrompt')}}" />
-                </p>
-                <div class="card-text my-4">
-                  <div class="">
-                    <label class="control-label">
-                      {{l("SingleSelect")}}:
-                    </label>
-                    <div class="btn-group">
-                      <label class="btn btn-secondary" name="type-{{i}}" [(ngModel)]="demographicQuestion.type"
-                        btnRadio="demographics-dropdown">{{l("Dropdown")}}
-                        <i class="la la-caret-square-o-down"></i>
-                      </label>
-                      <label class="btn btn-secondary" name="type-{{i}}" [(ngModel)]="demographicQuestion.type"
-                        btnRadio="demographics-radio">{{l("RadioList")}}
-                        <i class="la la-dot-circle-o"></i>
-                      </label>
-                    </div>
-                  </div>
-                  <div class="">
-                    <label class="control-label">
-                      {{l("MultipleSelect")}}:
-                    </label>
-                    <div class="btn-group">
-                      <label class="btn btn-secondary" name="type-{{i}}" [(ngModel)]="demographicQuestion.type"
-                        btnRadio="demographics-checkbox">{{l("CheckboxList")}}
-                        <i class="la la-check-square-o"></i>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-                <ul class="list-group list-group-flush">
-                  <li class="list-group-item" *ngFor="let option of demographicQuestion.options; let j = index">
-                    <div class="row">
-                      <div class="col-lg-6">
-                        <div class="input-group" *ngIf="option.isOther; else regularInput">
-                          <input type="text" class="form-control" name="option-{{i}}-{{j}}" [(ngModel)]="option.value"
-                            required placeholder="{{l('DemographicAnswer')}}">
-                          <span class="input-group-addon" [tooltip]="l('OtherOptionDescription')"
-                            container="body">{{l('IsOtherOption')}}</span>
+    <div [class]="containerClass">
+        <div class="card mb-3 p-3 shadow-sm" [busyIf]="loadingDemographics">
+            <div class="card-body">
+                <h3>
+                    {{l("DemographicQuestions")}}
+                </h3>
+                <div class="alert alert-info" *ngIf="!loadingDemographics && !demographicQuestions?.length">
+                    {{l("NoDemographicsYet")}}</div>
+
+                <form #demographicsForm="ngForm">
+                    <ng-template #readOnly>
+                        <table class="table table-hover" *ngIf="demographicQuestions?.length">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        {{l("QuestionPrompt")}}
+                                    </th>
+                                    <th>{{l("DemographicAnswer")}}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <ng-container *ngFor="let demographicQuestion of demographicQuestions; let i = index">
+                                    <tr *ngFor="let option of demographicQuestion.options; let j = index">
+                                        <td>
+                                            <strong *ngIf="j === 0">{{demographicQuestion.prompt}}</strong>
+                                        </td>
+                                        <td>{{option.value}}</td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </table>
+                    </ng-template>
+                    <div *ngIf="editEnabled; else readOnly">
+                        <div class="card m-3 p-3 shadow-sm" *ngFor="let demographicQuestion of demographicQuestions; let i = index">
+                            <div class="card-body">
+                                <h5>{{l("QuestionPrompt")}}</h5>
+                                <p class="card-text">
+                                    <input type="text" class="form-control" name="prompt-{{i}}"
+                                        [(ngModel)]="demographicQuestion.prompt" required
+                                        placeholder="{{l('DemographicPrompt')}}" />
+                                </p>
+                                <div class="card-text my-4">
+                                    <div class="mb-3">
+                                        <label class="control-label">
+                                            {{l("SingleSelect")}}:&nbsp;
+                                        </label>
+                                        <div class="btn-group">
+                                            <label class="btn btn-secondary" name="type-{{i}}"
+                                                [(ngModel)]="demographicQuestion.type"
+                                                btnRadio="demographics-dropdown">{{l("Dropdown")}}
+                                                <i class="la la-caret-square-o-down"></i>
+                                            </label>
+                                            <label class="btn btn-secondary" name="type-{{i}}"
+                                                [(ngModel)]="demographicQuestion.type"
+                                                btnRadio="demographics-radio">{{l("RadioList")}}
+                                                <i class="la la-dot-circle-o"></i>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <label class="control-label">
+                                            {{l("MultipleSelect")}}:&nbsp;
+                                        </label>
+                                        <div class="btn-group">
+                                            <label class="btn btn-secondary" name="type-{{i}}"
+                                                [(ngModel)]="demographicQuestion.type"
+                                                btnRadio="demographics-checkbox">{{l("CheckboxList")}}
+                                                <i class="la la-check-square-o"></i>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item"
+                                        *ngFor="let option of demographicQuestion.options; let j = index">
+                                        <div class="row">
+                                            <div class="col-lg-6">
+                                                <div class="input-group" *ngIf="option.isOther; else regularInput">
+                                                    <input type="text" class="form-control" name="option-{{i}}-{{j}}"
+                                                        [(ngModel)]="option.value" required
+                                                        placeholder="{{l('DemographicAnswer')}}">
+                                                    <span class="input-group-addon"
+                                                        [tooltip]="l('OtherOptionDescription')"
+                                                        container="body">{{l('IsOtherOption')}}</span>
+                                                </div>
+                                                <ng-template #regularInput>
+                                                    <input type="text" class="form-control" name="option-{{i}}-{{j}}"
+                                                        [(ngModel)]="option.value" required
+                                                        placeholder="{{l('DemographicAnswer')}}" />
+                                                </ng-template>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <button class="btn btn-secondary btn-sm"
+                                                    (click)="moveUp(demographicQuestion, option)"
+                                                    [disabled]="demographicQuestion.options.indexOf(option) === 0">
+                                                    <i class="la la-arrow-up"></i> {{l("MoveUp")}}</button>
+                                                <button class="btn btn-secondary btn-sm"
+                                                    (click)="moveDown(demographicQuestion, option)"
+                                                    [disabled]="demographicQuestion.options.indexOf(option) === demographicQuestion.options.length - 1">
+                                                    <i class="la la-arrow-down"></i>
+                                                    {{l("MoveDown")}}</button>
+                                                <button class="btn btn-secondary btn-sm"
+                                                    (click)="deleteOption(demographicQuestion, option)">
+                                                    <i class="la la-trash"></i> {{l("Delete")}}</button>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-secondary" (click)="addOption(demographicQuestion)">
+                                    <i class="la la-plus"></i> {{l("AddDemographicAnswer")}}</button>
+                                <button class="btn btn-secondary" *ngIf="!hasOtherOption(demographicQuestion)"
+                                    (click)="addOtherOption(demographicQuestion)">
+                                    <i class="la la-plus"></i>
+                                    {{l("AddDemographicOtherAnswer")}}</button>
+                                <button class="btn btn-secondary" tooltip="{{l('SortAToZAscending')}}"
+                                    (click)="sortAToZ(demographicQuestion)"
+                                    (dblclick)="message.confirm('Keith Mode Activated')">
+                                    <i class="la la-sort-alpha-asc"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-secondary"
+                                    (click)="deleteDemographicItem(demographicQuestion)" [tooltip]="l('Delete')"
+                                    container="body">
+                                    <i class="la la-trash"></i>
+                                </button>
+                            </div>
                         </div>
-                        <ng-template #regularInput>
-                          <input type="text" class="form-control" name="option-{{i}}-{{j}}" [(ngModel)]="option.value"
-                            required placeholder="{{l('DemographicAnswer')}}" />
-                        </ng-template>
-                      </div>
-                      <div class="col-lg-6">
-                        <button class="btn btn-secondary btn-sm" (click)="moveUp(demographicQuestion, option)"
-                          [disabled]="demographicQuestion.options.indexOf(option) === 0">
-                          <i class="la la-arrow-up"></i> {{l("MoveUp")}}</button>
-                        <button class="btn btn-secondary btn-sm" (click)="moveDown(demographicQuestion, option)"
-                          [disabled]="demographicQuestion.options.indexOf(option) === demographicQuestion.options.length - 1">
-                          <i class="la la-arrow-down"></i> {{l("MoveDown")}}</button>
-                        <button class="btn btn-secondary btn-sm" (click)="deleteOption(demographicQuestion, option)">
-                          <i class="la la-trash"></i> {{l("Delete")}}</button>
-                      </div>
                     </div>
-                  </li>
-                </ul>
-                <div class="card-body">
-                  <button class="btn btn-secondary" (click)="addOption(demographicQuestion)">
-                    <i class="la la-plus"></i> {{l("AddDemographicAnswer")}}</button>
-                  <button class="btn btn-secondary" *ngIf="!hasOtherOption(demographicQuestion)"
-                    (click)="addOtherOption(demographicQuestion)">
-                    <i class="la la-plus"></i> {{l("AddDemographicOtherAnswer")}}</button>
-                  <button class="btn btn-secondary" tooltip="{{l('SortAToZAscending')}}"
-                    (click)="sortAToZ(demographicQuestion)" (dblclick)="message.confirm('Keith Mode Activated')">
-                    <i class="la la-sort-alpha-asc"></i>
-                  </button>
-                  <button type="button" class="btn btn-sm btn-secondary"
-                    (click)="deleteDemographicItem(demographicQuestion)" [tooltip]="l('Delete')" container="body">
-                    <i class="la la-trash"></i>
-                  </button>
-                </div>
-              </div>
+
+                </form>
             </div>
-          </div>
-        </form>
-      </div>
+        </div>
     </div>
-  </div>
 </div>

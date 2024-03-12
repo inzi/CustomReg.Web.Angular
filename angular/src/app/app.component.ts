@@ -13,7 +13,7 @@ import { MySettingsModalComponent } from '@app/shared/layout/profile/my-settings
 import { NotificationSettingsModalComponent } from '@app/shared/layout/notifications/notification-settings-modal.component';
 import { UserNotificationHelper } from '@app/shared/layout/notifications/UserNotificationHelper';
 import { DateTimeService } from './shared/common/timing/date-time.service';
-// import { Angulartics2Module,Angulartics2GoogleAnalytics } from 'angulartics2';
+import { Angulartics2Module, Angulartics2GoogleAnalytics } from 'angulartics2';
 
 import {
     ToggleComponent,

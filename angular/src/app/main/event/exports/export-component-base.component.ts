@@ -1,4 +1,4 @@
-import { Injector, ViewChild, Directive } from '@angular/core';
+import { Injector, ViewChild, Component } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { RegistrantStatus, PaymentStatus } from '@shared/service-proxies/service-proxies';
 
@@ -9,10 +9,11 @@ import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 import * as _ from 'lodash';
 import { DateTime } from 'luxon';
 
-@Directive()
+@Component({
+    template: '',
+})
 export abstract class ExportComponentBase extends AppComponentBase {
 
-    abstract get fileName(): string;
 
     @ViewChild('flexGrid') flexGrid: FlexGrid;
     @ViewChild('filter') filter: FlexGridFilter;
@@ -29,9 +30,12 @@ export abstract class ExportComponentBase extends AppComponentBase {
         super(injector);
     }
 
+    abstract get fileName(): string;
+
     //flexGrid dates were not being converted to the proper timezone when exported
     flexGridDate(moment: DateTime | any): Date {
-        return moment ? new Date(moment.tz(abp.timing.timeZoneInfo.iana.timeZoneId).format('llll')) : null;
+        // return moment ? new Date(moment.tz(abp.timing.timeZoneInfo.iana.timeZoneId).format('llll')) : null;
+        return moment ? new Date(moment.toLocaleString(abp.timing.timeZoneInfo.iana.timeZoneId)) : null;
     }
 
     export() {

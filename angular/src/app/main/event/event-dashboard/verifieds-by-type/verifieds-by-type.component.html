@@ -1,24 +1,23 @@
-<div class="kt-portlet kt-portlet--height-fluid">
-  <div class="kt-portlet__head">
-    <div class="kt-portlet__head-label">
-      <div class="kt-portlet__head-label">
-        <h3 class="kt-portlet__head-title">
-          Verifieds
-        </h3>
-      </div>
-    </div>
-  </div>
-  <div class="kt-portlet__body">
-    <div class="kt-widget14" *ngIf="chartData?.length; else noData">
-      <div class="row kt-widget14__content">
-        <div class="col-md-12">
-          <ngx-charts-bar-horizontal-stacked [results]="chartData" [scheme]="scheme" [yAxis]="true" [xAxis]="true" [showDataLabel]="true">
-          </ngx-charts-bar-horizontal-stacked>
+<div class="card m-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <h3 class="kt-portlet__head-title">
+                Verifieds
+            </h3>
         </div>
-      </div>
     </div>
-    <ng-template #noData>
-      <div class="alert alert-info" *ngIf="chartData?.length === 0">No Verifieds during this time</div>
-    </ng-template>
-  </div>
+    <div class="card-body">
+        <div *ngIf="chartData?.length; else noData">
+            <div class="row">
+                <div class="col-md-12">
+                    <ngx-charts-bar-horizontal-stacked [results]="chartData" [scheme]="scheme" [yAxis]="true"
+                        [xAxis]="true" [showDataLabel]="true" [view]="view">
+                    </ngx-charts-bar-horizontal-stacked>
+                </div>
+            </div>
+        </div>
+        <ng-template #noData>
+            <div class="alert alert-info" *ngIf="chartData?.length === 0">No Verifieds during this time</div>
+        </ng-template>
+    </div>
 </div>

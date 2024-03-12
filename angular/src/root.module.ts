@@ -34,11 +34,11 @@ import { LocaleMappingService } from '@shared/locale-mapping.service';
 import { NgxSpinnerModule, NgxSpinnerService } from 'ngx-spinner';
 import { DateTimeService } from '@app/shared/common/timing/date-time.service';
 
-// import { Angulartics2Module } from 'angulartics2';
-// import { Angulartics2GoogleAnalytics } from 'angulartics2';
+import { Angulartics2Module } from 'angulartics2';
+import { Angulartics2GoogleAnalytics } from 'angulartics2';
 
 export function appInitializerFactory(
-	injector: Injector, 
+	injector: Injector,
 	platformLocation: PlatformLocation) {
     return () => {
         let spinnerService = injector.get(NgxSpinnerService);
@@ -277,7 +277,8 @@ function handleLogoutRequest(authService: AppAuthService) {
         ServiceProxyModule,
         HttpClientModule,
         RootRoutingModule,
-        NgxSpinnerModule,        
+        NgxSpinnerModule,
+        Angulartics2Module.forRoot(),
     ],
     declarations: [RootComponent],
     providers: [

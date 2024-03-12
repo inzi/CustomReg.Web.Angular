@@ -1,45 +1,38 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>{{"Marketing" | localize}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-                <button class="btn btn-secondary" [popover]="popTemplate" containerClass="popoverLarge"><i
-                        class="la la-question-circle"></i> About</button>
-            </span>
+    <sub-header [title]="'Marketing' | localize">
+        <div role="actions">
         </div>
-        <div class="kt-subheader__toolbar d-print-none">
-            <div class="kt-subheader__wrapper">
+    </sub-header>
 
-            </div>
-        </div>
-    </div>
+    <div [class]="containerClass">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
+            <div class="card-body">
 
-    <div>
 
-        <div class="row" *ngIf="!marketingUrl" [busyIf]="loading">
-            <div class="col-lg-12" style="height:400px;">
-                &nbsp;
-                <div class="kt-portlet kt-infobox mx-5" *ngIf="!loading">
-                    <div class="kt-infobox__body">
-                        <div class="kt-infobox__section">
-                            <h3 class="kt-infobox__subtitle">Setting Up</h3>
-                            <div class="kt-infobox__content">
-                                We are setting this up for you now. Sometimes this takes a few hours. Please check back
-                                later.
+                <div class="row" *ngIf="!marketingUrl" [busyIf]="loading">
+                    <div class="col-lg-12" style="height:400px;">
+                        &nbsp;
+                        <div class="kt-portlet kt-infobox mx-5" *ngIf="!loading">
+                            <div class="kt-infobox__body">
+                                <div class="kt-infobox__section">
+                                    <h3 class="kt-infobox__subtitle">Setting Up</h3>
+                                    <div class="kt-infobox__content">
+                                        We are setting this up for you now. Sometimes this takes a few hours. Please
+                                        check back
+                                        later.
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <div class="iframe-container" *ngIf="marketingUrl">
+                    <iframe [src]="marketingUrl | safeUrl" allowfullscreen></iframe>
+                </div>
+
             </div>
         </div>
-
-        <div class="iframe-container" *ngIf="marketingUrl">
-            <iframe [src]="marketingUrl | safeUrl" allowfullscreen></iframe>
-        </div>
-
     </div>
 
 </div>

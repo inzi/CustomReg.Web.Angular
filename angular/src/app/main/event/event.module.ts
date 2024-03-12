@@ -25,6 +25,8 @@ import { DragDropModule } from 'primeng/dragdrop';
 import { TreeDragDropService } from 'primeng/api';
 import { ContextMenuModule } from 'primeng/contextmenu';
 import { FileUploadModule } from 'primeng/fileupload';
+import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
+
 
 import { WjCoreModule } from "@grapecity/wijmo.angular2.core";
 import { WjGridModule } from "@grapecity/wijmo.angular2.grid";
@@ -84,6 +86,7 @@ import { MultiSelectModule } from "primeng/multiselect";
         TableModule,
         MultiSelectModule,
         FileUploadModule,
+        SubheaderModule,
         WjCoreModule,
         WjGridModule,
         WjGridFilterModule,
