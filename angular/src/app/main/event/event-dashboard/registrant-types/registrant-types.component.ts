@@ -11,6 +11,7 @@ export class RegistrantTypesComponent implements OnChanges {
   @Input() eventStatistics: EventStatisticsDto = null;
 
   chartData: any[] = [];
+  view: any[] = [700, 300];
   scheme: any = {
     name: 'custom',
     selectable: true,

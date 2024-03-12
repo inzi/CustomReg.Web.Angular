@@ -1,21 +1,19 @@
 <div [@routerTransition]>
-    <sub-header [title]="'SalesReport' | localize" [description]="'InventoryHeaderInfo' | localize"></sub-header>
+    <sub-header [title]="'Inventory' | localize" [description]="'InventoryHeaderInfo' | localize"></sub-header>
 
     <div [class]="containerClass">
         <div class="card card-custom gutter-b">
             <div class="card-body">
 
-                <div class="kt-portlet" [busyIf]="loadingPackages || savingPackages">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
+                <div class="card m-3 p-3 shadow-sm" [busyIf]="loadingPackages || savingPackages">
+                    <div class="card-header">
+                        <div class="card-title">
+                                <h3>
                                     {{l("Packages")}}
                                 </h3>
-                            </div>
                         </div>
-                        <div class="kt-portlet__head-toolbar">
-                            <div class="kt-portlet__head-group"
+                        <div class="card-toolbar">
+                            <div
                                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Inventory.EditMaximums')">
                                 <button type="button" class="btn btn-primary"
                                     *ngIf="!editPackagesEnabled; else cancelPackagesEdit"
@@ -37,7 +35,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <form #packagesForm="ngForm" class="kt-form kt-form--state">
                             <div class="table-responsive">
                                 <table class="table" [class.table-hover]="!editPackagesEnabled">
@@ -161,7 +159,7 @@
                             </div>
                         </form>
                     </div>
-                    <div class="kt-portlet__foot text-right"
+                    <div class="card-footer text-right"
                         *ngIf="editPackagesEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
                         <span *ngIf="packagesForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
                         <button role="button" class="btn btn-success" *ngIf="packagesForm.touched" [@fadeInOut]
@@ -173,17 +171,15 @@
                         </button>
                     </div>
                 </div>
-                <div class="kt-portlet" [busyIf]="loadingSelections || savingSelections">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
+                <div class="card m-3 p-3 shadow-sm" [busyIf]="loadingSelections || savingSelections">
+                    <div class="card-header">
+                        <div class="card-title">
+                                <h3>
                                     {{l("Selections")}}
                                 </h3>
-                            </div>
                         </div>
-                        <div class="kt-portlet__head-toolbar">
-                            <div class="kt-portlet__head-group"
+                        <div class="card-toolbar">
+                            <div
                                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Inventory.EditMaximums')">
                                 <button type="button" class="btn btn-primary"
                                     *ngIf="!editSelectionsEnabled; else cancelSelectionsEdit"
@@ -205,7 +201,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <form #selectionsForm="ngForm" class="kt-form kt-form--state">
                             <div class="table-responsive">
                                 <table class="table" [class.table-hover]="!editSelectionsEnabled">
@@ -329,7 +325,7 @@
                             </div>
                         </form>
                     </div>
-                    <div class="kt-portlet__foot text-right"
+                    <div class="card-footer text-right"
                         *ngIf="editSelectionsEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
                         <span *ngIf="selectionsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
                         <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched" [@fadeInOut]

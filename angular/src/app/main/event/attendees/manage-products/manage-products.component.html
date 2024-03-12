@@ -1,12 +1,14 @@
-<div class="card px-4 border border-primary" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products')">
+<div class="card m-3 p-3 shadow-sm" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products')">
     <div class="card-header">
-        <div class="row card-title">
-            <span class="col">
-                <i class="flaticon-cart"></i>
+        <div class="card-title">
+            <span>
+                <i class="flaticon-cart"></i>&nbsp;
             </span>
-            <h3 class="col">
+            <h3>
                 {{l("Products")}}
             </h3>
+        </div>
+        <div class="card-toolbar">
             <span class="col" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Add')">
                 <button class="btn btn-sm btn-clean" [tooltip]="'History' | localize" [class.active]="showHistory"
                     (click)="showHistory = !showHistory">

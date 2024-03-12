@@ -5,32 +5,27 @@
     </sub-header>
 
     <div [class]="containerClass" [busyIf]="loading">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
 
                 <div class="row" *ngIf="!loading">
                     <div class="col-md-6">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <span class="kt-portlet__head-icon">
-                                            <i class="la la-filter"></i>
-                                        </span>
-                                        <h3 class="kt-portlet__head-title">
-                                            {{l("ReportFilters")}}
-                                        </h3>
-                                    </div>
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1">
+                                        <i class="la la-filter"></i>
+                                    </span>
+                                    <h3 class="fs-6">
+                                        {{l("ReportFilters")}}
+                                    </h3>
                                 </div>
-                                <div class="kt-portlet__head-toolbar d-print-none">
-                                    <div class="kt-portlet__head-group">
-                                        <button type="button" class="btn btn-circle btn-secondary"
-                                            (click)="resetFilters()">
-                                            <i class="la la-undo"></i> {{l("Reset")}}</button>
-                                    </div>
+                                <div class="card-toolbar d-print-none">
+                                    <button type="button" class="btn btn-circle btn-secondary" (click)="resetFilters()">
+                                        <i class="la la-undo"></i> {{l("Reset")}}</button>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
                                 <div class="form-group row">
                                     <label class="col-md-3 control-label">{{l("DateRange")}}</label>
                                     <div class="col-md-9">
@@ -79,30 +74,26 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <span class="kt-portlet__head-icon">
-                                            <i class="la la-list"></i>
-                                        </span>
-                                        <h3 class="kt-portlet__head-title">
-                                            Responses
-                                        </h3>
-                                    </div>
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1">
+                                        <i class="la la-list"></i>
+                                    </span>
+                                    <h3 class="fs-6">
+                                        Responses
+                                    </h3>
                                 </div>
-                                <div class="kt-portlet__head-toolbar d-print-none">
-                                    <div class="kt-portlet__head-group">
-                                        <button type="button" class="btn btn-circle btn-secondary"
-                                            (click)="collapseAll()" tooltip="Collapse ALl">
-                                            <i class="la la-level-up"></i></button>
-                                        <button type="button" class="btn btn-circle btn-secondary" (click)="expandAll()"
-                                            tooltip="Expand ALl">
-                                            <i class="la la-level-down"></i></button>
-                                    </div>
+                                <div class="card-toolbar d-print-none">
+                                    <button type="button" class="btn btn-circle btn-secondary" (click)="collapseAll()"
+                                        tooltip="Collapse ALl">
+                                        <i class="la la-level-up"></i></button>
+                                    <button type="button" class="btn btn-circle btn-secondary" (click)="expandAll()"
+                                        tooltip="Expand ALl">
+                                        <i class="la la-level-down"></i></button>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
 
                                 <div *ngIf="!loading && !questions?.length">
                                     No Demographic Answers

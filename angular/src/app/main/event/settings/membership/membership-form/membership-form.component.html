@@ -1,14 +1,11 @@
-<div class="kt-portlet kt-portlet--mobile" [busyIf]="loading">
-  <div class="kt-portlet__head">
-    <div class="kt-portlet__head-label">
-      <div class="kt-portlet__head-label">
-        <h3 class="kt-portlet__head-title">
+<div class="card m-3 p-3 shadow-sm" [busyIf]="loading">
+  <div class="card-header">
+    <div class="card-title">
+        <h3>
           Membership Form
         </h3>
-      </div>
     </div>
-    <div class="kt-portlet__head-toolbar">
-      <div class="kt-portlet__head-group">
+    <div class="card-toolbar">
         <button class="btn" (click)="cancelEdit()" *ngIf="editing">
           <i class="la la-undo"></i>
           {{l("Cancel")}}
@@ -17,10 +14,9 @@
           <i class="la la-edit"></i>
           {{l("Edit")}}
         </button>
-      </div>
     </div>
   </div>
-  <div class="kt-portlet__body">
+  <div class="card-body">
     <ng-template #readOnlyTemplate>
       <h3>
         <a href="{{membershipForm?.url}}?member-number=" target="_blank"
@@ -36,7 +32,7 @@
       </div>
     </form>
   </div>
-  <div class="kt-portlet__foot" *ngIf="editing">
+  <div class="card-footer" *ngIf="editing">
     <div class="kt-checkboxform__actions">
       <button class="btn btn-primary" (click)="saveSettings()">
         <i class="la la-save"></i>

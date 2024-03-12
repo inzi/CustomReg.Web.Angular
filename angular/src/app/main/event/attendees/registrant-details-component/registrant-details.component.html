@@ -1,20 +1,21 @@
-<div class="card px-4">
-    <div class="card-body">
-        <div class="row text-center">
-            <span class="col">
-                <i class="la la-user"></i>
+<div class="card card-strech gutter-b m-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <span>
+                <i class="la la-user"></i>&nbsp;
             </span>
-            <span class="col">
+            <span>
                 <span class="h3">
                     {{registrant?.firstName}}
                     {{registrant?.lastName}}
                 </span>
-
                 <ng-container *ngIf="registrantDetails?.firstNameAlias || registrantDetails?.lastNameAlias">
                     ({{registrantDetails.firstNameAlias}} {{registrantDetails.lastNameAlias}}) </ng-container>
                 <small *ngIf="registrant?.type">{{registrant?.type}}</small>
             </span>
-            <span class="col" *ngIf="registrantDetails" [@fadeInOut]>
+        </div>
+        <div class="card-toolbar">
+            <span *ngIf="registrantDetails" [@fadeInOut]>
                 <button class="btn btn-sm btn-clean btn-icon" *ngIf="entityHistoryEnabled" (click)="showHistory()"
                     [tooltip]="l('History')" container="body">
                     <i class="la la-history"></i>
@@ -26,7 +27,7 @@
             </span>
         </div>
     </div>
-    <div class="card" [busyIf]="loading">
+    <div class="card-body">
         <div class="top-section mb-3 clearfix d-print-none">
             <div class="pull-left" *ngIf="registrantDetails && !loading" [@fadeInOut]>
                 <div class="btn-group">
@@ -46,8 +47,8 @@
             </div>
         </div>
 
-        <div class="btn-group mb-4 d-print-none" dropdown>
-            <button id="button-basic" dropdownToggle type="button" class="btn btn-primary dropdown-toggle">
+        <div class="btn-group mb-4 d-print-none d-grid" dropdown>
+            <button id="button-basic" dropdownToggle type="button" class="btn btn-primary btn-block dropdown-toggle">
                 <i class="la la-gear"></i> {{"Actions" | localize}}<span class="caret"></span>
             </button>
             <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu">
@@ -255,12 +256,12 @@
                 </ng-template>
             </div>
 
-            <div class="row">
+            <div class="row mb-2">
                 <registrant-manage-products *ngIf="
                                 isGranted('Pages.Tenant.Event.Attendees.Payment')" [registrant]="registrantDetails"
                     (salesChanged)="getRegistrant()"></registrant-manage-products>
             </div>
-            <div class="row">
+            <div class="row mb2">
                 <app-manage-payments [payments]="registrantDetails.salesLedger.entriesIncludingGroupEntries"
                     (paymentsChange)="reCalculateSalesLedger($event)"
                     [defaultPaymentAmount]="this.registrantDetails.salesLedger.balanceDue"

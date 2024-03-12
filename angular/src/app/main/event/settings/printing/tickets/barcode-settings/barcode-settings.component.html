@@ -1,279 +1,268 @@
 <div class="row">
-  <div class="col-md-6">
+    <div class="col-md-6">
 
-    <div class="kt-portlet">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-              Fields
-            </h3>
-          </div>
-        </div>
-      </div>
-      <div class="kt-portlet__body">
-        <div class="kt-section">
-          <div class="kt-section__sub">
-          </div>
-          <div class="kt-section__content">
-            <span class="badge badge-success">Start Marker</span><br />
-            ConfirmationNumber<span class="badge badge-secondary">Field Separator</span><br />
-            MemberNumber<span class="badge badge-secondary">Field Separator</span><br />
-            Prefix<span class="badge badge-secondary">Field Separator</span><br />
-            FirstName<span class="badge badge-secondary">Field Separator</span><br />
-            LastName<span class="badge badge-secondary">Field Separator</span><br />
-            Credentials<span class="badge badge-secondary">Field Separator</span><br />
-            Title<span class="badge badge-secondary">Field Separator</span><br />
-            CompanyName<span class="badge badge-secondary">Field Separator</span><br />
-            EmailAddress<span class="badge badge-secondary">Field Separator</span><br />
-            PhoneNumber<span class="badge badge-secondary">Field Separator</span><br />
-            AddressLine1<span class="badge badge-secondary">Field Separator</span><br />
-            AddressLine2<span class="badge badge-secondary">Field Separator</span><br />
-            AddressCity<span class="badge badge-secondary">Field Separator</span><br />
-            AddressCountry<span class="badge badge-secondary">Field Separator</span><br />
-            AddressStateProvince<span class="badge badge-secondary">Field Separator</span><br />
-            AddressPostalCode<span class="badge badge-secondary">Field Separator</span><br />
-            ^Product1^Product2^<span class="badge badge-secondary">Field Separator</span><br />
-            <ng-container *ngFor="let demo of demos; let i = index">
-              Demo{{i+1}}<span class="badge badge-secondary">Field Separator</span><br />
-            </ng-container>
-            <span class="badge badge-danger">End Marker</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    
-    <div class="kt-portlet">
-        <div class="kt-portlet__head">
-          <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-              <h3 class="kt-portlet__head-title">
-                Products
-              </h3>
-            </div>
-          </div>
-        </div>
-        <div class="kt-portlet__body">
-          <div class="kt-section">
-            <div class="kt-section__content">
-              <div class="form-group">
-                <label>Packages</label>
-                <div class="kt-checkbox-list">
-                  <div class="row" *ngFor="let package of event.packages">
-                    <div class="col-sm-9">
-                      <label class="kt-checkbox kt-checkbox--disabled">
-                        <input type="checkbox" disabled checked> {{package.name}}
-                        <span></span>
-                      </label></div>
-                    <div class="col-sm-3">
-                      <span class="badge badge-secondary">{{package.accessCode}}</span>
-                    </div>
-                  </div>
+        <div class="card m-3 p-3 shadow-sm">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        Fields
+                    </h3>
                 </div>
-              </div>
-              <div class="form-group">
-                <label>Selections</label>
-                <div class="kt-checkbox-list">
-                  <div class="row" *ngFor="let selection of event.selections"
-                    [class.d-print-none]="!selection.encodeInBarcode">
-                    <div class="col-sm-9">
-                      <label class="kt-checkbox">
-                        <input type="checkbox" name="selection-{{selection.id}}" [(ngModel)]="selection.encodeInBarcode">
-                        {{selection.name}}
-                        <span></span>
-                      </label></div>
-                    <div class="col-sm-3">
-                      <span class="badge badge-secondary">{{selection.accessCode}}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-          </div>
+            <div class="card-body">
+                <div class="kt-section">
+                    <div class="kt-section__sub">
+                    </div>
+                    <div class="mb-3">
+                        <span class="badge badge-success">Start Marker</span><br />
+                        ConfirmationNumber<span class="badge badge-secondary">Field Separator</span><br />
+                        MemberNumber<span class="badge badge-secondary">Field Separator</span><br />
+                        Prefix<span class="badge badge-secondary">Field Separator</span><br />
+                        FirstName<span class="badge badge-secondary">Field Separator</span><br />
+                        LastName<span class="badge badge-secondary">Field Separator</span><br />
+                        Credentials<span class="badge badge-secondary">Field Separator</span><br />
+                        Title<span class="badge badge-secondary">Field Separator</span><br />
+                        CompanyName<span class="badge badge-secondary">Field Separator</span><br />
+                        EmailAddress<span class="badge badge-secondary">Field Separator</span><br />
+                        PhoneNumber<span class="badge badge-secondary">Field Separator</span><br />
+                        AddressLine1<span class="badge badge-secondary">Field Separator</span><br />
+                        AddressLine2<span class="badge badge-secondary">Field Separator</span><br />
+                        AddressCity<span class="badge badge-secondary">Field Separator</span><br />
+                        AddressCountry<span class="badge badge-secondary">Field Separator</span><br />
+                        AddressStateProvince<span class="badge badge-secondary">Field Separator</span><br />
+                        AddressPostalCode<span class="badge badge-secondary">Field Separator</span><br />
+                        ^Product1^Product2^<span class="badge badge-secondary">Field Separator</span><br />
+                        <ng-container *ngFor="let demo of demos; let i = index">
+                            Demo{{i+1}}<span class="badge badge-secondary">Field Separator</span><br />
+                        </ng-container>
+                        <span class="badge badge-danger">End Marker</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="kt-portlet__foot d-print-none">
-          <button role="button" class="btn btn-success" (click)="saveSelections()" [buttonBusy]="savingSelections"
-            [busyText]="l('SavingWithThreeDot')">
-            <span>
-              <i class="la la-save"></i>
-              <span>{{l("Save")}}</span>
-            </span>
-          </button>
-        </div>
-      </div>
 
-  </div>
-  <div class="col-md-4">
 
-    <div class="kt-portlet">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-              Special Characters
-            </h3>
-          </div>
+        <div class="card m-3 p-3 shadow-sm">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        Products
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="kt-section">
+                    <div class="kt-section__content">
+                        <div class="form-group">
+                            <label>Packages</label>
+                            <div class="row mb-3" *ngFor="let package of event.packages">
+                                <div class="col-sm-9">
+                                    <label class="form-check form-switch form-check-custom form-check-solid">
+                                        <input class="form-check-input" type="checkbox" disabled checked>
+                                        <span class="form-check-label">{{package.name}}</span>
+                                    </label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <span class="badge badge-secondary">{{package.accessCode}}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Selections</label>
+                            <div class="row mb-3" *ngFor="let selection of event.selections"
+                                [class.d-print-none]="!selection.encodeInBarcode">
+                                <div class="col-sm-9">
+                                    <label class="form-check form-switch form-check-custom form-check-solid">
+                                        <input class="form-check-input" type="checkbox"
+                                            name="selection-{{selection.id}}" [(ngModel)]="selection.encodeInBarcode">
+                                        <span class="form-check-label">{{selection.name}}</span>
+                                    </label>
+                                </div>
+                                <div class="col-sm-3">
+                                    <span class="badge badge-secondary">{{selection.accessCode}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer d-print-none">
+                <button role="button" class="btn btn-success" (click)="saveSelections()" [buttonBusy]="savingSelections"
+                    [busyText]="l('SavingWithThreeDot')">
+                    <span>
+                        <i class="la la-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </span>
+                </button>
+            </div>
         </div>
-      </div>
-      <div class="kt-portlet__body">
-        <p><span class="badge badge-success">Start Marker</span> ASCII Decimal 123, HEX 0x7B</p>
-        <p><span class="badge badge-danger">End Marker</span> ASCII Decimal 125, HEX 0x7D</p>
-        <p><span class="badge badge-secondary">Field Separator</span> ASCII Decimal 126, HEX 0x7E</p>
-      </div>
+
     </div>
+    <div class="col-md-4">
 
-    <div class="kt-portlet">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-              Example Barcodes
-            </h3>
-          </div>
+        <div class="card m-3 p-3 shadow-sm">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        Special Characters
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <p><span class="badge badge-success">Start Marker</span> ASCII Decimal 123, HEX 0x7B</p>
+                <p><span class="badge badge-danger">End Marker</span> ASCII Decimal 125, HEX 0x7D</p>
+                <p><span class="badge badge-secondary">Field Separator</span> ASCII Decimal 126, HEX 0x7E</p>
+            </div>
         </div>
-      </div>
-      <div class="kt-portlet__body">
-        <div *ngFor="let example of exampleBarcodes" class="p-5 text-center">
-          <printing-example-barcode></printing-example-barcode>
+
+        <div class="card m-3 p-3 shadow-sm">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        Example Barcodes
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div *ngFor="let example of exampleBarcodes" class="p-5 text-center">
+                    <printing-example-barcode></printing-example-barcode>
+                </div>
+                <button type="button" class="btn btn-lg d-print-none" (click)="exampleBarcodes.push('')"><i
+                        class="la la-plus"></i></button>
+            </div>
         </div>
-        <button type="button" class="btn btn-lg d-print-none" (click)="exampleBarcodes.push('')"><i class="la la-plus"></i></button> 
-      </div>
+
     </div>
-
-  </div>
 </div>
 
 <div class="row d-print-none">
-  <div class="col-md-6">
+    <div class="col-md-6">
 
-    <div class="kt-portlet d-print-none">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-              Demographics
-            </h3>
-          </div>
+        <div class="card m-3 p-3 shadow-sm d-print-none">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        Demographics
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <button class="btn btn-secondary" (click)="getDemoExport()" [buttonBusy]="loadingDemoExport"
+                        *ngIf="demos.length">
+                        Export</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="kt-section">
+                    <div class="kt-section__sub">
+                    </div>
+                    <div class="kt-section__content">
+                        <table>
+                            <tr *ngFor="let demo of demos; let i = index">
+                                <td>
+                                    <button type="button" class="btn btn-sm" (click)="demos.pop()"
+                                        *ngIf="i === demos.length - 1">
+                                        <i class="la la-trash"></i>
+                                    </button>
+                                </td>
+                                <td>Demo{{i + 1}}</td>
+                                <td>
+                                    <select class="form-control" name="demo{{i+1}}" [(ngModel)]="demo.id">
+                                        <option *ngFor="let d of event.demographicItems" [value]="d.id">{{d.prompt}}
+                                        </option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </table>
+                        <button class="btn btn-primary mt-3" (click)="demos.push({id: ''})"><i class="la la-plus"></i>
+                            Add
+                            Demographic
+                            Field</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button role="button" class="btn btn-success" [buttonBusy]="savingDemographics"
+                    (click)="saveDemographics()">
+                    <span>
+                        <i class="la la-save"></i>
+                        <span>{{l("Save")}}</span>
+                    </span>
+                </button>
+            </div>
         </div>
-        <div class="kt-portlet__head-toolbar">
-          <button class="btn btn-secondary" (click)="getDemoExport()" [buttonBusy]="loadingDemoExport"
-            *ngIf="demos.length">
-            Export</button>
+
+        <div class="card m-3 p-3 shadow-sm" *ngIf="demoExport?.length">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        Demo Fields Export
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>QuestionID</th>
+                            <th>QuestionNickname</th>
+                            <th>QuestionText</th>
+                            <th>BadgeField</th>
+                            <th>AnswerID</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let row of demoExport">
+                            <td>
+                                {{row.questionID}}
+                            </td>
+                            <td>
+                                {{row.questionNickname}}
+                            </td>
+                            <td>
+                                {{row.questionText}}
+                            </td>
+                            <td>
+                                {{row.badgeField}}
+                            </td>
+                            <td>
+                                {{row.answerID}}
+                            </td>
+                            <td>
+                                {{row.description}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-      </div>
-      <div class="kt-portlet__body">
-        <div class="kt-section">
-          <div class="kt-section__sub">
-          </div>
-          <div class="kt-section__content">
-            <table>
-              <tr *ngFor="let demo of demos; let i = index">
-                <td>
-                  <button type="button" class="btn btn-sm" (click)="demos.pop()" *ngIf="i === demos.length - 1">
-                    <i class="la la-trash"></i>
-                  </button>
-                </td>
-                <td>Demo{{i + 1}}</td>
-                <td>
-                  <select class="form-control" name="demo{{i+1}}" [(ngModel)]="demo.id">
-                    <option *ngFor="let d of event.demographicItems" [value]="d.id">{{d.prompt}}</option>
-                  </select>
-                </td>
-              </tr>
-            </table>
-            <button class="btn btn-primary mt-3" (click)="demos.push({id: ''})"><i class="la la-plus"></i>
-              Add
-              Demographic
-              Field</button>
-          </div>
-        </div>
-      </div>
-      <div class="kt-portlet__foot">
-        <button role="button" class="btn btn-success" [buttonBusy]="savingDemographics" (click)="saveDemographics()">
-          <span>
-            <i class="la la-save"></i>
-            <span>{{l("Save")}}</span>
-          </span>
-        </button>
-      </div>
+
     </div>
+    <div class="col-md-6">
 
-    <div class="kt-portlet" *ngIf="demoExport?.length">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-              Demo Fields Export
-            </h3>
-          </div>
+        <div class="card m-3 p-3 shadow-sm" *ngIf="demos?.length">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        Demographic Special Characters
+                    </h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="kt-section">
+                    <div class="kt-section__sub">
+                    </div>
+                    <div class="kt-section__content">
+                        <p><span class="badge badge-secondary">Answer Separator ( , )</span> ASCII Decimal 44, HEX 0x2C
+                        </p>
+                        <p>Example output for multi-select demo field:</p>
+                        <p>1,3,19</p>
+                        <p>Example output for single-select demo field:</p>
+                        <p>5</p>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="kt-portlet__body">
-        <table>
-          <thead>
-            <tr>
-              <th>QuestionID</th>
-              <th>QuestionNickname</th>
-              <th>QuestionText</th>
-              <th>BadgeField</th>
-              <th>AnswerID</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let row of demoExport">
-              <td>
-                {{row.questionID}}
-              </td>
-              <td>
-                {{row.questionNickname}}
-              </td>
-              <td>
-                {{row.questionText}}
-              </td>
-              <td>
-                {{row.badgeField}}
-              </td>
-              <td>
-                {{row.answerID}}
-              </td>
-              <td>
-                {{row.description}}
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+
     </div>
-
-  </div>
-  <div class="col-md-6">
-
-    <div class="kt-portlet" *ngIf="demos?.length">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-              Demographic Special Characters
-            </h3>
-          </div>
-        </div>
-      </div>
-      <div class="kt-portlet__body">
-        <div class="kt-section">
-          <div class="kt-section__sub">
-          </div>
-          <div class="kt-section__content">
-            <p><span class="badge badge-secondary">Answer Separator ( , )</span> ASCII Decimal 44, HEX 0x2C</p>
-            <p>Example output for multi-select demo field:</p>
-            <p>1,3,19</p>
-            <p>Example output for single-select demo field:</p>
-            <p>5</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
 </div>

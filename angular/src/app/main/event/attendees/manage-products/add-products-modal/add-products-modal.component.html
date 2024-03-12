@@ -22,17 +22,16 @@
                     <div class="form-group" *ngIf="registrant && packages?.length && packageSale">
                         <label>{{l("Package")}}</label>
                         <div class="row" *ngFor="let package of packages">
-                            <div class="col-md-10">
-                                <label class="kt-radio">
-                                    <input type="radio"
+                            <div class="col-md-10 mb-3">
+                                <label class="form-check form-switch form-check-custom form-check-solid">
+                                    <input class="form-check-input" type="radio"
                                            name="package"
                                            id="package-{{package.id}}"
                                            [(ngModel)]="packageSale.productId"
                                            [value]="package.id"
                                            [class.kt-radio--state-primary]="packageSale?.productId === package.id"
                                            (change)="packageSelected()">
-                                        {{package.name}} <ng-container *ngIf="package.maximumCapacityReached"> - {{l('SoldOut')}}</ng-container>
-                                        <span></span>
+                                        <span class="form-check-label">{{package.name}} <ng-container *ngIf="package.maximumCapacityReached"> - {{l('SoldOut')}}</ng-container></span>
                                 </label>
                             </div>
                             <div class="col-md-2"
@@ -45,16 +44,15 @@
 
                     <div class="form-group" *ngIf="registrant && selections?.length">
                         <label>{{l("Selections")}}</label>
-                        <div class="kt-checkbox-list">
+                        <div class="mb-3">
                             <div class="row selection-row" *ngFor="let selection of selections">
                                 <div class="col-md-7">
-                                    <label class="kt-checkbox">
-                                        <input type="checkbox" id="selection-{{selection.id}}"
+                                    <label class="form-check form-switch form-check-custom form-check-solid">
+                                        <input class="form-check-input" type="checkbox" id="selection-{{selection.id}}"
                                                [checked]="isSelected(selection.id)"
                                                [class.kt-radio--state-primary]="isSelected(selection.id)"
                                                (change)="toggleSelected(selection.id)">
-                                        {{selection.name}} <ng-container *ngIf="selection.maximumCapacityReached"> - {{l('SoldOut')}}</ng-container>
-                                        <span></span>
+                                        <span class="form-check-label">{{selection.name}} <ng-container *ngIf="selection.maximumCapacityReached"> - {{l('SoldOut')}}</ng-container></span>
                                     </label>
                                 </div>
                                 <div class="col-md-3">

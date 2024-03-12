@@ -7,7 +7,7 @@ exports.DefaultBranchAssigner = exports.BranchAssigner = void 0;
 const fs_extra_1 = __importDefault(require("fs-extra"));
 const lodash_1 = __importDefault(require("lodash"));
 const simple_git_1 = __importDefault(require("simple-git"));
-const git = simple_git_1.default();
+const git = (0, simple_git_1.default)();
 class BranchAssigner {
     constructor(github) {
         this.github = github;

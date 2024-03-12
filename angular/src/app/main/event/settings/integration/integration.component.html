@@ -3,44 +3,43 @@
         [description]="'IntegrationSettingsHeaderInfo' | localize"></sub-header>
 
     <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
-
-                <div class="row">
-                    <div class="col-lg-12" *ngIf="event?.settings" [busyIf]="saving">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__body">
-                                <div class="form-group">
-                                    <label for="integrationType"
-                                        class="col-sm-2 control-label">{{l("IntegrationType")}}</label>
-                                    <select id="integrationType" class="form-control" [(ngModel)]="integrationType">
-                                        <option [value]="0">{{l('NoIntegration')}}</option>
-                                        <option [value]="1">{{l('InformaSalesForceIntegration')}}</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="integrationShowGroupName"
-                                        class="col-sm-2 control-label">{{l("IntegrationShowGroupName")}}</label>
-                                    <input id="integrationShowGroupName" type="text" class="form-control"
-                                        [(ngModel)]="integrationShowGroupName" />
-                                </div>
-                                <div class="form-group">
-                                    <label for="integrationJSON"
-                                        class="col-sm-2 control-label">{{l("IntegrationSettingsJSON")}}</label>
-                                    <json-editor [options]="editorOptions"
-                                        [data]="integrationSettingsJSON"></json-editor>
-                                </div>
-                                <button type="button" class="btn btn-primary" style="margin-top:20px;"
-                                    (click)="saveIntegrationSettings()">
-                                    <i class="la la-save"></i> {{l("Save")}}
-                                </button>
+                <div class="col-lg-12" *ngIf="event?.settings" [busyIf]="saving">
+                    <div class="card m-2 p-2 shadow-sm">
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="integrationType"
+                                    class="col-sm-2 control-label">{{l("IntegrationType")}}</label>
+                                <select id="integrationType" class="form-control" [(ngModel)]="integrationType">
+                                    <option [value]="0">{{l('NoIntegration')}}</option>
+                                    <option [value]="1">{{l('InformaSalesForceIntegration')}}</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="integrationShowGroupName"
+                                    class="col-sm-2 control-label">{{l("IntegrationShowGroupName")}}</label>
+                                <input id="integrationShowGroupName" type="text" class="form-control"
+                                    [(ngModel)]="integrationShowGroupName" />
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-6">
+                    <div class="card m-2 p-2 shadow-sm">
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="integrationJSON"
+                                    class="col-sm-2 control-label">{{l("IntegrationSettingsJSON")}}</label>
+                                <json-editor [options]="editorOptions" [data]="integrationSettingsJSON"></json-editor>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
+                <div class="card-footer">
+                    <button type="button" class="btn btn-primary" style="margin-top:20px;"
+                        (click)="saveIntegrationSettings()">
+                        <i class="la la-save"></i> {{l("Save")}}
+                    </button>
+                </div>
             </div>
         </div>
     </div>

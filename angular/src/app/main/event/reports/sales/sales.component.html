@@ -5,32 +5,27 @@
     </sub-header>
 
     <div [class]="containerClass" [busyIf]="loading">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
 
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <span class="kt-portlet__head-icon">
-                                            <i class="la la-filter"></i>
-                                        </span>
-                                        <h3 class="kt-portlet__head-title">
-                                            {{l("ReportFilters")}}
-                                        </h3>
-                                    </div>
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1">
+                                        <i class="la la-filter"></i>
+                                    </span>
+                                    <h3 class="fs-6">
+                                        {{l("ReportFilters")}}
+                                    </h3>
                                 </div>
-                                <div class="kt-portlet__head-toolbar d-print-none">
-                                    <div class="kt-portlet__head-group">
-                                        <button type="button" class="btn btn-circle btn-secondary"
-                                            (click)="resetFilters()">
-                                            <i class="la la-undo"></i> {{l("Reset")}}</button>
-                                    </div>
+                                <div class="card-toolbar">
+                                    <button type="button" class="btn btn-circle btn-secondary" (click)="resetFilters()">
+                                        <i class="la la-undo"></i> {{l("Reset")}}</button>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
                                 <div class="form-group row">
                                     <label class="col-md-3 control-label">{{l("DateRange")}}</label>
                                     <div class="col-md-9" *ngIf="!loading">
@@ -63,34 +58,30 @@
 
                 <div class="row" *ngIf="!loading">
                     <div class="col-md-6">
-                        <div class="kt-portlet kt-portlet--mobile" *ngIf="packages?.length">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <h3 class="kt-portlet__head-title">
-                                            {{l("Packages")}}
-                                        </h3>
-                                    </div>
+                        <div class="card m-3 p-3 shadow-sm" *ngIf="packages?.length">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <h3>
+                                        {{l("Packages")}}
+                                    </h3>
                                 </div>
-                                <div class="kt-portlet__head-toolbar d-print-none">
-                                    <div class="kt-portlet__head-group">
-                                        <button *ngIf="!packagesGroupedByRegistrantType" type="button"
-                                            class="btn btn-circle btn-secondary"
-                                            [class.active]="packagesPricePointsExpanded"
-                                            (click)="packagesPricePointsExpanded = !packagesPricePointsExpanded"
-                                            [tooltip]="packagesPricePointsExpanded ? l('DrillUp') : l('DrillDown')"
-                                            container="body">
-                                            <i
-                                                [class]="packagesPricePointsExpanded ? 'la la-level-up' : 'la la-level-down'"></i>
-                                        </button>
-                                    </div>
+                                <div class="card-toolbar d-print-none">
+                                    <button *ngIf="!packagesGroupedByRegistrantType" type="button"
+                                        class="btn btn-circle btn-secondary"
+                                        [class.active]="packagesPricePointsExpanded"
+                                        (click)="packagesPricePointsExpanded = !packagesPricePointsExpanded"
+                                        [tooltip]="packagesPricePointsExpanded ? l('DrillUp') : l('DrillDown')"
+                                        container="body">
+                                        <i
+                                            [class]="packagesPricePointsExpanded ? 'la la-level-up' : 'la la-level-down'"></i>
+                                    </button>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
 
                                 <div class="table-responsive"
                                     *ngIf="packagesPricePointsExpanded; else noPackagePricePoints">
-                                    <table class="table table-hover">
+                                    <table class="table table-hover table-striped">
                                         <thead>
                                             <tr>
                                                 <th> {{l("PackageName")}} </th>
@@ -136,7 +127,7 @@
                                 </div>
 
                                 <ng-template #noPackagePricePoints>
-                                    <table class="table table-hover">
+                                    <table class="table table-hover table-striped">
                                         <thead>
                                             <tr>
                                                 <th> {{l("PackageName")}} </th>
@@ -167,33 +158,29 @@
                         </div>
 
 
-                        <div class="kt-portlet" *ngIf="selections?.length">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <h3 class="kt-portlet__head-title">
-                                            {{l("Selections")}}
-                                        </h3>
-                                    </div>
+                        <div class="card m-2 p-3 shadow-sm" *ngIf="selections?.length">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <h3>
+                                        {{l("Selections")}}
+                                    </h3>
                                 </div>
-                                <div class="kt-portlet__head-toolbar d-print-none">
-                                    <div class="kt-portlet__head-group">
-                                        <button type="button" class="btn btn-circle btn-secondary"
-                                            [class.active]="selectionsPricePointsExpanded"
-                                            (click)="selectionsPricePointsExpanded = !selectionsPricePointsExpanded"
-                                            [tooltip]="selectionsPricePointsExpanded ? l('DrillUp') : l('DrillDown')"
-                                            container="body">
-                                            <i
-                                                [class]="selectionsPricePointsExpanded ? 'la la-level-up' : 'la la-level-down'"></i>
-                                        </button>
-                                    </div>
+                                <div class="card-toolbar d-print-none">
+                                    <button type="button" class="btn btn-circle btn-secondary"
+                                        [class.active]="selectionsPricePointsExpanded"
+                                        (click)="selectionsPricePointsExpanded = !selectionsPricePointsExpanded"
+                                        [tooltip]="selectionsPricePointsExpanded ? l('DrillUp') : l('DrillDown')"
+                                        container="body">
+                                        <i
+                                            [class]="selectionsPricePointsExpanded ? 'la la-level-up' : 'la la-level-down'"></i>
+                                    </button>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
 
                                 <div class="table-responsive"
                                     *ngIf="selectionsPricePointsExpanded; else noSelectionPricePoints">
-                                    <table class="table table-hover">
+                                    <table class="table table-hover table-striped">
                                         <thead>
                                             <tr>
                                                 <th> {{l("SelectionName")}} </th>
@@ -239,7 +226,7 @@
                                 </div>
 
                                 <ng-template #noSelectionPricePoints>
-                                    <table class="table table-hover">
+                                    <table class="table table-hover table-striped">
                                         <thead>
                                             <tr>
                                                 <th> {{l("SelectionName")}} </th>
@@ -272,25 +259,22 @@
                     </div>
 
                     <div class="col-md-6">
-                        <div class="kt-portlet kt-portlet--mobile" *ngIf="event.tickets.length"
-                            [busyIf]="loadingTickets">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <span class="kt-portlet__head-icon">
-                                            <i class="la la-ticket"></i>
-                                        </span>
-                                        <h3 class="kt-portlet__head-title">
-                                            {{l("Tickets")}} <span class="badge badge-secondary">{{ticketsCount}}</span>
+                        <div class="card m-2 p-3 shadow-sm" *ngIf="event.tickets.length" [busyIf]="loadingTickets">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span>
+                                        <i class="la la-ticket"></i>&nbsp;
+                                    </span>
+                                    <h3>
+                                        {{l("Tickets")}} <span class="badge badge-secondary">{{ticketsCount}}</span>
 
-                                        </h3>
-                                    </div>
+                                    </h3>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
 
                                 <div class="table-responsive">
-                                    <table class="table table-hover">
+                                    <table class="table table-hover table-striped">
                                         <thead>
                                             <tr>
                                                 <th> {{l("Ticket")}} </th>

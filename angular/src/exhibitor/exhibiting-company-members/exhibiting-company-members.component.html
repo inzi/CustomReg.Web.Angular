@@ -1,31 +1,29 @@
-<div class="kt-portlet" [busyIf]="loading">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="flaticon-users"></i>
+<div class="card m-3 p-3 shadow-sm" [busyIf]="loading">
+    <div class="card-header">
+        <div class="card-title">
+            <span>
+                <i class="flaticon-users"></i>&nbsp;
+            </span>
+            <h3>
+                <span *ngIf="showCompanyNameInHeader; else simpleHeader">
+                    {{l("StaffMembersFor")}}
+                    <span>{{exhibitingCompany?.companyName}}</span>
                 </span>
-                <h3 class="kt-portlet__head-title">
-                    <span *ngIf="showCompanyNameInHeader; else simpleHeader">
-                        {{l("StaffMembersFor")}}
-                        <span>{{exhibitingCompany?.companyName}}</span>
-                    </span>
-                    <ng-template #simpleHeader>
-                        <span>{{l("StaffMembers")}}</span>
-                    </ng-template>
-                </h3>
-            </div>
+                <ng-template #simpleHeader>
+                    <span>{{l("StaffMembers")}}</span>
+                </ng-template>
+            </h3>
+            &nbsp;
+
         </div>
-        <div class="kt-portlet__head-toolbar" *ngIf="exhibitingCompanyDetails">
-            <div class="kt-portlet__head-group">
-                <button class="btn btn-primary" (click)="addExhibitorModal.show()">
-                    <i class="la la-plus">
-                    </i> {{l("AddStaffMember")}}
-                </button>
-            </div>
+        <div class="card-toolbar">
+            <button class="btn btn-primary" (click)="addExhibitorModal.show()">
+                <i class="la la-plus">
+                </i> {{l("AddStaffMember")}}
+            </button>
         </div>
     </div>
-    <div class="kt-portlet__body">
+    <div class="card-body">
         <div *ngIf="!exhibitingCompany" class="alert alert-info">
             {{l("ClickExhibitingCompanyToSeeStaffMembersInstructions")}}
         </div>
@@ -156,7 +154,8 @@
                                         <div class="col-lg-6">
                                             <dl>
                                                 <dt *ngIf="registrant.emailAddress">{{l("EmailAddress")}}</dt>
-                                                <dd *ngIf="registrant.emailAddress">{{ registrant.emailAddress }}</dd>
+                                                <dd *ngIf="registrant.emailAddress">{{ registrant.emailAddress }}
+                                                </dd>
                                                 <dt *ngIf="registrant.emailCC">{{l("CCEmailAddress")}}</dt>
                                                 <dd *ngIf="registrant.emailCC">{{ registrant.emailCC }}</dd>
                                             </dl>
@@ -165,9 +164,11 @@
                                                 <dd *ngIf="registrant.clientId">{{ registrant.clientId }}</dd>
                                                 <dt *ngIf="registrant.memberId">{{l("MemberNumber")}}</dt>
                                                 <dd *ngIf="registrant.memberId">{{ registrant.memberId }}</dd>
-                                                <dt *ngIf="registrant.confirmationNumber">{{l("ConfirmationNumber")}}
+                                                <dt *ngIf="registrant.confirmationNumber">
+                                                    {{l("ConfirmationNumber")}}
                                                 </dt>
-                                                <dd *ngIf="registrant.confirmationNumber">{{registrant.confirmationNumber
+                                                <dd *ngIf="registrant.confirmationNumber">
+                                                    {{registrant.confirmationNumber
                                                     }}</dd>
                                             </dl>
                                         </div>

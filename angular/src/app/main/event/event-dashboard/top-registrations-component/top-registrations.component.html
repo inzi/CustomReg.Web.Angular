@@ -1,14 +1,12 @@
-<div class="kt-portlet kt-portlet--full-height" [busyIf]="loading">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <h3 class="kt-portlet__head-title">
-                    {{l("LastTenRegistrations")}}
-                </h3>
-            </div>
+<div class="card m-3 p-3 shadow-sm" [busyIf]="loading">
+    <div class="card-header">
+        <div class="card-title">
+            <h3>
+                {{l("LastTenRegistrations")}}
+            </h3>
         </div>
     </div>
-    <div class="kt-portlet__body">
+    <div class="card-body">
         <div class="table-responsive" *ngIf="registrants?.length; else noRegistrants">
             <table class="table table-hover table-light">
                 <thead>
@@ -29,7 +27,8 @@
                         <i class="la la-user"></i>
                     </td>
                     <td class="bold">
-                        <a [routerLink]="['/app/main/event/', event.id, 'attendees', registrant.id]" class="kt-link">{{registrant.firstName}} {{registrant.lastName}}</a>
+                        <a [routerLink]="['/app/main/event/', event.id, 'attendees', registrant.id]"
+                            class="kt-link">{{registrant.firstName}} {{registrant.lastName}}</a>
                     </td>
                     <td>
                         {{registrant.companyName}}

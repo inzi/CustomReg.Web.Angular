@@ -37,105 +37,100 @@
         </div>
     </sub-header>
 
-    <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-lg-8 d-print-none">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__body">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-8 d-print-none">
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-body">
 
-                                <p-table #groupsGrid [value]="groups" selectionMode="single" [selection]="selectedGroup"
-                                    (selectionChange)="selectedGroupChange($event)" styleClass="table table-hover"
-                                    sortField="groupName" sortOrder="1" [lazy]="true"
-                                    (onLazyLoad)="getgroupsLazy($event)" [paginator]="true" [responsive]="true"
-                                    [filterDelay]="600" (onFilter)="selectedGroup = null" [rows]="rows"
-                                    [totalRecords]="totalRecords" [loading]="(loading$ | async) || loadingRegistrant">
-                                    <ng-template pTemplate="header">
-                                        <tr>
-                                            <th pSortableColumn="groupName">
-                                                {{l("GroupName")}}
-                                                <p-sortIcon field="groupName"></p-sortIcon>
-                                            </th>
-                                            <th pSortableColumn="emailAddress">
-                                                {{l("EmailAddress")}}
-                                                <p-sortIcon field="emailAddress"></p-sortIcon>
-                                            </th>
-                                            <th> <!-- need this filter on backend to make this work correctly RegistrantAllocations.Where(x => x.IsRemoved == false) -->
-                                                <!-- <th pSortableColumn="RegistrantAllocations.Count" style="width: 15%"> -->
-                                                {{l("Registrants")}}
-                                                <p-sortIcon field="registrantsCount"></p-sortIcon>
-                                            </th>
-                                        </tr>
-                                        <tr>
-                                            <th>
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #groupNameFilter class="form-control kt-input" type="text"
-                                                        (input)="groupsGrid.filter($event.target.value, 'groupName', 'startsWith')">
-                                                    <span *ngIf="groupNameFilter.value"
-                                                        (click)="groupNameFilter.value = null; groupsGrid.filter(null, 'groupName', 'startsWith')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </th>
-                                            <th>
-                                                <div class="kt-input-icon kt-input-icon--right">
-                                                    <input #emailFilter class="form-control kt-input" type="text"
-                                                        (input)="groupsGrid.filter($event.target.value, 'emailAddress', 'startsWith')">
-                                                    <span *ngIf="emailFilter.value"
-                                                        (click)="emailFilter.value = null; groupsGrid.filter(null, 'emailAddress', 'startsWith')"
-                                                        class="kt-input-icon__icon kt-input-icon__icon--right">
-                                                        <span>
-                                                            <i class="la la-close"></i>
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            </th>
-                                            <th>
-                                            </th>
-                                        </tr>
-                                    </ng-template>
-                                    <ng-template pTemplate="body" let-group>
-                                        <tr [pSelectableRow]="group">
-                                            <td>
-                                                <span class="ui-column-title">{{l("GroupName")}}</span>
-                                                {{group.groupName}}
-                                            </td>
-                                            <td>
-                                                <span class="ui-column-title">{{l("EmailAddress")}}</span>
-                                                {{group.emailAddress}}
-                                            </td>
-                                            <td class="text-right">
-                                                <span class="ui-column-title">{{l("Registrants")}}</span>
-                                                {{group.registrantsCount}}
-                                            </td>
-                                        </tr>
-                                    </ng-template>
-                                    <ng-template pTemplate="emptymessage" let-columns>
-                                        <tr *ngIf="!(loading$ | async)">
-                                            <td colspan="4">
-                                                <div class="alert alert-info">
-                                                    <h4>No Attendee Groups Found</h4>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </ng-template>
-                                </p-table>
+                        <p-table #groupsGrid [value]="groups" selectionMode="single" [selection]="selectedGroup"
+                            (selectionChange)="selectedGroupChange($event)" styleClass="table table-hover"
+                            sortField="groupName" sortOrder="1" [lazy]="true" (onLazyLoad)="getgroupsLazy($event)"
+                            [paginator]="true" [responsive]="true" [filterDelay]="600" (onFilter)="selectedGroup = null"
+                            [rows]="rows" [totalRecords]="totalRecords"
+                            [loading]="(loading$ | async) || loadingRegistrant">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th pSortableColumn="groupName">
+                                        {{l("GroupName")}}
+                                        <p-sortIcon field="groupName"></p-sortIcon>
+                                    </th>
+                                    <th pSortableColumn="emailAddress">
+                                        {{l("EmailAddress")}}
+                                        <p-sortIcon field="emailAddress"></p-sortIcon>
+                                    </th>
+                                    <th> <!-- need this filter on backend to make this work correctly RegistrantAllocations.Where(x => x.IsRemoved == false) -->
+                                        <!-- <th pSortableColumn="RegistrantAllocations.Count" style="width: 15%"> -->
+                                        {{l("Registrants")}}
+                                        <p-sortIcon field="registrantsCount"></p-sortIcon>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th>
+                                        <div class="kt-input-icon kt-input-icon--right">
+                                            <input #groupNameFilter class="form-control kt-input" type="text"
+                                                (input)="groupsGrid.filter($event.target.value, 'groupName', 'startsWith')">
+                                            <span *ngIf="groupNameFilter.value"
+                                                (click)="groupNameFilter.value = null; groupsGrid.filter(null, 'groupName', 'startsWith')"
+                                                class="kt-input-icon__icon kt-input-icon__icon--right">
+                                                <span>
+                                                    <i class="la la-close"></i>
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <th>
+                                        <div class="kt-input-icon kt-input-icon--right">
+                                            <input #emailFilter class="form-control kt-input" type="text"
+                                                (input)="groupsGrid.filter($event.target.value, 'emailAddress', 'startsWith')">
+                                            <span *ngIf="emailFilter.value"
+                                                (click)="emailFilter.value = null; groupsGrid.filter(null, 'emailAddress', 'startsWith')"
+                                                class="kt-input-icon__icon kt-input-icon__icon--right">
+                                                <span>
+                                                    <i class="la la-close"></i>
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </th>
+                                    <th>
+                                    </th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-group>
+                                <tr [pSelectableRow]="group">
+                                    <td>
+                                        <span class="ui-column-title">{{l("GroupName")}}</span>
+                                        {{group.groupName}}
+                                    </td>
+                                    <td>
+                                        <span class="ui-column-title">{{l("EmailAddress")}}</span>
+                                        {{group.emailAddress}}
+                                    </td>
+                                    <td class="text-right">
+                                        <span class="ui-column-title">{{l("Registrants")}}</span>
+                                        {{group.registrantsCount}}
+                                    </td>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="emptymessage" let-columns>
+                                <tr *ngIf="!(loading$ | async)">
+                                    <td colspan="4">
+                                        <div class="alert alert-info">
+                                            <h4>No Attendee Groups Found</h4>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
 
-                            </div>
-                        </div>
-
-                        <app-attendee-group-form (onSave)="reset()"></app-attendee-group-form>
-                    </div>
-                    <div class="col-lg-4">
-                        <app-group-details #groupDetails *ngIf="selectedGroup?.id"
-                            [groupRegistrationId]="selectedGroup?.id" [expanded]="true"
-                            (onModified)="modified($event)"></app-group-details>
                     </div>
                 </div>
+
+                <app-attendee-group-form (onSave)="reset()"></app-attendee-group-form>
+            </div>
+            <div class="col-lg-4">
+                <app-group-details #groupDetails *ngIf="selectedGroup?.id" [groupRegistrationId]="selectedGroup?.id"
+                    [expanded]="true" (onModified)="modified($event)"></app-group-details>
             </div>
         </div>
     </div>

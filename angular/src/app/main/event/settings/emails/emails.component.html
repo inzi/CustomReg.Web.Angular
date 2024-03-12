@@ -12,23 +12,21 @@
         </sub-header>
 
         <div [class]="containerClass">
-            <div class="card card-custom gutter-b">
+            <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
                 <div class="card-body">
 
                     <div class="row">
 
                         <div class="col-md-9">
-                            <div class="kt-portlet">
-                                <div class="kt-portlet__head">
-                                    <div class="kt-portlet__head-label">
-                                        <div class="kt-portlet__head-label">
-                                            <h3 class="kt-portlet__head-title">
-                                                {{l("EditEmailTemplates")}}
-                                            </h3>
-                                        </div>
+                            <div class="card m-3 p-3 shadow-sm">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                        <h3>
+                                            {{l("EditEmailTemplates")}}
+                                        </h3>
                                     </div>
                                 </div>
-                                <div class="kt-portlet__body">
+                                <div class="card-body">
                                     <select class="form-control" name="selectedEmail" [(ngModel)]="activeTab">
                                         <option [value]="null" *ngIf="activeTab === null">-- Choose an Email Template --
                                         </option>
@@ -50,7 +48,7 @@
                                             {{l('CheckinEmail')}}
                                         </option>
                                     </select>
-                                    <div class="card" *ngIf="email">
+                                    <div class="card m-3 p-3 shadow-sm" *ngIf="email">
                                         <div [ngSwitch]="activeTab" class="card-body">
                                             <div *ngSwitchCase="0" class="mb-3">
                                                 {{l("PendingQualificationEmailsDescription")}}</div>
@@ -111,27 +109,23 @@
                     <div class="row" *ngIf="email" [busyIf]="loadingEmail">
 
                         <div class="col-md-9">
-                            <div class="kt-portlet">
-                                <div class="kt-portlet__head">
-                                    <div class="kt-portlet__head-label">
-                                        <div class="kt-portlet__head-label">
-                                            <h3 class="kt-portlet__head-title">
+                            <div class="card m-3 p-3 shadow-sm">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                            <h3>
                                                 {{emailName}}
                                             </h3>
-                                        </div>
                                     </div>
-                                    <div class="kt-portlet__head-toolbar">
-                                        <div class="kt-portlet__head-group">
+                                    <div class="card-toolbar">
                                             <button class="btn btn-primary" (click)="save()" *ngIf="!readonly">
                                                 <span>
                                                     <i class="la la-save"></i>
                                                     <span>{{l("Save")}}</span>
                                                 </span>
                                             </button>
-                                        </div>
                                     </div>
                                 </div>
-                                <div class="kt-portlet__body" *ngIf="email">
+                                <div class="card-body" *ngIf="email">
 
                                     <div class="form-group">
                                         <label>{{l("EmailSubject")}}</label>
@@ -159,17 +153,15 @@
 
 
                         <div class="col-md-3" *ngIf="!readonly">
-                            <div class="kt-portlet">
-                                <div class="kt-portlet__head">
-                                    <div class="kt-portlet__head-label">
-                                        <div class="kt-portlet__head-label">
-                                            <h3 class="kt-portlet__head-title">
+                            <div class="card m-3 p-3 shadow-sm">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                            <h3>
                                                 {{l("TemplatePlaceholders")}}
                                             </h3>
-                                        </div>
                                     </div>
                                 </div>
-                                <div class="kt-portlet__body" [ngSwitch]="activeTab">
+                                <div class="card-body" [ngSwitch]="activeTab">
 
                                     <!-- Pending Qualification Email-->
                                     <dl *ngSwitchCase="0">

@@ -1,8 +1,7 @@
 <form [formGroup]="formGroup">
-    <label class="kt-checkbox">
-        <input type="checkbox" class="form-control" [formControl]="selected" />
-        {{ demographicItemOption.value }}
-        <span></span>
+    <label class="form-check form-switch form-check-custom form-check-solid">
+        <input type="checkbox" class="form-check-input" [formControl]="selected" />
+        <span>{{ demographicItemOption.value }}</span>
     </label>
     <div class="other-input" *ngIf="showOtherTextbox">
         <input type="text" class="form-control" [formControl]="otherAnswer" />

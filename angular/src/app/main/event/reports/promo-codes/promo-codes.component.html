@@ -5,24 +5,22 @@
     </sub-header>
 
     <div [class]="containerClass" [busyIf]="loading">
-        <div class="card card-custom gutter-b">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
 
                 <div class="row" *ngIf="!loading">
                     <div class="col-md-6">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <span class="kt-portlet__head-icon">
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                        <span class="fs-1">
                                             <i class="la la-filter"></i>
                                         </span>
-                                        <h3 class="kt-portlet__head-title">
+                                        <h3 class="fs-6">
                                             {{l("ReportFilters")}}
                                         </h3>
-                                    </div>
                                 </div>
-                                <div class="kt-portlet__head-toolbar d-print-none">
+                                <div class="card-toolbar d-print-none">
                                     <div class="kt-portlet__head-group">
                                         <button type="button" class="btn btn-circle btn-secondary"
                                             (click)="resetFilters()">
@@ -30,7 +28,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
                                 <div class="form-group row">
                                     <label class="col-md-3 control-label">{{l("DateRange")}}</label>
                                     <div class="col-md-9">
@@ -44,8 +42,8 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="kt-portlet kt-portlet--mobile">
-                            <div class="kt-portlet__body">
+                        <div class="card m-3 p-3 shadow-sm">
+                            <div class="card-body">
 
                                 <p-table #promoCodesDT [value]="dataFiltered" [columns]="promoCodeCols"
                                     [responsive]="true" sortField="code" stateStorage="local"

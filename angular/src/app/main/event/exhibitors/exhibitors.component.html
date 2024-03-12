@@ -12,37 +12,33 @@
         </div>
     </sub-header>
 
-    <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
-            <div class="card-body">
+    <div class="container-fluid">
 
-                <div class="row">
-                    <div [ngClass]="{
+        <div class="row">
+            <div [ngClass]="{
                 'col-lg-6': !exhibitingCompanies.bulkEditEnabled,
                 'col-lg-12': exhibitingCompanies.bulkEditEnabled
             }">
-                        <app-exhibiting-companies #exhibitingCompanies></app-exhibiting-companies>
-                        <div class="card">
-                            <div class="card-body">
-                                <a [routerLink]="['/exhibitor', event.id]" target="_blank" class="kt-link h3">Exhibitor
-                                    Portal
-                                    Login Page <i class="la la-external-link"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6" *ngIf="!exhibitingCompanies.bulkEditEnabled">
-                        <app-exhibiting-company-details #exhibitingCompanyDetails
-                            *ngIf="exhibitingCompanies?.exhibitingCompanies.length"
-                            [exhibitingCompany]="exhibitingCompanies.selectedCompany"
-                            (onModified)="exhibitingCompanyMembers.getExhibitingCompanyDetails()"
-                            (onDeleted)="exhibitingCompanies.getExhibitingCompanies()"></app-exhibiting-company-details>
-                        <app-exhibiting-company-members #exhibitingCompanyMembers
-                            *ngIf="exhibitingCompanies?.exhibitingCompanies.length"
-                            [exhibitingCompany]="exhibitingCompanies.selectedCompany"
-                            (onModified)="exhibitingCompanies.getExhibitingCompanies()"
-                            (onDeleted)="exhibitingCompanies.getExhibitingCompanies()"></app-exhibiting-company-members>
+                <app-exhibiting-companies #exhibitingCompanies></app-exhibiting-companies>
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-body">
+                        <a [routerLink]="['/exhibitor', event.id]" target="_blank" class="kt-link h3">Exhibitor
+                            Portal
+                            Login Page <i class="la la-external-link"></i></a>
                     </div>
                 </div>
+            </div>
+            <div class="col-lg-6" *ngIf="!exhibitingCompanies.bulkEditEnabled">
+                <app-exhibiting-company-details #exhibitingCompanyDetails
+                    *ngIf="exhibitingCompanies?.exhibitingCompanies.length"
+                    [exhibitingCompany]="exhibitingCompanies.selectedCompany"
+                    (onModified)="exhibitingCompanyMembers.getExhibitingCompanyDetails()"
+                    (onDeleted)="exhibitingCompanies.getExhibitingCompanies()"></app-exhibiting-company-details>
+                <app-exhibiting-company-members #exhibitingCompanyMembers
+                    *ngIf="exhibitingCompanies?.exhibitingCompanies.length"
+                    [exhibitingCompany]="exhibitingCompanies.selectedCompany"
+                    (onModified)="exhibitingCompanies.getExhibitingCompanies()"
+                    (onDeleted)="exhibitingCompanies.getExhibitingCompanies()"></app-exhibiting-company-members>
             </div>
         </div>
     </div>

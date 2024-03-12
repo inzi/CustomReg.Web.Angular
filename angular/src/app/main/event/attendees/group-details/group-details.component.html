@@ -1,125 +1,116 @@
-<div class="kt-portlet">
-  <div class="kt-portlet__head" (click)="toggleExpanded()">
-    <div class="kt-portlet__head-label">
-      <div class="kt-portlet__head-label">
-        <span class="kt-portlet__head-icon">
-          <i class="la la-users"></i>
-        </span>
-        <h3 class="kt-portlet__head-title">
-          {{l("GroupRegistration")}}
-        </h3>
-      </div>
+<div class="card m-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="ml-3">
+                <i class="la la-users"></i>&nbsp;
+            </span>
+            <h3>
+                {{l("GroupRegistration")}}
+            </h3>
+        </div>
     </div>
-    <div class="kt-portlet__head-toolbar">
-      <div class="kt-portlet__head-group">
-        <a click="javascript:;" class="btn btn-sm btn-icon btn-clean btn-icon-md"><i class="la"
-            [class.la-angle-down]="!expanded" [class.la-angle-up]="expanded"></i></a>
-      </div>
+    <div class="card-body" *ngIf="expanded" [busyIf]="loading">
+        <div *ngIf="groupDetails">
+            <ul class="list-group list-group-flush mb-5">
+                <li class="list-group-item" *ngFor="let registrant of groupDetails.registrants">
+                    <button class="btn btn-icon btn-sm" [tooltip]="'Remove from Group'"
+                        (click)="removeAttendee(registrant)"><i class="fa fa-times"></i></button>
+                    <a [routerLink]="['/app/main/event/', event.id, 'attendees', registrant.id]" class="kt-link">
+                        <i class="la la-user"></i>
+                        {{registrant.firstName || '' + " " + registrant.lastName || ''}}</a>
+                    <span *ngIf="registrant.verified" class="badge badge-success"> {{l("Verified")}}
+                        <i class="la la-certificate"></i>
+                    </span>
+                    <span *ngIf="registrant.paymentStatus == paymentStatuses.PaidInFull"
+                        class="pull-right text-success">
+                        {{l("PaymentStatusPaidInFull")}}
+                        <i class="la la-check"></i>
+                    </span>
+                    <span *ngIf="registrant.paymentStatus == paymentStatuses.BalanceOwed"
+                        class="pull-right text-danger">
+                        {{l("PaymentStatusBalanceOwed")}}
+                    </span>
+                    <span *ngIf="registrant.paymentStatus == paymentStatuses.RefundDue" class="pull-right text-danger">
+                        {{l("PaymentStatusRefundDue")}}
+                    </span>
+                </li>
+                <li class="list-group-item">
+                    <button type="button" class="btn btn-outline btn-sm" (click)="attendeeSearch()">
+                        <i class="fa fa-plus"></i> Add Attendee To Group
+                    </button>
+                </li>
+            </ul>
+
+
+
+            <div class="m-4 edit-group-details" *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
+                <div class="mb-3">
+                    <label class="form-label" for="groupName">{{l('GroupName')}}</label>
+                    <input type="text" maxlength="128" class="form-control" name="groupName"
+                        [(ngModel)]="groupDetails.groupName">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="emailAddress">{{l('EmailAddress')}}</label>
+                    <input type="text" email maxlength="128" class="form-control" #emailAddress="ngModel"
+                        name="emailAddress" [(ngModel)]="groupDetails.emailAddress">
+                    <span class="form-control-feedback"
+                        *ngIf="emailAddress.touched && emailAddress.hasError('email')">{{l("InvalidEmailAddress")}}</span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="notes">{{l('Notes')}}</label>
+                    <textarea class="form-control" name="notes" [(ngModel)]="groupDetails.notes"></textarea>
+                </div>
+                <div clas="mt-3">
+                    <button class="btn btn-primary" type="button" (click)="saveDetails()">{{l('Save')}}</button>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <div class="send-group-receipt-email"
+                    *ngIf="permission.isGranted('Pages.Tenant.Event.Attendees.Create')">
+                    <div>
+                        <button class="btn btn-sm btn-outline" (click)="sendGroupReceiptEmail()">
+                            <i class="la la-send"></i> {{ l("SendGroupRegistrationReceiptEmail") }}
+                        </button>
+                    </div>
+                </div>
+                <div>&nbsp;</div>
+                <email-logs [logs]="groupDetails.emailLogs" *ngIf="groupDetails.emailLogs"></email-logs>
+            </div>
+
+            <dl *ngIf="groupDetails.groupInviteUrl">
+                <dt>
+                    <a target="_blank" class="kt-link d-print-none"
+                        [href]="groupDetails.groupInviteUrl">{{l("GroupInviteUrl")}}
+                        <i class="la la-external-link"></i></a>
+                    <i class="la la-question" [tooltip]="l('GroupInviteUrlDescription')"></i>
+                </dt>
+            </dl>
+
+            <app-manage-payments [payments]="groupDetails.entries" [defaultPaymentAmount]="groupDetails.balanceDue"
+                email [onAdd]="addPayment(groupDetails)" [onEdit]="editPayment(groupDetails)"
+                [onDelete]="deletePayment(groupDetails)" [onVoid]="voidPayment(groupDetails)"
+                [onRefund]="refundPayment(groupDetails)" [onRefundPartial]="refundPartialPayment(groupDetails)"
+                [onCaptureAuthorization]="capturePaymentAuthorization(groupDetails)"></app-manage-payments>
+
+            <div class="sales-ledger-summary-section clearfix mr-3 mb-5"
+                *ngIf="groupDetails.balanceDue; else paidInFull">
+                <div class="pull-right lead" [class.text-danger]="groupDetails.balanceDue">
+                    {{groupDetails.balanceDue > 0 ? l("PaymentStatusBalanceOwed") : l("PaymentStatusRefundDue")}}:
+                    {{groupDetails.balanceDue
+                    | currency: event.settings.currencyCode }}
+                </div>
+            </div>
+            <ng-template #paidInFull>
+                <div class="sales-ledger-summary-section clearfix mr-3 mb-5">
+                    <div class="pull-right lead text-success">
+                        {{l("PaymentStatusPaidInFull")}}
+                        <i class="la la-check"></i>
+                    </div>
+                </div>
+            </ng-template>
+
+        </div>
     </div>
-  </div>
-  <div class="kt-portlet__body" *ngIf="expanded" [busyIf]="loading">
-    <div *ngIf="groupDetails">
-      <ul class="list-group list-group-flush mb-5">
-        <li class="list-group-item" *ngFor="let registrant of groupDetails.registrants">
-          <button class="btn btn-icon btn-sm" [tooltip]="'Remove from Group'" (click)="removeAttendee(registrant)"><i class="fa fa-times"></i></button>
-          <a [routerLink]="['/app/main/event/', event.id, 'attendees', registrant.id]" class="kt-link">
-            <i class="la la-user"></i>
-            {{registrant.firstName || '' + " " + registrant.lastName || ''}}</a>
-          <span *ngIf="registrant.verified" class="badge badge-success"> {{l("Verified")}}
-            <i class="la la-certificate"></i>
-          </span>
-          <span *ngIf="registrant.paymentStatus == paymentStatuses.PaidInFull" class="pull-right text-success">
-            {{l("PaymentStatusPaidInFull")}}
-            <i class="la la-check"></i>
-          </span>
-          <span *ngIf="registrant.paymentStatus == paymentStatuses.BalanceOwed" class="pull-right text-danger">
-            {{l("PaymentStatusBalanceOwed")}}
-          </span>
-          <span *ngIf="registrant.paymentStatus == paymentStatuses.RefundDue" class="pull-right text-danger">
-            {{l("PaymentStatusRefundDue")}}
-          </span>
-        </li>
-        <li class="list-group-item">
-          <button type="button" class="btn btn-outline-primary btn-sm" (click)="attendeeSearch()">
-            <i class="fa fa-plus"></i> Add Attendee To Group
-          </button>
-        </li>
-      </ul>
-
-
-
-      <div class="m-4 edit-group-details" *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
-        <div class="form-group">
-          <label>{{l('GroupName')}}</label>
-          <div class="input-group">
-            <input type="text" maxlength="128" class="form-control" name="groupName"
-              [(ngModel)]="groupDetails.groupName">
-          </div>
-        </div>
-        <div class="form-group">
-          <label>{{l('EmailAddress')}}</label>
-          <div class="input-group">
-            <input type="text" email maxlength="128" class="form-control" #emailAddress="ngModel" name="emailAddress"
-              [(ngModel)]="groupDetails.emailAddress">
-          </div>
-          <span class="form-control-feedback"
-          *ngIf="emailAddress.touched && emailAddress.hasError('email')">{{l("InvalidEmailAddress")}}</span>
-        </div>
-        <div class="form-group">
-          <label>{{l('Notes')}}</label>
-          <div class="input-group">
-            <textarea class="form-control" name="notes" [(ngModel)]="groupDetails.notes"></textarea>
-          </div>
-        </div>
-        <div clas="form-group mt-3">
-          <button class="btn btn-primary" type="button" (click)="saveDetails()">{{l('Save')}}</button>
-        </div>
-
-      </div>
-
-      <div class="mb-3">
-        <div class="send-group-receipt-email" *ngIf="permission.isGranted('Pages.Tenant.Event.Attendees.Create')">
-          <div>
-            <button class="btn btn-default" (click)="sendGroupReceiptEmail()">
-              <i class="la la-send"></i> {{ l("SendGroupRegistrationReceiptEmail") }}
-            </button>
-          </div>
-        </div>
-        <email-logs [logs]="groupDetails.emailLogs" *ngIf="groupDetails.emailLogs"></email-logs>
-      </div>
-
-      <dl *ngIf="groupDetails.groupInviteUrl">
-        <dt>
-          <a target="_blank" class="kt-link d-print-none"
-                            [href]="groupDetails.groupInviteUrl">{{l("GroupInviteUrl")}}
-                            <i class="la la-external-link"></i></a>
-          <i class="la la-question" [tooltip]="l('GroupInviteUrlDescription')"></i>
-        </dt>
-      </dl>
-
-      <app-manage-payments [payments]="groupDetails.entries" [defaultPaymentAmount]="groupDetails.balanceDue" email
-        [onAdd]="addPayment(groupDetails)" [onEdit]="editPayment(groupDetails)" [onDelete]="deletePayment(groupDetails)"
-        [onVoid]="voidPayment(groupDetails)" [onRefund]="refundPayment(groupDetails)"
-        [onRefundPartial]="refundPartialPayment(groupDetails)"
-        [onCaptureAuthorization]="capturePaymentAuthorization(groupDetails)"></app-manage-payments>
-
-      <div class="sales-ledger-summary-section clearfix mr-3 mb-5" *ngIf="groupDetails.balanceDue; else paidInFull">
-        <div class="pull-right lead" [class.text-danger]="groupDetails.balanceDue">
-          {{groupDetails.balanceDue > 0 ? l("PaymentStatusBalanceOwed") : l("PaymentStatusRefundDue")}}:
-          {{groupDetails.balanceDue
-          | currency: event.settings.currencyCode }}
-        </div>
-      </div>
-      <ng-template #paidInFull>
-        <div class="sales-ledger-summary-section clearfix mr-3 mb-5">
-          <div class="pull-right lead text-success">
-            {{l("PaymentStatusPaidInFull")}}
-            <i class="la la-check"></i>
-          </div>
-        </div>
-      </ng-template>
-
-    </div>
-  </div>
 </div>
 <commonLookupModal #registrantLookupModal (itemSelected)="addAttendee($event)"></commonLookupModal>

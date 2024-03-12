@@ -25,23 +25,23 @@
                     </div>
 
                     <br/>
-                    <div class="kt-checkbox-list">
-                        <label for="Session_RestrictAccess" class="kt-checkbox">
-                            <input id="Session_RestrictAccess" type="checkbox" name="RestrictAccess" [(ngModel)]="session.restrictAccess"> {{l("RestrictAccess")}}
-                            <span></span>
+                    <div class="mb-3">
+                        <label for="Session_RestrictAccess" class="form-check form-switch form-check-custom form-check-solid">
+                            <input class="form-check-input" id="Session_RestrictAccess" type="checkbox" name="RestrictAccess" [(ngModel)]="session.restrictAccess">
+                            <span class="form-check-label">{{l("RestrictAccess")}}</span>
                         </label>
                     </div>
 
                     <br/>
-                    <div class="kt-checkbox-list" *ngIf="session.restrictAccess">
-                        <label class="kt-checkbox" *ngFor="let package of event.packages">
-                            <input type="checkbox" name="RestrictAccess-{{package.id}}" [checked]="packageSelected(package.id)" (change)="togglePackage(package.id)"> {{package.name}}
-                            <span></span>
+                    <div class="mb-3" *ngIf="session.restrictAccess">
+                        <label class="form-check form-switch form-check-custom form-check-solid" *ngFor="let package of event.packages">
+                            <input class="form-check-input" type="checkbox" name="RestrictAccess-{{package.id}}" [checked]="packageSelected(package.id)" (change)="togglePackage(package.id)">
+                            <span class="form-check-label">{{package.name}}</span>
                         </label>
                         <br/>
-                        <label class="kt-checkbox" *ngFor="let selection of event.selections">
-                            <input type="checkbox" name="RestrictAccess-{{selection.id}}" [checked]="selectionSelected(selection.id)" (change)="toggleSelection(selection.id)"> {{selection.name}}
-                            <span></span>
+                        <label class="form-check form-switch form-check-custom form-check-solid" *ngFor="let selection of event.selections">
+                            <input class="form-check-input" type="checkbox" name="RestrictAccess-{{selection.id}}" [checked]="selectionSelected(selection.id)" (change)="toggleSelection(selection.id)">
+                            <span class="form-check-label">{{selection.name}}</span>
                         </label>
                     </div>
 
