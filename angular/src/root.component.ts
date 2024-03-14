@@ -5,12 +5,14 @@ import { Angulartics2GoogleAnalytics, Angulartics2GoogleTagManager } from 'angul
 
 @Component({
     selector: 'app-root',
-    template: `
+      template: `
         <router-outlet></router-outlet>
-        <ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="large" color="#fff" type="ball-clip-rotate-multiple" [fullScreen]="true">
-            <p style="color: white" *ngIf="ngxSpinnerText">{{ getSpinnerText() }}</p>
+        <ngx-spinner size="medium" bdColor="rgba(60, 60, 128, 0.4)">
+        <img class="spinner-rotate spinner-img-size-200" src="/assets/common/images/cri-logo-spinner.png" alt="Custom Spinner" />
         </ngx-spinner>
     `,
+    
+
 })
 export class RootComponent {
     ngxSpinnerText: NgxSpinnerTextService;

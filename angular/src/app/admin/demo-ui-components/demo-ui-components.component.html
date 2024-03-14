@@ -21,13 +21,14 @@
                     {{ 'DemoUiComponents_Info' | localize }}
                 </h4>
                 <span>
-                    <a href="https://keenthemes.com/metronic/" class="alert-link" target="_blank">
+                    <a href="https://keenthemes.com/metronic/" class="alert-link" target="_blank" rel="noopener">
                         {{ 'DemoUiComponents_Info_Metronic_Link_Text' | localize }}
                     </a>
                 </span>
             </div>
             <button
                 type="button"
+                title="Close Alert"
                 class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto"
                 data-bs-dismiss="alert"
                 (click)="hideAlert()"

@@ -4,6 +4,7 @@ import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { DemoUiComponentsServiceProxy, SendAndGetDateWithTextInput } from '@shared/service-proxies/service-proxies';
 import { DateTime } from 'luxon';
+import { NgxSpinnerTextService } from '@app/shared/ngx-spinner-text.service';
 
 @Component({
     selector: 'demo-ui-date-time',
@@ -29,6 +30,14 @@ export class DemoUiDateTimeComponent extends AppComponentBase {
         private _dateTimeService: DateTimeService
     ) {
         super(injector);
+    }
+
+    // show spinner
+    showSpinner(): void {
+        this.spinnerService.show();
+        setTimeout(() => {
+            this.spinnerService.hide();
+          }, 3000);
     }
 
     // default date picker - post

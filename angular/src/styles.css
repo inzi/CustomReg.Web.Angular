@@ -211,3 +211,46 @@ bs-days-calendar-view {
 
 
 }
+
+
+@keyframes spinner-rotate-frames {
+    0% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(90deg);
+    }
+    50% {
+      transform: rotate(180deg);
+    }
+    75% {
+      transform: rotate(270deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .spinner-img-size-100 {
+    width: 100px;
+    height: 100px;
+  }
+
+  .spinner-img-size-200 {
+    width: 200px;
+    height: 200px;
+  }
+
+  .spinner-img-size-300 {
+    width: 300px;
+    height: 300px;
+  } 
+
+  .spinner-img-size-50 {
+    width: 50px;
+    height: 50px;
+  }
+
+  .spinner-rotate {
+    animation: spinner-rotate-frames 2s ease-in-out infinite;
+  }  
