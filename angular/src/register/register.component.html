@@ -10,25 +10,23 @@
             </div>
         </div>
     </div>
-    
+
     <div class="kt-content" *ngIf="loading">
         <div class="row">
             <div class="col-lg-4 m-auto">
                 <!--begin::Portlet-->
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <span class="kt-portlet__head-icon">
-                                    <i class="flaticon-refresh"></i>
-                                </span>
-                                <h3 class="kt-portlet__head-title">
-                                    Loading... <small>Please Wait</small>
-                                </h3>
-                            </div>
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <span class="fs-1">
+                                <i class="flaticon-refresh"></i>
+                            </span>
+                            <h3 class="fs-6">
+                                Loading... <small>Please Wait</small>
+                            </h3>
                         </div>
                     </div>
-                    <div class="kt-portlet__body" style="height:50vh;">
+                    <div class="card-body" style="height:50vh;">
                         <div class="loader m-auto"></div>
                     </div>
                 </div>
