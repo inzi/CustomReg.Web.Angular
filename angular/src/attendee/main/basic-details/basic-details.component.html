@@ -1,21 +1,19 @@
 <div class="row">
     <div class="col-xl-4 col-md-6">
-        <div class="kt-portlet" [busyIf]="loading || saving">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <span class="kt-portlet__head-icon">
-                            <i class="flaticon-user-ok"></i>
-                        </span>
-                        <h3 class="kt-portlet__head-title">
-                            {{registrant?.name}}
-                        </h3>
-                    </div>
+        <div class="card m-3 p-3 shadow-sm" [busyIf]="loading || saving">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="fs-1">
+                        <i class="flaticon-user-ok"></i>
+                    </span>
+                    <h3 class="fs-6">
+                        {{registrant?.name}}
+                    </h3>
                 </div>
             </div>
-            <div class="kt-portlet__body" *ngIf="registrant?.photoRequiredForCheckin || registrant?.photoId">
-                <img class="card-img-top" [src]="'data:image/jpeg;base64,' + registrant.photoBase64" *ngIf="registrant?.photoId"
-                    [alt]="registrant.name">
+            <div class="card-body" *ngIf="registrant?.photoRequiredForCheckin || registrant?.photoId">
+                <img class="card-img-top" [src]="'data:image/jpeg;base64,' + registrant.photoBase64"
+                    *ngIf="registrant?.photoId" [alt]="registrant.name">
 
                 <button type="button" class="btn btn-primary btn-wide" [buttonBusy]="saving"
                     [busyText]="l('SavingWithThreeDot')" (click)="editPhotoModal.show()">
@@ -31,7 +29,7 @@
         </div>
     </div>
     <div class="col-xl-4 col-md-6 guest" *ngFor="let guest of registrant.guests">
-        <div class="card kt-portlet">
+        <div class="card m-3 p-3 shadow-sm">
             <div class="card-body">
                 <h5 class="card-title">
                     <i class="la la-user"></i> {{guest.firstLastName}}
@@ -41,23 +39,24 @@
         </div>
     </div>
     <div class="col-md-6" *ngIf="registrant?.groupInviteUrl">
-        <div class="card kt-portlet">
-            <div class="card-body">
+        <div class="card m-3 p-3 shadow-sm">
+            <div class="card-header">
                 <h5 class="card-title">
                     <i class="la la-user-plus"></i> {{l("GroupInviteUrl")}}
                 </h5>
                 <h6 class="card-subtitle mb-2 text-muted">{{l("GroupInviteUrlDescription")}}</h6>
-                <h6 class="card-body mb-2">
-                    <div class="input-group">
-                        <input type="text" class="form-control" [value]="registrant.groupInviteUrl" #groupInviteUrlInput readonly />
-                        <span class="input-group-btn">
-                            <button class="btn btn-secondary" [class.btn-success]="copiedUrl" type="button"
-                                [ngxClipboard]="groupInviteUrlInput" (cbOnSuccess)="copyUrl()">
-                                <i class="la" [ngClass]="copiedUrl ? 'la-check' : 'la-note'"></i> {{l("CopyURL")}}
-                            </button>
-                        </span>
-                    </div>
-                </h6>
+            </div>
+            <div class="card-body mb-2">
+                <div class="mb-3">
+                    <input type="text" class="form-control" [value]="registrant.groupInviteUrl" #groupInviteUrlInput
+                        readonly />
+                    <span class="input-group-btn">
+                        <button class="btn btn-secondary" [class.btn-success]="copiedUrl" type="button"
+                            [ngxClipboard]="groupInviteUrlInput" (cbOnSuccess)="copyUrl()">
+                            <i class="la" [ngClass]="copiedUrl ? 'la-check' : 'la-note'"></i> {{l("CopyURL")}}
+                        </button>
+                    </span>
+                </div>
             </div>
         </div>
     </div>
