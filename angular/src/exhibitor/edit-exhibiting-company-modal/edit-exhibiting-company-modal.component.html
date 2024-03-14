@@ -18,24 +18,24 @@
               <ng-template tabHeading>
                 <span><i class="la la-user"></i> {{l('ContactInformation')}}</span>
               </ng-template>
-
-              <div class="form-group">
-                <label>{{l("CompanyName")}}</label>
+              <div class="mb-3">&nbsp;</div>
+              <div class="mb-3">
+                <label class="form-label" for="companyName">{{l("CompanyName")}}</label>
                 <input type="text" name="companyName" #companyNameInput="ngModel" class="form-control"
                   [class.edited]="exhibitingCompany.companyName" [(ngModel)]="exhibitingCompany.companyName"
                   maxlength="50" [class.is-invalid]="companyNameInput.invalid" />
                   <validation-messages [formCtrl]="companyNameInput"></validation-messages>
               </div>
-              <div class="form-group">
-                <label>{{l("BoothNumber")}}</label>
+              <div class="mb-3">
+                <label class="form-label" for="boothNumber">{{l("BoothNumber")}}</label>
                 <input type="text" name="boothNumber" #boothNumberInput="ngModel" class="form-control"
                   [class.edited]="exhibitingCompany.boothNumber" [(ngModel)]="exhibitingCompany.boothNumber"
                   maxlength="16" [class.is-invalid]="boothNumberInput.invalid" />
                 <validation-messages [formCtrl]="boothNumberInput"></validation-messages>
               </div>
 
-              <div class="form-group">
-                <label>{{l("EmailAddress")}}</label>
+              <div class="mb-3">
+                <label class="form-label" for="emailAddress">{{l("EmailAddress")}}</label>
                 <input type="text" name="emailAddress" #emailAddress="ngModel" class="form-control"
                   [class.edited]="exhibitingCompany.emailAddress" [(ngModel)]="exhibitingCompany.emailAddress" email
                   maxlength="128" [class.is-invalid]="emailAddress.invalid" />
@@ -43,12 +43,12 @@
                   *ngIf="emailAddress.invalid && emailAddress.hasError('email')">{{l("InvalidEmailAddress")}}</span>
               </div>
 
-              <div class="form-group">
-                <label>{{l("PhoneNumber")}}</label>
+              <div class="mb-3">
+                <label class="form-label" for="phone">{{l("PhoneNumber")}}</label>
                 <app-phone-input name="phone" #phone="ngModel" [(ngModel)]="exhibitingCompany.phoneNumber">
                 </app-phone-input>
               </div>
-              <div class="form-group">
+              <div class="mb-3">
                 <app-address-input name="address" [(ngModel)]="exhibitingCompany.address" allowIncompleteAddress="true"
                   horizontalLayout="true" [title]="l('Address')"></app-address-input>
               </div>
@@ -59,8 +59,8 @@
                 <ng-template tabHeading>
                   <span><i class="la la-cubes"></i> {{l('Allotments')}}</span>
                 </ng-template>
-
-                <div class="form-group table-responsive-lg">
+                <div class="mb-3">&nbsp;</div>
+                <div class="mb-3 table-responsive-lg">
                   <table class="table">
                     <thead *ngIf="exhibitingCompany.allotments?.length">
                       <tr>
@@ -135,28 +135,28 @@
                 <ng-template tabHeading>
                   <span><i class="la la-sticky-note"></i> {{l('Notes')}}</span>
                 </ng-template>
-
-                <div class="form-group">
-                  <label>{{l("Notes")}}</label>
+                <div class="mb-3">&nbsp;</div>
+                <div class="mb-3">
+                  <label class="form-label" for="notes">{{l("Notes")}}</label>
                   <textarea name="notes"
                     class="form-control" [class.edited]="exhibitingCompany.notes" [(ngModel)]="exhibitingCompany.notes"
                     maxlength="1200"></textarea>
                 </div>
-                <div class="form-group">
-                  <label>{{l("NotesLevel2")}}</label>
+                <div class="mb-3">
+                  <label class="form-label" for="notes2">{{l("NotesLevel2")}}</label>
                   <textarea name="notes2"
                     class="form-control" [class.edited]="exhibitingCompany.notes2"
                     [(ngModel)]="exhibitingCompany.notes2" maxlength="1200"></textarea>
                 </div>
-                <div class="form-group">
-                  <label>{{l("NotesLevel3")}}</label>
+                <div class="mb-3">
+                  <label class="form-label" for="notes3">{{l("NotesLevel3")}}</label>
                   <textarea name="notes3"
                     class="form-control" [class.edited]="exhibitingCompany.notes3"
                     [(ngModel)]="exhibitingCompany.notes3" maxlength="1200"></textarea>
                 </div>
 
-                <div class="form-group">
-                  <label>Exhibitor Portal Message</label>
+                <div class="mb-3">
+                  <label class="form-label" for="exhibitorPortalMessage">Exhibitor Portal Message</label>
                   <app-wysiwyg [inline]="true" name="exhibitorPortalMessage"
                     [(ngModel)]="exhibitingCompany.exhibitorPortalMessage"
                     placeholder="Message specificallly for this exhibitor"></app-wysiwyg>
