@@ -9,6 +9,13 @@
     <div class="card-body">
         <form role="form" class="form">
             <div class="mb-5 row">
+                <button class="btn btn-primary" type="button" (click)="showSpinner()">
+                    {{ 'Spinner' | localize }}
+                </button>
+            </div>
+        </form>
+        <form role="form" class="form">
+            <div class="mb-5 row">
                 <label for="SampleDatePicker" class="col-md-12 form-label">Default date picker</label>
                 <div class="col-lg-10 col-md-9 col-sm-8">
                     <input
