@@ -24,8 +24,8 @@
             <div class="col-xl-8" id="steps" *ngIf="!navigation.onSummary && !(navigation.done$ | async)">
 
 
-                <div class="kt-portlet" *ngIf="!renderedForm.active">
-                    <div class="kt-portlet__body kt-portlet__body--fit">
+                <div class="card m-3 p-3 shadow-sm" *ngIf="!renderedForm.active">
+                    <div class="card-body">
                         <div class="kt-grid kt-wizard-v3 kt-wizard-v3--white">
                             <div class="kt-grid__item kt-grid__item--fluid kt-wizard-v3__wrapper">
                                 <!--begin: Form Wizard Form-->
@@ -35,7 +35,7 @@
                                         data-ktwizard-state="current">
                                         <div class="kt-form__section">
                                             <div class="kt-wizard-v3__form">
-                                                
+
                                                 <div [froalaView]="form.inactiveHtmlContent"></div>
 
                                             </div>
@@ -47,8 +47,8 @@
                     </div>
                 </div>
 
-                <div class="kt-portlet" *ngIf="renderedForm.active">
-                    <div class="kt-portlet__body kt-portlet__body--fit">
+                <div class="card m-3 p-3 shadow-sm" *ngIf="renderedForm.active">
+                    <div class="card-body">
                         <div class="kt-grid kt-wizard-v3 kt-wizard-v3--white">
                             <div class="kt-grid__item">
                                 <form-navbar [hidden]="navigation.onSummary || (navigation.done$ | async)"
@@ -139,12 +139,12 @@
 
             </div>
             <div class="col-xl-8" id="summary-page" *ngIf="navigation.onSummary">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__body">
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-body">
                         <div [froalaView]="renderedForm.content.summaryPageContent"></div>
                         <app-summary-screen></app-summary-screen>
                     </div>
-                    <div class="kt-portlet__foot">
+                    <div class="card-footer">
                         <div class="kt-form__actions kt-form__actions--right">
                             <form [formGroup]="renderedForm.summaryPageForm" (ngSubmit)="submit()">
                                 <div class="row">
@@ -263,8 +263,8 @@
 
 
             <div class="col-xl-8" *ngIf="(navigation.done$ | async)">
-                <div class="kt-portlet" id="confirmation-page">
-                    <div class="kt-portlet__body">
+                <div class="card m-3 p-3 shadow-sm" id="confirmation-page">
+                    <div class="card-body">
                         <div [froalaView]="renderedForm.content.confirmationPageContent"></div>
                         <div data-webreg-me-dashboard="true"></div>
                         <input type="hidden" id="grandTotalHiddenOnConfirmation" name="grandTotalHiddenOnConfirmation"

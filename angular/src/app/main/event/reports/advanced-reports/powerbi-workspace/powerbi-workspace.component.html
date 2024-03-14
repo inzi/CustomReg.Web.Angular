@@ -1,19 +1,17 @@
-<div class="kt-portlet kt-portlet--mobile" [busyIf]="loading">
-  <div class="kt-portlet__head">
-    <div class="kt-portlet__head-label">
-      <div class="kt-portlet__head-label">
-        <span class="kt-portlet__head-icon">
+<div class="card m-3 p-3 shaodw-sm" [busyIf]="loading">
+  <div class="card-header">
+      <div class="card-title">
+        <span class="fs-1">
           <i class="la la-graph"></i>
         </span>
-        <h3 class="kt-portlet__head-title">
+        <h3 class="fs-6">
           <select class="form-control" [(ngModel)]="activeReport">
             <option *ngFor="let report of reports" [ngValue]="report">{{report.reportName}}</option>
           </select>
         </h3>
       </div>
-    </div>
   </div>
-  <div class="kt-portlet__body">
+  <div class="card-body">
 
     <ng-container *ngIf="activeReport">
       <powerbi-report [workspaceId]="activeReport.workspaceId" [reportId]="activeReport.reportId"></powerbi-report>

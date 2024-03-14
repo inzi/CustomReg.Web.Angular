@@ -1,17 +1,15 @@
-<div class="kt-portlet">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="flaticon-analytics"></i>
-                </span>
-                <h3 class="kt-portlet__head-title">
-                    {{l("AnalyticsSettings")}}
-                </h3>
-            </div>
+<div class="card m-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="fs-1">
+                <i class="flaticon-analytics"></i>
+            </span>
+            <h3 class="fs-6">
+                {{l("AnalyticsSettings")}}
+            </h3>
         </div>
-        <div class="kt-portlet__head-toolbar">
-            <div class="kt-portlet__head-group">
+        <div class="card-toolbar">
+            <div>
                 <button class="btn btn-sm btn-secondary" *ngIf="!editEnabled"
                     (click)="editEnabled = true;">{{l("Edit")}}</button>
                 <button class="btn btn-sm btn-secondary active" *ngIf="editEnabled"
@@ -19,8 +17,7 @@
             </div>
         </div>
     </div>
-    <div class="kt-portlet__body" [busyIf]="saving">
-
+    <div class="card-body" [busyIf]="saving">
 
         <ng-template #readOnly>
             <p *ngIf="!updateDto.googleAnalyticsTrackingId && !updateDto.googleTagManagerContainerId">
@@ -78,7 +75,7 @@
         </div>
 
     </div>
-    <div class="kt-portlet__foot text-right" *ngIf="editEnabled">
+    <div class="card-footer text-end" *ngIf="editEnabled">
         <button class="btn btn-brand" type="button" (click)="save()">
             Save Analytics
         </button>
