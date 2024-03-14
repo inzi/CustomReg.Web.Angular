@@ -5,6 +5,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 
 import { DateTime } from 'luxon';
 import { finalize } from 'rxjs/operators';
+import { DateTimeService } from '@app/shared/common/timing/date-time.service';
 
 @Component({
     selector: 'createEventModal',
@@ -24,12 +25,15 @@ export class CreateEventModalComponent extends AppComponentBase {
     saving = false;
 
     name = 'Your Event ' + DateTime.now().plus({months: 6}).year; // + moment().add(6, 'months').year();
-//    selectedDateRange = [moment().add(6, 'months'), moment().add(6, 'months').add(3, 'days')];
-    selectedDateRange = [DateTime.now().plus({months: 6}), DateTime.now().plus({months: 6, days: 3})];
 
+    selectedDateRange: DateTime[] = [
+        this._dateTimeService.getStartOfDay().plus({months: 6}),
+        this._dateTimeService.getStartOfDay().plus({months: 6, days: 5})
+    ];
     constructor(
         injector: Injector,
-        private _eventService: EventServiceProxy
+        private _eventService: EventServiceProxy,
+        private _dateTimeService: DateTimeService
     ) {
         super(injector);
     }
@@ -46,8 +50,8 @@ export class CreateEventModalComponent extends AppComponentBase {
         this.saving = true;
         this.createEvent = new CreateEventInput({
             name: this.name,
-            startDay: this.selectedDateRange[0] ? this.selectedDateRange[0].startOf('day') : undefined, // moment.utc(this.selectedDateRange[0]).startOf('day') : undefined,
-            endDay: this.selectedDateRange[1] ? this.selectedDateRange[0].endOf('day') : undefined //moment.utc(this.selectedDateRange[1]).endOf('day') : undefined
+            startDay:this.selectedDateRange[0] ? this.selectedDateRange[0] : undefined, // moment.utc(this.selectedDateRange[0]).startOf('day') : undefined,
+            endDay: this.selectedDateRange[1] ? this.selectedDateRange[0] : undefined //moment.utc(this.selectedDateRange[1]).endOf('day') : undefined
         });
         this._eventService.createEvent(this.createEvent)
             .pipe(finalize(() => this.saving = false))
