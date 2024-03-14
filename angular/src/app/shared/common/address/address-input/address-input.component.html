@@ -1,14 +1,12 @@
-<div class="kt-portlet kt-portlet--bordered">
-    <div class="kt-portlet__head" *ngIf="title">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <h3 class="kt-portlet__head-title">
-                    {{title}}
-                </h3>
-            </div>
+<div class="card m-3 p-3 shadow-sm">
+    <div class="card-header" *ngIf="title">
+        <div class="card-title">
+            <h3>
+                {{title}}
+            </h3>
         </div>
     </div>
-    <div class="kt-portlet__body">
+    <div class="card-body">
 
         <div class="mb-3" [class.row]="horizontalLayout">
             <label for="addressLine1" class="form-label" [class.col-xl-3]="horizontalLayout">{{l("AddressLine1")}}
@@ -75,19 +73,19 @@
                 <span *ngIf="touched && postalCode.hasError('required')"
                     class="form-control-feedback">{{l("Required")}}</span>
                 <ng-container *ngIf="touched && postalCode.hasError('postalCodeInvalid')">
-                    <span
-                        class="form-control-feedback">{{l("AddressPostalCodeNotInCountry{0}", selectedCountry?.name)}}</span>
+                    <span class="form-control-feedback">{{l("AddressPostalCodeNotInCountry{0}",
+                        selectedCountry?.name)}}</span>
                     <div class="form-control-feedback" *ngIf="canIgnorePostalCodeValidation">
                         If you would like to continue, please click
-                        <button type="button" class="btn btn-secondary" (click)="postalCodeIsValidOverride()">I'm sure this is valid</button>
+                        <button type="button" class="btn btn-secondary" (click)="postalCodeIsValidOverride()">I'm sure
+                            this is valid</button>
                     </div>
                 </ng-container>
             </div>
         </div>
 
         <div class="mb-3" [class.row]="horizontalLayout">
-            <label for="addressCountry" class="form-label"
-                [class.col-xl-3]="horizontalLayout">{{l("AddressCountry")}}
+            <label for="addressCountry" class="form-label" [class.col-xl-3]="horizontalLayout">{{l("AddressCountry")}}
             </label>
             <div [class.col-xl-9]="horizontalLayout">
                 <select class="form-control" [formControl]="country" (change)="touch()" autocomplete="shipping country"

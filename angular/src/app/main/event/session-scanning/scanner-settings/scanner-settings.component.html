@@ -1,42 +1,43 @@
 <div [@routerTransition]>
-  <div class="kt-content">
+    <div [class]="containerClass">
 
-    <div class="kt-portlet kt-portlet--mobile" [busyIf]="loading" *ngIf="isGranted('Pages.Tenant.Event.Settings.SessionScanning.ConfigureScanningApp')">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-              Scanning App
-            </h3>
-          </div>
-        </div>
-      </div>
-      <div class="kt-portlet__body">
-
-        <div class="row">
-          <div class="col-md-6 h3">
-            <a href="https://scan.customreg.net" target="_blank" class="kt-checkboxlink">https://scan.customreg.net</a>
-          </div>
-          <div class="col-md-6">
-            <form (ngSubmit)="setPassword()">
-              <div class="form-group row">
-                <label class="col-2 col-form-label" for="example-text-input">
-                  Password
-                </label>
-                <div class="col-6">
-                  <input class="form-control kt-input" type="text" name="devicePassword" [(ngModel)]="devicePassword">
+        <div class="card m-3 p-3 shadow-sm" [busyIf]="loading"
+            *ngIf="isGranted('Pages.Tenant.Event.Settings.SessionScanning.ConfigureScanningApp')">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3>
+                        Scanning App
+                    </h3>
                 </div>
-                <button type="submit" class="col-2 btn btn-primary">
-                  {{l('Save')}}
-                </button>
-              </div>
-            </form>
-          </div>
+            </div>
+            <div class="card-body">
+
+                <div class="row">
+                    <div class="col-md-6 h3">
+                        <a href="https://scan.customreg.net" target="_blank"
+                            class="kt-checkboxlink">https://scan.customreg.net</a>
+                    </div>
+                    <div class="col-md-6">
+                        <form (ngSubmit)="setPassword()">
+                            <div class="form-group row">
+                                <label class="col-2 col-form-label" for="example-text-input">
+                                    Password
+                                </label>
+                                <div class="col-6">
+                                    <input class="form-control kt-input" type="text" name="devicePassword"
+                                        [(ngModel)]="devicePassword">
+                                </div>
+                                <button type="submit" class="col-2 btn btn-primary">
+                                    {{l('Save')}}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
         </div>
 
-      </div>
     </div>
-
-  </div>
 
 </div>

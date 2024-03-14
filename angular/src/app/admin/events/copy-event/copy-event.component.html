@@ -1,47 +1,46 @@
 <div>
 
-  <div class="kt-subheader ">
-      <div class="d-flex align-items-center">
-          <div class="mr-auto col-xs-6">
-              <h3 class="kt-subheader__title kt-subheader__title--separator">
-                  <span>{{l("CopyEventsAcrossTenants")}}</span>
-              </h3>
-              <span class="kt-section__sub">
-              </span>
-          </div>
-          <div class="col-xs-6 text-right">
-          </div>
-      </div>
-  </div>
+    <sub-header title="{{l(" CopyEventsAcrossTenants")}}">
+        <div class="d-flex align-items-center">
+            <div class="mr-auto col-xs-6">
+            </div>
+            <div class="col-xs-6 text-right">
+            </div>
+        </div>
+</div>
 
-  <div class="kt-content">
-      <div class="kt-portlet kt-portlet--mobile">
-          <div class="kt-portlet__body">
+<div [class]="containerClass">
+    <div class="card m-3 p-3 shadow-sm">
+        <div class="card-body">
 
-              <div class="form">
+            <div class="form">
                 <form class="horizontal-form">
-                  <div class="form-body">
-                    <div class="row margin-bottom-10">
-                      <div class="col-md-12">
-                        <div class="inputs inputs-full-width">
-                          <div class="portlet-input">
-                            <div class="input-group margin-bottom-20">
-                              <input [(ngModel)]="eventId" name="eventId" class="form-control" [placeholder]="'Event Id'" type="text">
-                              <input [(ngModel)]="targetTenantName" name="targetTenantName" class="form-control" [placeholder]="'To Client Name'" type="text">
+                    <div class="form-body">
+                        <div class="row margin-bottom-10">
+                            <div class="col-md-12">
+                                <div class="inputs inputs-full-width">
+                                    <div class="portlet-input">
+                                        <div class="input-group margin-bottom-20">
+                                            <input [(ngModel)]="eventId" name="eventId" class="form-control"
+                                                [placeholder]="'Event Id'" type="text">
+                                            <input [(ngModel)]="targetTenantName" name="targetTenantName"
+                                                class="form-control" [placeholder]="'To Client Name'" type="text">
+                                        </div>
+                                        <div class="input-group">
+                                            <button (click)="copyEvent()" class="btn btn-primary blue"
+                                                [buttonBusy]="loading"><i class="fa fa-copy"></i>
+                                                {{l("CopyEvent")}}</button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="input-group">
-                              <button (click)="copyEvent()" class="btn btn-primary blue" [buttonBusy]="loading"><i class="fa fa-copy"></i> {{l("CopyEvent")}}</button>
-                            </div>
-                          </div>
                         </div>
-                      </div>
                     </div>
-                  </div>
                 </form>
-              </div>
+            </div>
 
-          </div>
-      </div>
-  </div>
+        </div>
+    </div>
+</div>
 
 </div>
