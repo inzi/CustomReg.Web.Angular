@@ -58,17 +58,16 @@
               <ng-container *ngIf="child.visible && renderedForm.productForField(child)">
 
                 <td>
-                  <label class="kt-radio" [class.kt-radio--disabled]="child.control.disabled">
-                    {{ child.description.label }}
+                  <label class="form-check form-check-custom form-check-solid" [class.kt-radio--disabled]="child.control.disabled">
+                    <span class="form-check-label">{{ child.description.label }}&nbsp;</span>
                     <i *ngIf="child.description.tooltip" class="la la-question-circle" [popover]="popTemplate" triggers="mouseenter:mouseleave"
                       container="body"></i>
                     <ng-template #popTemplate>
                       <div [froalaView]="child.description.tooltip"></div>
                     </ng-template>
-                    <input type="radio" formControlName="productId" [value]="renderedForm.productForField(child).id"
+                    <input type="radio" class="form-check-input" formControlName="productId" [value]="renderedForm.productForField(child).id"
                       [attr.disabled]="child.control.disabled ? true : null" />
                     <!-- attr.disabled is needed until this issue is resolved: https://github.com/angular/angular/issues/11763 -->
-                    <span></span>
                   </label>
                   <div *ngIf="child.description.html" class="product-html" [froalaView]="child.description.html"></div>
                   <div class="product-quantity" *ngIf="productId.value === renderedForm.productForField(child).id && renderedForm.productForField(child).quantityPerPersonAllowed > 1">
@@ -81,8 +80,8 @@
                 <ng-container *ngIf="allPricingPeriods?.length; else noPricingPeriods">
                   <td *ngFor="let pricingPeriod of allPricingPeriods" class="product-price text-right" [ngClass]="{
                                   'bg-secondary': pricingPeriod.id === currentPricingPeriodId,
-                                  'border': pricingPeriod.id === currentPricingPeriodId && field.control.value === renderedForm.productForField(child).id,                              
-                                  'border-success': pricingPeriod.id === currentPricingPeriodId && field.control.value === renderedForm.productForField(child).id     
+                                  'border': pricingPeriod.id === currentPricingPeriodId && field.control.value === renderedForm.productForField(child).id,
+                                  'border-success': pricingPeriod.id === currentPricingPeriodId && field.control.value === renderedForm.productForField(child).id
                                 }">
 
 
@@ -92,10 +91,10 @@
                       </span>
                     </span>
                     <ng-template #showPrice>
-                      <div>
-                          {{ productPrice(renderedForm.productForField(child), pricingPeriod) | 
-                            priceOrText: renderedForm.settings.currencyCode: 
-                            renderedForm.productForField(child).zeroPriceDisplayText }}      
+                      <div class="text-end">
+                          {{ productPrice(renderedForm.productForField(child), pricingPeriod) |
+                            priceOrText: renderedForm.settings.currencyCode:
+                            renderedForm.productForField(child).zeroPriceDisplayText }}
                       </div>
                       <div *ngIf="renderedForm.productForField(child).discountAmount && pricingPeriod.isCurrentPricingPeriod" class="text-success">
                         (- {{renderedForm.productForField(child).discountAmount | currency: renderedForm.settings.currencyCode }})

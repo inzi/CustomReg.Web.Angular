@@ -51,7 +51,7 @@
                 <edit-registrant-photo-modal #editPhotoModal [formControl]="field.control"></edit-registrant-photo-modal>
                 <i class="la la-check kt-font-success" *ngIf="field.control.touched && field.control.valid"></i>
             </div>
-            
+
             <div *ngSwitchCase="'seat-selection'">
                 <button type="button" (click)="editSeatsModal.show()" class="btn btn-secondary"
                 [disabled]="field.control.disabled"
@@ -70,7 +70,7 @@
             </div>
 
             <app-phone-input *ngSwitchCase="'phone'" [formControl]="field.control"></app-phone-input>
-            
+
             <app-address-input *ngSwitchCase="'address'" [(ngModel)]="field.description.address" [horizontalLayout]="true" [formControl]="field.control" [placeholder]="field.description.placeholder"></app-address-input>
 
             <textarea *ngSwitchCase="'text-area'" class="form-control" [formControl]="field.control"
@@ -90,11 +90,10 @@
             <form-file-upload *ngSwitchCase="'file-upload'" [formControl]="field.control"></form-file-upload>
             <form-guest *ngSwitchCase="'guest'" [field]="field" [formControl]="field.control"></form-guest>
 
-            <label *ngSwitchCase="'checkbox'" class="kt-checkbox" (mouseleave)="field.control.markAsTouched()">
-                <input type="checkbox" class="form-control" [formControl]="field.control" />
+            <label *ngSwitchCase="'checkbox'" class="form-check form-check-custom form-check-solid" (mouseleave)="field.control.markAsTouched()">
+                <input type="checkbox" class="form-check-input" [formControl]="field.control" />
                 <ng-container *ngIf="field.control.hasError('required')" class="required">* </ng-container>
-                {{ field.description.text }}
-                <span></span>
+                <span class="form-check-label">{{ field.description.text }}</span>
             </label>
 
             <!-- Can be removed after March 2021 -->

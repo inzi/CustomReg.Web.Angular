@@ -1,16 +1,15 @@
 <ng-container>
     <td class="product-row">
         <form [formGroup]="formGroup">
-            <label class="kt-checkbox" [class.kt-checkbox--disabled]="formGroup.disabled">
-                <input type="checkbox" class="form-control" formControlName="selected" [attr.disabled]="formGroup.disabled ? true : null" />
+            <label class="form-check form-check-custom form-check-solid" [class.kt-checkbox--disabled]="formGroup.disabled">
+                <input type="checkbox" class="form-check-input" formControlName="selected" [attr.disabled]="formGroup.disabled ? true : null" />
                 <!-- attr.disabled is needed until this issue is resolved: https://github.com/angular/angular/issues/11763-->
-                {{ field.description.label }}
+                <span class="form-check-label">{{ field.description.label }}</span>
                 <i *ngIf="field.description.tooltip" class="la la-question-circle" [popover]="popTemplate" triggers="mouseenter:mouseleave"
                     container="body"></i>
                 <ng-template #popTemplate>
                     <div [froalaView]="field.description.tooltip"></div>
                 </ng-template>
-                <span></span>
             </label>
             <div *ngIf="field.description.html" class="control-label" [froalaView]="field.description.html"></div>
             <div class="product-quantity" *ngIf="selected.value && renderedForm.productForField(field)?.quantityPerPersonAllowed > 1">
@@ -29,7 +28,7 @@
     <ng-template #showPrice>
         <td class="product-price active text-right">
             <div>
-                {{ renderedForm.productForField(field) | 
+                {{ renderedForm.productForField(field) |
                     productPrice: renderedForm.settings.currencyCode }}
             </div>
             <div *ngIf="renderedForm.productForField(field)?.discountAmount" class="text-success">
