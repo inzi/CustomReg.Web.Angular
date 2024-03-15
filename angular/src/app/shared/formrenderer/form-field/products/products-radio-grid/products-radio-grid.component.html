@@ -59,7 +59,6 @@
 
                 <td>
                   <label class="form-check form-check-custom form-check-solid" [class.kt-radio--disabled]="child.control.disabled">
-                    <span class="form-check-label">{{ child.description.label }}&nbsp;</span>
                     <i *ngIf="child.description.tooltip" class="la la-question-circle" [popover]="popTemplate" triggers="mouseenter:mouseleave"
                       container="body"></i>
                     <ng-template #popTemplate>
@@ -68,6 +67,7 @@
                     <input type="radio" class="form-check-input" formControlName="productId" [value]="renderedForm.productForField(child).id"
                       [attr.disabled]="child.control.disabled ? true : null" />
                     <!-- attr.disabled is needed until this issue is resolved: https://github.com/angular/angular/issues/11763 -->
+                    <span class="form-check-label">{{ child.description.label }}</span>
                   </label>
                   <div *ngIf="child.description.html" class="product-html" [froalaView]="child.description.html"></div>
                   <div class="product-quantity" *ngIf="productId.value === renderedForm.productForField(child).id && renderedForm.productForField(child).quantityPerPersonAllowed > 1">
