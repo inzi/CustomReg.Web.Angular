@@ -90,7 +90,7 @@
             <form-file-upload *ngSwitchCase="'file-upload'" [formControl]="field.control"></form-file-upload>
             <form-guest *ngSwitchCase="'guest'" [field]="field" [formControl]="field.control"></form-guest>
 
-            <label *ngSwitchCase="'checkbox'" class="form-check form-check-custom form-check-solid" (mouseleave)="field.control.markAsTouched()">
+            <label *ngSwitchCase="'checkbox'" class="form-check form-switch form-check-custom form-check-solid" (mouseleave)="field.control.markAsTouched()">
                 <input type="checkbox" class="form-check-input" [formControl]="field.control" />
                 <ng-container *ngIf="field.control.hasError('required')" class="required">* </ng-container>
                 <span class="form-check-label">{{ field.description.text }}</span>

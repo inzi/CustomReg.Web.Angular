@@ -1,7 +1,7 @@
 <form [formGroup]="formGroup" (mouseleave)="field.control.markAsTouched()">
   <div class="kt-radio-list">
     <ng-container *ngFor="let child of field.children; let i = index">
-      <label *ngIf="child.visible" class="form-check form-check-custom form-check-solid" [class.mt-radio-disabled]="child.disabled">
+      <label *ngIf="child.visible" class="form-check form-switch form-check-custom form-check-solid" [class.mt-radio-disabled]="child.disabled">
         <input type="radio" class="form-check-input" [name]="field.id" [formControl]="demographicAnswer" [value]="child.description.text" />
         <span class="form-check-label">{{child.description.text }}</span>
       </label>

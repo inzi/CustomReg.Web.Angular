@@ -1,7 +1,7 @@
 <ng-container>
     <td class="product-row">
         <form [formGroup]="formGroup">
-            <label class="form-check form-check-custom form-check-solid" [class.kt-checkbox--disabled]="formGroup.disabled">
+            <label class="form-check form-switch form-check-custom form-check-solid" [class.kt-checkbox--disabled]="formGroup.disabled">
                 <input type="checkbox" class="form-check-input" formControlName="selected" [attr.disabled]="formGroup.disabled ? true : null" />
                 <!-- attr.disabled is needed until this issue is resolved: https://github.com/angular/angular/issues/11763-->
                 <span class="form-check-label">{{ field.description.label }}</span>
