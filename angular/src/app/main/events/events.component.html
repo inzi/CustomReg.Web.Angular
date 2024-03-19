@@ -4,15 +4,15 @@
         <div role="actions">
             <ng-container *ngIf="selectedEvent && canEditEvents">
                 <a *ngIf="isGranted('Pages.Tenant.Events.Edit')" (click)="editEventModal.show(selectedEvent)"
-                    title="{{l('Edit')}}" class="btn btn-sm btn-default d-print-none">
+                    id="editSelectedEvent" title="{{l('Edit')}}" class="btn btn-sm btn-default d-print-none">
                     <i class="la la-edit"></i> {{l("Edit")}}
                 </a>
                 <a *ngIf="isGranted('Pages.Tenant.Events.Copy')" (click)="copyEvent(selectedEvent)"
-                    title="{{l('Copy')}}" class="btn btn-sm btn-default d-print-none">
+                    id="copySelectedEvent" title="{{l('Copy')}}" class="btn btn-sm btn-default d-print-none">
                     <i class="la la-copy"></i> {{l("Copy")}}
                 </a>
                 <a *ngIf="isGranted('Pages.Tenant.Events.Delete')" (click)="deleteEvent(selectedEvent)"
-                    title="{{l('Delete')}}" class="btn btn-sm btn-default d-print-none">
+                    id="deleteSelectedEvent" title="{{l('Delete')}}" class="btn btn-sm btn-default d-print-none">
                     <i class="la la-trash"></i> {{l("Delete")}}
                 </a>
                 <span class="kt-subheader__separator kt-subheader__separator--v"></span>
@@ -30,7 +30,7 @@
                             (click)="filterYear(year)">{{year}}</a></li>
                 </ul>
             </div>
-            <button (click)="createEventModal.show()" *ngIf="isGranted('Pages.Tenant.Events.Create')"
+            <button id="createNewEvent" (click)="createEventModal.show()" *ngIf="isGranted('Pages.Tenant.Events.Create')"
                 class="btn btn-primary">
                 <i class="la la-plus"></i>
                 <span>{{l("CreateNewEvent")}}</span>
@@ -96,7 +96,8 @@
                                                                     (click)="navigatingToEvent = event.id"
                                                                     [class.disabled]="navigatingToEvent === event.id"
                                                                     [buttonBusy]="navigatingToEvent === event.id"
-                                                                    [busyText]="l('LoadWithThreeDot')">
+                                                                    [busyText]="l('LoadWithThreeDot')"
+                                                                    id="{{event.name.replaceAll(' ', '_') | uppercase}}">
                                                                     <i class="mr-3 flaticon-calendar-1"></i>
                                                                     <span>{{l("Go")}}</span>
                                                                 </a>
