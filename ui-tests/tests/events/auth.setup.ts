@@ -2,11 +2,18 @@ import { test as setup, expect } from '@playwright/test';
 
 const authFile = 'playwright/.auth/user.json';
 
+setup.use({
+    viewport: {
+        height: 1080,
+        width: 1920
+    }
+});
+
 setup('authenticate', async ({ page }) => {
     // get user and password from environment
     const userName: string = process.env.USERNAME ? process.env.USERNAME : "";
     const password: string = process.env.PASSWORD ? process.env.PASSWORD : "";
-    
+
     // log in as CRI Admin
     await page.goto('/account/login');
     await page.getByPlaceholder('User name or email *').click();
@@ -23,7 +30,7 @@ setup('authenticate', async ({ page }) => {
     await page.getByLabel('dismiss cookie message').click();
     await page.waitForTimeout(1000);
 
-  // End of authentication steps.
+    // End of authentication steps.
 
-  await page.context().storageState({ path: authFile });
+    await page.context().storageState({ path: authFile });
 });
