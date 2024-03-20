@@ -89,8 +89,6 @@ test.describe('Event', () => {
         await page.getByRole('link', { name: ' Event Settings' }).click();
         await page.getByRole('link', { name: ' Products' }).click();
         await page.getByRole('button', { name: ' Add Selection' }).click();
-        await page.getByRole('row', { name: '   Required', exact: true }).getByPlaceholder('Price').click();
-        await page.getByRole('row', { name: '   Required', exact: true }).getByPlaceholder('Price').fill('0.05');
         await page.getByRole('row', { name: '   Required Required' }).getByRole('textbox').click();
         await page.getByRole('row', { name: '   Required Required' }).getByRole('textbox').fill('T-shirt');
         await page.getByRole('cell', { name: 'Required' }).getByPlaceholder('Price').click();
@@ -112,5 +110,6 @@ test.describe('Event', () => {
         await page.locator(`[id="select-${eventNameLocator}"]`).click();
         await page.getByTitle('Delete').click();
         await page.getByRole('button', { name: 'Yes' }).click();
+        await expect(page.locator(`[id="select-${eventNameLocator}"]`)).not.toBeVisible();
     });
 });
