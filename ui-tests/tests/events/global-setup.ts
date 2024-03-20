@@ -8,6 +8,8 @@ async function globalSetup(config: FullConfig) {
     process.env.EventName = eventName;
     // Or a more complicated data structure as JSON:
     process.env.EventNameLocator = eventLocator;
+    process.env.USERNAME = 'jim';
+    process.env.PASSWORD = '123qwe';
 }
 
 export default globalSetup;

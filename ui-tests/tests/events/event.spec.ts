@@ -1,20 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-
-    await page.goto('http://localhost:4200/account/login');
-    await page.getByPlaceholder('User name or email *').click();
-    await page.getByPlaceholder('User name or email *').fill('jim');
-    await page.getByPlaceholder('User name or email *').press('Tab');
-    await page.getByPlaceholder('Password *').fill('123qwe');
-    await page.getByRole('button', { name: 'Log in' }).click();
-    await page.getByRole('link', { name: ' Clients' }).click();
-    await page.getByRole('row', { name: ' Actions Giant The Giant' }).locator('#dropdownButton').click();
-    await page.getByRole('link', { name: 'Login as this client' }).click();
-    await page.getByRole('row', { name: 'Select admin admin (' }).getByRole('button').click();
-    await expect(page).toHaveURL(/.*events/);
-    await page.getByLabel('dismiss cookie message').click();
-    await page.waitForTimeout(1000);
+    await page.goto('/app/main/events');
 });
 
 test.describe('Event', () => {
