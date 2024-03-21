@@ -10,17 +10,27 @@ setup.use({
 });
 
 setup('authenticate', async ({ page }) => {
-    // get user and password from environment
-    const userName: string = process.env.USERNAME ? process.env.USERNAME : "";
-    const password: string = process.env.PASSWORD ? process.env.PASSWORD : "";
+    // Global Process Variables used by other tests
+    // set event name to today's date and time
+    const today: Date = new Date();
+    const formattedDate = `${today.getFullYear()}${(`0${today.getMonth() + 1}`).slice(-2)}${(`0${today.getDate() + 1}`).slice(-2)}T${(`0${today.getHours()}`).slice(-2)}:${(`0${today.getMinutes()}`).slice(-2)}`;
+    const eventName = `Test Event ${formattedDate}`;
+    process.env.EventName = eventName;
+    // set event locator to eventName Uppercase with underscores
+    const eventLocator = eventName.replace(/\s+/g, '_').toUpperCase();
+    process.env.EventNameLocator = eventLocator;
+    // set username and password for authentication
+    process.env.USERNAME = 'jim';
+    process.env.PASSWORD = '123qwe';
 
     // log in as CRI Admin
     await page.goto('/account/login');
     await page.getByPlaceholder('User name or email *').click();
-    await page.getByPlaceholder('User name or email *').fill(userName);
+    await page.getByPlaceholder('User name or email *').fill(process.env.USERNAME);
     await page.getByPlaceholder('User name or email *').press('Tab');
-    await page.getByPlaceholder('Password *').fill(password);
+    await page.getByPlaceholder('Password *').fill(process.env.PASSWORD);
     await page.getByRole('button', { name: 'Log in' }).click();
+
     // impersenate the Giant Admin
     await page.getByRole('link', { name: ' Clients' }).click();
     await page.getByRole('row', { name: ' Actions Giant The Giant' }).locator('#dropdownButton').click();
@@ -30,7 +40,14 @@ setup('authenticate', async ({ page }) => {
     await page.getByLabel('dismiss cookie message').click();
     await page.waitForTimeout(1000);
 
+    await page.context().storageState({ path: authFile });
     // End of authentication steps.
 
-    await page.context().storageState({ path: authFile });
+    // create event used for tests
+    await page.locator('id=createNewEvent').click();
+    await page.locator('input[name="name"]').click();
+    await page.locator('input[name="name"]').fill(process.env.EventName);
+    await page.getByRole('button', { name: ' Save' }).click();
+    await page.locator(`id=${process.env.EventNameLocator}`).click();
+    await expect(page.locator('[id="\\#kt_app_sidebar_menu"]')).toContainText(process.env.EventName);
 });
