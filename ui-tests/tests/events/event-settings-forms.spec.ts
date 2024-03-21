@@ -33,12 +33,14 @@ test.describe('Event Settings Forms', () => {
         await page.getByPlaceholder('Active Until...').fill('09/14/2024');
         await page.getByPlaceholder('Active Until...').press('Enter');
         await page.getByRole('button', { name: 'Save' }).click();
-        await expect(page.getByText('Active')).toBeVisible();
-        await expect(page.getByText('Until: Sep 14,')).toBeVisible();
+        await expect(page.locator('css=.badge.bg-warning.text-dark')).toBeVisible();
+        await expect(page.getByText('Until: 9/14/24')).toBeVisible();
         await page.goto('/app/main/events');
         await page.locator(`id=${eventNameLocator}`).click();
         await expect(page.locator('[id="\\#kt_app_sidebar_menu"]')).toContainText(eventName);
         await page.getByRole('link', { name: ' Dashboard' }).click();
         await expect(page.locator('id=setForms')).toBeChecked();
+        await expect(page.locator('css=.badge.bg-warning.text-dark')).toBeVisible();
+        await expect(page.getByText('Until: 9/14/24')).toBeVisible();
     });
 });
