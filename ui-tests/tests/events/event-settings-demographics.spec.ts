@@ -65,6 +65,7 @@ test.describe('Event Settings Demographic Items', () => {
         await expect(page.getByRole('table')).toContainText('Wheat');
         await expect(page.getByRole('table')).toContainText('Belgian');
         await page.getByRole('link', { name: ' Dashboard' }).click();
+        await expect(page.locator('id=setDemographic')).toBeChecked();
     });
 
 });

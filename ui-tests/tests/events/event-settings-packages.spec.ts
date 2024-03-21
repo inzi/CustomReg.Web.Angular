@@ -36,6 +36,7 @@ test.describe('Event Settings Packages', () => {
         await expect(page.locator('tr:nth-child(3) > td:nth-child(3) > .form-group > .form-control')).toHaveValue('Exhibitor');
         await expect(page.getByPlaceholder('Price').nth(2)).toHaveValue('50');
         await page.getByRole('link', { name: ' Dashboard' }).click();
+        await expect(page.locator('id=setProductsAndPricing')).toBeChecked();
     });
 
     test('should change package prices', async ({ page }) => {
