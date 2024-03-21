@@ -73,7 +73,7 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
             name: form.name,
             description: form.description,
             isActive: form.isActive,
-            activeUntil: form.activeUntil.toJSDate() && form.activeUntil.toJSDate(),
+            activeUntil: form.activeUntil ? form.activeUntil?.toJSDate() : undefined,
             inactiveHtmlContent: form.inactiveHtmlContent
         };
     }
