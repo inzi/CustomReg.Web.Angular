@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
     await page.getByRole('link', { name: ' Event Settings' }).click();
 });
 
-test.describe('Event Settings Payments', () => {
+test.describe('Event Settings Payment Gateways', () => {
 
     test('should set the payment gateway to stripe account for admin', async ({ page }) => {
         await page.getByRole('link', { name: ' Payment' }).click();
