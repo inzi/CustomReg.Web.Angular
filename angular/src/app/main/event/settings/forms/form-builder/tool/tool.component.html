@@ -1,4 +1,4 @@
-<div class="tool" [class.highlight]="selectedField === field">
+<div class="tool" [class.highlight]="selectedField === field" id="field-{{field.name}}">
 
   <ng-template #noChildren>
     <div (click)="selectField(field)">

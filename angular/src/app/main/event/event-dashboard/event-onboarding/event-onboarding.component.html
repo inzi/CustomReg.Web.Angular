@@ -17,7 +17,7 @@
                             <div>
                                 Set Products and Pricing
                             </div>
-                            <a [routerLink]="['../settings', 'products']" class="kt-link kt-widget2__username"
+                            <a [routerLink]="['../settings', 'products']" id="setProductsAndPricingLink" class="kt-link kt-widget2__username"
                                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Products')">
                                 on the Products Page
                             </a>
@@ -33,7 +33,7 @@
                             <div>
                                 Set Demographic Questions
                             </div>
-                            <a [routerLink]="['../settings', 'demographics']" class="kt-link kt-widget2__username"
+                            <a [routerLink]="['../settings', 'demographics']" id="setDemographicsLink" class="kt-link kt-widget2__username"
                                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Demographics')">
                                 on the Demographics Page
                             </a>
@@ -49,7 +49,7 @@
                             <div>
                                 Set Payment Gateway
                             </div>
-                            <a [routerLink]="['../settings', 'payment']" class="kt-link kt-widget2__username"
+                            <a [routerLink]="['../settings', 'payment']" id="setPaymentLink" class="kt-link kt-widget2__username"
                                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Payment')">
                                 on the Payment Page
                             </a>
@@ -64,7 +64,7 @@
                             <div>
                                 Preview Your Forms and Go Live!
                             </div>
-                            <a [routerLink]="['../settings', 'forms']" class="kt-link kt-widget2__username"
+                            <a [routerLink]="['../settings', 'forms']" id="setFormsLink" class="kt-link kt-widget2__username"
                                 *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement')">
                                 on the Forms Page
                             </a>
