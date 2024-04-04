@@ -20,8 +20,8 @@ setup('authenticate', async ({ page }) => {
     const eventLocator = eventName.replace(/\s+/g, '_').toUpperCase();
     process.env.EventNameLocator = eventLocator;
     // set username and password for authentication
-    process.env.USERNAME = 'jim';
-    process.env.PASSWORD = '123qwe';
+    process.env.USERNAME = 'admin';
+    process.env.PASSWORD = '123QWEabc';
 
     // log in as CRI Admin
     await page.goto('/account/login');
@@ -33,11 +33,11 @@ setup('authenticate', async ({ page }) => {
 
     // impersenate the Giant Admin
     await page.getByRole('link', { name: ' Clients' }).click();
-    await page.getByRole('row', { name: ' Actions Giant The Giant' }).locator('#dropdownButton').click();
+    await page.getByRole('row', { name: ' Actions Default Default' }).locator('#dropdownButton').click();
     await page.getByRole('link', { name: 'Login as this client' }).click();
     await page.getByRole('row', { name: 'Select admin admin (' }).getByRole('button').click();
     await expect(page).toHaveURL(/.*events/);
-    await page.getByLabel('dismiss cookie message').click();
+    // await page.getByLabel('dismiss cookie message').click();
     await page.waitForTimeout(1000);
 
     await page.context().storageState({ path: authFile });

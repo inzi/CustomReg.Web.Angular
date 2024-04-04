@@ -13,9 +13,9 @@ const eventNameLocator: string = process.env.EventNameLocator ? process.env.Even
 
 test.beforeEach(async ({ page }) => {
     // Subscribe to 'request' and 'response' events.
-    page.on('request', request => console.log('>>', request.method(), request.url(), request.postData()));
-    page.on('response', response => console.log('<<', response.status(), response.url(), response.body()));
-    page.on('console', msg => console.log(msg.text()));
+    // page.on('request', request => console.log('>>', request.method(), request.url(), request.postData()));
+    // page.on('response', response => console.log('<<', response.status(), response.url(), response.body()));
+    // page.on('console', msg => console.log(msg.text()));
     await page.goto('/app/main/events');
     await page.locator(`id=${eventNameLocator}`).click();
     await expect(page.locator('[id="\\#kt_app_sidebar_menu"]')).toContainText(eventName);
