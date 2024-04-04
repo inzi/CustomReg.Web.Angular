@@ -22,6 +22,12 @@ import { FileUpload } from 'primeng/fileupload';
 })
 export class MembershipComponent extends AppComponentBase implements OnInit {
 
+    @ViewChild('flexGrid') flexGrid: wjcGrid.FlexGrid;
+    @ViewChild('editSheet') editSheet: wjcGridSheet.FlexSheet;
+    @ViewChild('ExcelFileUpload', { static: true }) excelFileUpload: FileUpload;
+
+    uploadUrl: string = AppConsts.remoteServiceBaseUrl + '/Membership/ImportFromExcel?eventId=' + this.event.id;
+
     sheetName = 'Members';
     defaultExportFileName = this.event.name + '-Members.xlsx';
 
@@ -52,7 +58,6 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
         { binding: 'registerUrl', header: 'Registration Url', dataType: 'String', readOnly: true },
     ];
 
-    @ViewChild('flexGrid') flexGrid: wjcGrid.FlexGrid;
     data: any[] = [];
 
     loadingItems = false;
@@ -61,7 +66,6 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
     bulkEditEnabled = false;
 
     editing = false;
-    @ViewChild('editSheet') editSheet: wjcGridSheet.FlexSheet;
 
     fileNameExcelFile: string;
 
@@ -71,6 +75,14 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
         injector: Injector
     ) {
         super(injector);
+    }
+
+    get validationErrors(): string[] {
+        let returnVal = [];
+        let codeCounts = _.countBy(this.data.filter(row => row.memberId), row => row.memberId.toUpperCase());
+        Object.keys(codeCounts).filter(key => codeCounts[key] > 1)
+            .forEach(c => returnVal.push(c + ' is a duplicate. '));
+        return returnVal;
     }
 
     ngOnInit() {
@@ -119,6 +131,7 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
     edit() {
         this.editing = true;
     }
+
     cancelEdit() {
         this.message.confirm(
             'You will lose data on this form',
@@ -131,14 +144,6 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
                 }
             }
         );
-    }
-
-    get validationErrors(): string[] {
-        let returnVal = [];
-        let codeCounts = _.countBy(this.data.filter(row => row.memberId), row => row.memberId.toUpperCase());
-        Object.keys(codeCounts).filter(key => codeCounts[key] > 1)
-            .forEach(c => returnVal.push(c + ' is a duplicate. '));
-        return returnVal;
     }
 
     saveFromEdit() {
@@ -176,9 +181,6 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
                 });
         }
     }
-
-    uploadUrl: string = AppConsts.remoteServiceBaseUrl + '/Membership/ImportFromExcel?eventId=' + this.event.id;
-    @ViewChild('ExcelFileUpload', { static: true }) excelFileUpload: FileUpload;
 
     uploadExcel(data: { files: File }): void {
         const formData: FormData = new FormData();

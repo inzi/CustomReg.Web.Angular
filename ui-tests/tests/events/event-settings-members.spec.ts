@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import path from 'node:path';
 
 test.use({
     viewport: {
@@ -66,5 +67,25 @@ test.describe('Event Settings Members', () => {
         await page.locator('input[name="addressCountry"]').click();
         await page.locator('input[name="addressCountry"]').fill('United States');
         await page.getByRole('button', { name: ' Add Member' }).click();
+    });
+
+    test('should import members from excel file', async ({ page }) => {
+        await page.getByRole('link', { name: ' Members' }).click();
+        await page.getByRole('button', { name: ' Excel operations' }).click();
+        await page.setInputFiles('input[type="file"]', './tests/events/data/ImportMembersSampleFile.xlsx');
+        await page.getByRole('link', { name: ' Import from excel' }).click();
+        await page.goto('/app/main/events');
+        await page.locator(`id=${eventNameLocator}`).click();
+        await expect(page.locator('[id="\\#kt_app_sidebar_menu"]')).toContainText(eventName);
+        await page.getByRole('link', { name: ' Dashboard' }).click();
+        await page.getByRole('link', { name: ' Event Settings' }).click();
+        await page.getByRole('link', { name: ' Members' }).click();
+        await page.getByRole('button', { name: 'Bulk Edit' }).click();
+        await expect(page.getByRole('grid')).toContainText('62');
+        await expect(page.getByRole('grid')).toContainText('Phillip');
+        await expect(page.getByRole('grid')).toContainText('Rocha');
+        await expect(page.getByRole('grid')).toContainText('300');
+        await expect(page.getByRole('grid')).toContainText('Christian');
+        await expect(page.getByRole('grid')).toContainText('Hunter');
     });
 });
