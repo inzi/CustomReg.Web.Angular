@@ -46,6 +46,7 @@ test.describe('Member Registration', () => {
     await page.getByLabel('Full Conference').check();
     await page.getByRole('button', { name: 'Checkout ' }).click();
     await page.getByRole('button', { name: 'Register without Payment' }).click();
+    await expect(page.getByTestId('confirmation-page')).toContainText('Thanks for Registering!');
     await page.goto('/app/main/events');
     await page.locator(`id=${eventNameLocator}`).click();
     await expect(page.locator('[id="\\#kt_app_sidebar_menu"]')).toContainText(eventName);
@@ -53,7 +54,7 @@ test.describe('Member Registration', () => {
     await page.getByRole('link', { name: ' Attendees' }).click();
     await expect(page.locator('#pr_id_11-table')).toContainText('Phillip');
     await expect(page.locator('#pr_id_11-table')).toContainText('Rocha');
-    await expect(page.locator('#pr_id_11-table')).toContainText('CustomRegistration, Inc.');
+    await expect(page.locator('#pr_id_11-table')).toContainText('Custom Registration, Inc.');
     await expect(page.locator('#pr_id_11-table')).toContainText('Full Conference');
   });
 });
