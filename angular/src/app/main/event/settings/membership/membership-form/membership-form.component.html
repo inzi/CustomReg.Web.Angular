@@ -1,43 +1,48 @@
 <div class="card m-3 p-3 shadow-sm" [busyIf]="loading">
-  <div class="card-header">
-    <div class="card-title">
-        <h3>
-          Membership Form
-        </h3>
+    <div class="card-header">
+        <div class="card-title">
+            <h3>Membership Form</h3>
+        </div>
+        <div class="card-toolbar">
+            <button class="btn" (click)="cancelEdit()" *ngIf="editing">
+                <i class="la la-undo"></i>
+                {{ l('Cancel') }}
+            </button>
+            <button class="btn btn-secondary" (click)="editing = true" *ngIf="!editing && !readOnly">
+                <i class="la la-edit"></i>
+                {{ l('Edit') }}
+            </button>
+        </div>
     </div>
-    <div class="card-toolbar">
-        <button class="btn" (click)="cancelEdit()" *ngIf="editing">
-          <i class="la la-undo"></i>
-          {{l("Cancel")}}
-        </button>
-        <button class="btn btn-secondary" (click)="editing = true;" *ngIf="!editing && !readOnly">
-          <i class="la la-edit"></i>
-          {{l("Edit")}}
-        </button>
+    <div class="card-body">
+        <ng-template #readOnlyTemplate>
+            <h3>
+                <a
+                    href="{{ membershipForm?.url }}?member-number="
+                    target="_blank"
+                    name="membershipLink"
+                    class="kt-checkboxlink"
+                >
+                    {{ membershipForm?.name }}
+                    <i class="la la-external-link"></i>
+                </a>
+            </h3>
+        </ng-template>
+        <form #settingsForm="ngForm" *ngIf="editing; else readOnlyTemplate">
+            <div class="form-group">
+                <select [(ngModel)]="membershipForm" name="membershipForm" class="form-control">
+                    <option [ngValue]="null">-- Choose One --</option>
+                    <option *ngFor="let form of forms" [ngValue]="form">{{ form.name }}</option>
+                </select>
+            </div>
+        </form>
     </div>
-  </div>
-  <div class="card-body">
-    <ng-template #readOnlyTemplate>
-      <h3>
-        <a href="{{membershipForm?.url}}?member-number=" target="_blank"
-          class="kt-checkboxlink">{{membershipForm?.name}} <i class="la la-external-link"></i></a>
-      </h3>
-    </ng-template>
-    <form #settingsForm="ngForm" *ngIf="editing; else readOnlyTemplate">
-      <div class="form-group">
-        <select [(ngModel)]="membershipForm" name="membershipForm" class="form-control">
-          <option [ngValue]="null"> -- Choose One --</option>
-          <option *ngFor="let form of forms" [ngValue]="form">{{form.name}}</option>
-        </select>
-      </div>
-    </form>
-  </div>
-  <div class="card-footer" *ngIf="editing">
-    <div class="kt-checkboxform__actions">
-      <button class="btn btn-primary" (click)="saveSettings()">
-        <i class="la la-save"></i>
-        {{l("Save")}}
-      </button>
+    <div class="card-footer" *ngIf="editing">
+        <div class="kt-checkboxform__actions">
+            <button class="btn btn-primary" (click)="saveSettings()">
+                <i class="la la-save"></i>
+                {{ l('Save') }}
+            </button>
+        </div>
     </div>
-  </div>
 </div>

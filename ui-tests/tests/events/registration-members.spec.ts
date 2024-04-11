@@ -21,9 +21,10 @@ test.describe('Member Registration', () => {
   test('should be able to register using member link', async ({ page }) => {
     await page.getByRole('link', { name: ' Event Settings' }).click();
     await page.getByRole('link', { name: ' Members' }).click();
+    await page.waitForTimeout(1000);
 
-    let link = await page.getByRole('link', { name: 'http://localhost:4200/' }).getAttribute('href');
-    let memberUrl = link + '?member-number=62';
+    let link = await page.locator('a[name="membershipLink"]').getAttribute('href');
+    let memberUrl = link + '62';
     console.log('member link = ', memberUrl);
 
     await page.goto(memberUrl);

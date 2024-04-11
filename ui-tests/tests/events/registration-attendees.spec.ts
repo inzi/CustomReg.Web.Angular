@@ -28,7 +28,7 @@ test.describe('Attendee Registration', () => {
     await page.getByRole('button', { name: ' Excel operations' }).click();
     await page.setInputFiles('input[type="file"]', './tests/events/data/ImportRegistrantsSampleFile.xlsx');
     await page.getByRole('link', { name: ' Import from excel' }).click();
-    await page.waitForTimeout(3000);
+    await page.waitForTimeout(10000);
     await page.goto('/app/main/events');
     await page.locator(`id=${eventNameLocator}`).click();
     await expect(page.locator('[id="\\#kt_app_sidebar_menu"]')).toContainText(eventName);
