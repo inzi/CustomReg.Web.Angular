@@ -100,4 +100,60 @@ test.describe('Attendee Registration', () => {
     await expect(page.locator('#pr_id_11-table')).toContainText('Widgets R Us');
     await expect(page.locator('#pr_id_11-table')).toContainText('Full Conference');
   });
+
+  test('Should edit Attendee', async ({ page }) => {
+    await page.getByRole('link', { name: ' Attendees' }).click();
+    await page.goto('http://localhost:4200/');
+    await page.goto('http://localhost:4200/app/main/events');
+    await page.getByTestId('TEST_EVENT_20240412T14:04').click();
+    await page.getByRole('link', { name: ' Attendees' }).click();
+    await page.getByRole('cell', { name: 'Test' }).click();
+    await page.getByRole('button', { name: '' }).first().click();
+    await page.locator('app-address-input').getByRole('textbox').first().click();
+    await page.locator('app-address-input').getByRole('textbox').first().fill('123 Any St');
+    await page.locator('app-address-input').getByRole('textbox').nth(2).click();
+    await page.locator('app-address-input').getByRole('textbox').nth(2).fill('Flower Mound');
+    await page.getByRole('combobox').nth(1).selectOption('Texas');
+    await page.locator('app-address-input').getByRole('textbox').nth(3).click();
+    await page.locator('app-address-input').getByRole('textbox').nth(3).fill('75028');
+    await page.getByRole('tab', { name: ' Demographics' }).click();
+    await page.getByLabel('No').check();
+    await page.getByRole('tab', { name: ' Notes' }).click();
+    await page.locator('textarea[name="notes"]').click();
+    await page.locator('textarea[name="notes"]').fill('This is a test note');
+    await page.getByRole('button', { name: ' Save' }).click();
+    await page.getByRole('button', { name: '' }).first().click();
+    await expect(page.locator('app-address-input').getByRole('textbox').first()).toHaveValue('123 Any St');
+    await expect(page.locator('app-address-input').getByRole('textbox').nth(2)).toHaveValue('Flower Mound');
+    await expect(page.getByRole('combobox').nth(1)).toHaveValue('Texas');
+    await expect(page.locator('app-address-input').getByRole('textbox').nth(3)).toHaveValue('75028');
+    await page.getByRole('tab', { name: ' Demographics' }).click();
+    await expect(page.getByLabel('No')).toBeChecked();
+    await page.getByRole('tab', { name: ' Notes' }).click();
+    await expect(page.locator('textarea[name="notes"]')).toHaveValue('This is a test note');
+    await page.getByRole('button', { name: ' Save' }).click();
+  });
+
+  test('Should edit Attendee packages', async ({ page }) => {
+    await page.getByRole('link', { name: ' Attendees' }).click();
+    await page.getByRole('cell', { name: 'Test' }).click();
+    await page.locator('registrant-manage-products').getByRole('button', { name: '' }).click();
+    await page.getByLabel('One Day').check();
+    await page.getByRole('button', { name: ' Save' }).click();
+    await expect(page.locator('registrant-manage-products')).toContainText('One Day');
+    await expect(page.locator('registrant-manage-products')).toContainText('$25.00');
+  });
+
+  test('Should edit Attendee Selections', async ({ page }) => {
+    await page.getByRole('link', { name: ' Attendees' }).click();
+    await page.getByRole('cell', { name: 'Test' }).click();
+    await page.locator('registrant-manage-products').getByRole('button', { name: '' }).click();
+    await page.getByLabel('Keynote').check();
+    await page.getByLabel('T-shirt').check();
+    await page.getByRole('button', { name: ' Save' }).click();
+    await expect(page.locator('registrant-manage-products')).toContainText('Keynote');
+    await expect(page.locator('registrant-manage-products')).toContainText('$10.00');
+    await expect(page.locator('registrant-manage-products')).toContainText('T-shirt');
+    await expect(page.locator('registrant-manage-products')).toContainText('$25.00');
+  });
 });

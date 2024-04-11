@@ -25,7 +25,6 @@ test.describe('Member Registration', () => {
 
     let link = await page.locator('a[name="membershipLink"]').getAttribute('href');
     let memberUrl = link + '62';
-    console.log('member link = ', memberUrl);
 
     await page.goto(memberUrl);
     await expect(page.locator('#email')).toHaveValue('testuser001@customreg.com');
