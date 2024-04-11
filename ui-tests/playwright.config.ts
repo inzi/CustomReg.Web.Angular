@@ -35,9 +35,7 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [
-    ['html', { open: 'never' }]
-  ],
+  reporter: [['html', { open: 'never' }]],
   /* global script used to populate environment variables */
   // globalSetup: require.resolve('./tests/events/global-setup'),
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
@@ -57,16 +55,25 @@ export default defineConfig({
     // Viewport used for all pages in the context.
     viewport: { width: 1920, height: 1080 },
 
-    testIdAttribute: 'id'
+    testIdAttribute: 'id',
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'setup', 
+      name: 'setup',
       testMatch: /.*\.setup\.ts/,
       use: {
         ...devices['Desktop Chrome'],
+      },
+      teardown: 'teardown',
+    },
+    {
+      name: 'teardown',
+      testMatch: /.*\.teardown\.ts/,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'playwright/.auth/user.json',
       },
     },
     {
@@ -77,15 +84,6 @@ export default defineConfig({
         storageState: 'playwright/.auth/user.json',
       },
       dependencies: ['setup'],
-    },
-    {
-      name: 'teardown',
-      testMatch: /.*\.teardown\.ts/,
-      use: {
-        ...devices['Desktop Chrome'],
-        storageState: 'playwright/.auth/user.json',
-      },
-      dependencies: ['chromium'],
     },
 
     // {
