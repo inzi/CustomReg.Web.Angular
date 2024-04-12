@@ -28,8 +28,15 @@ test.describe('Attendee Registration', () => {
     await page.getByRole('button', { name: ' Excel operations' }).click();
     await page.setInputFiles('input[type="file"]', './tests/events/data/ImportRegistrantsSampleFile.xlsx');
     await page.getByRole('link', { name: ' Import from excel' }).click();
+    // wait for excel import to finish
     await page.waitForTimeout(10000);
     await page.goto('/app/main/events');
+    // check notification message
+    await page.getByTestId('notificationIcon').locator('i').click();
+    await expect(page.locator('perfect-scrollbar')).toContainText(
+      'Registrant import process has been completed successfully. All Registrants in file are imported.',
+    );
+    // check event stats
     await page.locator(`id=${eventNameLocator}`).click();
     await expect(page.locator('[id="\\#kt_app_sidebar_menu"]')).toContainText(eventName);
     await page.getByRole('link', { name: ' Dashboard' }).click();
@@ -155,5 +162,16 @@ test.describe('Attendee Registration', () => {
     await expect(page.locator('registrant-manage-products')).toContainText('$10.00');
     await expect(page.locator('registrant-manage-products')).toContainText('T-shirt');
     await expect(page.locator('registrant-manage-products')).toContainText('$25.00');
+  });
+
+  test.skip('Should make Attendee Payment via Check', async ({ page }) => {
+    await page.getByRole('link', { name: ' Attendees' }).click();
+    await page.getByRole('cell', { name: 'Test' }).click();
+    await page.getByRole('button', { name: 'Pay' }).click();
+    await page.getByText('with Check').click();
+    await page.getByPlaceholder('Description').click();
+    await page.getByPlaceholder('Description').fill('Check #1045');
+    await page.getByRole('button', { name: ' Save' }).click();
+    await page.getByRole('button', { name: 'Ok' }).click();
   });
 });
