@@ -8,7 +8,7 @@ import { AppComponent } from './app.component';
 import { LOCALE_ID } from '@angular/core';
 
 export function getRemoteServiceBaseUrl(): string {
-    return 'https://localhost:44310';
+    return 'http://localhost:44340';
 }
 
 describe('App: CustomReg', () => {
