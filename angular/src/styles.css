@@ -215,3 +215,9 @@ bs-days-calendar-view {
 .event-title {
     text-align: center;
 }
+
+.event-info {
+    display:flex;
+    justify-content:center;
+    text-align: center !important;
+}
