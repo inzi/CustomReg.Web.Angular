@@ -33,7 +33,7 @@
             <button (click)="createEventModal.show()" *ngIf="isGranted('Pages.Tenant.Events.Create')"
                 class="btn btn-primary">
                 <i class="la la-plus"></i>
-                <span>{{l("CreateNewEvent")}}</span>
+                <span>{{l("Create New Event")}}</span>
             </button>
         </div>
     </sub-header>
@@ -60,7 +60,7 @@
                                             <th pSortableColumn="name" [style]="{'flex-grow':'100'}">
                                                 <p-sortIcon field="name"></p-sortIcon>
                                             </th>
-                                            <th pSortableColumn="startDay" [style]="{'width':'100px'}">{{l("StartDay")}}
+                                            <th pSortableColumn="startDay" [style]="{'width':'100px'}">{{l("Start Day")}}
                                                 <p-sortIcon field="startDay"></p-sortIcon>
                                             </th>
                                         </tr>
@@ -117,7 +117,7 @@
                                                                             </span>
                                                                             <br>
                                                                             <span class="label">
-                                                                                {{l("TotalPendingRegistrants")}}
+                                                                                {{l("Total Pending Registrants")}}
                                                                             </span>
                                                                         </div>
                                                                         <div *ngIf="event.verifiedRegistrants"
@@ -127,7 +127,7 @@
                                                                             </span>
                                                                             <br>
                                                                             <span class="label">
-                                                                                {{l("TotalVerifiedRegistrants")}}
+                                                                                {{l("Total Verified Registrants")}}
                                                                             </span>
                                                                         </div>
                                                                         <div *ngIf="event.registrantsTotal">
@@ -136,7 +136,7 @@
                                                                             </span>
                                                                             <br>
                                                                             <span class="label">
-                                                                                {{l("TotalRegistrants")}}
+                                                                                {{l("Total Registrants")}}
                                                                             </span>
                                                                         </div>
                                                                         <div *ngIf="event.salesTotal"
@@ -147,7 +147,7 @@
                                                                             </span>
                                                                             <br>
                                                                             <span class="label">
-                                                                                {{l("TotalSales")}}
+                                                                                {{l("Total Sales")}}
                                                                             </span>
                                                                         </div>
                                                                     </div>
