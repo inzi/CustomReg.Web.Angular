@@ -3,7 +3,7 @@
     <sub-header [title]="'Attendees' | localize" [description]=totalRecords>
         <div role="actions">
             <div class="btn-group" dropdown *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')">
-                <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle"
+                <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle me-1"
                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
                 </button>
@@ -35,14 +35,14 @@
                 *ngIf="lazyRefreshEvent" (click)="reset()">
                 <i class="la la-refresh"></i>
             </button>
-            <button class="kt-btn btn btn-secondary" type="button" [tooltip]="'Edit Columns'" container="body"
+            <button class="kt-btn btn btn-secondary me-1" type="button" [tooltip]="'Edit Columns'" container="body"
                 [class.active]="editingColumns" (click)="editingColumns = !editingColumns">
                 <i class="la la-columns"></i>
             </button>
             <div class="btn-group" role="group" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Create')">
                 <button class="btn btn-primary" type="button" (click)="addRegistrantModal.show()">
                     <i class="la la-plus"></i>
-                    {{l("CreateNewRegistrant")}}
+                    {{l("Add New Attendee")}}
                 </button>
             </div>
         </div>
@@ -121,16 +121,16 @@
                                             [loading]="(loading$ | async) || loadingRegistrant">
                                             <ng-template pTemplate="header">
                                                 <tr>
-                                                    <th pSortableColumn="firstName">{{l("FirstName")}}
+                                                    <th pSortableColumn="firstName">{{l("First Name")}}
                                                         <p-sortIcon field="firstName"></p-sortIcon>
                                                     </th>
-                                                    <th pSortableColumn="lastName">{{l("LastName")}}
+                                                    <th pSortableColumn="lastName">{{l("Last Name")}}
                                                         <p-sortIcon field="lastName"></p-sortIcon>
                                                     </th>
-                                                    <th pSortableColumn="companyName">{{l("CompanyName")}}
+                                                    <th pSortableColumn="companyName">{{l("Company Name")}}
                                                         <p-sortIcon field="companyName"></p-sortIcon>
                                                     </th>
-                                                    <th pSortableColumn="creationTime">{{l("DayRegistered")}}
+                                                    <th pSortableColumn="creationTime">{{l("Day Registered")}}
                                                         <p-sortIcon field="creationTime"></p-sortIcon>
                                                     </th>
                                                     <th *ngIf="optionalColumns.packageName">{{l("Package")}}
@@ -376,7 +376,7 @@
                                                 <tr *ngIf="!(loading$ | async)">
                                                     <td colspan="4">
                                                         <div class="alert alert-info">
-                                                            <h4>{{l("NoAttendeesFound")}}</h4>
+                                                            <h4>{{l("No Attendees Found")}}</h4>
                                                         </div>
                                                     </td>
                                                 </tr>
