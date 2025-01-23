@@ -169,13 +169,18 @@
                                     <ng-template pTemplate="emptymessage" let-columns>
                                         <tr *ngIf="!loading">
                                             <td colspan="2">
-                                                <div class="alert alert-info">
-                                                    <h3>{{l("NoEventsTitle")}}</h3>
+                                                <div class="container-fluid">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <div class="alert alert-info">
+                                                                <h3>{{l("No Events")}}</h3>
+                                                            </div>
+                                                            <p class="alert alert-secondary" *ngIf="!year && isGranted('Pages.Tenant.Events.Create')">
+                                                                {{l("Adding an event is easy. Click the 'Create New Event' button above to create your first event.")}}
+                                                            </p>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <p class="alert alert-secondary"
-                                                    *ngIf="!year && isGranted('Pages.Tenant.Events.Create')">
-                                                    {{l("NoEventsMessage")}}
-                                                </p>
                                             </td>
                                         </tr>
                                     </ng-template>
