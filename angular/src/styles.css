@@ -213,11 +213,11 @@ bs-days-calendar-view {
 }
 
 .event-title {
-    text-align: center;
+    text-align: left;
 }
 
 .event-info {
     display:flex;
-    justify-content:center;
+    justify-content:right;
     text-align: center !important;
 }
