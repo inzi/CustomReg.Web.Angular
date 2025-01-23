@@ -99,7 +99,8 @@
                                                                             (click)="navigatingToEvent = event.id"
                                                                             [class.disabled]="navigatingToEvent === event.id"
                                                                             [buttonBusy]="navigatingToEvent === event.id"
-                                                                            [busyText]="l('LoadWithThreeDot')">
+                                                                            [busyText]="l('LoadWithThreeDot')"
+                                                                            style="white-space:nowrap">
                                                                             <i class="mr-3 flaticon-calendar-1"></i>
                                                                             <span>{{l("Go")}}</span>
                                                                         </a>
