@@ -5,7 +5,7 @@
             <form *ngIf="active" #eventForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
                     <div class="modal-title">
-                        <span>{{l("CreateNewEvent")}}</span>
+                        <span>{{l("Create New Event")}}</span>
                     </div>
                     <button type="button" class="close" (click)="close()" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -14,12 +14,12 @@
                 <div class="modal-body">
 
                     <div class="form-group form-md-line-input form-md-floating-label no-hint">
-                        <label>{{l("EventName")}}</label>
+                        <label>{{l("Event Name")}}</label>
                         <input #nameInput class="form-control" type="text" name="name" [(ngModel)]="name" required maxlength="128">
                     </div>
 
                     <div class="form-group">
-                        <label class="control-label">{{l("ShowDays")}}</label>
+                        <label class="control-label">{{l("Show Days")}}</label>
                         <input type="text"
                         class="form-control"
                         #dateRangePicker="bsDaterangepicker"
