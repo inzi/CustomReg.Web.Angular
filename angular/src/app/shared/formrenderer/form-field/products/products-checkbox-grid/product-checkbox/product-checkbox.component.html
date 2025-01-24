@@ -2,7 +2,7 @@
     <td class="product-row">
         <form [formGroup]="formGroup">
             <label class="kt-checkbox" [class.kt-checkbox--disabled]="formGroup.disabled">
-                <input type="checkbox" class="form-control" formControlName="selected" [attr.disabled]="formGroup.disabled ? true : null" />
+                <input type="checkbox" class="form-check-input" formControlName="selected" [attr.disabled]="formGroup.disabled ? true : null" />
                 <!-- attr.disabled is needed until this issue is resolved: https://github.com/angular/angular/issues/11763-->
                 {{ field.description.label }}
                 <i *ngIf="field.description.tooltip" class="la la-question-circle" [popover]="popTemplate" triggers="mouseenter:mouseleave"

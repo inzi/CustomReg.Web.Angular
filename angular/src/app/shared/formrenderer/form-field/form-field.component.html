@@ -91,7 +91,7 @@
             <form-guest *ngSwitchCase="'guest'" [field]="field" [formControl]="field.control"></form-guest>
 
             <label *ngSwitchCase="'checkbox'" class="kt-checkbox" (mouseleave)="field.control.markAsTouched()">
-                <input type="checkbox" class="form-control" [formControl]="field.control" />
+                <input type="checkbox" class="form-check-input" [formControl]="field.control" />
                 <ng-container *ngIf="field.control.hasError('required')" class="required">* </ng-container>
                 {{ field.description.text }}
                 <span></span>
