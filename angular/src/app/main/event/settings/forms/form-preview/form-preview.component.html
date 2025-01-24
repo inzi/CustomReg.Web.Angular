@@ -1,34 +1,23 @@
 <div [@routerTransition]>
-  <div class="kt-subheader kt-grid__item">
-    <div class="kt-subheader__main">
-
-      <button class="btn btn-secondary" routerLink="../../manage">
-        <i class="flaticon-app"></i> {{l("RegistrationFormManage")}}
-      </button>
-      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-      <h3 class="kt-subheader__title">
-        <span>{{formRenderer?.formName}}</span>
-      </h3>
-      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-      <button class="btn btn-secondary" *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Build')"
-        [routerLink]="['../../build', formId]">
-        <i class="la la-wrench"></i> {{l("RegistrationFormBuild")}}
-      </button>
-      <button class="btn btn-secondary"
-        *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Design')"
-        [routerLink]="['../../design', formId]">
-        <i class="la la-magic"></i> {{l("RegistrationFormDesign")}}
-      </button>
-      <span class="kt-subheader__desc">
-        <i class="la la-eye"></i>
-        {{l("RegistrationFormPreview")}}
-      </span>
+  <sub-header [title]="'Online Registration Form' | localize">
+    <div role="actions">
+        <button class="btn btn-primary" routerLink="../../manage">
+            <i class="flaticon-app"></i> {{l("RegistrationFormManage")}}
+        </button>
+          <button class="btn btn-secondary" *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Build')"
+          [routerLink]="['../../build', formId]">
+          <i class="la la-wrench"></i> {{l("RegistrationFormBuild")}}
+        </button>
+        <button class="btn btn-secondary"
+            *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Design')"
+            [routerLink]="['../../design', formId]">
+            <i class="la la-magic"></i> {{l("RegistrationFormDesign")}}
+        </button>
+        <button class="btn btn-secondary active">
+            <i class="la la-eye"></i> {{l("RegistrationFormPreview")}}
+        </button>
     </div>
-    <div class="kt-subheader__toolbar">
-      <div class="kt-subheader__wrapper">
-      </div>
-    </div>
-  </div>
+</sub-header>
 
   <div class="kt-content">
 
