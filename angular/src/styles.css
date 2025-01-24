@@ -221,3 +221,12 @@ bs-days-calendar-view {
     justify-content:right;
     text-align: center !important;
 }
+
+.btn-spacer {
+    margin-right: 5px;
+}
+
+.form-toolbox-height {
+    height: 67% !important;
+    top: 153px !important;
+}

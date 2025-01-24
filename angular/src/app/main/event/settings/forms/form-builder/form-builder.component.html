@@ -1,19 +1,13 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-
-            <button class="btn btn-secondary" routerLink="../../manage">
+    <sub-header [title]="'Online Registration Form' | localize">
+        <div role="actions">
+            <button class="btn btn-primary" routerLink="../../manage">
                 <i class="flaticon-app"></i> {{l("RegistrationFormManage")}}
             </button>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <h3 class="kt-subheader__title">
-                <span>{{formName}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc">
+            <button class="btn btn-secondary active">
                 <i class="la la-wrench"></i>
                 {{l("RegistrationFormBuild")}}
-            </span>
+            </button>
             <button class="btn btn-secondary"
                 *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Design')"
                 [routerLink]="['../../design', formId]">
@@ -32,16 +26,16 @@
                 </button>
             </div>
         </div>
-    </div>
+    </sub-header>
 
     <div class="kt-content">
         <div class="alert alert-info d-block d-lg-none">
-            {{l("PleaseUseDesktopForThisPage")}}
+            {{l("Please Use Desktop For This Page")}}
         </div>
 
-        <div class="builder-container d-none d-lg-block">
+        <div class="builder-container d-none d-lg-block" style="display: inline-block;">
 
-            <div class="toolbox-container">
+            <div class="toolbox-container card shadow-sm m-3 p-3 form-toolbox-height">
                 <registration-toolbox [toolboxFields]="toolboxFields"></registration-toolbox>
             </div>
 
@@ -49,11 +43,11 @@
 
                 <!-- Begin Steps -->
                 <registration-step-list [registerSteps]="formDefinition?.steps" (onDelete)="resetToolbox()"
-                    (onChange)="isDirty = true"></registration-step-list>
+                    (onChange)="isDirty = true" class="card shadow-sm m-3 p-3"></registration-step-list>
                 <!-- End Steps -->
 
 
-                <div class="kt-portlet light bg-inverse" *ngIf="formDefinition">
+                <div class="kt-portlet light bg-inverse card shadow-sm m-3 p-3" *ngIf="formDefinition">
                     <div class="kt-portlet__head">
                         <div class="kt-portlet__head-label">
                             <div class="kt-portlet__head-label">
@@ -148,7 +142,7 @@
                     </div>
                 </div>
 
-                <div class="kt-portlet box blue-oleo">
+                <div class="kt-portlet box blue-oleo card shadow-sm m-3 p-3">
                     <div class="kt-portlet__head">
                         <div class="kt-portlet__head-label">
                             <div class="kt-portlet__head-label">
@@ -163,7 +157,7 @@
                     </div>
                 </div>
 
-                <div class="kt-portlet light bg-inverse" *ngIf="formDefinition">
+                <div class="kt-portlet light bg-inverse card shadow-sm m-3 p-3" *ngIf="formDefinition">
                     <div class="kt-portlet__head">
                         <div class="kt-portlet__head-label">
                             <div class="kt-portlet__head-label">
@@ -188,7 +182,7 @@
 
             </div>
 
-            <div class="settings-container">
+            <div class="settings-container card shadow-sm m-3 p-3 form-toolbox-height">
                 <div *ngIf="currentSelectedField; else nothingSelected" [@fadeInOut]>
                     <reg-package-group-settings [field]="currentSelectedField">
                     </reg-package-group-settings>
