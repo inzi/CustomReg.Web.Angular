@@ -230,3 +230,11 @@ bs-days-calendar-view {
     height: 67% !important;
     top: 153px !important;
 }
+
+.hide-overflow {
+    overflow: hidden;
+}
+
+.move-date-picker {
+    transform: translate3d(400px, 140px, 0px);
+}
