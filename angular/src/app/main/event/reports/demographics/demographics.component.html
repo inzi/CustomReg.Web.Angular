@@ -13,7 +13,7 @@
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <span class="fs-1">
+                                    <span class="fs-1 me-3">
                                         <i class="la la-filter"></i>
                                     </span>
                                     <h3 class="fs-6">
@@ -26,14 +26,14 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="form-group row">
+                                <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("DateRange")}}</label>
                                     <div class="col-md-9">
                                         <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
                                             (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
                                     </div>
                                 </div>
-                                <div class="form-group row">
+                                <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("Type")}}</label>
                                     <div class="col-md-9" *ngIf="!loading">
                                         <select [(ngModel)]="registrantType" (ngModelChange)="filter()"
@@ -44,7 +44,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group row">
+                                <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("Status")}}</label>
                                     <div class="col-md-9" *ngIf="!loading">
                                         <report-filter-status [(status)]="status" (statusChange)="filter()">
@@ -54,17 +54,21 @@
                                 <div class="form-group row">
                                     <label class="col-3 col-form-label">Other Answers</label>
                                     <div class="col-9">
-                                        <div class="kt-radio-list">
-                                            <label class="kt-radio">
-                                                <input type="radio" name="showOtherAnswers"
-                                                    [(ngModel)]="showOtherAnswers" [value]="false"> Hide
-                                                <span></span>
-                                            </label>
-                                            <label class="kt-radio">
-                                                <input type="radio" name="showOtherAnswers"
-                                                    [(ngModel)]="showOtherAnswers" [value]="true"> Show
-                                                <span></span>
-                                            </label>
+                                        <div class="form-check-group">
+                                            <div class="form-check form-check-custom form-check-solid mb-5">
+                                                <input class="form-check-input" type="radio" name="showOtherAnswers"
+                                                    [(ngModel)]="showOtherAnswers" [value]="false">
+                                                <label class="form-check-label">
+                                                    Hide
+                                                </label>
+                                            </div>
+                                            <div class="form-check form-check-custom form-check-solid mb-5">
+                                                <input class="form-check-input" type="radio" name="showOtherAnswers"
+                                                    [(ngModel)]="showOtherAnswers" [value]="true">
+                                                <label class="form-check-label">
+                                                    Show
+                                                </label>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -77,7 +81,7 @@
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <span class="fs-1">
+                                    <span class="fs-1 me-3">
                                         <i class="la la-list"></i>
                                     </span>
                                     <h3 class="fs-6">
