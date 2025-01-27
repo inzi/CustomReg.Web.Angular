@@ -2,7 +2,7 @@
 
     <sub-header [title]="'Events' | localize" [description]=exhibitingCompanies?.exhibitingCompanies.length>
         <div role="actions">
-            <button name="RefreshButton" class="btn kt-subheader__btn-primary" (click)="exhibitingCompanies.reset()">
+            <button name="RefreshButton" class="btn btn-secondary kt-subheader__btn-primary" (click)="exhibitingCompanies.reset()">
                 <i class="la la-refresh"></i>{{l("Refresh")}}
             </button>
             <button *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.Create')"
