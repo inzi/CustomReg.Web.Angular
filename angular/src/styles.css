@@ -236,5 +236,6 @@ bs-days-calendar-view {
 }
 
 .move-date-picker {
-    transform: translate3d(400px, 140px, 0px);
+    transform: translate3d(400px, 140px, 0px) !important;
+    top: 200px !important;
 }

@@ -8,9 +8,9 @@
                 <i class="la la-refresh"></i>{{l("Refresh")}}
             </button>
             <button name="resetSelectedDateRange"
-                class="btn btn-secondary d-print-none" (click)="reset()" #dateRangePicker="bsDaterangepicker" [(ngModel)]="selectedDateRange"
-                (ngModelChange)="getEventStatistics($event)" bsDaterangepicker move-date-picker>
-                <i class=""></i>{{ "All Time" | localize}}
+                class="btn btn-secondary d-print-none date-range-filter" (click)="reset()" #dateRangePicker="bsDaterangepicker" [(ngModel)]="selectedDateRange"
+                (ngModelChange)="getEventStatistics($event)" bsDaterangepicker>
+                <i class=""></i>{{ "AllTime" | localize}}
             </button>
             <!--<input type="text" class="btn btn-secondary date-range-filter"
                 #dateRangePicker="bsDaterangepicker" [(ngModel)]="selectedDateRange"
