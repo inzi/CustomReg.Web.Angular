@@ -39,7 +39,7 @@
 
     <div [class]="containerClass">
         <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
-            <div class="card-body">
+            <div class="">
                 <div class="row" [busyIf]="loading || exporting">
                     <div class="col-md-4">
                         <div class="card m-3 p-3 shadow-sm">
@@ -59,7 +59,7 @@
                                         [tooltip]="'Select No Columns'" container="body">None</button>
                                 </div>
                             </div>
-                            <div class="card-body" *ngIf="!loading" [@fadeInOut]>
+                            <div class="" *ngIf="!loading" [@fadeInOut]>
                                 <div class="row">
 
                                     <div class="col-md-6">
@@ -84,7 +84,7 @@
                                                     </h3>
                                                 </div>
                                             </div>
-                                            <div class="card-body">
+                                            <div class="">
                                                 <div class="form-check m-3" *ngFor="let col of salesLedgerColumns">
                                                     <input class="form-check-input" type="checkbox"
                                                         [(ngModel)]="col.enabled" id="{{col.header}}">
@@ -105,7 +105,7 @@
                                                     </h3>
                                                 </div>
                                             </div>
-                                            <div class="card-body">
+                                            <div class="">
                                                 <div class="form-check m-3" *ngFor="let col of packageColumns">
                                                     <input class="form-check-input" type="checkbox"
                                                         [(ngModel)]="col.enabled" id="{{col.header}}">
@@ -126,7 +126,7 @@
                                                     </h3>
                                                 </div>
                                             </div>
-                                            <div class="card-body">
+                                            <div class="">
                                                 <div class="form-check m-3">
                                                     <input class="form-check-input" type="checkbox"
                                                         [(ngModel)]="selectionColumnName"
