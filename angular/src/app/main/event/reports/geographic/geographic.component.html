@@ -13,7 +13,7 @@
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <span class="fs-1">
+                                    <span class="fs-1 me-3">
                                         <i class="la la-filter"></i>
                                     </span>
                                     <h3 class="fs-6">
@@ -26,14 +26,14 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="form-group row">
+                                <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("DateRange")}}</label>
                                     <div class="col-md-9">
                                         <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
                                             (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
                                     </div>
                                 </div>
-                                <div class="form-group row">
+                                <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("Type")}}</label>
                                     <div class="col-md-9" *ngIf="!loading">
                                         <select [(ngModel)]="registrantType" (ngModelChange)="filter()"
@@ -69,7 +69,7 @@
                                     </h3>
                                 </div>
                                 <div class="card-toolbar d-print-none">
-                                    <button type="button" class="btn btn-outline-success" style="float:left"
+                                    <button type="button" class="btn btn-outline btn-outline-success btn-active-light-success" style="float:left"
                                         (click)="countriesDT.exportCSV()">
                                         <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}
                                     </button>
