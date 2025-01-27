@@ -26,14 +26,14 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="form-group row">
+                                <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("DateRange")}}</label>
                                     <div class="col-md-9" *ngIf="!loading">
                                         <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
                                             (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
                                     </div>
                                 </div>
-                                <div class="form-group row">
+                                <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("Type")}}</label>
                                     <div class="col-md-9" *ngIf="!loading">
                                         <select [(ngModel)]="registrantType" (ngModelChange)="filter()"
