@@ -215,7 +215,7 @@
                                         </div>
                                         <div class="card-body">
                                             <div class="form-check m-3" *ngFor="let otherField of otherFieldsColumns">
-                                                <input type="form-check-input" type="checkbox"
+                                                <input class="form-check-input" type="checkbox"
                                                     [(ngModel)]="otherField.enabled" id="{{otherField.header}}">
                                                 <label class="form-check-label" for="{{otherField.header}}">
                                                     {{otherField.header}}
