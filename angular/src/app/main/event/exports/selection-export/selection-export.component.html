@@ -46,7 +46,7 @@
                 <div class="row" *ngIf="data != null">
                     <div class="col-md-4" [busyIf]="loading || exporting">
                         <div class="card m-3 p-3 shadow-sm">
-                            <div class="card-header">
+                            <div class="card-header mb-3">
                                 <div class="card-title">
                                     <span class="fs-1">
                                         <i class="flaticon-list"></i>
@@ -67,7 +67,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="card-body">
+                            <div class="">
                                 <div class="row">
 
                                     <div class="col-md-6">
@@ -81,7 +81,7 @@
 
                                     <div class="col-md-6">
                                         <div class="card m-3 p-3 shadow-sm">
-                                            <div class="card-header">
+                                            <div class="card-header mb-3">
                                                 <div class="card-title">
                                                     <!-- <span class="fs-1">
                                                     <i class="flaticon-list"></i>
@@ -91,7 +91,7 @@
                                                     </h3>
                                                 </div>
                                             </div>
-                                            <div class="card-body">
+                                            <div class="">
                                                 <div class="mb-3">
                                                     <label class="form-check form-switch form-check-custom form-check-solid" *ngFor="let col of selectionColumns">
                                                         <input class="form-check-input" type="checkbox" [(ngModel)]="col.enabled">
