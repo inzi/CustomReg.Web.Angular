@@ -5,7 +5,7 @@
                 (click)="deleteDefinition(selectedDefinition)">
                 <i class="la la-trash"></i>
             </button>
-            <div class="kt-subheader__wrapper">
+            <div class="kt-subheader__wrapper d-flex align-items-center gap-2">
                 <div class="btn-group" dropdown>
                     <button id="button-basic" dropdownToggle type="button" class="btn btn-secondary dropdown-toggle"
                         aria-controls="dropdown-basic">
@@ -20,7 +20,7 @@
                                 href="javascript:;" (click)="loadDefinition(definition)">{{definition}}</a></li>
                     </ul>
                 </div>
-                <div class="kt-input-icon--right kt-subheader__search">
+                <div class="flex-grow-1">
                     <input type="text" class="form-control" placeholder="Save As..." id="saveAs" #saveAsInput="ngModel"
                         required name="saveAs" [(ngModel)]="saveAs">
                 </div>
@@ -29,7 +29,7 @@
                     <i class="la la-file-excel-o"></i> {{l("Save")}}
                 </button>
 
-                <button class="btn btn-outline-success" (click)="export()"
+                <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()"
                     [disabled]="!flexGrid?.collectionView?.items?.length" [buttonBusy]="exporting"
                     [busyText]="l('SavingWithThreeDot')">
                     <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
