@@ -72,7 +72,7 @@
 
                                     <div class="col-md-6">
                                         <div class="mb-3">
-                                            <label class="form-check form-check-custom form-check-solid" *ngFor="let col of contactColumns">
+                                            <label class="form-check form-check-custom form-check-solid mb-3" *ngFor="let col of contactColumns">
                                                 <input class="form-check-input" type="checkbox" [(ngModel)]="col.enabled">
                                                 <span class="form-check-label">{{col.header}}</span>
                                             </label>
@@ -93,7 +93,7 @@
                                             </div>
                                             <div class="">
                                                 <div class="mb-3">
-                                                    <label class="form-check form-check-custom form-check-solid" *ngFor="let col of selectionColumns">
+                                                    <label class="form-check form-check-custom form-check-solid mb-3" *ngFor="let col of selectionColumns">
                                                         <input class="form-check-input" type="checkbox" [(ngModel)]="col.enabled">
                                                         <span class="form-check-label">{{col.header}}</span>
                                                     </label>
