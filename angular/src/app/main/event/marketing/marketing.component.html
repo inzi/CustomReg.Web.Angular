@@ -1,6 +1,15 @@
 <div [@routerTransition]>
     <sub-header [title]="'Marketing' | localize">
         <div role="actions">
+            <!--<button class="btn btn-secondary kt-margin-l-10" style="float: left !important;"
+                    [popover]="popTemplate"
+                    containerClass="popoverLarge"
+                    [adaptivePosition]="true"
+                    placement="right"
+                    [outsideClick]="true"
+                    [container]="'sub-header'">
+                <i class="la la-question-circle"></i> About
+            </button>-->
         </div>
     </sub-header>
 
@@ -39,8 +48,7 @@
 
 
 <ng-template #popTemplate>
-
-    <div class="kt-infobox">
+    <div class="kt-infobox" style="position: relative;">
         <div class="kt-infobox__body">
             <div class="kt-infobox__section">
                 <h3 class="kt-infobox__subtitle">Set it and Forget It</h3>
@@ -62,5 +70,4 @@
             </div>
         </div>
     </div>
-
 </ng-template>
