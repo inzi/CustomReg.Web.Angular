@@ -7,9 +7,19 @@
             <div class="card-body">
 
                 <div class="row">
-                    <div class="col-lg-6" *ngIf="event?.settings" [busyIf]="saving">
+                    <div class="" *ngIf="event?.settings" [busyIf]="saving">
 
-                        <div class="card m-3 p-3 shadow-sm">
+                        <div class="card m-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1">
+                                        <i class="la la-gear"></i>
+                                    </span>
+                                    <h3 class="fs-6">
+                                        {{l("General")}}
+                                    </h3>
+                                </div>
+                            </div>
                             <div class="card-body">
 
                                 <div class="mb-3">
