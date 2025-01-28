@@ -1,10 +1,11 @@
 <div [@routerTransition]>
     <sub-header [title]="'Export By Selection' | localize" [description]=flexGrid?.collectionView?.items?.length>
-        <div class="kt-subheader__wrapper">
-            <button class="btn btn-outline-success" (click)="export()"
-                [disabled]="!flexGrid?.collectionView?.items?.length" [buttonBusy]="exporting"
+        <div role="actions">
+            <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()"
+            [disabled]="!enabledColumns?.length" [buttonBusy]="exporting"
                 [busyText]="l('SavingWithThreeDot')">
-                <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
+                <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}
+            </button>
         </div>
     </sub-header>
 
