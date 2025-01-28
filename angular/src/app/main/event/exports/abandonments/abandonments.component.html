@@ -5,9 +5,10 @@
                 (click)="delete(this.flexGrid.selectedItems[0].emailAddress)" [buttonBusy]="exporting"
                 [busyText]="l('SavingWithThreeDot')">
                 <i class="la la-trash"></i> {{l("Delete")}}</button>
-            <button class="btn btn-outline-success" *ngIf="this.flexGrid?.itemsSource.length" (click)="export()"
+            <button class="btn btn-outline btn-outline-success btn-active-light-success" *ngIf="this.flexGrid?.itemsSource.length" (click)="export()"
                 [disabled]="!data?.length" [buttonBusy]="exporting" [busyText]="l('SavingWithThreeDot')">
-                <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
+                <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}
+            </button>
         </div>
     </sub-header>
 
