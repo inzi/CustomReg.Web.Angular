@@ -7,7 +7,7 @@ th {
 }
 
 tbody tr {
-    border-bottom: 1px solid #ebedf2;
+    border-bottom: 1px solid var(--kt-border-color);
 }
 
 tbody tr:last-child {
@@ -15,11 +15,11 @@ tbody tr:last-child {
 }
 
 thead tr {
-    border-bottom: 1px solid #ebedf2;
+    border-bottom: 1px solid var(--kt-border-color);
 }
 
 .kt-section__sub {
-    color: #a7abc3;
+    color: var(--kt-text-muted);
     font-size: 1rem;
     font-weight: 400;
     padding-bottom: 1rem;
