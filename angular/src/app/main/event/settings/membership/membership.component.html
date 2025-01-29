@@ -12,12 +12,12 @@
                         <div *ngIf="!bulkEditEnabled">
                             <div class="btn-group" dropdown>
 
-                                <button class="btn btn-outline-primary" (click)="editMemberModal.show()"
+                                <button class="btn btn-outline btn-outline-primary btn-active-light-primary" (click)="editMemberModal.show()"
                                     [disabled]="loadingItems">
                                     <i class="la la-plus"></i> Add or Edit Single Member
                                 </button>
 
-                                <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle"
+                                <button dropdownToggle type="button" class="btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1"
                                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
                                 </button>
@@ -47,7 +47,7 @@
                                 </div>
                             </div>
 
-                            <button class="btn btn-outline-secondary"
+                            <button class="btn btn-secondary"
                                 (click)="bulkEditEnabled = true; getMembers()">Bulk Edit</button>
                         </div>
 
