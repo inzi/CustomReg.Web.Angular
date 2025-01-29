@@ -159,10 +159,10 @@
                             </div>
                         </form>
                     </div>
-                    <div class="card-footer text-right"
+                    <div class="card-footer text-end"
                         *ngIf="editPackagesEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
                         <span *ngIf="packagesForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
-                        <button role="button" class="btn btn-success" *ngIf="packagesForm.touched" [@fadeInOut]
+                        <button role="button" class="btn btn-success" [@fadeInOut]
                             [disabled]="packagesForm.invalid" [buttonBusy]="loadingPackages" (click)="savePackages()">
                             <span>
                                 <i class="la la-save"></i>
@@ -325,10 +325,10 @@
                             </div>
                         </form>
                     </div>
-                    <div class="card-footer text-right"
+                    <div class="card-footer text-end"
                         *ngIf="editSelectionsEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
                         <span *ngIf="selectionsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
-                        <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched" [@fadeInOut]
+                        <button role="button" class="btn btn-success" [@fadeInOut]
                             [disabled]="selectionsForm.invalid" [buttonBusy]="loadingSelections"
                             (click)="saveSelections()">
                             <span>
