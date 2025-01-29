@@ -132,17 +132,17 @@
                                                             <p>{{ inventoryItem.products.length > 1 ?
                                                                 l("WhatToDoOnSharedMaximumCapacityReached")
                                                                 : l("WhatToDoOnMaximumCapacityReached")}}</p>
-                                                            <div class="kt-radio-list">
-                                                                <label class="kt-radio">
-                                                                    <input type="radio" required
+                                                            <div class="kt-radio-list form-check-group">
+                                                                <label class="kt-radio form-check mb-5">
+                                                                    <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
                                                                         [value]="1"> {{l("Hide")}}
                                                                     <span></span>
                                                                 </label>
-                                                                <label class="kt-radio" [tooltip]="l('DisableTooltip')"
+                                                                <label class="kt-radio form-check" [tooltip]="l('DisableTooltip')"
                                                                     container="body">
-                                                                    <input type="radio" required
+                                                                    <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
                                                                         [value]="2"> {{l("Disable")}}
@@ -298,17 +298,17 @@
                                                             <p>{{ inventoryItem.products.length > 1 ?
                                                                 l("WhatToDoOnSharedMaximumCapacityReached")
                                                                 : l("WhatToDoOnMaximumCapacityReached")}}</p>
-                                                            <div class="kt-radio-list">
-                                                                <label class="kt-radio">
-                                                                    <input type="radio" required
+                                                            <div class="kt-radio-list form-check-group">
+                                                                <label class="kt-radio form-check mb-5">
+                                                                    <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
                                                                         [value]="1"> {{l("Hide")}}
                                                                     <span></span>
                                                                 </label>
-                                                                <label class="kt-radio" [tooltip]="l('DisableTooltip')"
+                                                                <label class="kt-radio form-check" [tooltip]="l('DisableTooltip')"
                                                                     container="body">
-                                                                    <input type="radio" required
+                                                                    <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
                                                                         [value]="2"> {{l("Disable")}}
