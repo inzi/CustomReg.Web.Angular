@@ -39,7 +39,13 @@
                          [withTimepicker]="true"
                          [(date)]="period.endTime"
                          (dateChange)="sort()"
-                         [bsConfig]="{ withTimepicker: true, dateInputFormat: 'MM/DD/YYYY h:mm A', adaptivePosition: true }"
+                         [bsConfig]="{ 
+                            
+                           dateInputFormat: 'MM/DD/YYYY h:mm A', 
+                           adaptivePosition: true,
+                           outsideClick: false,
+                           allowClickOnDatepicker: true
+                         }"
                          required />
                 </td>
                 <td *ngIf="period.endTimeFixedToEventMilestone">

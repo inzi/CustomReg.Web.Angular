@@ -1,3 +1,14 @@
 th.product-name {
     width: 30%;
 }
+
+th {
+    font-weight: 600;
+}
+
+.kt-section__sub {
+    color: #a7abc3;
+    font-size: 1rem;
+    font-weight: 400;
+    padding-bottom: 1rem;
+}
