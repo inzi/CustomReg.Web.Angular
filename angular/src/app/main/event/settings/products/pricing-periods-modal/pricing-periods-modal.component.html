@@ -31,8 +31,16 @@
                 </td>
                 <td> <span class="mx-3">until</span> </td>
                 <td *ngIf="!period.endTimeFixedToEventMilestone">
-                  <datetime-picker name="endTime-{{period.id}}" [(ngModel)]="period.endTime" (ngModelChange)="sort()"
-                    required></datetime-picker>
+                  <input type="text"
+                         class="form-control"
+                         name="endTime-{{period.id}}"
+                         bsDatepicker
+                         datePickerLuxonModifier
+                         [withTimepicker]="true"
+                         [(date)]="period.endTime"
+                         (dateChange)="sort()"
+                         [bsConfig]="{ withTimepicker: true, dateInputFormat: 'MM/DD/YYYY h:mm A', adaptivePosition: true }"
+                         required />
                 </td>
                 <td *ngIf="period.endTimeFixedToEventMilestone">
                   <span class="badge badge-secondary">{{ "EndOfEvent" | localize }}</span>
