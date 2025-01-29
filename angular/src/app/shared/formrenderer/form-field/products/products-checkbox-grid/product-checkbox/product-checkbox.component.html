@@ -2,7 +2,7 @@
     <td class="product-row">
         <form [formGroup]="formGroup">
             <label class="kt-checkbox" [class.kt-checkbox--disabled]="formGroup.disabled">
-                <input type="checkbox" class="form-check-input" formControlName="selected" [attr.disabled]="formGroup.disabled ? true : null" />
+                <input type="checkbox" class="form-check-input me-3" formControlName="selected" [attr.disabled]="formGroup.disabled ? true : null" />
                 <!-- attr.disabled is needed until this issue is resolved: https://github.com/angular/angular/issues/11763-->
                 {{ field.description.label }}
                 <i *ngIf="field.description.tooltip" class="la la-question-circle" [popover]="popTemplate" triggers="mouseenter:mouseleave"
@@ -21,13 +21,13 @@
             </div>
         </form>
     </td>
-    <td class="product-soldout text-right" *ngIf="renderedForm.productForField(field)?.soldOut; else showPrice">
+    <td class="product-soldout text-end" *ngIf="renderedForm.productForField(field)?.soldOut; else showPrice">
         <span class="text-muted">
             SOLD OUT
         </span>
     </td>
     <ng-template #showPrice>
-        <td class="product-price active text-right">
+        <td class="product-price active text-end">
             <div>
                 {{ renderedForm.productForField(field) | 
                     productPrice: renderedForm.settings.currencyCode }}

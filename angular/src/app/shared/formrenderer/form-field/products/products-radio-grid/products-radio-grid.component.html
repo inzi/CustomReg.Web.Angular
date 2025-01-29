@@ -27,7 +27,7 @@
               </th>
               <ng-container *ngIf="showPricingPeriodLayout; else noPricingPeriodsHeader">
                 <ng-container *ngFor="let pricingPeriod of allPricingPeriods">
-                  <th *ngIf="pricingPeriod.isCurrentPricingPeriod; else notCurrent" class="bg-secondary text-right">
+                  <th *ngIf="pricingPeriod.isCurrentPricingPeriod; else notCurrent" class="bg-secondary text-end">
                     <div *ngIf="field.description.header" class="kt-checkboxbadge m-badge--metal m-badge--wide">
                       <div class="ribbon-sub ribbon-clip" [style.background-color]="renderedForm.colors.primary"></div>
                       {{field.description.header}}
@@ -35,20 +35,20 @@
                     <div class="ribbon-content pricing-period" *ngIf="allPricingPeriods?.length > 1">{{pricingPeriod.description}}</div>
                   </th>
                   <ng-template #notCurrent>
-                    <th class="text-right">
+                    <th class="text-end">
                       {{pricingPeriod.description}}
                     </th>
                   </ng-template>
                 </ng-container>
               </ng-container>
               <ng-template #noPricingPeriodsHeader>
-                <th class="text-right" *ngIf="field.description.header; else noHeaderText">
+                <th class="text-end" *ngIf="field.description.header; else noHeaderText">
                   <div *ngIf="field.description.header" class="kt-checkboxbadge m-badge--metal m-badge--wide">
                     <div class="ribbon-sub ribbon-clip"></div> {{field.description.header}}
                   </div>
                 </th>
                 <ng-template #noHeaderText>
-                  <th class="text-right"></th>
+                  <th class="end"></th>
                 </ng-template>
               </ng-template>
             </tr>
@@ -59,14 +59,15 @@
 
                 <td>
                   <label class="kt-radio" [class.kt-radio--disabled]="child.control.disabled">
+                    <input type="radio" class="form-check-input me-3" formControlName="productId" [value]="renderedForm.productForField(child).id"
+                      [attr.disabled]="child.control.disabled ? true : null" />
                     {{ child.description.label }}
                     <i *ngIf="child.description.tooltip" class="la la-question-circle" [popover]="popTemplate" triggers="mouseenter:mouseleave"
                       container="body"></i>
                     <ng-template #popTemplate>
                       <div [froalaView]="child.description.tooltip"></div>
                     </ng-template>
-                    <input type="radio" formControlName="productId" [value]="renderedForm.productForField(child).id"
-                      [attr.disabled]="child.control.disabled ? true : null" />
+                    
                     <!-- attr.disabled is needed until this issue is resolved: https://github.com/angular/angular/issues/11763 -->
                     <span></span>
                   </label>
@@ -79,7 +80,7 @@
                   </div>
                 </td>
                 <ng-container *ngIf="allPricingPeriods?.length; else noPricingPeriods">
-                  <td *ngFor="let pricingPeriod of allPricingPeriods" class="product-price text-right" [ngClass]="{
+                  <td *ngFor="let pricingPeriod of allPricingPeriods" class="product-price text-end" [ngClass]="{
                                   'bg-secondary': pricingPeriod.id === currentPricingPeriodId,
                                   'border': pricingPeriod.id === currentPricingPeriodId && field.control.value === renderedForm.productForField(child).id,                              
                                   'border-success': pricingPeriod.id === currentPricingPeriodId && field.control.value === renderedForm.productForField(child).id     
@@ -104,7 +105,7 @@
                   </td>
                 </ng-container>
                 <ng-template #noPricingPeriods>
-                  <td class="product-price text-right">
+                  <td class="product-price text-end">
                     <div>
                         {{ renderedForm.productForField(child) | productPrice: renderedForm.settings.currencyCode }}
                     </div>
