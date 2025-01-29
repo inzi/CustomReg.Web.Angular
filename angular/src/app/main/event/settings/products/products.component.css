@@ -6,6 +6,18 @@ th {
     font-weight: 600;
 }
 
+tbody tr {
+    border-bottom: 1px solid #ebedf2;
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+thead tr {
+    border-bottom: 1px solid #ebedf2;
+}
+
 .kt-section__sub {
     color: #a7abc3;
     font-size: 1rem;
