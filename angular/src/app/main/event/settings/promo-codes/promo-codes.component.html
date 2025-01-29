@@ -1,17 +1,17 @@
 <div [@routerTransition]>
     <sub-header [title]="'PromoCodesSettings' | localize" [description]="'PromoCodesSettingsHeaderInfo' | localize">
         <div role="actions">
-            <button class="btn btn-lg btn-success" (click)="saveFromEdit()" [buttonBusy]="saving"
-                [busyText]="l('ProcessingWithThreeDot')" *ngIf="!validationErrors?.length">{{l("Save")}}</button>
+            <button class="btn btn-lg btn-success me-1" (click)="saveFromEdit()" [buttonBusy]="saving"
+                [busyText]="l('ProcessingWithThreeDot')" *ngIf="!validationErrors?.length"><i class="la la-save"></i>{{l("Save")}}</button>
             <button type="button" *ngIf="editing" class="kt-btn btn btn-secondary" (click)="cancelEdit()"><i
                     class="la la-undo"></i>
                 {{l("Cancel")}}
             </button>
 
             <ng-container *ngIf="!editing && !isReadOnly">
-                <div class="btn-group show" dropdown>
-                    <button id="products" dropdownToggle type="button" class="btn btn-secondary dropdown-toggle">
-                        Product Columns <span class="caret"></span>
+                <div class="btn-group" dropdown>
+                    <button id="products" dropdownToggle type="button" class="btn btn-secondary dropdown-toggle me-1">
+                        Product Columns
                     </button>
                     <div class="dropdown-menu" *dropdownMenu role="menu" aria-labelledby="products">
                         <a class="dropdown-item" (click)="filterProductColumn(null)">Show All Products</a>
@@ -21,9 +21,9 @@
                             *ngFor="let selection of event.selections">{{selection.name}}</a>
                     </div>
                 </div>
-                <button class="btn btn-secondary" (click)="exportExcelFile()">
+                <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="exportExcelFile()">
                     <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}</button>
-                <button class="btn kt-subheader__btn-primary" (click)="editPromoCodeModal.show()" [disabled]="loading">
+                <button class="btn btn-primary" (click)="editPromoCodeModal.show()" [disabled]="loading">
                     <i class="la la-plus"></i> Add or Edit Code
                 </button>
             </ng-container>
