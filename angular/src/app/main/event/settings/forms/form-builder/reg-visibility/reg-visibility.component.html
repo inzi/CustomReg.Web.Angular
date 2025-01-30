@@ -12,11 +12,11 @@
 
     <div class="form-group mb-3">
       <div class="btn-group">
-        <button class="btn" [class.btn-success]="!field.hidden" [class.btn-default]="field.hidden" (click)="markAsVisible()">
+        <button class="btn" [class.btn-success]="!field.hidden" [class.btn-secondary]="field.hidden" (click)="markAsVisible()">
           <i class="la la-eye"></i>
           {{l("Visible")}}
         </button>
-        <button class="btn" [class.btn-danger]="field.hidden" [class.btn-default]="!field.hidden" (click)="markAsHidden()">
+        <button class="btn" [class.btn-danger]="field.hidden" [class.btn-secondary]="!field.hidden" (click)="markAsHidden()">
           <i class="la la-eye-slash"></i>
           {{l("Hidden")}}
         </button>
@@ -35,15 +35,15 @@
         </div>
       </div>
 
-      <button class="btn btn-sm btn-secondary" (click)="addVisibilityRule()">{{l("AddRule")}}
+      <button class="btn btn-sm btn-secondary mb-3" (click)="addVisibilityRule()">{{l("AddRule")}}
       </button>
     </div>
 
     <div *ngIf="['html-content', 'hidden-field'].indexOf(field.type) < 0">
       <!-- do not show disabled rules for these types -->
       <div class="form-group">
-        <div class="btn-group">
-          <button class="btn" [class.btn-brand]="!field.disabled" [class.btn-secondary]="field.disabled"
+        <div class="btn-group mb-3">
+          <button class="btn" [class.btn-primary]="!field.disabled" [class.btn-secondary]="field.disabled"
             (click)="markAsEnabled();">
             <i class="la la-thumbs-o-up"></i>
             {{l("Enabled")}}
