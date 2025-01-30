@@ -43,28 +43,26 @@
 
                 <!-- Begin Steps -->
                 <registration-step-list [registerSteps]="formDefinition?.steps" (onDelete)="resetToolbox()"
-                    (onChange)="isDirty = true" class="card shadow-sm m-3 p-3"></registration-step-list>
+                    (onChange)="isDirty = true"></registration-step-list>
                 <!-- End Steps -->
 
 
-                <div class="kt-portlet light bg-inverse card shadow-sm m-3 p-3" *ngIf="formDefinition">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    Summary Page
-                                    <small>
-                                        Example
-                                    </small>
-                                </h3>
+                <div class="card light bg-inverse shadow-sm mb-6" *ngIf="formDefinition">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-title">
+                                Summary Page
+                                <small>
+                                    Example
+                                </small>
                             </div>
                         </div>
-                        <div class="kt-portlet__head-toolbar">
-                            <div class="kt-portlet__head-group">
+                        <div class="card-toolbar">
+                            <div class="card-group">
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body form">
+                    <div class="card-body form">
                         <app-wysiwyg name="summaryPageContent" [(ngModel)]="formDefinition.content.summaryPageContent">
                         </app-wysiwyg>
 
@@ -76,20 +74,18 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12 col-sm-12">
-                                    <div class="kt-portlet grey solid">
-                                        <div class="kt-portlet__head">
-                                            <div class="kt-portlet__head-label">
-                                                <div class="kt-portlet__head-label">
-                                                    <h3 class="kt-portlet__head-title">
-                                                        Shopping Cart
-                                                        <small>
-                                                            Example
-                                                        </small>
-                                                    </h3>
+                                    <div class="card grey solid">
+                                        <div class="card-header">
+                                            <div class="card-title">
+                                                <div class="card-title">
+                                                    Shopping Cart
+                                                    <small>
+                                                        Example
+                                                    </small>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="kt-portlet__body">
+                                        <div class="card-body">
                                             <div class="table-responsive">
                                                 <table class="table table-hover table-bordered table-striped">
                                                     <thead>
@@ -142,39 +138,35 @@
                     </div>
                 </div>
 
-                <div class="kt-portlet box blue-oleo card shadow-sm m-3 p-3">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    {{l("Payment")}}
-                                    <small>
-                                        Example
-                                    </small>
-                                </h3>
+                <div class="card box blue-oleo shadow-sm mb-6">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-title">
+                                {{l("Payment")}}
+                                <small>
+                                    Example
+                                </small>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="kt-portlet light bg-inverse card shadow-sm m-3 p-3" *ngIf="formDefinition">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    Confirmation Page
-                                    <small>
-                                        Example
-                                    </small>
-                                </h3>
+                <div class="card light bg-inverse shadow-sm mb-6" *ngIf="formDefinition">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-title">
+                                Confirmation Page
+                                <small>
+                                    Example
+                                </small>
                             </div>
                         </div>
-                        <div class="kt-portlet__head-toolbar">
-                            <div class="kt-portlet__head-group">
+                        <div class="card-toolbar">
+                            <div class="card-group">
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body form">
+                    <div class="card-body form">
                         <app-wysiwyg name="confirmationPageContent"
                             [(ngModel)]="formDefinition.content.confirmationPageContent"></app-wysiwyg>
                     </div>
