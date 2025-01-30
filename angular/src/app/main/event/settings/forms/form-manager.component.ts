@@ -7,6 +7,7 @@ import { EventServiceProxy, FormListDto, FormEditDetailsDto, FormType } from '@s
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
 import { DateTime } from 'luxon';
+import * as moment from 'moment';
 
 @Component({
     selector: 'form-manager',
@@ -66,15 +67,12 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
         }
     }
 
-    editDetails(form: FormListDto) {
+    editDetails(form: any) {
         this.editingDetailsFor = form;
         this.modelToSave = {
-            type: form.type,
-            name: form.name,
-            description: form.description,
-            isActive: form.isActive,
-            activeUntil: form.activeUntil.toJSDate() && form.activeUntil.toJSDate(),
-            inactiveHtmlContent: form.inactiveHtmlContent
+            ...form,
+            // Only convert activeUntil if it exists
+            activeUntil: form.activeUntil ? moment(form.activeUntil).toDate() : null
         };
     }
 
