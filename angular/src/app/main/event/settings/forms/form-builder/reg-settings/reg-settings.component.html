@@ -1,21 +1,19 @@
-<div class="kt-portlet">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
+<div class="card mb-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <div class="card-icon">
+                <span class="card-icon">
                     <i class="flaticon-list-3"></i>
                 </span>
-                <h3 class="kt-portlet__head-title">
-                    {{l("Settings")}}
-                </h3>
+                {{l("Settings")}}
             </div>
         </div>
-        <div class="kt-portlet__head-toolbar">
-            <div class="kt-portlet__head-group">
+        <div class="card-toolbar">
+            <div class="card-group">
             </div>
         </div>
     </div>
-    <div class="kt-portlet__body">
+    <div class="card-body">
 
         <app-multi-tool-type [(type)]="field.type"></app-multi-tool-type>
 

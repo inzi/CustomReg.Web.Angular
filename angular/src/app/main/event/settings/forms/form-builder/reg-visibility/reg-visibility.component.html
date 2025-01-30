@@ -1,20 +1,16 @@
-<div class="kt-portlet">
-  <div class="kt-portlet__head">
-    <div class="kt-portlet__head-label">
-      <div class="kt-portlet__head-label">
-        <span class="kt-portlet__head-icon">
-          <i class="flaticon-light"></i>
-        </span>
-        <h3 class="kt-portlet__head-title">
-          {{l("Visibility")}}
-          <i class="la la-question-circle" [tooltip]="l('VisibilityTooltip')" container="body"></i>
-        </h3>
-      </div>
+<div class="card mb-3 p-3 shadow-sm">
+  <div class="card-header">
+    <div class="card-title">
+      <span class="card-icon">
+        <i class="flaticon-light"></i>
+      </span>
+      {{l("Visibility")}}
+      <i class="la la-question-circle" [tooltip]="l('VisibilityTooltip')" container="body"></i>
     </div>
   </div>
-  <div class="kt-portlet__body">
+  <div class="card-body">
 
-    <div class="form-group">
+    <div class="form-group mb-3">
       <div class="btn-group">
         <button class="btn" [class.btn-success]="!field.hidden" [class.btn-default]="field.hidden" (click)="markAsVisible()">
           <i class="la la-eye"></i>
@@ -42,8 +38,6 @@
       <button class="btn btn-sm btn-secondary" (click)="addVisibilityRule()">{{l("AddRule")}}
       </button>
     </div>
-
-    <hr />
 
     <div *ngIf="['html-content', 'hidden-field'].indexOf(field.type) < 0">
       <!-- do not show disabled rules for these types -->

@@ -1,21 +1,17 @@
-<div class="kt-portlet">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="flaticon-interface-1"></i>
-                </span>
-                <h3 class="kt-portlet__head-title">
-                    {{l("Validation")}}
-                </h3>
-            </div>
+<div class="card mb-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon-interface-1"></i>
+            </span>
+            {{l("Validation")}}
         </div>
-        <div class="kt-portlet__head-toolbar">
-            <div class="kt-portlet__head-group">
+        <div class="card-toolbar">
+            <div class="card-group">
             </div>
         </div>
     </div>
-    <div class="kt-portlet__body">
+    <div class="card-body">
         <div *ngFor="let validation of field?.validations">
             <label class="form-check form-switch form-check-custom form-check-solid">
                 <input [name]="validation.type" class="form-check-input" type="checkbox" [(ngModel)]="validation.enabled"
