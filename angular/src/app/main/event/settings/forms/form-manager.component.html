@@ -131,9 +131,9 @@
                                 </div>
 
                                 <div class="row">
-                                    <div class="col-md-6 mb-6"
+                                    <div class="col-md-10 mb-6"
                                         *ngIf="modelToSave.type === formTypes.Public && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
-                                        <div dropdown class="input-group">
+                                        <div dropdown class="input-group flex-nowrap">
                                             <div class="input-group-prepend open">
                                                 <button dropdownToggle type="button" class="btn dropdown-toggle"
                                                     [class.btn-success]="modelToSave.isActive"
@@ -142,21 +142,21 @@
                                                 </button>
                                                 <ul *dropdownMenu class="dropdown-menu">
                                                     <li>
-                                                        <a (click)="modelToSave.isActive = true"> {{l("Active")}} </a>
+                                                        <a (click)="modelToSave.isActive = true" class="dropdown-item cursor-pointer"> {{l("Active")}} </a>
                                                     </li>
                                                     <li>
-                                                        <a (click)="modelToSave.isActive = false"> {{l("Inactive")}}
+                                                        <a (click)="modelToSave.isActive = false" class="dropdown-item cursor-pointer"> {{l("Inactive")}}
                                                         </a>
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <input type="text" class="form-control" *ngIf="modelToSave.isActive"
+                                            <input type="text" class="form-control" style="width: 100%; font-size: clamp(8px, 3vw, 14px);" *ngIf="modelToSave.isActive"
                                                 #activeUntil name="activeUntil" [(ngModel)]="modelToSave.activeUntil"
                                                 [placeholder]="l('ActiveUntil...')" bsDatepicker>
-                                            <span class="input-group-addon" *ngIf="modelToSave.isActive">
-                                                <i class="la la-question-circle" [tooltip]="l('ActiveUntilTooltip')"
-                                                    container="body"></i>
-                                            </span>
+                                            <div class="input-group-append" *ngIf="modelToSave.isActive">
+                                                <i class="la la-question-circle ms-2" [tooltip]="l('ActiveUntilTooltip')"
+                                                    container="body" style="margin-top: 10px;"></i>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-md-12" *ngIf="!modelToSave.isActive || modelToSave.activeUntil">
