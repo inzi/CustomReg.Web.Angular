@@ -2,7 +2,7 @@
     <sub-header [title]="'FormsSettings' | localize" [description]="'FormsSettingsHeaderInfo' | localize">
         <div role="actions">
             <ng-container *ngIf="!editingDetailsFor">
-                <button type="button" class="btn btn-brand" [buttonBusy]="saving"
+                <button type="button" class="btn btn-primary" [buttonBusy]="saving"
                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Create')"
                     (click)="addForm()">
                     &nbsp; {{l("NewForm")}} &nbsp;
@@ -16,21 +16,19 @@
                         (click)="cancelSwap()">
                         <i class="la la-close"></i> {{l("CancelSwap")}}
                     </button>
-                    <div class="btn-group mr-5" dropdown>
+                    <div class="btn-group me-5" dropdown>
                         <button type="button" dropdownToggle class="btn btn-secondary dropdown-toggle">
                             {{l("ManageForm")}}
                         </button>
-                        <ul class="dropdown-menu pull-right" *dropdownMenu>
+                        <ul class="dropdown-menu dropdown-menu-end" *dropdownMenu>
                             <li *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')">
-                                <a (click)="copy()"> {{l("CopyForm")}} </a>
+                                <a class="dropdown-item cursor-pointer" (click)="copy()">{{l("CopyForm")}}</a>
                             </li>
-                            <li
-                                *ngIf="forms.length > 1 && permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')">
-                                <a (click)="swap(editingDetailsFor)"> {{l("SwapForm")}} </a>
+                            <li *ngIf="forms.length > 1 && permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')">
+                                <a class="dropdown-item cursor-pointer" (click)="swap(editingDetailsFor)">{{l("SwapForm")}}</a>
                             </li>
-                            <li class="divider"> </li>
                             <li *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Delete')">
-                                <a (click)="delete()"> {{l("DeleteForm")}} </a>
+                                <a class="dropdown-item cursor-pointer" (click)="delete()">{{l("DeleteForm")}}</a>
                             </li>
                         </ul>
                     </div>
