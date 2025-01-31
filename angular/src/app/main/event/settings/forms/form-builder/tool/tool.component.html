@@ -7,7 +7,7 @@
     </div>
   </ng-template>
 
-  <div class="card grouped-tool border border-secondary border-1" *ngIf="field?.children?.length; else noChildren">
+  <div class="card grouped-tool border border-secondary border-1" style="background: rgba(137, 137, 137, 0.1);" *ngIf="field?.children?.length; else noChildren">
 
     <div class="card-title m-1 fs-7 fw-bold" (click)="selectField(field)">
       <div>
