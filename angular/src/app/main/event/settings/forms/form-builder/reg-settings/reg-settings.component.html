@@ -51,7 +51,7 @@
                 [class.edited]="field.afterText" name="afterText">
             <span class="help-block"></span>
         </div>
-        <div *ngIf="field.value != null" class="form-group has-info">
+        <div *ngIf="field.value != null" class="form-group has-info mb-6">
             <label class="form-label fs-6 fw-bold">{{l("Value")}}</label>
             <input type="text" class="form-control" maxlength="512" [(ngModel)]="field.value"
                 [class.edited]="field.value" name="value">
@@ -69,24 +69,24 @@
                         <label></label>
                     </div>
                 </div>-->
-        <div *ngIf="field.html != null" class="form-group">
+        <div *ngIf="field.html != null" class="form-group mb-6">
             <label class="form-label fs-6 fw-bold">{{l("HtmlContent")}}</label>
             <app-wysiwyg name="htmlContent" [(ngModel)]="field.html" [inline]="true"></app-wysiwyg>
         </div>
-        <div *ngIf="field.seatSectionName != null" class="form-group">
+        <div *ngIf="field.seatSectionName != null" class="form-group mb-6">
             <label class="form-label fs-6 fw-bold">Section Name (Must be Unique)</label>
             <input type="text" class="form-control" maxlength="128" [(ngModel)]="field.seatSectionName"
                 [class.edited]="field.seatSectionName" name="seatSectionName">
             <span class="help-block"></span>
         </div>
-        <div *ngIf="field.quantityFromSelectionId != null" class="form-group">
+        <div *ngIf="field.quantityFromSelectionId != null" class="form-group mb-6">
             <label class="form-label fs-6 fw-bold">Quantity: 1 or Get from Selection:</label>
             <select class="form-control" [(ngModel)]="field.quantityFromSelectionId">
                 <option [ngValue]="null"></option>
                 <option [ngValue]="selection.id"*ngFor="let selection of event.selections">{{selection.name}}</option>
             </select>
         </div>
-        <div *ngIf="field.seatMap != null" class="form-group">
+        <div *ngIf="field.seatMap != null" class="form-group mb-6">
             <label class="form-label fs-6 fw-bold">Seat Map</label>
             <textarea name="seatMap" [(ngModel)]="field.seatMap" rows="7" cols="50" class="form-control"></textarea>
             <strong>a</strong> represents a seat.  <br />
