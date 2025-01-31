@@ -28,7 +28,6 @@
       <div *ngIf="!loadingSelections && selections?.length; else noSelections">
 
         <div *ngFor="let selection of selectedSelections">
-
           <div class="form-group clearfix d-flex align-items-center mb-3">
             <label class="form-check form-check-custom form-check-solid mb-0">
               <input type="checkbox" 
@@ -48,21 +47,19 @@
               </button>
             </div>
           </div>
-
         </div>
 
         <div *ngFor="let selection of unSelectedSelections">
-
-          <div class="form-group">
-            <button class="btn btn-sm btn-secondary mr-2 mb-3" (click)="selectSelection(selection)">
-              <i class="la la-square-o"></i>
-            </button>
-            <span>{{selection.name}}</span>
+          <div class="form-group mb-6">
+            <label class="form-check form-check-custom form-check-solid">
+              <input type="checkbox" 
+                     class="form-check-input mr-2" 
+                     [checked]="false"
+                     (change)="selectSelection(selection)">
+              <span class="form-check-label">{{selection.name}}</span>
+            </label>
           </div>
-
         </div>
-
-
 
         <div class="group-type-settings">
           <div class="form-group">
@@ -102,7 +99,6 @@
             </label>
           </div>
         </div>
-
 
       </div>
 
