@@ -113,7 +113,9 @@
                                             </button>
                                             <ng-template #checkoutNav>
                                                 <button type="button" *ngIf="canAddAnotherRegistrant"
-                                                    class="btn btn-dark" (click)="addAnotherRegistrant()"
+                                                    class="btn btn-dark d-inline-block text-wrap" 
+                                                    style="white-space: normal; max-width: 130px;"
+                                                    (click)="addAnotherRegistrant()"
                                                     [disabled]="!navigation.canNavigateToNextStep">
                                                     {{renderedForm.verbiage.addAnotherRegistrant}}
                                                     <i class="la la-user-plus"></i>
