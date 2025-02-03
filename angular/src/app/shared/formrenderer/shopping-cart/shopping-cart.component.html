@@ -1,32 +1,30 @@
-<div class="kt-portlet" *ngIf="shoppingCart.currentRegistrant.registrant.productSales?.length">
-  <div class="kt-portlet__head">
-    <div class="kt-portlet__head-label">
-      <h3 class="kt-portlet__head-title">
+<div class="card" *ngIf="shoppingCart.currentRegistrant.registrant.productSales?.length">
+  <div class="card-header">
+    <div class="card-title">
         {{"RegistrationBasketHeader" | localize}}
-      </h3>
     </div>
   </div>
-  <div class="kt-portlet__body">
-    <div class="kt-widget13">
-      <div class="kt-widget13__item" *ngFor="let sale of shoppingCart.currentRegistrant.registrant.productSales">
-        <span class="kt-widget13__desc">
+  <div class="card-body">
+    <div class="">
+      <div class="d-flex align-items-center py-4" *ngFor="let sale of shoppingCart.currentRegistrant.registrant.productSales">
+        <span class="d-flex flex-column flex-grow-1 pe-4">
           {{sale.saleName}}
           <span *ngIf="sale.quantity > 1">
             &nbsp;
             <span class="quantity badge badge-primary">{{sale.quantity}} </span>
           </span>
         </span>
-        <span class="kt-widget13__text kt-widget13__text--bold">
+        <span class="fw-bold">
           {{shoppingCart.currentRegistrant.totalPrice(sale) | currency: shoppingCart.renderedForm.settings.currencyCode }}
         </span>
       </div>
-      <div class="kt-widget13__item">
-        <span class="kt-widget13__desc">
+      <div class="d-flex align-items-center py-4">
+        <span class="d-flex flex-column flex-grow-1 pe-4">
           {{l("ShoppingCartTotalForPart1")}}
           <span *ngIf="shoppingCart.currentRegistrant.firstLastName"> {{l("ShoppingCartTotalForPart2")}}
             {{shoppingCart.currentRegistrant.firstLastName}}</span>
         </span>
-        <span class="kt-widget13__text  kt-font-brand kt-widget13__text--bold">
+        <span class="text-dark-75 fw-bold text-primary">
           {{shoppingCart.currentRegistrant?.total | currency: shoppingCart.renderedForm.settings.currencyCode }}
         </span>
       </div>
