@@ -1,13 +1,13 @@
 <div id="summary-screen">
     <div class="row">
         <div class="col-md-6" *ngFor="let registrantBasket of registrants">
-            <div class="kt-portlet">
-                <div class="kt-portlet__head">
-                    <div class="kt-portlet__head-label">
-                        <span class="kt-portlet__head-icon">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span class="card-icon">
                             <i class="flaticon-user-ok"></i>
                         </span>
-                        <h3 class="kt-portlet__head-title">
+                        <h3 class="card-title">
                             {{registrantBasket.fullName}}
                         </h3>
                     </div>
@@ -18,7 +18,7 @@
                             <i class="la la-pencil"></i> </button>
                     </div> -->
                 </div>
-                <div class="kt-portlet__body">
+                <div class="card-body">
                     <div class="mb-3" *ngIf="registrantBasket.registrant.companyName">{{registrantBasket.registrant.companyName}}</div>
                     <app-address-display *ngIf="registrantBasket.registrant.address"
                         [address]="registrantBasket.registrant.address"></app-address-display>
@@ -37,25 +37,24 @@
     </div>
     <div class="row" *ngIf="shoppingCart.hasProducts">
         <div class="col-md-12 col-sm-12">
-            <div class="kt-portlet">
-                <div class="kt-portlet__head">
-                    <div class="kt-portlet__head-label">
-                        <div class="kt-portlet__head-label">
-                            <span class="kt-portlet__head-icon">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-title">
+                            <span class="card-icon">
                                 <i class="flaticon-cart"></i>
                             </span>
-                            <h3 class="kt-portlet__head-title">
+                            <h3 class="card-title">
                                 {{l("RegistrationBasketHeader")}}
                             </h3>
                         </div>
                     </div>
                 </div>
-                <div class="kt-portlet__body">
+                <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-hover table-bordered m-table m-table--head-no-border">
+                        <table class="table table-hover table-bordered m-table m-table--head-no-border restore-first-column-padding">
                             <thead>
                                 <tr>
-                                    <th *ngIf="shoppingCart.registrants?.length > 1"></th>
                                     <th> {{l("Product")}} </th>
                                     <ng-container *ngIf="shoppingCart.hasBalance">
                                         <th> {{l("Price")}} </th>
@@ -72,8 +71,6 @@
                                 <ng-container *ngFor="let registrantBasket of shoppingCart.registrants">
                                     <tr class="selection-summary-row"
                                         *ngFor="let sale of registrantBasket.registrant.productSales">
-                                        <th *ngIf="shoppingCart.registrants?.length > 1" class="bold">
-                                            {{registrantBasket.firstLastName}}</th>
                                         <td>
                                             {{sale.saleName}}
                                         </td>
@@ -103,8 +100,8 @@
     </div>
     <div class="row" *ngIf="shoppingCart.hasProducts && shoppingCart.hasBalance">
         <div class="col-md-6 offset-md-6">
-            <div class="kt-portlet">
-                <div class="kt-portlet__body">
+            <div class="">
+                <div class="">
                     <div *ngIf="shoppingCart.multiRegDiscount;">
                         <div class="row static-info align-reverse">
                             <div class="col-md-8 name"> {{l("GroupRegistrationSubtotal")}}: </div>
