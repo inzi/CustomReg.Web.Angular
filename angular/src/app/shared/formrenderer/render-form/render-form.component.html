@@ -177,9 +177,9 @@
 
                                         <ng-container *ngIf="shoppingCart.hasBalance; else noPaymentRequired">
 
-                                            <div class="form-group"
+                                            <div class="text-end form-group"
                                                 *ngIf="renderedForm.paymentSettings.acceptCC && !poEnabled">
-                                                <button type="submit" class="btn btn-lg"
+                                                <button type="submit" class="btn btn-secondary"
                                                     [class.btn-success]="renderedForm.summaryPageForm.valid"
                                                     [disabled]="renderedForm.summaryPageForm.invalid"
                                                     [buttonBusy]="creditCardModal.isVisible || paying"
