@@ -26,30 +26,28 @@
 
                 <div class="kt-portlet" *ngIf="!renderedForm.active">
                     <div class="kt-portlet__body kt-portlet__body--fit">
-                        <div class="kt-grid kt-wizard-v3 kt-wizard-v3--white">
-                            <div class="kt-grid__item kt-grid__item--fluid kt-wizard-v3__wrapper">
-                                <!--begin: Form Wizard Form-->
-                                <form class="kt-form" id="kt_form" novalidate="novalidate">
-                                    <!--begin: Form Wizard Step 1-->
-                                    <div class="kt-wizard-v3__content" data-ktwizard-type="step-content"
-                                        data-ktwizard-state="current">
-                                        <div class="kt-form__section">
-                                            <div class="kt-wizard-v3__form">
-                                                
-                                                <div [froalaView]="form.inactiveHtmlContent"></div>
+                        <div class="kt-grid kt-wizard-v3">
+                            <!--begin: Form Wizard Form-->
+                            <form class="kt-form" id="kt_form" novalidate="novalidate">
+                                <!--begin: Form Wizard Step 1-->
+                                <div class="kt-wizard-v3__content" data-ktwizard-type="step-content"
+                                    data-ktwizard-state="current">
+                                    <div class="kt-form__section">
+                                        <div class="kt-wizard-v3__form">
+                                            
+                                            <div [froalaView]="form.inactiveHtmlContent"></div>
 
-                                            </div>
                                         </div>
                                     </div>
-                                </form>
-                            </div>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
 
                 <div class="card" *ngIf="renderedForm.active">
                     <div class="card-body p-0">
-                        <div class="kt-grid kt-wizard-v3 kt-wizard-v3--white">
+                        <div class="kt-grid kt-wizard-v3">
                             <div class="kt-grid__item">
                                 <form-navbar [hidden]="navigation.onSummary || (navigation.done$ | async)"
                                     [steps]="renderedForm?.steps">
@@ -139,8 +137,8 @@
 
             </div>
             <div class="col-xl-8" id="summary-page" *ngIf="navigation.onSummary">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__body">
+                <div class="card">
+                    <div class="card-body">
                         <div [froalaView]="renderedForm.content.summaryPageContent"></div>
                         <app-summary-screen></app-summary-screen>
                     </div>
