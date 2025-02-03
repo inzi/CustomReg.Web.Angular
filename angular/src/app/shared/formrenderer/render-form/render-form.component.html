@@ -47,8 +47,8 @@
                     </div>
                 </div>
 
-                <div class="kt-portlet" *ngIf="renderedForm.active">
-                    <div class="kt-portlet__body kt-portlet__body--fit">
+                <div class="card" *ngIf="renderedForm.active">
+                    <div class="card-body p-0">
                         <div class="kt-grid kt-wizard-v3 kt-wizard-v3--white">
                             <div class="kt-grid__item">
                                 <form-navbar [hidden]="navigation.onSummary || (navigation.done$ | async)"
@@ -144,7 +144,7 @@
                         <div [froalaView]="renderedForm.content.summaryPageContent"></div>
                         <app-summary-screen></app-summary-screen>
                     </div>
-                    <div class="kt-portlet__foot">
+                    <div class="card-footer">
                         <div class="kt-form__actions kt-form__actions--right">
                             <form [formGroup]="renderedForm.summaryPageForm" (ngSubmit)="submit()">
                                 <div class="row">
