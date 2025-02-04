@@ -41,17 +41,17 @@
           <div class="kt-section__content">
             <form #packagesForm="ngForm" class="kt-form kt-form--state">
               <div class="table-responsive">
-                <table class="table table-hover">
+                <table class="table table-hover table-row-bordered border-top border-gray-300">
                   <tbody>
                     <tr *ngFor="let package of packages">
                       <td>
-                        <h4>{{package.name}}</h4>
-                        <div class="form-group">
+                        <h2>{{package.name}}</h2>
+                        <div class="form-group mb-8">
                           <label>Title in Email</label>
                           <input class="form-control" type="text" name="emailTitle-{{package.id}}" [(ngModel)]="package.emailTitle" maxlength="500"
                             [disabled]="readonly">
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-8">
                           <label>Additional HTML Content in Email</label>
                           <app-wysiwyg name="emailContent-{{package.id}}" [disabled]="readonly"
                             [(ngModel)]="package.emailContent"></app-wysiwyg>
@@ -82,20 +82,20 @@
           <div class="kt-section__content">
             <form #selectionsForm="ngForm" class="kt-form kt-form--state">
               <div class="table-responsive">
-                <table class="table table-hover">
+                <table class="table table-hover table-row-bordered border-top border-gray-300">
                   <tbody>
                     <tr *ngFor="let selection of selections">
                       <td>
-                        <h4>{{selection.name}}</h4>
-                        <div class="form-group">
+                        <h2>{{selection.name}}</h2>
+                        <div class="form-group mb-8">
                           <label>Title in Email</label>
                           <input class="form-control" type="text" name="emailTitle-{{selection.id}}" [(ngModel)]="selection.emailTitle" maxlength="500"
                             [disabled]="readonly">
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-8">
                           <label>Additional HTML Content in Email</label>
                           <app-wysiwyg name="emailContent-{{selection.id}}" [disabled]="readonly"
-                            [(ngModel)]="selection.emailContent"></app-wysiwyg>
+                            [(ngModel)]="selection.emailContent" class="theme-aware-wysiwyg"></app-wysiwyg>
                         </div>
                       </td>
                     </tr>
