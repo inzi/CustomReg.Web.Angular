@@ -54,7 +54,7 @@
                 <div class="kt-section">
                     <div class="kt-section__content">
                         <div class="form-group">
-                            <label>Packages</label>
+                            <label style="font-weight: 600;">Packages</label>
                             <div class="row mb-3" *ngFor="let package of event.packages">
                                 <div class="col-sm-9">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
@@ -68,7 +68,7 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label>Selections</label>
+                            <label style="font-weight: 600;">Selections</label>
                             <div class="row mb-3" *ngFor="let selection of event.selections"
                                 [class.d-print-none]="!selection.encodeInBarcode">
                                 <div class="col-sm-9">
