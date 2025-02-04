@@ -32,7 +32,7 @@
                 <span class="text-end">
                     <span counto [step]="30" [duration]="1" [countFrom]="0"
                         [countTo]="eventStatistics.verifiedRegistrants"
-                        (countoChange)="verifiedRegistrantsCounter = $event" class="item-value">
+                        (countoChange)="verifiedRegistrantsCounter = $event" class="item-value text-primary">
                         {{verifiedRegistrantsCounter.toFixed(0)}}
                     </span>
                 </span>
@@ -78,9 +78,9 @@
                 </span>
             </div>
             <div class="col-md-8 col-lg-10 col-xl-8">
-                <span class="text-end" style="color: #1dc9b7">
+                <span class="text-end">
                     <span counto [step]="30" [duration]="1" [countFrom]="0" [countTo]="eventStatistics.salesTotal"
-                        (countoChange)="salesTotalCounter = $event" class="item-value">
+                        (countoChange)="salesTotalCounter = $event" class="item-value text-success">
                         {{salesTotalCounter.toFixed(2) | currency: event.settings.currencyCode}}
                     </span>
                 </span>
