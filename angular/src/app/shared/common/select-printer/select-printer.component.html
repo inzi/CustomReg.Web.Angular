@@ -24,7 +24,7 @@
             <tabset>
                 <tab heading="Network Printer" id="tab1">
                     <form [formGroup]="networkPrinterForm" (ngSubmit)="selectNetworkPrinter()">
-                        <div class="row">
+                        <div class="row mt-6">
                             <div class="col-lg-6">
                                 <div class="form-group">
                                     <label class="form-control-label">IP Address 1 (Selections):</label>
@@ -33,7 +33,7 @@
                                     <div class="form-control-feedback" *ngIf="host.invalid">
                                         Must be a valid IP Address
                                         on your
-                                        local network
+                                        local network.
                                     </div>
                                 </div>
                             </div>
@@ -43,11 +43,11 @@
                                     <input type="text" class="form-control" formControlName="port"
                                         [class.is-invalid]="port.invalid" />
                                     <div class="form-control-feedback" *ngIf="port.invalid">
-                                        Must be a valid port number
+                                        Must be a valid port number.
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-12">
+                            <div class="col-lg-12 mt-3">
                                 <div class="form-group">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
                                         <input class="form-control" formControlName="asImage" class="form-check-input" type="checkbox" [checked]="this.asImage.value"/><span class="form-check-label">{{"AsImageColor" | localize}}</span>
@@ -57,7 +57,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-lg-6">
+                            <div class="col-lg-6 mt-6">
                                 <div class="form-group">
                                     <label class="form-control-label">IP Address 2 (Badges):</label>
                                     <input type="text" class="form-control" formControlName="host2"
@@ -65,21 +65,21 @@
                                     <div class="form-control-feedback" *ngIf="host.invalid">
                                         Must be a valid IP Address
                                         on your
-                                        local network
+                                        local network.
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-6">
+                            <div class="col-lg-6 mt-6">
                                 <div class="form-group">
                                     <label class="form-control-label">Port:</label>
                                     <input type="text" class="form-control" formControlName="port2"
                                         [class.is-invalid]="port.invalid" />
                                     <div class="form-control-feedback" *ngIf="port.invalid">
-                                        Must be a valid port number
+                                        Must be a valid port number.
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-12">
+                            <div class="col-lg-12 mt-3">
                                 <div class="form-group">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
                                         <input class="form-control" formControlName="asImage2" class="form-check-input" type="checkbox" [checked]="this.asImage2.value" /><span class="form-check-label">{{"AsImageColor" | localize}}</span>
@@ -117,7 +117,7 @@
                                 <input type="hidden" class="form-control" formControlName="asImageDPI2" />
                             </div>
                         </div> -->
-                        <div class="row">
+                        <div class="row mt-6">
                             <a href="javascript:;" class="offset-lg-4 col-lg-6 kt-link"
                                 (click)="advancedSettingsEnabled = !advancedSettingsEnabled">
                                 Toggle
@@ -127,17 +127,17 @@
 
                                 <div class="form-group">
                                     <label class="form-control-label">DPI:</label>
-                                    <input type="number" min="1" step="1.0" class="form-control"
+                                    <input type="number" min="1" step="1.0" class="form-control mb-3"
                                         formControlName="dpi" />
                                 </div>
                                 <div class="form-group">
                                     <label class="form-control-label">DPI 2 (badge):</label>
-                                    <input type="number" min="1" step="1.0" class="form-control"
+                                    <input type="number" min="1" step="1.0" class="form-control mb-3"
                                         formControlName="dpI2" />
                                 </div>
                                 <div class="form-group">
                                     <label class="form-control-label">Language:</label>
-                                    <select class="form-control" formControlName="language">
+                                    <select class="form-control mb-3" formControlName="language">
                                         <option value="ZPL" [tooltip]="'Zebra Programming Language'">ZPL</option>
                                         <option value="EPL" [tooltip]="'Eltron Programming Language'">EPL</option>
                                         <option value="ESCPOS" [tooltip]="'EPSON ESC/POS Language'">ESCPOS</option>
@@ -147,7 +147,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label class="form-control-label">Orientation:</label>
-                                    <select class="form-control" formControlName="orientation">
+                                    <select class="form-control mb-3" formControlName="orientation">
                                         <option value="Portrait">Portrait</option>
                                         <option value="Portrait180">Portrait180</option>
                                         <option value="Landscape90">Landscape90</option>
@@ -167,20 +167,20 @@
                 </tab>
                 <tab heading="Windows Printer">
                     <form [formGroup]="windowsPrinterForm" (ngSubmit)="selectWindowsPrinter()">
-                        <div class="row">
+                        <div class="row mt-6">
                             <div class="col-lg-6">
                                 <div class="form-group" [class.is-invalid]="printerName.invalid">
                                     <label class="form-control-label">Printer Name:</label>
                                     <input type="text" class="form-control" formControlName="printerName" />
-                                    <div class="form-control-help" *ngIf="printerName.invalid">Name must match exactly
+                                    <div class="form-control-help" *ngIf="printerName.invalid">Name must match exactly.
                                     </div>
-                                    <div class="form-control-feedback" *ngIf="printerName.invalid">Required.</div>
+                                    <div class="form-control-feedback" *ngIf="printerName.invalid">Required</div>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-lg-6">
-                                <div class="form-group">
+                                <div class="form-group mt-6">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
                                         <input class="form-control" formControlName="asImageWin" class="form-check-input" type="checkbox" [checked]="this.asImage.value"/><span class="form-check-label">{{"AsImageColor" | localize}}</span>
                                     </label>
@@ -189,18 +189,18 @@
                             </div>
                         </div>
                         <div class="row">
-                            <a href="javascript:;" class="offset-lg-4 col-lg-6 kt-link"
+                            <a href="javascript:;" class="offset-lg-4 col-lg-6 kt-link mt-6"
                                 (click)="advancedSettingsEnabled = !advancedSettingsEnabled">Toggle
                                 Advanced Settings</a>
                             <div class="offset-lg-2 col-lg-8" *ngIf="advancedSettingsEnabled">
                                 <div class="form-group">
                                     <label class="form-control-label">DPI:</label>
-                                    <input type="number" min="1" step="1.0" class="form-control"
+                                    <input type="number" min="1" step="1.0" class="form-control mb-3"
                                         formControlName="dpi" />
                                 </div>
                                 <div class="form-group">
                                     <label class="form-control-label">Language:</label>
-                                    <select class="form-control" formControlName="language">
+                                    <select class="form-control mb-3" formControlName="language">
                                         <option value="ZPL" [tooltip]="'Zebra Programming Language'">ZPL</option>
                                         <option value="EPL" [tooltip]="'Eltron Programming Language'">EPL</option>
                                         <option value="ESCPOS" [tooltip]="'EPSON ESC/POS Language'">ESCPOS</option>
@@ -210,7 +210,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label class="form-control-label">Orientation:</label>
-                                    <select class="form-control" formControlName="orientation">
+                                    <select class="form-control mb-3" formControlName="orientation">
                                         <option value="Portrait">Portrait</option>
                                         <option value="Portrait180">Portrait180</option>
                                         <option value="Landscape90">Landscape90</option>
@@ -229,16 +229,16 @@
                 </tab>
                 <tab heading="Named Printer" (click)="getNamedPrinterList()">
                     <form [formGroup]="namedPrinterForm" (ngSubmit)="selectNamedPrinter()">
-                        <div class="row">
+                        <div class="row mt-6">
                             <div class="col-lg-6" *ngIf="availableNamedPrinters?.length > 0">
                                 <label class="form-control-label">Named Printer:</label>
                                 <input type="text" class="form-control" formControlName="namedPrinterName"
                                     [class.is-invalid]="namedPrinterName.invalid" readonly title="Named Printer Name" />
                                 <div class="form-control-feedback" *ngIf="namedPrinterName.invalid">
-                                    Select an available named printer below
+                                    Select an available named printer below:
                                 </div>
                             </div>
-                            <div class="col-lg-6">
+                            <div class="col-lg-6 text-end">
                                 <button type="button" class="btn btn-primary btn-sm" (click)="getNamedPrinterList()">Refresh</button>
                             </div>
                         </div>
@@ -287,7 +287,7 @@
                         </div>
                         <div class="row">
                             <div class="col-lg-6">
-                                <button type="submit" class="btn btn-primary" [disabled]="namedPrinterForm.invalid"><i
+                                <button type="submit" class="btn btn-primary mt-6" [disabled]="namedPrinterForm.invalid"><i
                                         class="la la-save"></i>
                                     <span>{{l("Save")}}</span></button>
                             </div>
@@ -296,7 +296,7 @@
                 </tab>
                 <tab heading="Nowhere">
                     <form (ngSubmit)="selectNowhere()">
-                        <div class="row">
+                        <div class="row mt-6">
                             <div class="col-lg-6">
                                 <button type="submit" class="btn btn-primary"><i class="la la-save"></i>
                                     <span>{{l("Save")}}</span></button>
@@ -354,6 +354,6 @@
         </dl>
     </div>
     <div class="modal-footer">
-        <button type="button" class="btn btn-default" (click)="printerModalRef.hide()">{{l("Cancel")}}</button>
+        <button type="button" class="btn btn-secondary" (click)="printerModalRef.hide()">{{l("Cancel")}}</button>
     </div>
 </ng-template>
