@@ -37,8 +37,16 @@
                     </span>
                 </span>
                 <div>
-                    <progressbar [max]="eventStatistics.registrantsTotal" [value]="eventStatistics.verifiedRegistrants">
-                    </progressbar>
+                    <div class="progress">
+                        <div class="progress-bar progress-bar-animated bg-primary" 
+                             role="progressbar" 
+                             [style.width.%]="(eventStatistics.verifiedRegistrants / eventStatistics.registrantsTotal) * 100"
+                             [attr.aria-valuenow]="eventStatistics.verifiedRegistrants"
+                             [attr.aria-valuemin]="0"
+                             [attr.aria-valuemax]="eventStatistics.registrantsTotal">
+                            {{(eventStatistics.verifiedRegistrants / eventStatistics.registrantsTotal) * 100 | number:'1.0-0'}}%
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
