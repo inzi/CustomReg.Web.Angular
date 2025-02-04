@@ -67,7 +67,7 @@
 
       </div>
       <div class="modal-footer">
-        <button [disabled]="printing" type="button" class="btn btn-default" (click)="close()">{{l("Cancel")}}</button>
+        <button [disabled]="printing" type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
         <button type="button" class="btn btn-primary blue" [disabled]="!data.length" [buttonBusy]="printing"
           [busyText]="'Printing...'" (click)="bulkPrint()">
           <i class="la la-printer"></i>
