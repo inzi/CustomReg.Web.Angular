@@ -159,7 +159,7 @@
                         <table>
                             <tr *ngFor="let demo of demos; let i = index">
                                 <td>
-                                    <button type="button" class="btn btn-sm" (click)="demos.pop()"
+                                    <button type="button" class="btn btn-secondary" (click)="demos.pop()"
                                         *ngIf="i === demos.length - 1">
                                         <i class="la la-trash"></i>
                                     </button>
