@@ -5,7 +5,7 @@
             <button name="RefreshButton"
                 *ngIf="selectedDateRange[0] == defaultDateRange[0] && selectedDateRange[1] == defaultDateRange[1]"
                 class="btn btn-primary kt-subheader__btn-primary d-print-none" (click)="getEventStatistics(selectedDateRange)">
-                <i class="la la-refresh"></i>{{l("Refresh")}}
+                <i class="la la-refresh me-2"></i>{{l("Refresh")}}
             </button>
             <button name="resetSelectedDateRange"
                 class="btn btn-secondary d-print-none date-range-filter" (click)="reset()" #dateRangePicker="bsDaterangepicker" [(ngModel)]="selectedDateRange"
