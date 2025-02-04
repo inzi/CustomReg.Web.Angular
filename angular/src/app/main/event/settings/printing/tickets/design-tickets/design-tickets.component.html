@@ -6,7 +6,7 @@
             [class.kt-portlet--head-solid-bg]="editingTemplateId == ticket.templateFileId">
             <div class="card-header">
                 <div class="card-title dflex">
-                    <span class="fs-1">
+                    <span class="fs-1 me-2">
                         <i class="la la-ticket"></i>
                     </span>
                     <h3 class="fs-6">
@@ -23,7 +23,7 @@
         </div>
 
         <div class="col-md-9" *ngIf="editingTemplateId">
-            <div class="actions mb-6 d-print-none">
+            <div id="ticketActions" class="actions mb-6 d-print-none">
                 <button class="btn btn-secondary" (click)="editingTemplateId = null;"><i class="la la-close"></i>
                     {{l("Close")}}</button>
                 <button class="btn" [tooltip]="'PrintAsSelectionToolTip' | localize"
