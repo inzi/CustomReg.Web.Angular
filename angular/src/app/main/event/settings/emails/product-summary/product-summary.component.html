@@ -1,22 +1,14 @@
 <div [@routerTransition]>
-  <div class="kt-subheader kt-grid__item">
-    <div class="kt-subheader__main">
-      <button class="btn btn-secondary" [routerLink]="['../emails']">
+    <sub-header [title]="'Product Summary Grid Settings'" [description]="''">
+    <div role="actions">
+      <span class="subheader-separator subheader-separator--v"></span>
+      <div class="subheader-desc d-print-none">
+        <button class="btn btn-secondary" [routerLink]="['../emails']">
           <span>
-              <i class="la la-undo"></i>
-              <span>Back to Email Settings</span>
+            <i class="la la-undo"></i>
+            <span>Back to Email Settings</span>
           </span>
         </button>
-      <h3 class="kt-subheader__title">
-        <span>Product Summary Grid Settings</span>
-      </h3>
-      <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-      <span class="kt-subheader__desc d-print-none">
-
-      </span>
-    </div>
-    <div class="kt-subheader__toolbar d-print-none" *ngIf="!readonly && !loadingPackages && !loadingSelections">
-      <div class="kt-subheader__wrapper">
         <button role="button" class="btn btn-success" [buttonBusy]="loadingPackages" (click)="savePackages()">
           <span>
             <i class="la la-save"></i>
@@ -31,7 +23,8 @@
         </button>
       </div>
     </div>
-  </div>
+  </sub-header>
+
 
   <div class="kt-content" [busyIf]="loadingPackages || loadingSelections">
 
