@@ -1,6 +1,7 @@
 <div [@routerTransition]>
     <sub-header [title]="'IntegrationSettings' | localize"
-        [description]="'IntegrationSettingsHeaderInfo' | localize"></sub-header>
+        [description]="'IntegrationSettingsHeaderInfo' | localize">
+    </sub-header>
 
     <div [class]="containerClass">
         <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
@@ -10,15 +11,15 @@
                         <div class="card-body">
                             <div class="form-group">
                                 <label for="integrationType"
-                                    class="col-sm-2 control-label">{{l("IntegrationType")}}</label>
-                                <select id="integrationType" class="form-control" [(ngModel)]="integrationType">
+                                    class="col-sm-2 control-label fw-bold">{{l("IntegrationType")}}</label>
+                                <select id="integrationType" class="form-control mb-6" [(ngModel)]="integrationType">
                                     <option [value]="0">{{l('NoIntegration')}}</option>
                                     <option [value]="1">{{l('InformaSalesForceIntegration')}}</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="integrationShowGroupName"
-                                    class="col-sm-2 control-label">{{l("IntegrationShowGroupName")}}</label>
+                                    class="col-sm-2 control-label fw-bold">{{l("IntegrationShowGroupName")}}</label>
                                 <input id="integrationShowGroupName" type="text" class="form-control"
                                     [(ngModel)]="integrationShowGroupName" />
                             </div>
@@ -28,14 +29,14 @@
                         <div class="card-body">
                             <div class="form-group">
                                 <label for="integrationJSON"
-                                    class="col-sm-2 control-label">{{l("IntegrationSettingsJSON")}}</label>
+                                    class="col-sm-2 control-label fw-bold">{{l("IntegrationSettingsJSON")}}</label>
                                 <json-editor [options]="editorOptions" [data]="integrationSettingsJSON"></json-editor>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="card-footer">
-                    <button type="button" class="btn btn-primary" style="margin-top:20px;"
+                    <button type="button" class="btn btn-primary" style="margin-top:20px; width: 100%;"
                         (click)="saveIntegrationSettings()">
                         <i class="la la-save"></i> {{l("Save")}}
                     </button>
