@@ -1,5 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'Product Summary Grid Settings'" [description]="''">
+  <sub-header [title]="'Product Summary Grid Settings'" [description]="''">
     <div role="actions">
       <span class="subheader-separator subheader-separator--v"></span>
       <div class="subheader-desc d-print-none">
@@ -25,20 +25,16 @@
     </div>
   </sub-header>
 
-
-  <div class="kt-content" [busyIf]="loadingPackages || loadingSelections">
-
-    <div class="kt-portlet">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-              {{l("Packages")}}
-            </h3>
-          </div>
+  <div class="content d-flex flex-column flex-column-fluid" [busyIf]="loadingPackages || loadingSelections">
+    <div class="card card-custom shadow-sm mx-13 my-3">
+      <div class="card-header">
+        <div class="card-title">
+          <h3 class="card-label">
+            {{l("Packages")}}
+          </h3>
         </div>
       </div>
-      <div class="kt-portlet__body">
+      <div class="card-body">
         <div class="kt-section">
           <div class="kt-section__sub">
           </div>
@@ -71,17 +67,15 @@
       </div>
     </div>
 
-    <div class="kt-portlet">
-      <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-          <div class="kt-portlet__head-label">
-            <h3 class="kt-portlet__head-title">
-              {{l("Selections")}}
-            </h3>
-          </div>
+    <div class="card card-custom shadow-sm mx-13 my-3">
+      <div class="card-header">
+        <div class="card-title">
+          <h3 class="card-label">
+            {{l("Selections")}}
+          </h3>
         </div>
       </div>
-      <div class="kt-portlet__body">
+      <div class="card-body">
         <div class="kt-section">
           <div class="kt-section__sub">
           </div>
@@ -113,7 +107,5 @@
         </div>
       </div>
     </div>
-
-
   </div>
 </div>
