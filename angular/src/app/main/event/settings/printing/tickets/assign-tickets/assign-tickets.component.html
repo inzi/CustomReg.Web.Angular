@@ -34,7 +34,7 @@
                                                 {{package.productName}}
                                             </td>
                                             <td *ngIf="!package.editEnabled; else editingPackage">
-                                                <span class="kt-badge kt-badge--primary kt-badge--inline"
+                                                <span class="badge badge-primary me-1"
                                                     *ngFor="let ticket of package.tickets">{{ticket}}</span>
                                             </td>
                                             <ng-template #editingPackage>
@@ -106,7 +106,7 @@
                                                 {{l("Guest")}}
                                             </td>
                                             <td *ngIf="!guestTickets.editEnabled; else editingGuestTickets">
-                                                <span class="kt-badge kt-badge--primary kt-badge--inline"
+                                                <span class="badge badge-primary me-1"
                                                     *ngFor="let ticket of guestTickets.tickets">{{ticket}}</span>
                                             </td>
                                             <ng-template #editingGuestTickets>
@@ -182,7 +182,7 @@
                                             </td>
 
                                             <td *ngIf="!selection.editEnabled; else editingSelection">
-                                                <span class="kt-badge kt-badge--primary kt-badge--inline"
+                                                <span class="badge badge-primary me-1"
                                                     *ngFor="let ticket of selection.tickets">{{ticket}}</span>
                                             </td>
                                             <ng-template #editingSelection>
