@@ -22,13 +22,13 @@
                                 <span><i class="la la-user"></i> {{l('ContactInformation')}}</span>
                             </ng-template>
 
-                            <div class="form-body">
+                            <div class="form-body mt-3">
 
                                 <div class="row form-group">
 
                                     <div class="col-lg-6">
 
-                                        <div class="row form-group">
+                                        <div class="row form-group mb-3">
                                             <label class="col-lg-5 control-label">{{l("FirstName")}}</label>
                                             <div class="col-lg-7">
                                                 <input type="text" #firstNameInput class="form-control" name="firstName"
@@ -36,7 +36,7 @@
                                                 <!--<span class="form-control-feedback"> A block of help text. </span>-->
                                             </div>
                                         </div>
-                                        <div class="row form-group">
+                                        <div class="row form-group mb-3">
                                             <label class="col-lg-5 col-form-label">{{l("LastName")}}</label>
                                             <div class="col-lg-7">
                                                 <input type="text" class="form-control" name="lastName"
@@ -52,7 +52,7 @@
                                         </div>
 
                                         <div [collapse]="otherNameFieldsCollaped">
-                                            <div class="row form-group">
+                                            <div class="row form-group mb-3">
                                                 <label class="col-lg-5 col-form-label">{{l("Prefix")}}</label>
                                                 <div class="col-lg-7">
                                                     <input type="text" class="form-control" name="prefix"
@@ -60,7 +60,7 @@
                                                     <!--<span class="form-control-feedback"> A block of help text. </span>-->
                                                 </div>
                                             </div>
-                                            <div class="row form-group">
+                                            <div class="row form-group mb-3">
                                                 <label class="col-lg-5 col-form-label">{{l("Credentials")}}</label>
                                                 <div class="col-lg-7">
                                                     <input type="text" class="form-control" name="credentials"
@@ -68,7 +68,7 @@
                                                     <!--<span class="form-control-feedback"> A block of help text. </span>-->
                                                 </div>
                                             </div>
-                                            <div class="row form-group">
+                                            <div class="row form-group mb-3">
                                                 <label class="col-lg-5 col-form-label">{{l("Title")}}</label>
                                                 <div class="col-lg-7">
                                                     <input type="text" class="form-control" name="title"
@@ -80,7 +80,7 @@
 
                                     </div>
                                     <div class="col-lg-6">
-                                        <div class="row form-group"
+                                        <div class="row form-group mb-3"
                                             *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                             <label class="col-lg-5 col-form-label">First Name on Badge</label>
                                             <div class="col-lg-7">
@@ -89,7 +89,7 @@
                                                 <!--<span class="form-control-feedback"> A block of help text. </span>-->
                                             </div>
                                         </div>
-                                        <div class="row form-group"
+                                        <div class="row form-group mb-3"
                                             *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                             <label class="col-lg-5 col-form-label">Last Name on Badge</label>
                                             <div class="col-lg-7">
@@ -102,7 +102,7 @@
                                     </div>
                                 </div>
 
-                                <div class="row form-group"
+                                <div class="row form-group mb-3"
                                     *ngIf="parentRegistrantId && isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
                                     <div class="col-lg-6">
                                         <div class="row form-group">
@@ -123,7 +123,7 @@
                                     </div>
                                 </div>
 
-                                <div class="row form-group">
+                                <div class="row form-group mb-3">
                                     <div class="col-lg-6">
                                         <div class="row form-group"
                                             *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
@@ -139,7 +139,7 @@
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
-                                        <div class="row form-group"
+                                        <div class="row form-group mb-3"
                                             *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails') && feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                             <label class="col-lg-5 col-form-label">{{l("ExhibitingCompany")}}</label>
                                             <div class="col-lg-7" *ngIf="!editExhibitingCompanyEnabled">
@@ -171,7 +171,7 @@
 
                                 <div class="row form-group">
                                     <div class="col-lg-6">
-                                        <div class="row form-group" [class.is-invalid]="emailAddress.invalid">
+                                        <div class="row form-group mb-3" [class.is-invalid]="emailAddress.invalid">
                                             <label class="col-lg-5 col-form-label">{{l("EmailAddress")}}</label>
                                             <div class="col-lg-7">
                                                 <div class="input-group">
@@ -187,7 +187,7 @@
                                         </div>
                                     </div>
                                     <div class="col-lg-6">
-                                        <div class="row form-group"
+                                        <div class="row form-group mb-3"
                                             *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')"
                                             [class.is-invalid]="emailAddress.invalid">
                                             <label class="col-lg-5 col-form-label">{{l("CCEmailAddress")}}</label>
@@ -210,7 +210,7 @@
 
                             <div class="row form-group">
                                 <div class="col-lg-6">
-                                    <div class="form-group row" [class.is-invalid]="phone.invalid">
+                                    <div class="form-group row mb-3" [class.is-invalid]="phone.invalid">
                                         <label class="col-lg-5 col-form-label">{{l("PhoneNumber")}}</label>
                                         <div class="col-lg-7">
                                             <app-phone-input name="phone" #phone="ngModel"
@@ -219,7 +219,7 @@
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
-                                    <div class="form-group row"
+                                    <div class="form-group row mb-3"
                                         *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails') && feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                         <label class="col-lg-5 col-form-label">Photo</label>
                                         <div class="col-lg-7">
@@ -236,7 +236,7 @@
                                 </div>
                             </div>
 
-                            <div class="form-group row">
+                            <div class="form-group row mb-3">
                                 <div class="col-lg-12">
                                     <app-address-input name="address" [(ngModel)]="registrant.address"
                                         allowIncompleteAddress="true" horizontalLayout="true" [title]="l('Address')">
@@ -249,10 +249,11 @@
                                 <ng-template tabHeading>
                                     <span><i class="la la-intersex"></i> {{l('Demographics')}}</span>
                                 </ng-template>
-
-                                <app-edit-demographics #editDemographics name="demographics"
-                                    [(ngModel)]="registrant.demographicAnswers" [formId]="registrationFormId">
-                                </app-edit-demographics>
+                                <div class="form-group row mb-3 mt-3">
+                                    <app-edit-demographics #editDemographics name="demographics"
+                                        [(ngModel)]="registrant.demographicAnswers" [formId]="registrationFormId">
+                                     </app-edit-demographics>
+                                </div>
                             </tab>
                         </ng-container>
                         <ng-container *ngIf="registrant.otherFields?.length">
@@ -263,28 +264,28 @@
                                 <ng-container *ngFor="let field of registrant.otherFields; let i = index">
                                     <ng-container [ngSwitch]="field.type">
 
-                                        <div class="form-group row" *ngSwitchCase="'text-field'">
+                                        <div class="form-group row mb-3 mt-3" *ngSwitchCase="'text-field'">
                                             <label class="col-lg-3 col-form-label">{{ field.key }}</label>
                                             <div class="col-lg-6">
                                                 <input type="text" class="form-control" name="otherField-{{i}}"
                                                     [(ngModel)]="field.value" maxlength="1200" />
                                             </div>
                                         </div>
-                                        <div class="form-group row" *ngSwitchCase="'text-area'">
+                                        <div class="form-group row mb-3" *ngSwitchCase="'text-area'">
                                             <label class="col-lg-3 col-form-label">{{ field.key }}</label>
                                             <div class="col-lg-6">
                                                 <textarea class="form-control" name="otherField-{{i}}"
                                                     [(ngModel)]="field.value" maxlength="1200"></textarea>
                                             </div>
                                         </div>
-                                        <div class="form-group row" *ngSwitchCase="'hidden-field'">
+                                        <div class="form-group row mb-3" *ngSwitchCase="'hidden-field'">
                                             <label class="col-lg-3 col-form-label">{{ field.key }}</label>
                                             <div class="col-lg-6">
                                                 <input type="text" class="form-control" name="otherField-{{i}}"
                                                     [(ngModel)]="field.value" maxlength="1200" />
                                             </div>
                                         </div>
-                                        <div class="form-group row" *ngSwitchCase="'checkbox'">
+                                        <div class="form-group row mb-3" *ngSwitchCase="'checkbox'">
                                             <label class="col-lg-3 col-form-label">{{ field.key }}</label>
                                             <div class="col-lg-6">
                                                 <label class="mt-checkbox mt-checkbox-outline">
@@ -303,14 +304,14 @@
                                 <ng-template tabHeading>
                                     <span><i class="la la-sticky-note"></i> {{l('Notes')}}</span>
                                 </ng-template>
-                                <div class="form-group row">
+                                <div class="form-group row mb-3 mt-3">
                                     <label class="col-lg-3 control-label">{{l("ADARequirements")}}</label>
                                     <div class="col-lg-6">
                                         <textarea class="form-control" name="adaRequirements"
                                             [(ngModel)]="registrant.adaRequirements" maxlength="256"></textarea>
                                     </div>
                                 </div>
-                                <div class="form-group row">
+                                <div class="form-group row mb-3">
                                     <label class="col-lg-3 control-label">{{l("DietaryRestrictions")}}</label>
                                     <div class="col-lg-6">
                                         <textarea class="form-control" name="dietaryRestrictions"
@@ -318,7 +319,7 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group row"
+                                <div class="form-group row mb-3"
                                     *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                     <label class="col-lg-3 control-label">{{l("PrintBadgeMessage")}}</label>
                                     <div class="col-lg-6">
@@ -333,17 +334,17 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group row">
+                                <div class="form-group row mb-3">
                                     <label>{{l("Notes")}}</label>
                                     <textarea name="notes" class="form-control" [class.edited]="registrant.notes"
                                         [(ngModel)]="registrant.notes" maxlength="1200"></textarea>
                                 </div>
-                                <div class="form-group row">
+                                <div class="form-group row mb-3">
                                     <label>{{l("NotesLevel2")}}</label>
                                     <textarea name="notes2" class="form-control" [class.edited]="registrant.notes2"
                                         [(ngModel)]="registrant.notes2" maxlength="1200"></textarea>
                                 </div>
-                                <div class="form-group row">
+                                <div class="form-group row mb-3">
                                     <label>{{l("NotesLevel3")}}</label>
                                     <textarea name="notes3" class="form-control" [class.edited]="registrant.notes3"
                                         [(ngModel)]="registrant.notes3" maxlength="1200"></textarea>

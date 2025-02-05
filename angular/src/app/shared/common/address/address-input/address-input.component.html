@@ -1,16 +1,16 @@
-<div class="kt-portlet kt-portlet--bordered">
-    <div class="kt-portlet__head" *ngIf="title">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <h3 class="kt-portlet__head-title">
+<div class="card shadow-sm">
+    <div class="card-header" *ngIf="title">
+        <div class="card-title">
+            <div class="card-title">
+                <h3 class="card-title">
                     {{title}}
                 </h3>
             </div>
         </div>
     </div>
-    <div class="kt-portlet__body">
+    <div class="card-body">
 
-        <div class="form-group" [class.row]="horizontalLayout">
+        <div class="form-group mb-3" [class.row]="horizontalLayout">
             <label for="addressLine1" class="col-form-label" [class.col-xl-3]="horizontalLayout">{{l("AddressLine1")}}
             </label>
             <div [class.col-xl-9]="horizontalLayout">
@@ -22,7 +22,7 @@
             </div>
         </div>
 
-        <div class="form-group" [@fadeInOut] [class.row]="horizontalLayout">
+        <div class="form-group mb-3" [@fadeInOut] [class.row]="horizontalLayout">
             <label for="addressLine2" class="col-form-label" [class.col-xl-3]="horizontalLayout">{{l("AddressLine2")}}
             </label>
             <div [class.col-xl-9]="horizontalLayout">
@@ -30,7 +30,7 @@
             </div>
         </div>
 
-        <div class="form-group" [@fadeInOut] [class.row]="horizontalLayout">
+        <div class="form-group mb-3" [@fadeInOut] [class.row]="horizontalLayout">
             <label for="addressCity" class="col-form-label" [class.col-xl-3]="horizontalLayout">{{l("AddressCity")}}
             </label>
             <div [class.col-xl-9]="horizontalLayout">
@@ -41,7 +41,7 @@
             </div>
         </div>
 
-        <div class="form-group" [@fadeInOut] [class.row]="horizontalLayout">
+        <div class="form-group mb-3" [@fadeInOut] [class.row]="horizontalLayout">
             <label for="addressState" class="col-form-label"
                 [class.col-xl-3]="horizontalLayout">{{l("AddressAdministrativeDivision")}}
             </label>
@@ -64,7 +64,7 @@
             </div>
         </div>
 
-        <div class="form-group" *ngIf="showPostalCode" [@fadeInOut] [class.row]="horizontalLayout">
+        <div class="form-group mb-3" *ngIf="showPostalCode" [@fadeInOut] [class.row]="horizontalLayout">
             <label for="addressZipCode" class="col-form-label"
                 [class.col-xl-3]="horizontalLayout">{{l("AddressPostalCode")}}
             </label>
@@ -85,7 +85,7 @@
             </div>
         </div>
 
-        <div class="form-group" [class.row]="horizontalLayout">
+        <div class="form-group mb-3" [class.row]="horizontalLayout">
             <label for="addressCountry" class="col-form-label"
                 [class.col-xl-3]="horizontalLayout">{{l("AddressCountry")}}
             </label>
