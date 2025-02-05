@@ -3,7 +3,7 @@
     <sub-header [title]="'Attendee Groups' | localize">
         <div role="actions">
             <div class="btn-group" dropdown *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')">
-                <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle"
+                <button dropdownToggle type="button" class="btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1"
                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
                 </button>
