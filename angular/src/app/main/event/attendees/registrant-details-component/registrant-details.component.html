@@ -256,10 +256,11 @@
                 </ng-template>
             </div>
 
-            <div class="row mb-2">
-                <registrant-manage-products *ngIf="
-                                isGranted('Pages.Tenant.Event.Attendees.Payment')" [registrant]="registrantDetails"
-                    (salesChanged)="getRegistrant()"></registrant-manage-products>
+            <div class="row mb-2 mx-n6">
+                <registrant-manage-products *ngIf="isGranted('Pages.Tenant.Event.Attendees.Payment')" 
+                    [registrant]="registrantDetails"
+                    (salesChanged)="getRegistrant()">
+                </registrant-manage-products>
             </div>
             <div class="row mb2">
                 <app-manage-payments [payments]="registrantDetails.salesLedger.entriesIncludingGroupEntries"
