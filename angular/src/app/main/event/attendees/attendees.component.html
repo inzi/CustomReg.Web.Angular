@@ -64,43 +64,43 @@
                                     <div class="row" [collapse]="!editingColumns">
                                         <h3>Edit Columns</h3>
                                         <div class="mb-3">
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.packageName"
                                                     (ngModelChange)="optionalColumns.packageName = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("Package")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.type"
                                                     (ngModelChange)="optionalColumns.type = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("Type")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.status"
                                                     (ngModelChange)="optionalColumns.status = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("Status")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.paymentStatus"
                                                     (ngModelChange)="optionalColumns.paymentStatus = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("PaymentStatus")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.confirmationNumber"
                                                     (ngModelChange)="optionalColumns.confirmationNumber = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("ConfirmationNumber")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.email"
                                                     (ngModelChange)="optionalColumns.email = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("EmailAddress")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid"
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3"
                                                 *ngIf="optionalColumns.clientId ||feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.clientId"
                                                     (ngModelChange)="optionalColumns.clientId = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("Id")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid"
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3"
                                                 *ngIf="optionalColumns.memberId ||feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.memberId"
                                                     (ngModelChange)="optionalColumns.memberId = $event; saveOptionalColumns()">
