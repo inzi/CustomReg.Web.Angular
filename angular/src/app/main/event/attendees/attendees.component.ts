@@ -308,21 +308,23 @@ export class AttendeesComponent extends AppComponentBase implements OnInit, OnDe
         );
     }
 
-    uploadExcel(data: { files: File }): void {
-        const formData: FormData = new FormData();
-        const file = data.files[0];
-        formData.append('file', file, file.name);
-
-        this._httpClient
-            .post<any>(this.uploadUrl, formData)
-            .pipe(finalize(() => this.excelFileUpload.clear()))
-            .subscribe(response => {
-                if (response.success) {
-                    this.notify.success(this.l('ImportRegistrantsProcessStart'));
-                } else if (response.error != null) {
-                    this.notify.error(this.l('ImportRegistrantsUploadFailed'));
-                }
-            });
+    uploadExcel(event: any): void {
+        const file = event.target?.files?.[0];
+        if (file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            this._httpClient
+                .post<any>(this.uploadUrl, formData)
+                .pipe(finalize(() => this.excelFileUpload.clear()))
+                .subscribe(response => {
+                    if (response.success) {
+                        this.notify.success(this.l('ImportRegistrantsProcessStart'));
+                    } else if (response.error != null) {
+                        this.notify.error(this.l('ImportRegistrantsUploadFailed'));
+                    }
+                });
+        }
     }
 
     onUploadExcelError(): void {

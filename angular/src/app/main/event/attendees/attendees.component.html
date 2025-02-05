@@ -16,11 +16,16 @@
                     <a href="javascript:;" *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')"
                         class="no-padding">
                         <span class="fileinput-button">
-                            <p-fileUpload customUpload="true" name="ExcelFileUpload" #ExcelFileUpload
-                                maxFileSize="10000000" auto="auto" accept=".csv,.xls,.xlsx"
-                                (uploadHandler)="uploadExcel($event)" (onError)="onUploadExcelError()"
-                                chooseLabel="{{'ImportFromExcel' | localize}}">
-                            </p-fileUpload>
+                            <input type="file" #fileInput
+                                (change)="uploadExcel($event)"
+                                accept=".csv,.xls,.xlsx"
+                                style="display: none;">
+                            <button type="button" 
+                                class="dropdown-item text-center"
+                                (click)="fileInput.click()">
+                                <i class="fa fa-upload" style="font-size: 1rem;"></i>
+                                {{'ImportFromExcel' | localize}}
+                            </button>
                         </span>
                     </a>
                     <div class="dropdown-divider"></div>
