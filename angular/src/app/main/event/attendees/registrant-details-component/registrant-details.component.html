@@ -262,7 +262,7 @@
                     (salesChanged)="getRegistrant()">
                 </registrant-manage-products>
             </div>
-            <div class="row mb2">
+            <div class="row mb-2 mx-n6">
                 <app-manage-payments [payments]="registrantDetails.salesLedger.entriesIncludingGroupEntries"
                     (paymentsChange)="reCalculateSalesLedger($event)"
                     [defaultPaymentAmount]="this.registrantDetails.salesLedger.balanceDue"
