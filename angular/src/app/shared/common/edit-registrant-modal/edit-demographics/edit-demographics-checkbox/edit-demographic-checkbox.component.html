@@ -1,7 +1,7 @@
 <form [formGroup]="formGroup">
     <label class="form-check form-switch form-check-custom form-check-solid mb-3">
-        <input type="checkbox" class="form-check-input" [formControl]="selected"
-        [class]="{'form-check-input': true, 'ng-invalid': selected.hasError('required')}" />
+        <input type="checkbox" class="form-check-input me-4" [formControl]="selected"
+        [ngClass]="{'ng-invalid': selected.hasError('required')}" />
         <span>{{ demographicItemOption.value }}</span>
     </label>
     <div class="other-input" *ngIf="showOtherTextbox">

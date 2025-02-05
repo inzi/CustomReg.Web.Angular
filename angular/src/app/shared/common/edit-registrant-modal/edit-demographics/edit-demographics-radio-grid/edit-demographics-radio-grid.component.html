@@ -1,11 +1,11 @@
 <form [formGroup]="formGroup" (mouseleave)="formGroup.markAsTouched()">
   <div class="kt-radio-list">
     <ng-container *ngFor="let option of demographicItem.options; let i = index">
-      <label class="kt-radio d-block mb-3">
+      <label class="form-check d-block mb-3">
         <input type="radio" [name]="demographicItem.id" [formControl]="demographicAnswer" [value]="option.value" 
-               [class]="{'form-check-input': true, 'ng-invalid': demographicAnswer.hasError('required')}"/>
-        {{option.value }}
-        <span></span>
+               class="form-check-input me-4"
+               [ngClass]="{'ng-invalid': demographicAnswer.hasError('required')}"/>
+        <span class="form-check-label">{{option.value}}</span>
       </label>
       <div *ngIf="showOtherTextbox && selectedChild === option">
         <input type="text" class="form-control" [name]="demographicItem.id + '-otherbox'" [formControl]="otherAnswer" />
