@@ -22,7 +22,7 @@
                                 <span><i class="la la-user"></i> {{l('ContactInformation')}}</span>
                             </ng-template>
 
-                            <div class="form-body mt-3">
+                            <div class="form-body mt-6">
 
                                 <div class="row form-group">
 
@@ -249,7 +249,7 @@
                                 <ng-template tabHeading>
                                     <span><i class="la la-intersex"></i> {{l('Demographics')}}</span>
                                 </ng-template>
-                                <div class="form-group row mb-3 mt-3">
+                                <div class="form-group row mb-3 mt-6">
                                     <app-edit-demographics #editDemographics name="demographics"
                                         [(ngModel)]="registrant.demographicAnswers" [formId]="registrationFormId">
                                      </app-edit-demographics>
@@ -264,7 +264,7 @@
                                 <ng-container *ngFor="let field of registrant.otherFields; let i = index">
                                     <ng-container [ngSwitch]="field.type">
 
-                                        <div class="form-group row mb-3 mt-3" *ngSwitchCase="'text-field'">
+                                        <div class="form-group row mb-3 mt-6" *ngSwitchCase="'text-field'">
                                             <label class="col-lg-3 col-form-label">{{ field.key }}</label>
                                             <div class="col-lg-6">
                                                 <input type="text" class="form-control" name="otherField-{{i}}"
@@ -304,7 +304,7 @@
                                 <ng-template tabHeading>
                                     <span><i class="la la-sticky-note"></i> {{l('Notes')}}</span>
                                 </ng-template>
-                                <div class="form-group row mb-3 mt-3">
+                                <div class="form-group row mb-3 mt-6">
                                     <label class="col-lg-3 control-label">{{l("ADARequirements")}}</label>
                                     <div class="col-lg-6">
                                         <textarea class="form-control" name="adaRequirements"
