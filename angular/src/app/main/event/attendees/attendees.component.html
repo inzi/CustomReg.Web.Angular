@@ -394,26 +394,24 @@
                         </div>
                     </div>
                     <div class="col-lg-4">
-                        <div class="kt-portlet" *ngIf="selectedRegistrant?.parentRegistrantId">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <span class="kt-portlet__head-icon">
-                                            <i class="la la-user-plus"></i>
-                                        </span>
-                                        <h3 class="kt-portlet__head-title">
-                                            {{selectedRegistrant.relationshipToParentRegistrant}} of <a
-                                                [routerLink]="['/app/main/event/', event.id, 'attendees', selectedRegistrant.parentRegistrantId]"
-                                                class="kt-link ml-2">{{selectedRegistrant?.parentRegistrantFullName}}</a>
-                                        </h3>
-                                    </div>
+                        <div class="card shadow-sm my-3" *ngIf="selectedRegistrant?.parentRegistrantId">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="me-2">
+                                        <i class="la la-user-plus"></i>
+                                    </span>
+                                    <h3 class="kt-portlet__head-title">
+                                        {{selectedRegistrant.relationshipToParentRegistrant}} of <a
+                                            [routerLink]="['/app/main/event/', event.id, 'attendees', selectedRegistrant.parentRegistrantId]"
+                                            class="kt-link ml-2">{{selectedRegistrant?.parentRegistrantFullName}}</a>
+                                    </h3>
                                 </div>
                             </div>
                         </div>
-                        <div class="kt-portlet" *ngIf="selectedRegistrant?.guests?.length">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
+                        <div class="card shadow-sm my-3" *ngIf="selectedRegistrant?.guests?.length">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="me-2">
                                         <span class="kt-portlet__head-icon">
                                             <i class="la la-users"></i>
                                         </span>
@@ -421,10 +419,10 @@
                                             {{selectedRegistrant.guests.length > 1 ? l("Guests") : l("Guest")}}
                                             <small>({{selectedRegistrant?.guests?.length}})</small>
                                         </h3>
-                                    </div>
+                                    </span>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
                                 <ul class="list-group list-group-flush">
                                     <li class="list-group-item" *ngFor="let guest of selectedRegistrant?.guests">
                                         <a [routerLink]="['/app/main/event/', event.id, 'attendees', guest.id]"
@@ -445,10 +443,10 @@
                                 </ul>
                             </div>
                         </div>
-                        <div class="kt-portlet" *ngIf="selectedRegistrant?.exhibitingCompanyId">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
+                        <div class="card shadow-sm my-3" *ngIf="selectedRegistrant?.exhibitingCompanyId">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="me-2">
                                         <span class="kt-portlet__head-icon">
                                             <i class="la la-briefcase"></i>
                                         </span>
@@ -459,7 +457,7 @@
                                                 ||
                                                 'Company'}} </a>
                                         </h3>
-                                    </div>
+                                    </span>
                                 </div>
                             </div>
                         </div>
