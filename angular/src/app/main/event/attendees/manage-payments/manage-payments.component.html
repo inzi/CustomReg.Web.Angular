@@ -36,7 +36,7 @@
                     </ng-template>
                     <tr scope="row" [tooltip]="popTemplate" triggers="mouseenter:mouseleave" container="body" 
                     appendToBody="true" placement="auto">
-                        <td>
+                        <td class="align-middle">
                             <div dropdown container="body" (click)="false"
                                 class="dropdown dropdown-inline d-print-none">
                                 <ng-container *ngIf="isCreditCardTransaction(entry.type); else manualPayment">
@@ -160,10 +160,10 @@
                                 </ng-template>
                             </div>
                         </td>
-                        <td>
+                        <td class="align-middle">
                             {{getPaymentTypeName(entry.type)}}
                         </td>
-                        <td class="amount text-right" [class.text-muted]="entry.amountAuthorized">
+                        <td class="amount text-right align-middle" [class.text-muted]="entry.amountAuthorized">
                             {{(entry.amount || entry.amountAuthorized) | currency: entry.currencyCode}}
                         </td>
                     </tr>
