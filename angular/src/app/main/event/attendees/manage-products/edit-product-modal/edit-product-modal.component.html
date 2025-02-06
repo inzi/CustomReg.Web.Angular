@@ -86,7 +86,7 @@
                             (click)="manualPricingEnabled = !manualPricingEnabled">
                             Override Pricing
                         </button>
-                        <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()"
+                        <button [disabled]="saving" type="button" class="btn btn-secondary" (click)="close()"
                             [buttonBusy]="saving">{{l("Cancel")}}</button>
                         <button type="submit" *ngIf="canEditAnyFields" class="btn btn-primary blue"
                             [disabled]="!productForm.form.valid" [buttonBusy]="saving"
