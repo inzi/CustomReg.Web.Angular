@@ -10,13 +10,13 @@
         </div>
         <div class="card-toolbar">
             <span class="col" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Add')">
-                <button class="btn btn-sm btn-clean" [tooltip]="'History' | localize" [class.active]="showHistory"
+                <button class="btn btn-sm btn-icon btn-secondary btn-icon-md me-2" [tooltip]="'History' | localize" [class.active]="showHistory"
                     (click)="showHistory = !showHistory">
                     <i class="la la-history"></i>
                 </button>
             </span>
             <span class="col" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Add')">
-                <button class="btn btn-sm btn-icon btn-clean btn-icon-md" (click)="addProductsModal.show(registrant)">
+                <button class="btn btn-sm btn-icon btn-secondary btn-icon-md" (click)="addProductsModal.show(registrant)">
                     <i class="la la-edit"></i>
                 </button>
             </span>
@@ -49,8 +49,9 @@
                                     <ul *dropdownMenu class="dropdown-menu" role="menu">
                                         <li role="menuitem">
                                             <a class="dropdown-item" href="#">
-                                                <span class="badge badge-secondary">{{sale.creationTime |
-                                                    luxonFormat:'lll'}}</span>
+                                                <span class="badge badge-secondary">
+                                                    {{sale.creationTime | luxonFormat:'ff'}}
+                                                </span>
                                             </a>
                                         </li>
                                         <ng-container *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Edit')">
