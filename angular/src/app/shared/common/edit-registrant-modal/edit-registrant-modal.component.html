@@ -8,10 +8,8 @@
                     <h4 class="modal-title">
                         <span>{{title}}</span>
                     </h4>
-                    <button type="button" class="close" (click)="close()" aria-label="Close">
-                        <span aria-hidden="true">
-                            x
-                        </span>
+                    <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body" [busyIf]="saving">
@@ -355,7 +353,7 @@
 
                 </div>
                 <div class="modal-footer">
-                    <button [disabled]="saving" type="button" class="btn btn-default"
+                    <button [disabled]="saving" type="button" class="btn btn-secondary"
                         (click)="close()">{{l("Cancel")}}</button>
                     <button type="submit" class="btn btn-primary blue" [disabled]="registrantForm.form.invalid"
                         [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
