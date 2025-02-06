@@ -81,17 +81,20 @@
                                 </td>
                             </ng-template>
                             <td class="amount text-right" *ngIf="sale.discountAmount; else noDiscount"
-                                [popover]="productSaleDetails" triggers="mouseenter:mouseleave" container="body">
+                                [tooltip]="productSaleDetails" triggers="mouseenter:mouseleave" container="body" 
+                                appendToBody="true" placement="auto">
                                 <i class="la la-tag"></i>
                                 {{sale.totalPrice | currency: event.settings.currencyCode }}
                             </td>
                         </ng-container>
                         <ng-template #deletedSale>
                             <ng-container *ngIf="showHistory">
+                                <th scope="row"></th>
                                 <td>
                                     <del>
-                                        <i class="la la-times-circle ml-2 mr-3" [popover]="productSaleDetails"
-                                            triggers="mouseenter:mouseleave"></i>
+                                        <i class="la la-times-circle ml-2 mr-3" [tooltip]="productSaleDetails"
+                                            triggers="mouseenter:mouseleave" container="body" appendToBody="true"
+                                            placement="right"></i>
                                         {{sale.name}} <span
                                             *ngIf="sale.productName !== sale.name">({{sale.productName}})</span>
                                     </del>
@@ -103,7 +106,8 @@
                                     </td>
                                 </ng-template>
                                 <td class="amount text-right" *ngIf="sale.discountAmount; else noDiscount"
-                                    [popover]="productSaleDetails" triggers="mouseenter:mouseleave" container="body">
+                                    [tooltip]="productSaleDetails" triggers="mouseenter:mouseleave" container="body" 
+                                    appendToBody="true" placement="auto">
                                     <i class="la la-tag"></i>
                                     <del>{{sale.totalPrice | currency: event.settings.currencyCode }}</del>
                                 </td>
