@@ -49,25 +49,25 @@
                                             </a>
                                             <ul *dropdownMenu class="dropdown-menu" role="menu">
                                                 <li *ngIf="onVoid">
-                                                    <a (click)="void(entry)">
+                                                    <a class="dropdown-item" (click)="void(entry)">
                                                         <i class="la la-undo"></i>
                                                         {{l("Void")}}
                                                     </a>
                                                 </li>
                                                 <li *ngIf="onRefund">
-                                                    <a (click)="refundFull(entry)">
+                                                    <a class="dropdown-item" (click)="refundFull(entry)">
                                                         <i class="la la-fast-backward"></i>
                                                         {{l("RefundFullAmount")}}
                                                     </a>
                                                 </li>
                                                 <li *ngIf="onRefundPartial">
-                                                    <a (click)="refundPartial(entry, partialRefundModal)">
+                                                    <a class="dropdown-item" (click)="refundPartial(entry, partialRefundModal)">
                                                         <i class="la la-balance-scale"></i>
                                                         {{l("RefundPartialAmount")}}
                                                     </a>
                                                 </li>
                                                 <li *ngIf="onAdd && entry.paymentMethodToken">
-                                                    <a (click)="rechargeModal.recharge(entry, defaultPaymentAmount)">
+                                                    <a class="dropdown-item" (click)="rechargeModal.recharge(entry, defaultPaymentAmount)">
                                                         <i class="la la-repeat"></i>
                                                         {{l("Recharge")}}
                                                     </a>
@@ -81,25 +81,25 @@
                                             </a>
                                             <ul *dropdownMenu class="dropdown-menu" role="menu">
                                                 <li *ngIf="onVoid">
-                                                    <a (click)="void(entry)">
+                                                    <a class="dropdown-item" (click)="void(entry)">
                                                         <i class="la la-undo"></i>
                                                         {{l("Void")}}
                                                     </a>
                                                 </li>
                                                 <li *ngIf="onRefund">
-                                                    <a (click)="refundFull(entry)">
+                                                    <a class="dropdown-item" (click)="refundFull(entry)">
                                                         <i class="la la-fast-backward"></i>
                                                         {{l("RefundFullAmount")}}
                                                     </a>
                                                 </li>
                                                 <li *ngIf="onRefundPartial">
-                                                    <a (click)="refundPartial(entry, partialRefundModal)">
+                                                    <a class="dropdown-item" (click)="refundPartial(entry, partialRefundModal)">
                                                         <i class="la la-balance-scale"></i>
                                                         {{l("RefundPartialAmount")}}
                                                     </a>
                                                 </li>
                                                 <li *ngIf="onAdd && entry.paymentMethodToken">
-                                                    <a (click)="rechargeModal.recharge(entry, defaultPaymentAmount)">
+                                                    <a class="dropdown-item" (click)="rechargeModal.recharge(entry, defaultPaymentAmount)">
                                                         <i class="la la-repeat"></i>
                                                         {{l("Recharge")}}
                                                     </a>
@@ -113,19 +113,19 @@
                                             </a>
                                             <ul *dropdownMenu class="dropdown-menu" role="menu">
                                                 <li *ngIf="onCaptureAuthorization">
-                                                    <a (click)="captureAuthorization(entry)">
+                                                    <a class="dropdown-item" (click)="captureAuthorization(entry)">
                                                         <i class="la la-fast-forward"></i>
                                                         {{l("Capture")}}
                                                     </a>
                                                 </li>
                                                 <li *ngIf="onVoid">
-                                                    <a (click)="void(entry)">
+                                                    <a class="dropdown-item" (click)="void(entry)">
                                                         <i class="la la-undo"></i>
                                                         {{l("Void")}}
                                                     </a>
                                                 </li>
                                                 <li *ngIf="onAdd && entry.paymentMethodToken">
-                                                    <a (click)="rechargeModal.recharge(entry, defaultPaymentAmount)">
+                                                    <a class="dropdown-item" (click)="rechargeModal.recharge(entry, defaultPaymentAmount)">
                                                         <i class="la la-repeat"></i>
                                                         {{l("Recharge")}}
                                                     </a>
