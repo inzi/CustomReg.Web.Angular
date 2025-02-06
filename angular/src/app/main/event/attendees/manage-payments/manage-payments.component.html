@@ -34,9 +34,8 @@
                             <dd>{{entry.amount | currency: entry.currencyCode }}</dd>
                         </dl>
                     </ng-template>
-                    <tr scope="row" [popover]="popTemplate"
-                        [popoverTitle]="(entry.transactionDate || entry.creationTime) | luxonFormat:'lll'"
-                        triggers="mouseenter:mouseleave" container="body">
+                    <tr scope="row" [tooltip]="popTemplate" triggers="mouseenter:mouseleave" container="body" 
+                    appendToBody="true" placement="auto">
                         <td>
                             <div dropdown container="body" (click)="false"
                                 class="dropdown dropdown-inline d-print-none">
