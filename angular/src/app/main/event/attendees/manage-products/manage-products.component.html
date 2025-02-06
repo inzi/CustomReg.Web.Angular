@@ -131,10 +131,12 @@
             </table>
         </div>
     </div>
-    <div class="card-footer">
+    <div class="card-footer text-end">
         <div class="row justify-content-end fw-bold">
-            {{l("GrandTotal")}}: {{registrant?.salesLedger?.productSalesTotalPrice | currency:
-            event.settings.currencyCode}}
+            <h4>
+                {{l("GrandTotal")}}: {{registrant?.salesLedger?.productSalesTotalPrice | currency:
+                event.settings.currencyCode}}
+            </h4>
         </div>
     </div>
 </div>
