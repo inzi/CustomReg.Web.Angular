@@ -82,7 +82,7 @@
 
                 <div class="modal-footer">
                     <ng-container *ngIf="!loading">
-                        <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()" [buttonBusy]="saving">{{l("Cancel")}}</button>
+                        <button [disabled]="saving" type="button" class="btn btn-secondary" (click)="close()" [buttonBusy]="saving">{{l("Cancel")}}</button>
                         <button type="submit" class="btn btn-primary blue" [disabled]="!productForm.form.valid" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="la la-save"></i> <span>{{l("Save")}}</span></button>
                     </ng-container>
                 </div>
