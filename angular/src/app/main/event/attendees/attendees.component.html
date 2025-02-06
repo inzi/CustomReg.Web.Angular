@@ -334,10 +334,10 @@
                                                         <!-- <span class="ui-column-title">{{l("CompanyName")}}</span> -->
                                                         {{registrant.companyName}}
                                                     </td>
-                                                    <td [tooltip]="registrant.creationTime | luxonFormat: 'llll'"
+                                                    <td [tooltip]="registrant.creationTime | luxonFormat: 'MMMM dd, yyyy hh:mm a'"
                                                         container="body">
                                                         <!-- <span class="ui-column-title">{{l("DayRegistered")}}</span> -->
-                                                        {{registrant.creationTime | luxonFormat: 'l'}}
+                                                        {{registrant.creationTime | luxonFormat: 'M/dd/yyyy'}}
                                                     </td>
                                                     <td *ngIf="optionalColumns.packageName">
                                                         <!-- <span class="ui-column-title">{{l("Package")}}</span> -->
