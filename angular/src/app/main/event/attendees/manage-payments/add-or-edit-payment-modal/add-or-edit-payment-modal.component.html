@@ -9,19 +9,19 @@
 
           <div class="modal-header">
             <h4 class="modal-title pull-left">{{l("Payment")}} - {{getPaymentTypeName(payment.type)}}</h4>
-            <button type="button" class="close pull-right" aria-label="Close" (click)="paymentModal.hide()">
-              <span aria-hidden="true">&times;</span>
+            <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+              <i class="fa fa-times fs-1"></i>
             </button>
           </div>
 
           <div class="modal-body">
-            <div class="form-group">
+            <div class="form-group mb-3">
               <label>{{l("Amount")}}</label>
               <input type="number" step="0.01" min="0.01" gte="0.01" class="form-control kt-input"
                 #editPaymentAmountInput="ngModel" [(ngModel)]="payment.amount" name="amount"
                 [placeholder]='l("Amount")' />
             </div>
-            <div class="form-group">
+            <div class="form-group mb-3">
               <label>{{l("Description")}}</label>
               <textarea class="form-control kt-input" [(ngModel)]="payment.description" name="description"
                 [placeholder]='l("Description")'></textarea>
