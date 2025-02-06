@@ -1,3 +1,49 @@
 .dropdown {
     display: inline-block;
 }
+
+:host ::ng-deep {
+    .p-datatable {
+        .p-datatable-thead > tr > th {
+            border: 1px solid var(--kt-border-color);
+            background-color: rgba(129, 129, 129, 0.016);
+            &:last-child {
+                border-right: 1px solid var(--kt-border-color);
+            }
+        }
+      
+      .p-datatable-tbody > tr > td {
+        border: 1px solid var(--kt-border-color);
+        &:last-child {
+            border-right: 1px solid var(--kt-border-color);
+            }
+        }
+  
+      .p-datatable-tbody > tr:last-child > td {
+        border: 1px solid var(--kt-border-color) !important;
+        border-bottom: 1px solid var(--kt-border-color) !important;
+        }
+  
+      .p-paginator {
+        border: 1px solid var(--kt-border-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0.5rem;
+        background-color: rgba(129, 129, 129, 0.016);
+        }
+  
+      .p-datatable-wrapper {
+        overflow-x: auto;
+        border-right: 1px solid var(--kt-border-color);
+        border-left: 1px solid var(--kt-border-color);
+        }
+  
+      table {
+        min-width: 100%;
+        width: auto;
+        max-width: none;
+        }
+    }
+}
