@@ -56,13 +56,13 @@
                                         <ng-container *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Edit')">
                                             <li class="divider dropdown-divider"></li>
                                             <li role="menuitem">
-                                                <a class="dropdown-item"
+                                                <a class="dropdown-item cursor-pointer"
                                                     (click)="editProductModal.show(registrant.id, sale)">
                                                     <i class="la la-pencil"></i> {{l("Edit")}}
                                                 </a>
                                             </li>
                                             <li role="menuitem">
-                                                <a class="dropdown-item"
+                                                <a class="dropdown-item cursor-pointer"
                                                     (click)="deleteProduct(sale.package?.id, sale.selection?.id)">
                                                     <i class="la la-trash"></i> {{l("Delete")}}
                                                 </a>
