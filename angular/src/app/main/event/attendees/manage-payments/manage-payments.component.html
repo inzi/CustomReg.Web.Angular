@@ -175,32 +175,32 @@
         <div class="row align-items-center">
             <div class="col-lg-6 d-print-none">
                 <div class="btn-group" dropdown [dropup]="true" *ngIf="onAdd">
-                    <button dropdownToggle type="button" class="btn btn-primary">
+                    <button dropdownToggle type="button" class="btn btn-primary rounded">
                         {{l("Pay")}}
                     </button>
                     <ul *dropdownMenu class="dropdown-menu" role="menu">
-                        <li>
+                        <li class="dropdown-item">
                             <a (click)="addPayment(journalEntryTypes.CreditCardPurchase)">
                                 <i class="la la-credit-card"></i> with {{l("CreditCard")}}
                             </a>
                         </li>
-                        <li>
+                        <li class="dropdown-item">
                             <a (click)="addPayment(journalEntryTypes.Cash)">
                                 <i class="la la-money"></i> with {{l("JournalEntryTypeCash")}}
                             </a>
                         </li>
-                        <li>
+                        <li class="dropdown-item">
                             <a (click)="addPayment(journalEntryTypes.Check)">
                                 <i class="la la-pencil-square-o"></i> with {{l("JournalEntryTypeCheck")}}
                             </a>
                         </li>
-                        <li>
+                        <li class="dropdown-item">
                             <a (click)="addPayment(journalEntryTypes.PurchaseOrder)"
                                 *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                 <i class="la la-bank"></i> with {{l("JournalEntryTypePurchaseOrder")}}
                             </a>
                         </li>
-                        <li>
+                        <li class="dropdown-item">
                             <a (click)="addPayment(journalEntryTypes.Other)">
                                 <i class="la la-square-o"></i> with {{l("JournalEntryTypeOther")}}
                             </a>
