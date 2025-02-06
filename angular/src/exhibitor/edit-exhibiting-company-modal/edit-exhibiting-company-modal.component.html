@@ -7,8 +7,8 @@
           <h4 class="modal-title">
             <span>{{title}}</span>
           </h4>
-          <button type="button" class="close" (click)="close()" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
+          <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+            <i class="fa fa-times fs-1"></i>
           </button>
         </div>
         <div class="modal-body" *ngIf="exhibitingCompany">
@@ -19,14 +19,14 @@
                 <span><i class="la la-user"></i> {{l('ContactInformation')}}</span>
               </ng-template>
 
-              <div class="form-group">
+              <div class="form-group mt-6 mb-3">
                 <label>{{l("CompanyName")}}</label>
                 <input type="text" name="companyName" #companyNameInput="ngModel" class="form-control"
                   [class.edited]="exhibitingCompany.companyName" [(ngModel)]="exhibitingCompany.companyName"
                   maxlength="50" [class.is-invalid]="companyNameInput.invalid" />
                   <validation-messages [formCtrl]="companyNameInput"></validation-messages>
               </div>
-              <div class="form-group">
+              <div class="form-group mb-3">
                 <label>{{l("BoothNumber")}}</label>
                 <input type="text" name="boothNumber" #boothNumberInput="ngModel" class="form-control"
                   [class.edited]="exhibitingCompany.boothNumber" [(ngModel)]="exhibitingCompany.boothNumber"
@@ -34,7 +34,7 @@
                 <validation-messages [formCtrl]="boothNumberInput"></validation-messages>
               </div>
 
-              <div class="form-group">
+              <div class="form-group mb-3">
                 <label>{{l("EmailAddress")}}</label>
                 <input type="text" name="emailAddress" #emailAddress="ngModel" class="form-control"
                   [class.edited]="exhibitingCompany.emailAddress" [(ngModel)]="exhibitingCompany.emailAddress" email
@@ -43,12 +43,12 @@
                   *ngIf="emailAddress.invalid && emailAddress.hasError('email')">{{l("InvalidEmailAddress")}}</span>
               </div>
 
-              <div class="form-group">
+              <div class="form-group mb-3">
                 <label>{{l("PhoneNumber")}}</label>
                 <app-phone-input name="phone" #phone="ngModel" [(ngModel)]="exhibitingCompany.phoneNumber">
                 </app-phone-input>
               </div>
-              <div class="form-group">
+              <div class="form-group mb-3">
                 <app-address-input name="address" [(ngModel)]="exhibitingCompany.address" allowIncompleteAddress="true"
                   horizontalLayout="true" [title]="l('Address')"></app-address-input>
               </div>
@@ -59,75 +59,73 @@
                 <ng-template tabHeading>
                   <span><i class="la la-cubes"></i> {{l('Allotments')}}</span>
                 </ng-template>
+                <div class="mt-6">
+                  <div class="form-group table-responsive-lg">
+                    <table class="table">
+                      <thead *ngIf="exhibitingCompany.allotments?.length">
+                        <tr>
+                          <th width="10%"></th>
+                          <th width="40%"></th>
+                          <th width="10%"></th>
+                          <th width="20%">Free</th>
+                          <th width="20%" tooltip="Leave blank for unlimited" container="body">Purchase Max <i
+                              class="la la-question-circle"></i></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let allotment of exhibitingCompany.allotments; let i = index">
+                          <td>
+                            <button type="button" class="btn btn-sm btn-secondary" [tooltip]="l('Delete')"
+                              (click)="deleteAllotment(allotment)">
+                              <i class="la la-trash"></i>
+                            </button>
+                          </td>
+                          <td>
+                            <div>
+                              <input type="text" name="allotment-{{i}}" [(ngModel)]="allotment.name" required
+                                class="form-control" />
+                            </div>
+                            <div class="mx-3" *ngFor="let id of allotment.packagIds">{{packageName(id)}}</div>
+                            <!-- todo in a future release <button class="btn btn-secondary btn-sm m-3">Add Package</button> -->
+                          </td>
+                          <td>
+                            <button type="button" *ngIf="exhibitingCompany.allotments.indexOf(allotment) > 0"
+                              class="btn btn-sm btn-secondary" [tooltip]="l('MoveUp')" (click)="moveUp(allotment)">
+                              <i class="la la-arrow-up"></i>
+                            </button>
+                            <button type="button"
+                              *ngIf="exhibitingCompany.allotments.indexOf(allotment) < exhibitingCompany.allotments.length - 1"
+                              class="btn btn-sm btn-secondary" [tooltip]="l('MoveDown')" (click)="moveDown(allotment)">
+                              <i class="la la-arrow-down"></i>
+                            </button>
+                          </td>
+                          <td>
+                            <input type="number" step="1.0" min="0" class="form-control" #freeItems="ngModel"
+                              name="allotmentFreeItems-{{i}}" [(ngModel)]="allotment.allotment.freeItems" required />
+                            <span class="form-control-feedback"
+                              *ngIf="freeItems.hasError('required')">{{l("Required")}}</span>
+                          </td>
+                          <td>
+                            <input type="number" step="1.0" class="form-control" name="purchaseMax-{{i}}"
+                              [(ngModel)]="allotment.allotment.purchaseMaximum" placeholder="&infin;" />
+                          </td>
+                        </tr>
+                        <tr class="actions">
+                          <td></td>
+                          <td>
+                            <button *ngFor="let package of exhibitorPackagesWithoutAnAllotment()" class="btn btn-primary"
+                              (click)="addPackageAllotment(package)">
+                              <i class="la la-cube"></i>
+                              Add Allotment for {{package.name}}</button>
+                          </td>
+                          <td></td>
+                          <td></td>
+                        </tr>
 
-                <div class="form-group table-responsive-lg">
-                  <table class="table">
-                    <thead *ngIf="exhibitingCompany.allotments?.length">
-                      <tr>
-                        <th width="10%"></th>
-                        <th width="40%"></th>
-                        <th width="10%"></th>
-                        <th width="20%">Free</th>
-                        <th width="20%" tooltip="Leave blank for unlimited" container="body">Purchase Max <i
-                            class="la la-question-circle"></i></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr *ngFor="let allotment of exhibitingCompany.allotments; let i = index">
-                        <td>
-                          <button type="button" class="btn btn-sm btn-secondary" [tooltip]="l('Delete')"
-                            (click)="deleteAllotment(allotment)">
-                            <i class="la la-trash"></i>
-                          </button>
-                        </td>
-                        <td>
-                          <div>
-                            <input type="text" name="allotment-{{i}}" [(ngModel)]="allotment.name" required
-                              class="form-control" />
-                          </div>
-                          <div class="mx-3" *ngFor="let id of allotment.packagIds">{{packageName(id)}}</div>
-                          <!-- todo in a future release <button class="btn btn-secondary btn-sm m-3">Add Package</button> -->
-                        </td>
-                        <td>
-                          <button type="button" *ngIf="exhibitingCompany.allotments.indexOf(allotment) > 0"
-                            class="btn btn-sm btn-secondary" [tooltip]="l('MoveUp')" (click)="moveUp(allotment)">
-                            <i class="la la-arrow-up"></i>
-                          </button>
-                          <button type="button"
-                            *ngIf="exhibitingCompany.allotments.indexOf(allotment) < exhibitingCompany.allotments.length - 1"
-                            class="btn btn-sm btn-secondary" [tooltip]="l('MoveDown')" (click)="moveDown(allotment)">
-                            <i class="la la-arrow-down"></i>
-                          </button>
-                        </td>
-                        <td>
-                          <input type="number" step="1.0" min="0" class="form-control" #freeItems="ngModel"
-                            name="allotmentFreeItems-{{i}}" [(ngModel)]="allotment.allotment.freeItems" required />
-                          <span class="form-control-feedback"
-                            *ngIf="freeItems.hasError('required')">{{l("Required")}}</span>
-                        </td>
-                        <td>
-                          <input type="number" step="1.0" class="form-control" name="purchaseMax-{{i}}"
-                            [(ngModel)]="allotment.allotment.purchaseMaximum" placeholder="&infin;" />
-                        </td>
-                      </tr>
-                      <tr class="actions">
-                        <td></td>
-                        <td>
-                          <button *ngFor="let package of exhibitorPackagesWithoutAnAllotment()" class="btn btn-primary"
-                            (click)="addPackageAllotment(package)">
-                            <i class="la la-cube"></i>
-                            Add Allotment for {{package.name}}</button>
-                        </td>
-                        <td>
-                        </td>
-                        <td>
-                        </td>
-                      </tr>
-
-                    </tbody>
-                  </table>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-
               </tab>
             </ng-container>
             <ng-container *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.EditAllotments')">
@@ -136,26 +134,26 @@
                   <span><i class="la la-sticky-note"></i> {{l('Notes')}}</span>
                 </ng-template>
 
-                <div class="form-group">
+                <div class="form-group mt-6 mb-3">
                   <label>{{l("Notes")}}</label>
                   <textarea name="notes"
                     class="form-control" [class.edited]="exhibitingCompany.notes" [(ngModel)]="exhibitingCompany.notes"
                     maxlength="1200"></textarea>
                 </div>
-                <div class="form-group">
+                <div class="form-group mb-3">
                   <label>{{l("NotesLevel2")}}</label>
                   <textarea name="notes2"
                     class="form-control" [class.edited]="exhibitingCompany.notes2"
                     [(ngModel)]="exhibitingCompany.notes2" maxlength="1200"></textarea>
                 </div>
-                <div class="form-group">
+                <div class="form-group mb-3">
                   <label>{{l("NotesLevel3")}}</label>
                   <textarea name="notes3"
                     class="form-control" [class.edited]="exhibitingCompany.notes3"
                     [(ngModel)]="exhibitingCompany.notes3" maxlength="1200"></textarea>
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-3">
                   <label>Exhibitor Portal Message</label>
                   <app-wysiwyg [inline]="true" name="exhibitorPortalMessage"
                     [(ngModel)]="exhibitingCompany.exhibitorPortalMessage"
@@ -167,7 +165,7 @@
 
         </div>
         <div class="modal-footer">
-          <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()">{{l("Cancel")}}</button>
+          <button [disabled]="saving" type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
           <button type="submit" class="btn btn-primary blue" [disabled]="exhibitingCompanyForm.form.invalid"
             [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
             <i class="la la-save"></i>
