@@ -29,9 +29,9 @@
         <button type="button" class="btn btn-primary" (click)="save()" [buttonBusy]="loading" [busyText]="l('SavingWithThreeDot')">{{l("Save")}}</button>
         <button type="button" class="btn btn-secondary ml-3" (click)="cancel()" [buttonBusy]="loading" [busyText]="l('SavingWithThreeDot')">{{l("Cancel")}}</button>
       </div>
-      <div class="col-lg-6 well form-inline" *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.BulkExport')">
-        <input type="text" class="form-control" [(ngModel)]="fileNameExcelFile" [placeholder]="l('FileNameOptional')" />
-        <button class="btn btn-secondary" (click)="saveExcelFile()">
+      <div class="col-lg-6 well form-inline d-flex align-items-center" *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.BulkExport')">
+        <input type="text" class="form-control rounded-start rounded-0" [(ngModel)]="fileNameExcelFile" [placeholder]="l('FileNameOptional')" />
+        <button class="btn btn-success btn-outline-success min-w-175px rounded-0 rounded-end" (click)="saveExcelFile()">
           <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}</button>
       </div>
     </div>
