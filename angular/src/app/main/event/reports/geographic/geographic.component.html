@@ -16,7 +16,7 @@
                                     <span class="fs-1 me-3">
                                         <i class="la la-filter"></i>
                                     </span>
-                                    <h3 class="fs-6">
+                                    <h3 class="">
                                         {{l("ReportFilters")}}
                                     </h3>
                                 </div>
@@ -63,7 +63,7 @@
                                     <span class="fs-1">
                                         <!-- <i class="la la-filter"></i> -->
                                     </span>
-                                    <h3 class="fs-6">
+                                    <h3 class="">
                                         Countries <span *ngIf="!loading"
                                             class="badge badge-secondary ml-2">{{countries.length}}</span>
                                     </h3>
@@ -112,13 +112,13 @@
                                     <span class="fs-1">
                                         <!-- <i class="la la-filter"></i> -->
                                     </span>
-                                    <h3 class="fs-6">
+                                    <h3 class="">
                                         US States <span *ngIf="!loading"
                                             class="badge badge-secondary ml-2">{{usStates.length}}</span>
                                     </h3>
                                 </div>
                                 <div class="card-toolbar d-print-none">
-                                    <button type="button" class="btn btn-outline-success" style="float:left"
+                                    <button type="button" class="btn btn-outline btn-outline-success btn-active-light-success" style="float:left"
                                         (click)="usStatesDT.exportCSV()">
                                         <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}
                                     </button>
