@@ -5,3 +5,7 @@ th {
 .fw-bold {
     font-weight: 800 !important;
 }
+
+.table {
+    border: 1px solid var(--kt-border-color);
+}
