@@ -13,10 +13,10 @@
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                     <div class="card-title">
-                                        <span class="fs-1">
+                                        <span class="fs-1 me-3">
                                             <i class="la la-filter"></i>
                                         </span>
-                                        <h3 class="fs-6">
+                                        <h3 class="">
                                             {{l("ReportFilters")}}
                                         </h3>
                                     </div>
@@ -29,8 +29,8 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="form-group row">
-                                    <label class="col-md-3 control-label">{{l("DateRange")}}</label>
+                                <div class="form-group row align-items-center">
+                                    <label class="col-md-3 control-label mb-0 fs-5">{{l("DateRange")}}</label>
                                     <div class="col-md-9">
                                         <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
                                             (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
@@ -121,7 +121,7 @@
                                                     </div>
                                                 </td>
                                             </tr>
-                                            <tr class="font-weight-bold text-uppercase">
+                                            <tr class="fw-bolder text-uppercase">
                                                 <td> {{l("Total")}} </td>
                                                 <td> {{paymentTotal() | currency: event.settings.currencyCode}} </td>
                                                 <td></td>
@@ -150,7 +150,7 @@
                                                     event.settings.currencyCode}} </td>
                                             </tr>
                                             <tr *ngIf="paymentTotalForCreditCards()"
-                                                class="font-weight-bold text-uppercase">
+                                                class="fw-bolder text-uppercase">
                                                 <td> {{l("Total")}} </td>
                                                 <td> {{paymentTotalForCreditCards() | currency:
                                                     event.settings.currencyCode}} </td>
