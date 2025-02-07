@@ -63,16 +63,20 @@
                     </dd>
                 </dl>
 
-                <button type="button" class="btn btn-sm btn-secondary mt-3"
-                    *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.Delete')"
-                    (click)="delete(exhibitingCompany)">
-                    <i class="la la-trash"></i> {{l('Delete')}}
-                </button>
-
-                <button type="button" class="btn btn-sm btn-secondary mt-3" (click)="sendGroupEmail()">
-                    Send Group Confirmation
-                </button>
-
+                <div>
+                    <div>
+                        <button type="button" class="btn btn-sm btn-secondary mt-3"
+                            *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.Delete')"
+                            (click)="delete(exhibitingCompany)">
+                            <i class="la la-trash"></i> {{l('Delete')}}
+                        </button>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-sm btn-secondary mt-3" (click)="sendGroupEmail()">
+                            <i class="la la-envelope"></i> Send Group Confirmation
+                        </button>
+                    </div>
+                </div>
 
             </div>
 
