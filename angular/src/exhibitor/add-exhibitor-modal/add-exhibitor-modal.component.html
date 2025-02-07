@@ -5,7 +5,9 @@
         <div class="modal-content" *ngIf="active">
             <div class="modal-header">
                 <h4 class="modal-title"></h4>
-                <button type="button" class="close" (click)="close()" aria-label="Close"></button>
+                <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                    <i class="fa fa-times fs-1"></i>
+                </button>
             </div>
             <div class="modal-body" [busyIf]="loading">
                 <render-form #addExhibitorForm [formId]="formId" [exhibitingCompany]="exhibitingCompany" (formCompleted)="modalSave.emit()"></render-form>
