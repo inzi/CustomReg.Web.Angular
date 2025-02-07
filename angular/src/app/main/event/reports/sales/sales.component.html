@@ -13,10 +13,10 @@
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <span class="fs-1 me-3">
+                                    <span class="me-3">
                                         <i class="la la-filter"></i>
                                     </span>
-                                    <h3 class="fs-6">
+                                    <h3 class="">
                                         {{l("ReportFilters")}}
                                     </h3>
                                 </div>
@@ -108,7 +108,7 @@
                                                             event.settings.currencyCode}} </td>
                                                     </tr>
                                                 </ng-container>
-                                                <tr class="font-weight-bold text-uppercase">
+                                                <tr class="fw-bold text-uppercase">
                                                     <td></td>
                                                     <td> {{l("Total")}} </td>
                                                     <td> {{package.quantity}} </td>
@@ -116,7 +116,7 @@
                                                     </td>
                                                 </tr>
                                             </ng-container>
-                                            <tr class="font-weight-bold text-uppercase table-primary">
+                                            <tr class="fw-bold text-uppercase table-primary">
                                                 <td colspan="2">{{l("Total")}} </td>
                                                 <td> {{packagesTotalQuantity}} </td>
                                                 <td> {{packagesTotalPrice | currency: event.settings.currencyCode}}
@@ -144,7 +144,7 @@
                                                 <td> {{row.quantity}} </td>
                                                 <td> {{row.totalPrice | currency: event.settings.currencyCode}} </td>
                                             </tr>
-                                            <tr class="font-weight-bold text-uppercase">
+                                            <tr class="fw-bold text-uppercase">
                                                 <td> {{l("Total")}} </td>
                                                 <td> {{packagesTotalQuantity}} </td>
                                                 <td> {{packagesTotalPrice | currency: event.settings.currencyCode}}
@@ -207,7 +207,7 @@
                                                             event.settings.currencyCode}} </td>
                                                     </tr>
                                                 </ng-container>
-                                                <tr class="font-weight-bold text-uppercase">
+                                                <tr class="fw-bold text-uppercase">
                                                     <td></td>
                                                     <td> {{l("Total")}} </td>
                                                     <td> {{selection.quantity}} </td>
@@ -215,7 +215,7 @@
                                                         event.settings.currencyCode}} </td>
                                                 </tr>
                                             </ng-container>
-                                            <tr class="font-weight-bold text-uppercase table-primary">
+                                            <tr class="fw-bold text-uppercase table-primary">
                                                 <td colspan="2"> {{l("Total")}} </td>
                                                 <td> {{selectionsTotalQuantity}} </td>
                                                 <td> {{selectionsTotalPrice | currency: event.settings.currencyCode}}
@@ -243,7 +243,7 @@
                                                 <td> {{row.quantity}} </td>
                                                 <td> {{row.totalPrice | currency: event.settings.currencyCode}} </td>
                                             </tr>
-                                            <tr class="font-weight-bold text-uppercase">
+                                            <tr class="fw-bold text-uppercase">
                                                 <td> {{l("Total")}} </td>
                                                 <td> {{selectionsTotalQuantity}} </td>
                                                 <td> {{selectionsTotalPrice | currency: event.settings.currencyCode}}
@@ -263,7 +263,7 @@
                             <div class="card-header">
                                 <div class="card-title">
                                     <span>
-                                        <i class="la la-ticket"></i>&nbsp;
+                                        <i class="la la-ticket me-3"></i>&nbsp;
                                     </span>
                                     <h3>
                                         {{l("Tickets")}} <span class="badge badge-secondary">{{ticketsCount}}</span>
