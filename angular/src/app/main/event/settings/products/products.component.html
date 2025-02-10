@@ -240,18 +240,25 @@
                                             <tbody>
                                                 <tr *ngFor="let selection of selections">
                                                     <td *ngIf="!readonly">
-                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only m-1"
-                                                            [tooltip]="l('MoveUp')" (click)="moveSelectionUp(selection)"
+                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only m-1" 
+                                                            style="width: 30px; height: 40px; padding: 0;"
+                                                            [tooltip]="l('MoveUp')" 
+                                                            (click)="moveSelectionUp(selection)"
                                                             [disabled]="selections.indexOf(selection) === 0">
-                                                            <i class="la la-arrow-up"></i></button>
-                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only m-1"
-                                                            [tooltip]="l('MoveDown')"
+                                                            <i class="la la-arrow-up"></i>
+                                                        </button>
+                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only m-1" 
+                                                            style="width: 30px; height: 40px; padding: 0;"
+                                                            [tooltip]="l('MoveDown')" 
                                                             (click)="moveSelectionDown(selection)"
                                                             [disabled]="selections.indexOf(selection) === selections.length - 1">
-                                                            <i class="la la-arrow-down"></i></button>
+                                                            <i class="la la-arrow-down"></i>
+                                                        </button>
                                                         <button role="button"
-                                                            class="btn btn-secondary btn-sm m-btn--icon-only m-1"
-                                                            [tooltip]="l('Delete')" container="body"
+                                                            class="btn btn-secondary btn-sm m-btn--icon-only m-1" 
+                                                            style="width: 30px; height: 40px; padding: 0;"
+                                                            [tooltip]="l('Delete')" 
+                                                            container="body"
                                                             (click)="deleteSelection(selection)">
                                                             <i class="la la-trash"></i>
                                                         </button>
