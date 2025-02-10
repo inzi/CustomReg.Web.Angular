@@ -193,14 +193,14 @@
 
                 <div class="row"
                     *ngIf="!selectedUserWithStripeAccount && !finalizingStripeConnection && (isGranted('Pages.Tenant.Event.Settings.Payment.EditPaymentGateway') || billMeApplicationFee)">
-                    <div class="col-lg-6">
+                    <div class="col-lg-5">
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <span class="fs-1">
-                                        <i class="la la-cc"></i>
+                                    <span class="fs-1 me-2">
+                                        <i class="la la-wallet"></i>
                                     </span>
-                                    <h3 class="fs-6">
+                                    <h3 class="">
                                         {{l("PaymentGateway")}}
                                     </h3>
                                 </div>
@@ -240,10 +240,13 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-3">
+                    <div class="col-lg-4">
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
+                                    <span class="fs-1 me-2">
+                                        <i class="la la-money-bill"></i>
+                                    </span>
                                     <h3>
                                         Currency
                                     </h3>
