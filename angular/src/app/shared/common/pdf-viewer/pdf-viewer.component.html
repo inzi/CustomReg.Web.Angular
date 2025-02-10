@@ -3,11 +3,11 @@
         <h5 class="card-title" *ngIf="title">{{title}}</h5>
         <p class="card-text" *ngIf="description">{{description}}</p>
     </div>
-    <div class="card-body" *ngIf="valid">
+    <div class="" *ngIf="valid">
         <!-- couldnt get these to work -->
         <!-- <a href="javascript:;" class="card-link kt-link" *ngIf="fullFeatured" (click)="open()">Open</a>
         <a href="javascript:;" class="card-link kt-link" *ngIf="fullFeatured" (click)="print()">Print</a> -->
-        <a href="javascript:;" class="card-link kt-link" (click)="download()"><i class="la la-download"></i> Download</a>
+        <button href="javascript:;" class="btn btn-success w-100 my-2" (click)="download()"><i class="la la-download"></i> Download</button>
     </div>
     <div class="card-img-bottom" *ngIf="fullFeatured" style="height: 400px;">
         <iframe #visaLetter style="height:100%; width:100%" [src]="dataUrl | safeUrl"></iframe>
