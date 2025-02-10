@@ -116,8 +116,8 @@
                                         <tbody>
                                             <ng-container *ngFor="let question of questions; let i = index">
                                                 <ng-container *ngFor="let answer of question.answers; let j = index">
-                                                    <tr *ngIf="j===0" class="kt-font-bolder">
-                                                        <td (click)="question.collapsed = !question.collapsed">
+                                                    <tr *ngIf="j===0" class="fw-bold" (click)="question.collapsed = !question.collapsed" style="cursor: pointer;">
+                                                        <td>
                                                             <i class="la d-print-none"
                                                                 [class.la-chevron-right]="question.collapsed"
                                                                 [class.la-chevron-down]="!question.collapsed"></i>
