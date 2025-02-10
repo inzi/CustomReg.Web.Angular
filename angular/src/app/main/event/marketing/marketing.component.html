@@ -1,15 +1,15 @@
 <div [@routerTransition]>
     <sub-header [title]="'Marketing' | localize">
-        <div role="actions">
-            <!--<button class="btn btn-secondary kt-margin-l-10" style="float: left !important;"
-                    [popover]="popTemplate"
+        <div role="actions" class="">
+            <button class="btn btn-secondary btn-sm"
+                    [tooltip]="popTemplate"
                     containerClass="popoverLarge"
                     [adaptivePosition]="true"
-                    placement="right"
-                    [outsideClick]="true"
+                    placement="left"
+                    triggers="click"
                     [container]="'sub-header'">
                 <i class="la la-question-circle"></i> About
-            </button>-->
+            </button>
         </div>
     </sub-header>
 
