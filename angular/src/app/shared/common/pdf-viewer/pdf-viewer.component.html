@@ -5,8 +5,8 @@
     </div>
     <div class="" *ngIf="valid">
         <!-- Got Open and Print to work -->
-        <button href="javascript:;" class="btn btn-primary w-30 my-2" *ngIf="fullFeatured" (click)="open()">Open</button>
-        <button href="javascript:;" class="btn btn-secondary w-30 my-2" *ngIf="fullFeatured" (click)="print()">Print</button>
+        <button href="javascript:;" class="btn btn-primary w-30 my-2" *ngIf="fullFeatured" (click)="open()"><i class="la la-external-link-alt"></i> Open</button>
+        <button href="javascript:;" class="btn btn-secondary w-30 my-2" *ngIf="fullFeatured" (click)="print()"><i class="la la-print"></i> Print</button>
         <button href="javascript:;" class="btn btn-success w-30 my-2" (click)="download()"><i class="la la-download"></i> Download</button>
     </div>
     <div class="card-img-bottom" *ngIf="fullFeatured" style="height: 400px;">
