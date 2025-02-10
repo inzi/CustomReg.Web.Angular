@@ -72,17 +72,25 @@
                                             <tbody>
                                                 <tr *ngFor="let package of packages">
                                                     <td *ngIf="!readonly">
-                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only"
-                                                            [tooltip]="l('MoveUp')" (click)="movePackageUp(package)"
+                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only m-1" 
+                                                            style="width: 30px; height: 40px; padding: 0;"
+                                                            [tooltip]="l('MoveUp')" 
+                                                            (click)="movePackageUp(package)"
                                                             [disabled]="packages.indexOf(package) === 0">
-                                                            <i class="la la-arrow-up"></i></button>
-                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only"
-                                                            [tooltip]="l('MoveDown')" (click)="movePackageDown(package)"
+                                                            <i class="la la-arrow-up"></i>
+                                                        </button>
+                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only m-1" 
+                                                            style="width: 30px; height: 40px; padding: 0;"
+                                                            [tooltip]="l('MoveDown')" 
+                                                            (click)="movePackageDown(package)"
                                                             [disabled]="packages.indexOf(package) === packages.length - 1">
-                                                            <i class="la la-arrow-down"></i></button>
+                                                            <i class="la la-arrow-down"></i>
+                                                        </button>
                                                         <button role="button"
-                                                            class="btn btn-secondary btn-sm m-btn--icon-only"
-                                                            [tooltip]="l('Delete')" container="body"
+                                                            class="btn btn-secondary btn-sm m-btn--icon-only m-1" 
+                                                            style="width: 30px; height: 40px; padding: 0;"
+                                                            [tooltip]="l('Delete')" 
+                                                            container="body"
                                                             (click)="deletePackage(package)">
                                                             <i class="la la-trash"></i>
                                                         </button>
@@ -232,17 +240,17 @@
                                             <tbody>
                                                 <tr *ngFor="let selection of selections">
                                                     <td *ngIf="!readonly">
-                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only"
+                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only m-1"
                                                             [tooltip]="l('MoveUp')" (click)="moveSelectionUp(selection)"
                                                             [disabled]="selections.indexOf(selection) === 0">
                                                             <i class="la la-arrow-up"></i></button>
-                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only"
+                                                        <button class="btn btn-secondary btn-sm m-btn--icon-only m-1"
                                                             [tooltip]="l('MoveDown')"
                                                             (click)="moveSelectionDown(selection)"
                                                             [disabled]="selections.indexOf(selection) === selections.length - 1">
                                                             <i class="la la-arrow-down"></i></button>
                                                         <button role="button"
-                                                            class="btn btn-secondary btn-sm m-btn--icon-only"
+                                                            class="btn btn-secondary btn-sm m-btn--icon-only m-1"
                                                             [tooltip]="l('Delete')" container="body"
                                                             (click)="deleteSelection(selection)">
                                                             <i class="la la-trash"></i>
