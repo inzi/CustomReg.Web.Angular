@@ -169,8 +169,7 @@
 
                                 <div class="form-group my-3" *ngIf="!saving">
                                     <a href="https://connect.stripe.com/oauth/authorize?response_type=code&amp;client_id={{clientId}}&amp;scope=read_write&amp;redirect_uri={{stripeRedirectUrl}}&amp;state={{stripeStateParam}}"
-                                        class="btn" [class.btn-primary]="!usersWithStripeAccounts?.length"
-                                        [class.btn-secondary]="usersWithStripeAccounts?.length && !selectedUserWithStripeAccount">
+                                        class="btn" [ngClass]="selectedUserWithStripeAccount ? 'btn-primary' : 'btn-secondary'">
                                         <i class="fab fa-stripe mr-2"></i>
                                         <span>{{connectWithStripeVerbiage}}</span>
                                     </a>
