@@ -12,10 +12,10 @@
                         <div class="card m-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <span class="fs-1">
+                                    <span class="fs-1 me-2">
                                         <i class="la la-gear"></i>
                                     </span>
-                                    <h3 class="fs-6">
+                                    <h3 class="">
                                         {{l("General")}}
                                     </h3>
                                 </div>
@@ -29,7 +29,7 @@
                                             (change)="saveSettings()" name="isQualificationEnabled" />
                                         <span class="form-check-label">{{l("QualificationEnabled")}}</span>
                                     </label>
-                                    <div class="alert alert-info" *ngIf="event.settings.isQualificationEnabled">
+                                    <div class="alert alert-info mt-2" *ngIf="event.settings.isQualificationEnabled">
                                         {{l('QualificationEnabledTooltip')}}</div>
                                 </div>
 
@@ -40,7 +40,7 @@
                                             (change)="saveSettings()" name="photoRequiredForCheckin" />
                                         <span class="form-check-label">Photo Required for Check-In</span>
                                     </label>
-                                    <div class="alert alert-info" *ngIf="event.settings.photoRequiredForCheckin">
+                                    <div class="alert alert-info mt-2" *ngIf="event.settings.photoRequiredForCheckin">
                                         Photo must be on the attendee's record before printing badge.
                                     </div>
                                 </div>
@@ -52,7 +52,7 @@
                                             name="checkinEmailEnabled" />
                                         <span class="form-check-label">Check-In Email Enabled</span>
                                     </label>
-                                    <div class="alert alert-info" *ngIf="event.settings.checkinEmailEnabled">
+                                    <div class="alert alert-info mt-2" *ngIf="event.settings.checkinEmailEnabled">
                                         Attendee will be sent an email upon check-in. Can be used as a digital badge, to
                                         relay information, or
                                         for sponsorship material.
