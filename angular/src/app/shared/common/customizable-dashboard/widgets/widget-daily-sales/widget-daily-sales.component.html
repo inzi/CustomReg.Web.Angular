@@ -1,7 +1,10 @@
 <div class="card card-custom">
     <div class="card-header align-items-center border-0">
         <h3 class="card-title align-items-start flex-column">
-            <span class="fw-bolder text-dark">Daily Sales</span>
+            <span class="fw-bolder text-dark">
+                <i class="fa-solid fa-chart-column me-2"></i>
+                Daily Sales
+            </span>
         </h3>
     </div>
     <div class="card-body" [perfectScrollbar]>
@@ -9,8 +12,7 @@
             <div class="col" style="max-height: 200px">
                 <ngx-charts-bar-vertical
                     [results]="dailySalesLineChart.chartData"
-                    [scheme]="dailySalesLineChart.scheme"
-                >
+                    [scheme]="dailySalesLineChart.scheme">
                     <ng-template #tooltipTemplate let-model="model">
                         <span>Day {{ model.name }}</span>
                         <br />
