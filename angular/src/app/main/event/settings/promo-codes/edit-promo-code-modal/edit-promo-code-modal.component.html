@@ -7,8 +7,8 @@
           <h5 class="modal-title">
             <span>Add Or Edit Promo Code</span>
           </h5>
-          <button type="button" class="close" (click)="close()" [attr.aria-label]="l('Close')" [disabled]="saving">
-            <span aria-hidden="true">&times;</span>
+          <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" [attr.aria-label]="l('Close')" aria-label="Close" [disabled]="saving">
+            <i class="fa fa-times fs-1"></i>
           </button>
         </div>
         <div class="modal-body" *ngIf="promoCode">
