@@ -1,7 +1,10 @@
 <div class="card card-custom h-100">
     <div class="card-header align-items-center border-0">
         <h3 class="card-title align-items-start flex-column">
-            <span class="fw-bolder text-dark">Sales Summary</span>
+            <span class="fw-bolder text-dark">
+            <i class="fa fa-money-bill-wave me-2"></i>
+            Sales Summary
+            </span>
         </h3>
         <div class="card-toolbar" *ngIf="salesSummaryChart && !salesSummaryChart.loading">
             <div class="btn-group" data-toggle="buttons">
@@ -37,6 +40,7 @@
             <div class="col-md-3 col-sm-3 col-xs-6">
                 <h6>Total Sales</h6>
                 <div>
+                    <span class="text-danger fw-bolder">$</span>
                     <span
                         counto
                         class="text-danger fw-bolder"
@@ -48,12 +52,12 @@
                     >
                         {{ salesSummaryChart.totalSalesCounter.toFixed(0) }}
                     </span>
-                    <span class="text-danger fw-bolder">$</span>
                 </div>
             </div>
             <div class="col-md-3 col-sm-3 col-xs-6">
                 <h6>Revenue</h6>
                 <div class="uppercase font-hg font-green-haze">
+                    <span class="text-warning fw-bolder">$</span>
                     <span
                         counto
                         class="text-warning fw-bolder"
@@ -65,15 +69,15 @@
                     >
                         {{ salesSummaryChart.revenuesCounter.toFixed(0) }}
                     </span>
-                    <span class="text-warning fw-bolder">$</span>
                 </div>
             </div>
             <div class="col-md-3 col-sm-3 col-xs-6">
                 <h6>Expenses</h6>
-                <div class="uppercase font-hg font-purple">
+                <div class="uppercase fw-bolder text-success">
+                    <span class="text-success fw-bolder">$</span>
                     <span
                         counto
-                        class="text-info fw-bolder"
+                        class="text-success fw-bolder"
                         [step]="30"
                         [duration]="1"
                         [countFrom]="0"
@@ -82,12 +86,12 @@
                     >
                         {{ salesSummaryChart.expensesCounter.toFixed(0) }}
                     </span>
-                    <span class="text-success fw-bolder">$</span>
                 </div>
             </div>
             <div class="col-md-3 col-sm-3 col-xs-6">
                 <h6>Growth</h6>
                 <div class="uppercase font-hg font-blue-sharp">
+                    <span class="text-info fw-bolder">$</span>
                     <span
                         counto
                         class="text-info fw-bolder"
@@ -99,7 +103,6 @@
                     >
                         {{ salesSummaryChart.growthCounter.toFixed(0) }}
                     </span>
-                    <span class="text-info fw-bolder">$</span>
                 </div>
             </div>
         </div>
