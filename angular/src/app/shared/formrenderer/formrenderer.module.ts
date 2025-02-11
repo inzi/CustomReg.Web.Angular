@@ -4,6 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PopoverModule } from 'ngx-bootstrap/popover';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
 import { ProgressbarModule } from 'ngx-bootstrap/progressbar';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
 
 // import { InputMaskModule } from "primeng/primeng";
 // import { FileUploadModule as PrimeNgFileUploadModule } from "primeng/primeng";
@@ -62,6 +63,7 @@ import { InputMaskModule } from 'primeng/inputmask';
         PopoverModule,
         TypeaheadModule,
         ProgressbarModule,
+        TooltipModule.forRoot(),
         InputMaskModule,
         PrimeNgFileUploadModule,
 
