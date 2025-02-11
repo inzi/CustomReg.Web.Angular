@@ -12,10 +12,14 @@
                             <div class="form-group">
                                 <label for="integrationType"
                                     class="col-sm-2 control-label fw-bold">{{l("IntegrationType")}}</label>
-                                <select id="integrationType" class="form-control mb-6" [(ngModel)]="integrationType">
-                                    <option [value]="0">{{l('NoIntegration')}}</option>
-                                    <option [value]="1">{{l('InformaSalesForceIntegration')}}</option>
-                                </select>
+                                <div class="position-relative">
+                                    <select id="integrationType" class="form-control mb-6" [(ngModel)]="integrationType">
+                                        <option [value]="0">{{l('NoIntegration')}}</option>
+                                        <option [value]="1">{{l('InformaSalesForceIntegration')}}</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down position-absolute" 
+                                       style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;"></i>
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label for="integrationShowGroupName"
