@@ -1,0 +1,5 @@
+.nav-link:not(.active):hover {
+    background-color: var(--bs-secondary);
+    cursor: pointer;
+    color: inherit;
+}
