@@ -45,7 +45,7 @@
 
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="card m-3 p-3 shadow-sm" *ngFor="let form of forms" [class.border-success]="form.active"
+                        <div class="card m-3 p-3 shadow-sm border" *ngFor="let form of forms" [class.border-success]="form.isActive"
                             [class.greyout]="editingDetailsFor && editingDetailsFor !== form">
                             <div class="card-body">
                                 <h5 class="card-title d-flex justify-content-between align-items-center">
@@ -70,7 +70,7 @@
                                 </h5>
 
                                 <div class="card-subtitle mb-2 text-muted" *ngIf="form.type === formTypes.Public">
-                                    <div *ngIf="form.active; else inactive">
+                                    <div *ngIf="form.isActive; else inactive">
                                         <span class="badge badge-roundless text-success">{{l("Active")}}</span>
                                         <span class="" *ngIf="form?.activeUntil?.isValid()">
                                             <i class="la la-calendar"></i> {{l("ActiveUntil")}}:
