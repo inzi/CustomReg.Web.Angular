@@ -68,7 +68,7 @@
                                                 <div *ngFor="let p of inventoryItem.products">
                                                     <span
                                                         *ngIf="inventoryItem.editingSharedMax && inventoryItem.products.length > 1">
-                                                        <button class="btn btn-sm btn-secondary"
+                                                        <button class="btn btn-sm btn-secondary mb-2"
                                                             [tooltip]="l('RemoveFromSharedMaxGroup')" container="body"
                                                             (click)="packagesUnshareMax(inventoryItem, p)">
                                                             <i class="la la-unlink"></i>
@@ -234,7 +234,7 @@
                                                 <div *ngFor="let p of inventoryItem.products">
                                                     <span
                                                         *ngIf="inventoryItem.editingSharedMax && inventoryItem.products.length > 1">
-                                                        <button class="btn btn-sm btn-secondary"
+                                                        <button class="btn btn-sm btn-secondary mb-2"
                                                             [tooltip]="l('RemoveFromSharedMaxGroup')" container="body"
                                                             (click)="selectionsUnshareMax(inventoryItem, p)">
                                                             <i class="la la-unlink"></i>
