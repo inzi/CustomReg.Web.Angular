@@ -13,7 +13,7 @@
                     <button id="products" dropdownToggle type="button" class="btn btn-secondary dropdown-toggle me-1">
                         Product Columns
                     </button>
-                    <div class="dropdown-menu" *dropdownMenu role="menu" aria-labelledby="products">
+                    <div class="dropdown-menu same-width-dropdown" *dropdownMenu role="menu" aria-labelledby="products">
                         <a class="dropdown-item" (click)="filterProductColumn(null)">Show All Products</a>
                         <a class="dropdown-item" (click)="filterProductColumn(package.id)"
                             *ngFor="let package of event.packages">{{package.name}}</a>
