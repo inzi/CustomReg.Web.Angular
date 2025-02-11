@@ -11,24 +11,21 @@
                 <label
                     class="btn btn-secondary active"
                     [ngClass]="{ active: salesSummaryChart.selectedDatePeriod == appSalesSummaryDateInterval.Daily }"
-                    (click)="salesSummaryChart.reload(appSalesSummaryDateInterval.Daily)"
-                >
+                    (click)="salesSummaryChart.reload(appSalesSummaryDateInterval.Daily)">
                     <input type="radio" name="SalesSummaryDateInterval" [value]="appSalesSummaryDateInterval.Daily" />
                     {{ 'Daily' | localize }}
                 </label>
                 <label
                     class="btn btn-secondary"
                     [ngClass]="{ active: salesSummaryChart.selectedDatePeriod == appSalesSummaryDateInterval.Weekly }"
-                    (click)="salesSummaryChart.reload(appSalesSummaryDateInterval.Weekly)"
-                >
+                    (click)="salesSummaryChart.reload(appSalesSummaryDateInterval.Weekly)">
                     <input type="radio" name="SalesSummaryDateInterval" [value]="appSalesSummaryDateInterval.Weekly" />
                     {{ 'Weekly' | localize }}
                 </label>
                 <label
                     class="btn btn-secondary"
                     [ngClass]="{ active: salesSummaryChart.selectedDatePeriod == appSalesSummaryDateInterval.Monthly }"
-                    (click)="salesSummaryChart.reload(appSalesSummaryDateInterval.Monthly)"
-                >
+                    (click)="salesSummaryChart.reload(appSalesSummaryDateInterval.Monthly)">
                     <input type="radio" name="SalesSummaryDateInterval" [value]="appSalesSummaryDateInterval.Monthly" />
                     {{ 'Monthly' | localize }}
                 </label>
@@ -48,8 +45,7 @@
                         [duration]="1"
                         [countFrom]="0"
                         [countTo]="salesSummaryChart.totalSales"
-                        (countoChange)="salesSummaryChart.totalSalesCounter = $event"
-                    >
+                        (countoChange)="salesSummaryChart.totalSalesCounter = $event">
                         {{ salesSummaryChart.totalSalesCounter.toFixed(0) }}
                     </span>
                 </div>
@@ -65,8 +61,7 @@
                         [duration]="1"
                         [countFrom]="0"
                         [countTo]="salesSummaryChart.revenue"
-                        (countoChange)="salesSummaryChart.revenuesCounter = $event"
-                    >
+                        (countoChange)="salesSummaryChart.revenuesCounter = $event">
                         {{ salesSummaryChart.revenuesCounter.toFixed(0) }}
                     </span>
                 </div>
@@ -82,8 +77,7 @@
                         [duration]="1"
                         [countFrom]="0"
                         [countTo]="salesSummaryChart.expenses"
-                        (countoChange)="salesSummaryChart.expensesCounter = $event"
-                    >
+                        (countoChange)="salesSummaryChart.expensesCounter = $event">
                         {{ salesSummaryChart.expensesCounter.toFixed(0) }}
                     </span>
                 </div>
@@ -99,8 +93,7 @@
                         [duration]="1"
                         [countFrom]="0"
                         [countTo]="salesSummaryChart.growth"
-                        (countoChange)="salesSummaryChart.growthCounter = $event"
-                    >
+                        (countoChange)="salesSummaryChart.growthCounter = $event">
                         {{ salesSummaryChart.growthCounter.toFixed(0) }}
                     </span>
                 </div>
@@ -114,8 +107,8 @@
                 [xAxis]="true"
                 [yAxis]="true"
                 [showGridLines]="false"
-                [tooltipDisabled]="false"
-            ></ngx-charts-area-chart-stacked>
+                [tooltipDisabled]="false">
+            </ngx-charts-area-chart-stacked>
         </div>
     </div>
 </div>
