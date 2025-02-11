@@ -9,50 +9,47 @@
                 <div class="card m-3 p-3 shadow-sm" [busyIf]="loadingItems || saving">
                     <div class="card-body">
 
-                        <div *ngIf="!bulkEditEnabled">
-                            <div class="">
+                        <div *ngIf="!bulkEditEnabled" class="d-flex align-items-center flex-nowrap">
+                            <button class="btn btn-outline btn-outline-primary btn-active-light-primary me-2" (click)="editMemberModal.show()"
+                                [disabled]="loadingItems">
+                                <i class="la la-plus"></i> Add or Edit Single Member
+                            </button>
 
-                                <button class="btn btn-outline btn-outline-primary btn-active-light-primary" (click)="editMemberModal.show()"
-                                    [disabled]="loadingItems">
-                                    <i class="la la-plus"></i> Add or Edit Single Member
+                            <div class="btn-group me-2" dropdown>
+                                <button type="button" 
+                                        class="btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle"
+                                        dropdownToggle>
+                                    <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
                                 </button>
-
-                                <div class="btn-group" dropdown>
-                                    <button type="button" 
-                                            class="btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1"
-                                            dropdownToggle>
-                                        <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
-                                    </button>
-                                    <ul class="dropdown-menu dropdown-menu-right dropdown-excel-operations" *dropdownMenu>
-                                        <li>
-                                            <a class="dropdown-item" id="ExportRegistrantsToExcelButton"
-                                                (click)="exportToExcel()" href="javascript:;">
-                                                <i class="fa fa-download" style="font-size: 1rem;"></i>
-                                                {{'ExportToExcel' | localize}}
-                                            </a>
-                                        </li>
-                                        <li *ngIf="isGranted('Pages.Tenant.Event.Settings.Membership.Edit')">
-                                            <a class="dropdown-item" href="javascript:;">
-                                                <i class="fa fa-upload" style="font-size: 1rem;"></i>
-                                                <span class="fileinput-button">
-                                                    <input type="file" #fileInput
-                                                        (change)="uploadExcel($event)"
-                                                        accept=".csv,.xls,.xlsx"
-                                                        style="display: none;">
-                                                    <span (click)="fileInput.click()">
-                                                        {{'ImportFromExcel' | localize}}
-                                                    </span>
+                                <ul class="dropdown-menu dropdown-menu-right dropdown-excel-operations" *dropdownMenu>
+                                    <li>
+                                        <a class="dropdown-item" id="ExportRegistrantsToExcelButton"
+                                            (click)="exportToExcel()" href="javascript:;">
+                                            <i class="fa fa-download" style="font-size: 1rem;"></i>
+                                            {{'ExportToExcel' | localize}}
+                                        </a>
+                                    </li>
+                                    <li *ngIf="isGranted('Pages.Tenant.Event.Settings.Membership.Edit')">
+                                        <a class="dropdown-item" href="javascript:;">
+                                            <i class="fa fa-upload" style="font-size: 1rem;"></i>
+                                            <span class="fileinput-button">
+                                                <input type="file" #fileInput
+                                                    (change)="uploadExcel($event)"
+                                                    accept=".csv,.xls,.xlsx"
+                                                    style="display: none;">
+                                                <span (click)="fileInput.click()">
+                                                    {{'ImportFromExcel' | localize}}
                                                 </span>
-                                            </a>
-                                        </li>
-                                        <li class="divider dropdown-divider"></li>
-                                        <li *ngIf="isGranted('Pages.Tenant.Event.Settings.Membership.Edit')">
-                                            <span class="dropdown-item-text text-muted pl-3">
-                                                <small [innerHTML]="l('ImportToExcelSampleFileDownloadInfo', '<a href=/assets/sampleFiles/ImportMembersSampleFile.xlsx>' + l('ClickHere') + '</a>')"></small>
                                             </span>
-                                        </li>
-                                    </ul>
-                                </div>
+                                        </a>
+                                    </li>
+                                    <li class="divider dropdown-divider"></li>
+                                    <li *ngIf="isGranted('Pages.Tenant.Event.Settings.Membership.Edit')">
+                                        <span class="dropdown-item-text text-muted pl-3">
+                                            <small [innerHTML]="l('ImportToExcelSampleFileDownloadInfo', '<a href=/assets/sampleFiles/ImportMembersSampleFile.xlsx>' + l('ClickHere') + '</a>')"></small>
+                                        </span>
+                                    </li>
+                                </ul>
                             </div>
 
                             <button class="btn btn-secondary"
