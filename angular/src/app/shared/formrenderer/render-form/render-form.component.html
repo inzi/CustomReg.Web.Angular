@@ -99,8 +99,9 @@
                                         <div class="text-right"
                                             (mouseenter)="navigation.currentStep.showAllValidationErrors()">
                                             <span *ngIf="!navigation.currentStep?.valid" class="step-valid-indicator"
-                                                [popover]="l('StepNotAllFieldsAreValid')"
-                                                triggers="mouseenter:mouseleave" container="body">
+                                                data-toggle="tooltip"
+                                                [title]="l('StepNotAllFieldsAreValid')"
+                                                data-trigger="hover">
                                                 <i class="la la-warning"></i>
                                             </span>
                                             <span *ngIf="navigation.currentStep?.valid" class="step-valid-indicator">
