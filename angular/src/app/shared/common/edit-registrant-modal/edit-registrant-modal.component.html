@@ -121,14 +121,14 @@
                                     </div>
                                 </div>
 
-                                <div class="row form-group mb-3">
+                                <div class="row form-group">
                                     <div class="col-lg-6">
                                         <div class="row form-group"
                                             *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
                                             <label class="col-lg-5 col-form-label">{{l("CompanyName")}}</label>
                                             <div class="col-lg-7">
                                                 <div class="input-group">
-                                                    <div class="input-group-prepend"><span class="input-group-text h-100"><i
+                                                    <div class="input-group-prepend"><span class="input-group-text h-100 rounded-end-0"><i
                                                                 class="la la-suitcase"></i></span></div>
                                                     <input class="form-control kt-input" type="text" name="companyName"
                                                         [(ngModel)]="registrant.companyName" maxlength="128" />
@@ -142,7 +142,7 @@
                                             <label class="col-lg-5 col-form-label">{{l("ExhibitingCompany")}}</label>
                                             <div class="col-lg-7" *ngIf="!editExhibitingCompanyEnabled">
                                                 {{exhibitingCompanyCompanyName}}
-                                                <button type="button" class="btn btn-secondary"
+                                                <button type="button" class="btn btn-secondary w-100"
                                                     (click)="editExhibitingCompanyEnabled = true">
                                                     <i class="la la-edit"></i>
                                                     {{l('Assign')}}
@@ -155,9 +155,9 @@
                                                     (typeaheadOnSelect)="typeaheadOnSelect($event)"
                                                     [typeaheadOptionsLimit]="20" typeaheadOptionField="companyName"
                                                     [placeholder]="l('ExhibitingCompany')" typeaheadWaitMs="1000"
-                                                    class="form-control">
+                                                    class="form-control mb-2">
                                                 <div *ngIf="typeaheadLoading">{{l("Loading...")}}</div>
-                                                <button type="button" class="btn btn-secondary"
+                                                <button type="button" class="btn btn-secondary w-100"
                                                     (click)="clearExhibitingCompany()">
                                                     <i class="la la-trash"></i>
                                                     {{l('Clear')}}
@@ -173,7 +173,7 @@
                                             <label class="col-lg-5 col-form-label">{{l("EmailAddress")}}</label>
                                             <div class="col-lg-7">
                                                 <div class="input-group input-group-lg">
-                                                    <div class="input-group-prepend"><span class="input-group-text h-100"><i
+                                                    <div class="input-group-prepend"><span class="input-group-text h-100 rounded-end-0"><i
                                                                 class="la la-envelope"></i></span></div>
                                                     <input class="form-control kt-input" type="text" name="emailAddress"
                                                         #emailAddress="ngModel" [(ngModel)]="registrant.emailAddress"
@@ -191,7 +191,7 @@
                                             <label class="col-lg-5 col-form-label">{{l("CCEmailAddress")}}</label>
                                             <div class="col-lg-7">
                                                 <div class="input-group">
-                                                    <div class="input-group-prepend"><span class="input-group-text h-100"><i
+                                                    <div class="input-group-prepend"><span class="input-group-text h-100 rounded-end-0"><i
                                                                 class="la la-envelope"></i></span></div>
                                                     <input class="form-control kt-input" type="text"
                                                         name="ccEmailAddress" #ccEmailAddress="ngModel"
@@ -224,7 +224,7 @@
                                             <img [src]="'data:image/jpeg;base64,' + photoBase64" class="img-fluid"
                                                 *ngIf="photoBase64" />
                                             <button type="button" (click)="editPhotoModal.show()"
-                                                class="btn btn-secondary">
+                                                class="btn btn-secondary w-100">
                                                 <i class="la la-upload"></i> Upload Photo</button>
                                             <edit-registrant-photo-modal #editPhotoModal name="photo"
                                                 [(ngModel)]="registrant.photoId" (ngModelChange)="save()">
@@ -322,8 +322,8 @@
                                     <label class="col-lg-3 control-label">{{l("PrintBadgeMessage")}}</label>
                                     <div class="col-lg-6">
                                         <div class="input-group">
-                                            <div class="input-group-prepend"><span class="input-group-text h-100"><i
-                                                        class="la la-exclamation-triangle"></i></span></div>
+                                            <div class="input-group-prepend"><span class="input-group-text h-100 rounded-end-0"><i
+                                                class="la la-exclamation-triangle"></i></span></div>
                                             <input class="form-control kt-input"
                                                 placeholder='{{l("PrintBadgeMessage")}}' type="text"
                                                 name="printBadgeMessage" [(ngModel)]="registrant.printBadgeMessage"
