@@ -26,6 +26,7 @@ export class SelectAnEntityModalComponent extends AppComponentBase {
         private _dynamicEntityPropertyDefinitionService: DynamicEntityPropertyDefinitionServiceProxy
     ) {
         super(injector);
+        this.entityFullName = '';
     }
 
     show(): void {
