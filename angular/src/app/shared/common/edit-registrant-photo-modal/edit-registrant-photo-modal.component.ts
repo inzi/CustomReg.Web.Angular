@@ -84,6 +84,8 @@ export class EditRegistrantPhotoModalComponent extends AppComponentBase implemen
     }
 
     reset() {
+        this.imageChangedEvent = null;
+        this.webcamImage = null;
         this.cropping = false;
         this.showWebcam = false;
     }

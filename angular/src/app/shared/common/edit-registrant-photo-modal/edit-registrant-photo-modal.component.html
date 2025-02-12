@@ -67,7 +67,7 @@
                         [maintainAspectRatio]="true"
                         [aspectRatio]="4 / 4"
                         [resizeToWidth]="300"
-                        [imageBase64]="webcamImage?.imageAsDataUrl"
+                        [imageBase64]="!imageChangedEvent ? webcamImage?.imageAsDataUrl : null"
                         format="png"
                         (imageCroppedFile)="imageCroppedFile($event)"
                     ></image-cropper>
