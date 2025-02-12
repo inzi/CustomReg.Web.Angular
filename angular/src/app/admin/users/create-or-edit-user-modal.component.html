@@ -7,23 +7,23 @@
     role="dialog"
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static', keyboard: !saving }"
->
+    [config]="{ backdrop: 'static', keyboard: !saving }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form *ngIf="active" #userForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h4 class="modal-title">
+                    <h3 class="modal-title">
                         <span *ngIf="user.id">{{ 'EditUser' | localize }}: {{ user.userName }}</span>
                         <span *ngIf="!user.id">{{ 'CreateNewUser' | localize }}</span>
-                    </h4>
-                    <button
-                        type="button"
-                        class="btn-close"
-                        (click)="close()"
-                        [attr.aria-label]="l('Close')"
-                        [disabled]="saving"
-                    ></button>
+                    </h3>
+                    <button type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close"
+                        [disabled]="saving">
+                        <i class="fa fa-times fs-1"></i>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <tabset>
@@ -34,14 +34,12 @@
                                         src="{{ profilePicture }}"
                                         width="128"
                                         height="128"
-                                        class="img-thumbnail img-rounded"
-                                    />
+                                        class="img-thumbnail img-rounded"/>
                                     <button
                                         type="button"
                                         class="btn btn-light btn-sm mb-5 mt-5"
                                         (click)="changeProfilePictureModal.show(user.id)"
-                                        *ngIf="'Pages.Administration.Users.ChangeProfilePicture' | permission"
-                                    >
+                                        *ngIf="'Pages.Administration.Users.ChangeProfilePicture' | permission">
                                         {{ 'ChangeProfilePicture' | localize }}
                                     </button>
                                 </div>
@@ -56,8 +54,7 @@
                                             name="Name"
                                             [(ngModel)]="user.name"
                                             required
-                                            maxlength="64"
-                                        />
+                                            maxlength="64"/>
                                         <validation-messages [formCtrl]="nameInput"></validation-messages>
                                     </div>
 
@@ -71,8 +68,7 @@
                                             class="form-control"
                                             [(ngModel)]="user.surname"
                                             required
-                                            maxlength="64"
-                                        />
+                                            maxlength="64"/>
                                         <validation-messages [formCtrl]="surnameInput"></validation-messages>
                                     </div>
                                 </div>
@@ -88,8 +84,7 @@
                                     [(ngModel)]="user.emailAddress"
                                     required
                                     maxlength="256"
-                                    email
-                                />
+                                    email/>
                                 <validation-messages [formCtrl]="emailAddressInput"></validation-messages>
                             </div>
 
@@ -101,8 +96,7 @@
                                     name="PhoneNumber"
                                     class="form-control"
                                     [(ngModel)]="user.phoneNumber"
-                                    maxlength="32"
-                                />
+                                    maxlength="32"/>
                             </div>
 
                             <div class="mb-5">
@@ -117,12 +111,10 @@
                                         class="form-control"
                                         [(ngModel)]="user.userName"
                                         required
-                                        maxlength="256"
-                                    />
+                                        maxlength="256"/>
                                     <span
                                         class="input-group-text"
-                                        tooltip="{{ 'AllowedUserNameCharactersInfoText' | localize : allowedUserNameCharacters }}"
-                                    >
+                                        tooltip="{{ 'AllowedUserNameCharactersInfoText' | localize : allowedUserNameCharacters }}">
                                         <i class="fas fa-info-circle"></i>
                                     </span>
                                 </div>
@@ -137,8 +129,7 @@
                                     type="checkbox"
                                     name="SetRandomPassword"
                                     [(ngModel)]="setRandomPassword"
-                                    class="form-check-input"
-                                />
+                                    class="form-check-input"/>
                                 <span class="form-check-label">
                                     {{ 'SetRandomPassword' | localize }}
                                 </span>
@@ -163,15 +154,14 @@
                                         [requiredLength]="passwordComplexitySetting.requiredLength"
                                         validateEqual="PasswordRepeat"
                                         reverse="true"
-                                        autocomplete="new-password"
-                                    />
+                                        autocomplete="new-password"/>
                                 </div>
                             </div>
                             <div [hidden]="setRandomPassword || userForm.form.valid || userForm.form.pristine">
                                 <ul
                                     class="help-block text-danger"
-                                    *ngIf="userForm.controls['Password'] && userForm.controls['Password'].errors"
-                                >
+                                    *ngIf="userForm.controls['Password'] && userForm.controls['Password'].errors">
+
                                     <li [hidden]="!userForm.controls['Password'].errors.requireDigit">
                                         {{ 'PasswordComplexity_RequireDigit_Hint' | localize }}
                                     </li>
@@ -213,18 +203,13 @@
                                         [requiredLength]="passwordComplexitySetting.requiredLength"
                                         validateEqual="Password"
                                         reverse="false"
-                                        autocomplete="new-password"
-                                    />
+                                        autocomplete="new-password"/>
                                 </div>
                             </div>
                             <div [hidden]="setRandomPassword || userForm.form.valid || userForm.form.pristine">
                                 <ul
                                     class="help-block text-danger"
-                                    *ngIf="
-                                        userForm.controls['PasswordRepeat'] &&
-                                        userForm.controls['PasswordRepeat'].errors
-                                    "
-                                >
+                                    *ngIf="userForm.controls['PasswordRepeat'] && userForm.controls['PasswordRepeat'].errors">
                                     <li [hidden]="!userForm.controls['PasswordRepeat'].errors.requireDigit">
                                         {{ 'PasswordComplexity_RequireDigit_Hint' | localize }}
                                     </li>
@@ -255,8 +240,8 @@
                                     type="checkbox"
                                     name="ShouldChangePasswordOnNextLogin"
                                     [(ngModel)]="user.shouldChangePasswordOnNextLogin"
-                                    class="form-check-input"
-                                />
+                                    class="form-check-input"/>
+
                                 <span class="form-check-label">
                                     {{ 'ShouldChangePasswordOnNextLogin' | localize }}
                                 </span>
@@ -268,16 +253,16 @@
 
                             <label
                                 class="form-check form-check-custom form-check-solid py-1"
-                                [class.checkbox-disabled]="!isSMTPSettingsProvided"
-                            >
+                                [class.checkbox-disabled]="!isSMTPSettingsProvided">
+
                                 <input
                                     id="EditUser_SendActivationEmail"
                                     type="checkbox"
                                     name="SendActivationEmail"
                                     [(ngModel)]="sendActivationEmail"
                                     class="form-check-input"
-                                    [disabled]="!isSMTPSettingsProvided"
-                                />
+                                    [disabled]="!isSMTPSettingsProvided"/>
+
                                 <span class="form-check-label">
                                     {{ 'SendActivationEmail' | localize }}
                                 </span>
@@ -289,8 +274,8 @@
                                     type="checkbox"
                                     name="IsActive"
                                     [(ngModel)]="user.isActive"
-                                    class="form-check-input"
-                                />
+                                    class="form-check-input"/>
+
                                 <span class="form-check-label">
                                     {{ 'Active' | localize }}
                                 </span>
@@ -298,15 +283,15 @@
 
                             <label
                                 class="form-check form-check-custom form-check-solid py-1"
-                                *ngIf="isTwoFactorEnabled"
-                            >
+                                *ngIf="isTwoFactorEnabled">
+
                                 <input
                                     id="EditUser_IsTwoFactorEnabled"
                                     type="checkbox"
                                     name="IsTwoFactorEnabled"
                                     [(ngModel)]="user.isTwoFactorEnabled"
-                                    class="form-check-input"
-                                />
+                                    class="form-check-input"/>
+
                                 <span class="form-check-label">
                                     {{ 'IsTwoFactorEnabled' | localize }}
                                 </span>
@@ -318,8 +303,8 @@
                                     type="checkbox"
                                     name="IsLockoutEnabled"
                                     [(ngModel)]="user.isLockoutEnabled"
-                                    class="form-check-input"
-                                />
+                                    class="form-check-input"/>
+
                                 <span class="form-check-label">
                                     {{ 'IsLockoutEnabled' | localize }}
                                 </span>
@@ -340,8 +325,8 @@
                                             name="{{ role.roleName }}"
                                             [(ngModel)]="role.isAssigned"
                                             [disabled]="role.inheritedFromOrganizationUnit"
-                                            class="form-check-input"
-                                        />
+                                            class="form-check-input"/>
+
                                         <span class="form-check-label">
                                             {{ role.roleDisplayName }}
                                             <small *ngIf="role.inheritedFromOrganizationUnit">
@@ -355,8 +340,8 @@
                         <tab class="pt-5" heading="{{ 'OrganizationUnits' | localize }}">
                             <organization-unit-tree
                                 [cascadeSelectEnabled]="false"
-                                #organizationUnitTree
-                            ></organization-unit-tree>
+                                #organizationUnitTree>
+                            </organization-unit-tree>
                         </tab>
                     </tabset>
                 </div>
@@ -364,18 +349,17 @@
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
                         type="submit"
-                        class="btn btn-primary fw-bold"
+                        class="btn btn-primary"
                         [disabled]="!userForm.form.valid"
                         [buttonBusy]="saving"
-                        [busyText]="l('SavingWithThreeDot')"
-                    >
+                        [busyText]="l('SavingWithThreeDot')">
+
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>
@@ -386,5 +370,5 @@
 </div>
 <changeProfilePictureModal
     #changeProfilePictureModal
-    (modalSave)="getProfilePicture($event)"
-></changeProfilePictureModal>
+    (modalSave)="getProfilePicture($event)">
+</changeProfilePictureModal>
