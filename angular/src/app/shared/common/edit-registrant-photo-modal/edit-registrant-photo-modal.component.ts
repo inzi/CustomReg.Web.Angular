@@ -12,6 +12,7 @@ import { Subject, Observable } from 'rxjs';
 @Component({
     selector: 'edit-registrant-photo-modal',
     templateUrl: './edit-registrant-photo-modal.component.html',
+    styleUrls: ['./edit-registrant-photo-modal.component.css'],
     changeDetection: ChangeDetectionStrategy.Default, //for modal active flag
     providers: [
         {
