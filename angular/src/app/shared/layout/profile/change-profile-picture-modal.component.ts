@@ -64,8 +64,6 @@ export class ChangeProfilePictureModalComponent extends AppComponentBase {
             return;
         }
 
-        this.uploadProfilePictureInputLabel.nativeElement.innerText = event.target.files[0].name;
-
         this.imageChangedEvent = event;
     }
 

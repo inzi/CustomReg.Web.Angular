@@ -12,9 +12,9 @@
         <div class="modal-content">
             <form *ngIf="active" #changeProfilePictureModalForm="ngForm" (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h4 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ 'ChangeProfilePicture' | localize }}</span>
-                    </h4>
+                    </h3>
                     <button type="button" 
                         class="btn btn-icon btn-sm text-hover-primary" 
                         (click)="close()" 
@@ -40,16 +40,19 @@
                         <div class="input-group">
                             <div class="custom-file">
                                 <input
+                                    #fileInput
                                     type="file"
                                     id="uploadProfilePicture"
                                     (change)="fileChangeEvent($event)"
-                                    [disabled]="useGravatarProfilePicture"/>
-                                <label
-                                    class="custom-file-label"
-                                    #uploadProfilePictureInputLabel
-                                    for="uploadProfilePicture">
+                                    [disabled]="useGravatarProfilePicture"
+                                    style="display: none"/>
+                                <button
+                                    type="button"
+                                    class="btn btn-primary"
+                                    [disabled]="useGravatarProfilePicture"
+                                    (click)="fileInput.click()">
                                     {{ 'ChooseAFile' | localize }}
-                                </label>
+                                </button>
                             </div>
                             <span class="form-text text-muted col-lg-12" [hidden]="useGravatarProfilePicture">
                                 {{ 'ProfilePicture_Change_Info' | localize: maxProfilPictureBytesUserFriendlyValue }}
