@@ -29,7 +29,7 @@
                         <div class="mb-5">
                             <label class="form-label" for="Name">{{ 'Parameter' | localize }} *</label>
                             <select class="form-select" [(ngModel)]="dynamicEntityProperty.dynamicPropertyId" required>
-                                <option value="">{{ 'SelectADynamicProperty' | localize }}</option>
+                                <option [ngValue]="undefined" selected>{{ 'SelectADynamicProperty' | localize }}</option>
                                 <option *ngFor="let parameter of allDynamicProperties" [value]="parameter.id">
                                     {{ parameter.propertyName }}
                                 </option>
