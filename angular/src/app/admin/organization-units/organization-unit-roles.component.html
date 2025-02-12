@@ -3,8 +3,7 @@
         <button
             *ngIf="('Pages.Administration.OrganizationUnits.ManageRoles' | permission) && organizationUnit"
             (click)="openAddRoleModal()"
-            class="btn btn-primary float-end mb-3"
-        >
+            class="btn btn-primary float-end mb-3">
             <i class="fa fa-plus"></i>
             {{ 'AddRole' | localize }}
         </button>
@@ -15,8 +14,7 @@
             <div
                 class="primeng-datatable-container"
                 [busyIf]="primengTableHelper.isLoading"
-                [hidden]="!organizationUnit"
-            >
+                [hidden]="!organizationUnit">
                 <p-table
                     #dataTable
                     sortMode="multiple"
@@ -25,14 +23,12 @@
                     rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
                     [paginator]="false"
                     [lazy]="true"
-                    [responsive]="primengTableHelper.isResponsive"
-                >
+                    [responsive]="primengTableHelper.isResponsive">
                     <ng-template pTemplate="header">
                         <tr>
                             <th
                                 style="width: 15%"
-                                [hidden]="!('Pages.Administration.OrganizationUnits.ManageRoles' | permission)"
-                            >
+                                [hidden]="!('Pages.Administration.OrganizationUnits.ManageRoles' | permission)">
                                 {{ 'Delete' | localize }}
                             </th>
                             <th pSortableColumn="displayName">
@@ -51,8 +47,7 @@
                                 <button
                                     class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm"
                                     (click)="removeRole(record)"
-                                    title="{{ 'Delete' | localize }}"
-                                >
+                                    title="{{ 'Delete' | localize }}">
                                     <i class="fa fa-times" [attr.aria-label]="l('Delete')"></i>
                                 </button>
                             </td>
@@ -78,10 +73,8 @@
                         [totalRecords]="primengTableHelper.totalRecordsCount"
                         [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
                         [showCurrentPageReport]="true"
-                        [currentPageReportTemplate]="
-                            'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount
-                        "
-                    ></p-paginator>
+                        [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount">
+                    </p-paginator>
                 </div>
             </div>
             <!--<Primeng-TurboTable-End>-->
