@@ -6,8 +6,8 @@
     role="dialog"
     aria-labelledby="createModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog modal-lg" *ngIf="initialized">
         <div class="modal-content">
             <div *ngIf="initialized">
@@ -15,8 +15,13 @@
                     <h4 class="modal-title">
                         <span>{{ 'SelectAnEntity' | localize }}</span>
                     </h4>
-
-                    <button type="button" class="btn-close" (click)="close()" data-dismiss="modal" aria-hidden="true">
+                    <button type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close"
+                        data-dismiss="modal" 
+                        aria-hidden="true">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -34,13 +39,12 @@
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
 
-                    <button type="button" class="btn btn-primary fw-bold" (click)="save()">
+                    <button type="button" class="btn btn-primary" (click)="save()">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>
