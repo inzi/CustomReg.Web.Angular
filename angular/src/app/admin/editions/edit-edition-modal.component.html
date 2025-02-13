@@ -7,22 +7,22 @@
     role="dialog"
     aria-labelledby="editModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static', keyboard: !saving }"
->
+    [config]="{ backdrop: 'static', keyboard: !saving }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form *ngIf="active" #editionForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h5 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ l('EditEdition') }}: {{ edition.edition.displayName }}</span>
-                    </h5>
+                    </h3>
                     <button
                         type="button"
-                        class="btn-close"
+                        class="btn btn-icon btn-sm text-hover-primary"
                         (click)="close()"
-                        [attr.aria-label]="l('Close')"
-                        [disabled]="saving"
-                    >
+                        aria-label="Close"
+                        [disabled]="saving">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -39,8 +39,8 @@
                                     [ngClass]="edition.edition.displayName"
                                     [(ngModel)]="edition.edition.displayName"
                                     required
-                                    maxlength="64"
-                                />
+                                    maxlength="64"/>
+                                    
                                 <validation-messages [formCtrl]="editionNameInput"></validation-messages>
                             </div>
                         </tab>
@@ -53,18 +53,16 @@
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ l('Cancel') }}
                     </button>
                     <button
                         type="submit"
-                        class="btn btn-primary fw-bold"
+                        class="btn btn-primary"
                         [disabled]="!editionForm.form.valid"
                         [buttonBusy]="saving"
-                        [busyText]="l('SavingWithThreeDot')"
-                    >
+                        [busyText]="l('SavingWithThreeDot')">
                         <i class="fa fa-save"></i>
                         <span>{{ l('Save') }}</span>
                     </button>
