@@ -9,23 +9,21 @@
                         class="p-5"
                         heading="{{ 'General' | localize }}"
                         *ngIf="showTimezoneSelection"
-                        [active]="activeTabIndex == 0"
-                    >
+                        [active]="activeTabIndex == 0">
                         <div class="mb-5" *ngIf="showTimezoneSelection">
                             <label for="Timezone" class="form-label">{{ 'Timezone' | localize }}</label>
                             <timezone-combo
                                 name="Timezone"
                                 [(ngModel)]="settings.general.timezone"
-                                defaultTimezoneScope="{{ defaultTimezoneScope }}"
-                            ></timezone-combo>
+                                defaultTimezoneScope="{{ defaultTimezoneScope }}">
+                            </timezone-combo>
                         </div>
                     </tab>
                     <tab
                         class="p-5"
                         *ngIf="true"
                         heading="{{ 'Appearance' | localize }}"
-                        [active]="activeTabIndex == 1"
-                    >
+                        [active]="activeTabIndex == 1">
                         <div class="row m-form">
                             <div class="col-md-6">
                                 <h5 class="mt-5">{{ 'ApplicationLogo' | localize }}</h5>
@@ -36,25 +34,19 @@
                                         style="
                                             background: url(/assets/common/images/transparent_background.png);
                                             width: 50%;
-                                            padding: 5px;
-                                        "
-                                    >
+                                            padding: 5px;">
                                         <a
                                             [href]="
                                                 remoteServiceBaseUrl +
                                                 '/TenantCustomization/GetLogo?tenantId=' +
-                                                appSession.tenant.id
-                                            "
-                                            target="_blank"
-                                        >
+                                                appSession.tenant.id"
+                                            target="_blank">
                                             <img
                                                 height="38"
                                                 [src]="
                                                     remoteServiceBaseUrl +
                                                     '/TenantCustomization/GetLogo?tenantId=' +
-                                                    appSession.tenant.id
-                                                "
-                                            />
+                                                    appSession.tenant.id"/>
                                         </a>
                                     </div>
 
@@ -66,15 +58,7 @@
                                                 id="uploadLogoInput"
                                                 ng2FileSelect
                                                 [uploader]="logoUploader"
-                                                (change)="onUploadLogoInputChange($event.target.files)"
-                                            />
-                                            <label
-                                                class="custom-file-label"
-                                                #uploadLogoInputLabel
-                                                for="uploadLogoInput"
-                                            >
-                                                {{ 'ChooseAFile' | localize }}
-                                            </label>
+                                                (change)="onUploadLogoInputChange($event.target.files)"/>
                                         </div>
                                         <span class="form-text text-muted col-lg-12">
                                             {{ 'UploadLogo_Info' | localize }}
@@ -98,8 +82,7 @@
                                             '/TenantCustomization/GetCustomCss?tenantId=' +
                                             appSession.tenant.id
                                         "
-                                        target="_blank"
-                                    >
+                                        target="_blank">
                                         {{ 'Download' | localize }}
                                     </a>
                                 </p>
@@ -112,15 +95,7 @@
                                                 id="uploadCustomCSSInput"
                                                 ng2FileSelect
                                                 [uploader]="customCssUploader"
-                                                (change)="onUploadCustomCSSInputChange($event.target.files)"
-                                            />
-                                            <label
-                                                class="custom-file-label"
-                                                #uploadCustomCSSInputLabel
-                                                for="uploadCustomCSSInput"
-                                            >
-                                                {{ 'ChooseAFile' | localize }}
-                                            </label>
+                                                (change)="onUploadCustomCSSInputChange($event.target.files)"/>
                                         </div>
                                         <span class="form-text text-muted col-lg-12">
                                             {{ 'UploadCSS_Info' | localize }}
@@ -144,15 +119,13 @@
                                 <label
                                     for="Setting_AllowSelfRegistration"
                                     class="form-check form-check-custom form-check-solid py-1"
-                                    style="margin-bottom: 0"
-                                >
+                                    style="margin-bottom: 0">
                                     <input
                                         id="Setting_AllowSelfRegistration"
                                         class="form-check-input"
                                         type="checkbox"
                                         name="AllowSelfRegistration"
-                                        [(ngModel)]="settings.userManagement.allowSelfRegistration"
-                                    />
+                                        [(ngModel)]="settings.userManagement.allowSelfRegistration"/>
                                     <span class="form-check-label">
                                         {{ 'AllowUsersToRegisterThemselves' | localize }}
                                     </span>
