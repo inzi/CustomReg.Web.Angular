@@ -6,16 +6,20 @@
     role="dialog"
     aria-labelledby="modal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form #editForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h5 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ 'NotificationSettings' | localize }}</span>
-                    </h5>
-                    <button type="button" class="btn-close" (click)="close()" [attr.aria-label]="l('Close')">
+                    </h3>
+                        <button 
+                        type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body" *ngIf="settings">
@@ -26,8 +30,7 @@
                             name="ReceiveNotifications"
                             [(ngModel)]="settings.receiveNotifications"
                             class="form-check-input"
-                            value="true"
-                        />
+                            value="true"/>
                         <span class="form-check-label">
                             ({{ 'ReceiveNotifications_Definition' | localize }})
                         </span>
@@ -43,8 +46,7 @@
                             name="Notification_{{ notification.name }}"
                             [(ngModel)]="notification.isSubscribed"
                             class="form-check-input"
-                            [disabled]="!settings.receiveNotifications"
-                        />
+                            [disabled]="!settings.receiveNotifications"/>
                         <span class="form-check-label">
                             {{ notification.displayName }}
                             <span *ngIf="notification.description" class="help-block">
@@ -57,17 +59,15 @@
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
                         type="submit"
-                        class="btn btn-primary fw-bold"
+                        class="btn btn-primary"
                         [buttonBusy]="saving"
-                        [busyText]="l('SavingWithThreeDot')"
-                    >
+                        [busyText]="l('SavingWithThreeDot')">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>
