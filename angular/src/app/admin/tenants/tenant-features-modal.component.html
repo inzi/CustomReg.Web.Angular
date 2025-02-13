@@ -6,8 +6,8 @@
     role="dialog"
     aria-labelledby="tenantFeaturesModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form
@@ -17,13 +17,18 @@
                 novalidate
                 class="form-validation"
                 (submit)="save()"
-                *ngIf="active"
-            >
+                *ngIf="active">
+
                 <div class="modal-header">
-                    <h4 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ 'Features' | localize }} - {{ tenantName }}</span>
-                    </h4>
-                    <button type="button" class="btn-close" data-dismiss="modal" aria-hidden="true" (click)="close()">
+                    </h3>
+                    <button 
+                        type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -35,18 +40,17 @@
                         [disabled]="saving"
                         [buttonBusy]="resettingFeatures"
                         [busyText]="l('SavingWithThreeDot')"
-                        class="btn btn-light-primary fw-bold pull-left"
+                        class="btn btn-warning pull-left"
                         (click)="resetFeatures()"
-                        tooltip="{{ 'ResetFeaturesTooltip' | localize }}"
-                    >
+                        tooltip="{{ 'ResetFeaturesTooltip' | localize }}">
+
                         <span>{{ 'ResetSpecialFeatures' | localize }}</span>
                     </button>
                     <button
                         type="button"
                         [disabled]="saving || resettingFeatures"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
@@ -54,8 +58,7 @@
                         [disabled]="resettingFeatures"
                         [buttonBusy]="saving"
                         [busyText]="l('SavingWithThreeDot')"
-                        class="btn btn-primary fw-bold"
-                    >
+                        class="btn btn-primary">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>
