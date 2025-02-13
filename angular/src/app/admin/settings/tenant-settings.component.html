@@ -68,7 +68,7 @@
                                     <button class="btn btn-primary" type="button" (click)="uploadLogo()">
                                         {{ 'Upload' | localize }}
                                     </button>
-                                    <button class="btn btn-default" type="button" (click)="clearLogo()">
+                                    <button class="btn btn-secondary" type="button" (click)="clearLogo()">
                                         {{ 'Clear' | localize }}
                                     </button>
                                 </form>
@@ -97,15 +97,12 @@
                                                 [uploader]="customCssUploader"
                                                 (change)="onUploadCustomCSSInputChange($event.target.files)"/>
                                         </div>
-                                        <span class="form-text text-muted col-lg-12">
-                                            {{ 'UploadCSS_Info' | localize }}
-                                        </span>
                                     </div>
 
                                     <button class="btn btn-primary" type="button" (click)="uploadCustomCss()">
                                         {{ 'Upload' | localize }}
                                     </button>
-                                    <button class="btn btn-default" type="button" (click)="clearCustomCss()">
+                                    <button class="btn btn-secondary" type="button" (click)="clearCustomCss()">
                                         {{ 'Clear' | localize }}
                                     </button>
                                 </form>
@@ -138,15 +135,13 @@
                                 <label
                                     for="Setting_IsNewRegisteredUserActiveByDefault"
                                     class="form-check form-check-custom form-check-solid py-1"
-                                    style="margin-bottom: 0"
-                                >
+                                    style="margin-bottom: 0">
                                     <input
                                         id="Setting_IsNewRegisteredUserActiveByDefault"
                                         type="checkbox"
                                         name="IsNewRegisteredUserActiveByDefault"
                                         [(ngModel)]="settings.userManagement.isNewRegisteredUserActiveByDefault"
-                                        class="form-check-input"
-                                    />
+                                        class="form-check-input"/>
                                     <span class="form-check-label">
                                         {{ 'NewRegisteredUsersIsActiveByDefault' | localize }}
                                     </span>
@@ -158,15 +153,13 @@
                             <div class="mb-5" [hidden]="!settings.userManagement.allowSelfRegistration">
                                 <label
                                     for="Setting_UseCaptchaOnRegistration"
-                                    class="form-check form-check-custom form-check-solid py-1"
-                                >
+                                    class="form-check form-check-custom form-check-solid py-1">
                                     <input
                                         id="Setting_UseCaptchaOnRegistration"
                                         type="checkbox"
                                         name="UseCaptchaOnRegistration"
                                         [(ngModel)]="settings.userManagement.useCaptchaOnRegistration"
-                                        class="form-check-input"
-                                    />
+                                        class="form-check-input"/>
                                     <span class="form-check-label">
                                         {{ 'UseCaptchaOnRegistration' | localize }}
                                     </span>
@@ -175,15 +168,13 @@
                             <div class="mb-5">
                                 <label
                                     for="Setting_UseCaptchaOnLogin"
-                                    class="form-check form-check-custom form-check-solid py-1"
-                                >
+                                    class="form-check form-check-custom form-check-solid py-1">
                                     <input
                                         id="Setting_UseCaptchaOnLogin"
                                         type="checkbox"
                                         name="UseCaptchaOnLogin"
                                         [(ngModel)]="settings.userManagement.useCaptchaOnLogin"
-                                        class="form-check-input"
-                                    />
+                                        class="form-check-input"/>
                                     <span class="form-check-label">
                                         {{ 'UseCaptchaOnLogin' | localize }}
                                     </span>
@@ -192,15 +183,13 @@
                             <h5 class="mt-5">{{ 'CookieConsent' | localize }}</h5>
                             <label
                                 for="Settings_IsCookieConsentEnabled"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
+                                class="form-check form-check-custom form-check-solid py-1">
                                 <input
                                     id="Settings_IsCookieConsentEnabled"
                                     class="form-check-input"
                                     type="checkbox"
                                     name="IsCookieConsentEnabled"
-                                    [(ngModel)]="settings.userManagement.isCookieConsentEnabled"
-                                />
+                                    [(ngModel)]="settings.userManagement.isCookieConsentEnabled"/>
                                 <span class="form-check-label">
                                     {{ 'IsCookieConsentEnabled' | localize }}
                                 </span>
@@ -208,15 +197,13 @@
                             <h5 class="mt-5">{{ 'SessionTimeOut' | localize }}</h5>
                             <label
                                 for="Setting_IsSessionTimeOutEnabled"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
+                                class="form-check form-check-custom form-check-solid py-1">
                                 <input
                                     id="Setting_IsSessionTimeOutEnabled"
                                     class="form-check-input"
                                     type="checkbox"
                                     name="IsEnabled"
-                                    [(ngModel)]="settings.userManagement.sessionTimeOutSettings.isEnabled"
-                                />
+                                    [(ngModel)]="settings.userManagement.sessionTimeOutSettings.isEnabled"/>
                                 <span class="form-check-label">
                                     {{ 'IsSessionTimeOutEnabled' | localize }}
                                 </span>
@@ -224,17 +211,14 @@
                             <label
                                 *ngIf="settings.userManagement.sessionTimeOutSettings.isEnabled"
                                 for="Setting_ShowLockScreenWhenTimedOut"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
+                                class="form-check form-check-custom form-check-solid py-1">
                                 <input
                                     id="Setting_ShowLockScreenWhenTimedOut"
                                     class="form-check-input"
                                     type="checkbox"
                                     name="IsEnabled"
                                     [(ngModel)]="
-                                        settings.userManagement.sessionTimeOutSettings.showLockScreenWhenTimedOut
-                                    "
-                                />
+                                        settings.userManagement.sessionTimeOutSettings.showLockScreenWhenTimedOut"/>
                                 <span class="form-check-label">
                                     {{ 'ShowLockScreenWhenTimedOut' | localize }}
                                 </span>
@@ -250,10 +234,8 @@
                                     class="form-control"
                                     min="1"
                                     [ngClass]="{
-                                        edited: settings.userManagement.sessionTimeOutSettings.timeOutSecond
-                                    }"
-                                    [(ngModel)]="settings.userManagement.sessionTimeOutSettings.timeOutSecond"
-                                />
+                                        edited: settings.userManagement.sessionTimeOutSettings.timeOutSecond}"
+                                    [(ngModel)]="settings.userManagement.sessionTimeOutSettings.timeOutSecond"/>
                             </div>
                             <div class="mb-5" *ngIf="settings.userManagement.sessionTimeOutSettings.isEnabled">
                                 <label class="form-label" for="Setting_ShowTimeOutNotificationSecond">
@@ -271,16 +253,14 @@
                                     }"
                                     [(ngModel)]="
                                         settings.userManagement.sessionTimeOutSettings.showTimeOutNotificationSecond
-                                    "
-                                />
+                                    "/>
                             </div>
                         </div>
                         <div *ngIf="settings.ldap.isModuleEnabled">
                             <h5 class="mt-4">{{ 'LdapSettings' | localize }}</h5>
                             <label
                                 for="Setting_LdapIsEnabled"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
+                                class="form-check form-check-custom form-check-solid py-1">
                                 <input
                                     id="Setting_LdapIsEnabled"
                                     type="checkbox"
