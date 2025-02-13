@@ -21,3 +21,24 @@
 input[type="file"] {
     display: none;
 }
+
+::ng-deep .modal-backdrop {
+    opacity: 0.5 !important;
+    background-color: #000;
+}
+
+::ng-deep .modal-backdrop-dark {
+    z-index: 1040;
+}
+
+::ng-deep .modal.show.fade {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+::ng-deep .edit-registrant-photo-modal {
+    z-index: 1060 !important;
+}
+
+::ng-deep .edit-registrant-photo-modal .modal-content {
+    z-index: 1061;
+}

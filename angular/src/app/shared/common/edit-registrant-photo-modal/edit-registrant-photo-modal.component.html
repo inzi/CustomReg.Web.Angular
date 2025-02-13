@@ -1,4 +1,5 @@
-<div bsModal #changePhotoModal="bs-modal" class="modal fade shadow-sm" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{backdrop: 'static'}">
+<div bsModal #changePhotoModal="bs-modal" class="modal fade edit-registrant-photo-modal shadow-sm" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" 
+    [config]="{backdrop: true, ignoreBackdropClick: true}">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form *ngIf="active" #changePhotoModalForm="ngForm" (ngSubmit)="save()">
