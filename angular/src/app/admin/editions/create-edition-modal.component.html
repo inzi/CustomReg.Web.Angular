@@ -7,22 +7,23 @@
     role="dialog"
     aria-labelledby="createModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static', keyboard: !saving }"
->
+    [config]="{ backdrop: 'static', keyboard: !saving }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form *ngIf="active" #editionForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h5 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ 'CreateNewEdition' | localize }}</span>
-                    </h5>
+                    </h3>
                     <button
                         type="button"
-                        class="btn-close"
+                        class="btn btn-icon btn-sm text-hover-primary"
                         (click)="close()"
-                        [attr.aria-label]="l('Close')"
-                        [disabled]="saving"
-                    ></button>
+                        aria-label="Close"
+                        [disabled]="saving">
+                        <i class="fa fa-times fs-1"></i>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <tabset>
@@ -39,8 +40,8 @@
                                     name="EditionDisplayName"
                                     [(ngModel)]="edition.edition.displayName"
                                     required
-                                    maxlength="64"
-                                />
+                                    maxlength="64"/>
+                                    
                                 <validation-messages [formCtrl]="editionNameInput"></validation-messages>
                             </div>
 
@@ -48,8 +49,8 @@
                             <div class="d-flex mb-5">
                                 <label
                                     for="EditEdition_IsFree"
-                                    class="form-check form-check-custom form-check-solid me-5"
-                                >
+                                    class="form-check form-check-custom form-check-solid me-5">
+
                                     <input
                                         class="form-check-input"
                                         id="EditEdition_IsFree"
@@ -57,8 +58,8 @@
                                         [(ngModel)]="isFree"
                                         (ngModelChange)="resetPrices($event)"
                                         [value]="true"
-                                        type="radio"
-                                    />
+                                        type="radio"/>
+
                                     <span class="form-check-label">
                                         {{ 'Free' | localize }}
                                     </span>
@@ -70,8 +71,8 @@
                                         name="SubscriptionPrice"
                                         [(ngModel)]="isFree"
                                         [value]="false"
-                                        type="radio"
-                                    />
+                                        type="radio"/>
+
                                     <span class="form-check-label">
                                         {{ 'Paid' | localize }}
                                     </span>
@@ -95,8 +96,8 @@
                                                 [ngClass]="{ edited: edition.edition.dailyPrice }"
                                                 [required]="!isFree"
                                                 [(ngModel)]="edition.edition.dailyPrice"
-                                                [textMask]="{ mask: currencyMask }"
-                                            />
+                                                [textMask]="{ mask: currencyMask }"/>
+
                                         </div>
                                         <validation-messages [formCtrl]="dailyPriceInput"></validation-messages>
                                     </div>
@@ -120,8 +121,8 @@
                                                 [ngClass]="{ edited: edition.edition.weeklyPrice }"
                                                 [required]="!isFree"
                                                 [(ngModel)]="edition.edition.weeklyPrice"
-                                                [textMask]="{ mask: currencyMask }"
-                                            />
+                                                [textMask]="{ mask: currencyMask }"/>
+
                                         </div>
                                         <validation-messages [formCtrl]="weeklyPriceInput"></validation-messages>
                                     </div>
@@ -146,8 +147,8 @@
                                                 [ngClass]="{ edited: edition.edition.monthlyPrice }"
                                                 [required]="!isFree"
                                                 [(ngModel)]="edition.edition.monthlyPrice"
-                                                [textMask]="{ mask: currencyMask }"
-                                            />
+                                                [textMask]="{ mask: currencyMask }"/>
+
                                         </div>
                                         <validation-messages [formCtrl]="monthlyPriceInput"></validation-messages>
                                     </div>
@@ -171,8 +172,8 @@
                                                 [ngClass]="{ edited: edition.edition.annualPrice }"
                                                 [required]="!isFree"
                                                 [(ngModel)]="edition.edition.annualPrice"
-                                                [textMask]="{ mask: currencyMask }"
-                                            />
+                                                [textMask]="{ mask: currencyMask }"/>
+
                                         </div>
                                         <validation-messages [formCtrl]="annualPriceInput"></validation-messages>
                                     </div>
@@ -185,8 +186,8 @@
                                         type="checkbox"
                                         name="isTrialActive"
                                         [(ngModel)]="isTrialActive"
-                                        class="form-check-input"
-                                    />
+                                        class="form-check-input"/>
+
                                     <span class="form-check-label">
                                         {{ 'IsTrialActive' | localize }}
                                     </span>
@@ -203,8 +204,8 @@
                                         id="TrialDayCount"
                                         [required]="isTrialActive"
                                         [(ngModel)]="edition.edition.trialDayCount"
-                                        [ngClass]="{ edited: edition.edition.trialDayCount }"
-                                    />
+                                        [ngClass]="{ edited: edition.edition.trialDayCount }"/>
+
                                     <validation-messages [formCtrl]="trialDayCountInput"></validation-messages>
                                 </div>
                                 <label class="form-check form-check-custom form-check-solid py-1 mb-5">
@@ -213,8 +214,8 @@
                                         type="checkbox"
                                         name="IsWaitingDayActive"
                                         [(ngModel)]="isWaitingDayActive"
-                                        class="form-check-input"
-                                    />
+                                        class="form-check-input"/>
+
                                     <span class="form-check-label">
                                         {{ 'WaitAfterSubscriptionExpireDate' | localize }}
                                     </span>
@@ -231,16 +232,15 @@
                                         id="WaitingDayAfterExpire"
                                         [required]="isWaitingDayActive"
                                         [(ngModel)]="edition.edition.waitingDayAfterExpire"
-                                        [ngClass]="{ edited: edition.edition.waitingDayAfterExpire }"
-                                    />
+                                        [ngClass]="{ edited: edition.edition.waitingDayAfterExpire }"/>
+
                                     <validation-messages [formCtrl]="waitingDayAfterExpireInput"></validation-messages>
                                 </div>
                                 <label class="form-label">{{ 'WhatWillDoneAfterSubscriptionExpiry' | localize }}</label>
                                 <div class="d-flex mb-5">
                                     <label
                                         for="EditEdition_ExpireAction_DeactiveUser"
-                                        class="form-check form-check-custom form-check-solid me-5"
-                                    >
+                                        class="form-check form-check-custom form-check-solid me-5">
                                         <input
                                             id="EditEdition_ExpireAction_DeactiveUser"
                                             class="form-check-input"
@@ -248,24 +248,21 @@
                                             [(ngModel)]="expireAction"
                                             [value]="expireActionEnum.DeactiveTenant"
                                             (ngModelChange)="removeExpiringEdition($event)"
-                                            type="radio"
-                                        />
+                                            type="radio"/>
                                         <span class="form-check-label">
                                             {{ 'DeactiveTenant' | localize }}
                                         </span>
                                     </label>
                                     <label
                                         for="EditEdition_ExpireAction_AssignEdition"
-                                        class="form-check form-check-custom form-check-solid me-5"
-                                    >
+                                        class="form-check form-check-custom form-check-solid me-5">
                                         <input
                                             id="EditEdition_ExpireAction_AssignEdition"
                                             class="form-check-input"
                                             name="ExpireAction"
                                             [(ngModel)]="expireAction"
                                             [value]="expireActionEnum.AssignToAnotherEdition"
-                                            type="radio"
-                                        />
+                                            type="radio"/>
                                         <span class="form-check-label">
                                             {{ 'AssignToAnotherEdition' | localize }}
                                         </span>
@@ -273,18 +270,15 @@
                                 </div>
                                 <div
                                     class="mb-5 edition-list"
-                                    *ngIf="expireAction == expireActionEnum.AssignToAnotherEdition"
-                                >
+                                    *ngIf="expireAction == expireActionEnum.AssignToAnotherEdition">
                                     <select
                                         name="expiringEdition"
                                         class="form-select"
                                         [(ngModel)]="edition.edition.expiringEditionId"
-                                        [attr.min]="expireAction == expireActionEnum.AssignToAnotherEdition ? 1 : 0"
-                                    >
+                                        [attr.min]="expireAction == expireActionEnum.AssignToAnotherEdition ? 1 : 0">
                                         <option
                                             *ngFor="let expiringEdition of expiringEditions"
-                                            [value]="expiringEdition.value"
-                                        >
+                                            [value]="expiringEdition.value">
                                             {{ expiringEdition.displayText }}
                                         </option>
                                     </select>
@@ -300,18 +294,16 @@
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
                         type="submit"
-                        class="btn btn-primary fw-bold"
+                        class="btn btn-primary"
                         [disabled]="!editionForm.form.valid"
                         [buttonBusy]="saving"
-                        [busyText]="l('SavingWithThreeDot')"
-                    >
+                        [busyText]="l('SavingWithThreeDot')">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>
