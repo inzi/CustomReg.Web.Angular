@@ -7,30 +7,34 @@
     role="dialog"
     aria-labelledby="organizationUnitLookupTableModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">
+                <h3 class="modal-title">
                     <span>{{ l('SearchOrganizationUnit') }}</span>
-                </h4>
+                </h3>
 
-                <button
-                    type="button"
-                    class="btn-close"
-                    (click)="close()"
+                <button 
+                    type="button" 
+                    class="btn btn-icon btn-sm text-hover-primary" 
+                    (click)="close()" 
                     aria-label="Close"
-                    [disabled]="saving"
-                ></button>
+                    [disabled]="saving">
+                    <i class="fa fa-times fs-1"></i>
+                </button>
             </div>
             <div class="card card-custom gutter-b">
                 <div class="card-body">
                     <div class="row align-items-center">
+                        <span class="form-label">
+                            {{ l('OrganizationUnit') }}
+                        </span>
                         <organization-unit-tree
                             [cascadeSelectEnabled]="false"
-                            #organizationUnitTree
-                        ></organization-unit-tree>
+                            #organizationUnitTree>
+                        </organization-unit-tree>
                     </div>
                 </div>
             </div>
@@ -39,17 +43,18 @@
                 <button
                     [disabled]="saving"
                     type="button"
-                    class="btn btn-light-primary font-weight-bold"
-                    (click)="close()"
-                >
+                    class="btn btn-secondary"
+                    (click)="close()">
+
+                    <i class="fa fa-times fs-1"></i>
                     {{ 'Cancel' | localize }}
                 </button>
                 <button
-                    class="btn btn-primary font-weight-bold"
+                    class="btn btn-primary"
                     (click)="save()"
                     [buttonBusy]="saving"
-                    [busyText]="l('SavingWithThreeDot')"
-                >
+                    [busyText]="l('SavingWithThreeDot')">
+
                     <i class="fa fa-save"></i>
                     <span>{{ 'Save' | localize }}</span>
                 </button>
