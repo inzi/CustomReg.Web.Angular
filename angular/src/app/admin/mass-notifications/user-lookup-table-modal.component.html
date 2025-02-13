@@ -6,22 +6,23 @@
     role="dialog"
     aria-labelledby="userLookupTableModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">
+                <h3 class="modal-title">
                     <span>{{ l('SearchUser') }}</span>
-                </h4>
+                </h3>
 
-                <button
-                    type="button"
-                    class="btn-close"
-                    (click)="close()"
+                <button 
+                    type="button" 
+                    class="btn btn-icon btn-sm text-hover-primary" 
+                    (click)="close()" 
                     aria-label="Close"
-                    [disabled]="saving"
-                ></button>
+                    [disabled]="saving">
+                    <i class="fa fa-times fs-1"></i>
+                </button>
             </div>
             <div class="card card-custom gutter-b">
                 <div class="card-body">
@@ -37,8 +38,7 @@
                                                 autoFocus
                                                 class="form-control m-input"
                                                 [placeholder]="l('SearchWithThreeDot')"
-                                                type="text"
-                                            />
+                                                type="text"/>
                                             <button (click)="getAll()" class="btn btn-primary" type="submit">
                                                 <i class="flaticon-search-1"></i>
                                             </button>
@@ -62,8 +62,8 @@
                                 ScrollWidth="100%"
                                 [responsive]="primengTableHelper.isResponsive"
                                 [(selection)]="selectedUsers"
-                                selectionMode="multiple"
-                            >
+                                selectionMode="multiple">
+
                                 <ng-template pTemplate="header">
                                     <tr>
                                         <th style="width: 38px">
@@ -80,8 +80,8 @@
                                         <td style="width: 38px">
                                             <p-tableCheckbox
                                                 [value]="record"
-                                                (click)="$event.stopPropagation()"
-                                            ></p-tableCheckbox>
+                                                (click)="$event.stopPropagation()">
+                                            </p-tableCheckbox>
                                         </td>
                                         <td style="width: 150px">
                                             <span class="p-column-title">{{ l('Name') }}</span>
@@ -102,10 +102,8 @@
                                     [totalRecords]="primengTableHelper.totalRecordsCount"
                                     [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
                                     [showCurrentPageReport]="true"
-                                    [currentPageReportTemplate]="
-                                        'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount
-                                    "
-                                ></p-paginator>
+                                    [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount">
+                                </p-paginator>
                             </div>
                         </div>
                     </div>
@@ -116,17 +114,15 @@
                 <button
                     [disabled]="saving"
                     type="button"
-                    class="btn btn-light-primary font-weight-bold"
-                    (click)="close()"
-                >
+                    class="btn btn-secondary"
+                    (click)="close()">
                     {{ 'Cancel' | localize }}
                 </button>
                 <button
-                    class="btn btn-primary font-weight-bold"
+                    class="btn btn-primary"
                     (click)="save()"
                     [buttonBusy]="saving"
-                    [busyText]="l('SavingWithThreeDot')"
-                >
+                    [busyText]="l('SavingWithThreeDot')">
                     <i class="fa fa-save"></i>
                     <span>{{ 'Save' | localize }}</span>
                 </button>
