@@ -28,7 +28,7 @@
                     <tabset>
                         <tab heading="{{ 'Profile' | localize }}">
                             <div class="mb-5">
-                                <label for="Name">{{ 'FirstName' | localize }} *</label>
+                                <label for="Name" class="mt-6">{{ 'FirstName' | localize }} *</label>
                                 <input
                                     id="Name"
                                     #nameInput="ngModel"
@@ -149,7 +149,7 @@
                             heading="{{ 'TwoFactorLogin' | localize }}">
 
                             <div>
-                                <h4>Google Authenticator</h4>
+                                <h4 class="mt-6">Google Authenticator</h4>
 
                                 <div [hidden]="!isGoogleAuthenticatorEnabled">
                                     <div>
