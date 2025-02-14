@@ -17,7 +17,7 @@ export class VerifiedsByTypeComponent implements OnChanges {
     selectable: true,
     group: 'Ordinal',
     domain: [
-      '#5867dd', '#e8ecfa'
+      '#5867dd', '#7abaff'
     ]
   };
 
