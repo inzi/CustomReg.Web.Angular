@@ -94,7 +94,7 @@
                                     <div class="input-group" *ngIf="form.type === formTypes.Public">
                                         <input type="text" class="form-control" [value]="form.url" #formUrl readonly />
                                         <span class="input-group-btn">
-                                            <button class="btn btn-secondary" [class.btn-success]="form.copiedUrl"
+                                            <button class="btn btn-secondary rounded-start-0" [class.btn-success]="form.copiedUrl"
                                                 type="button" [ngxClipboard]="formUrl"
                                                 (cbOnSuccess)="form.copiedUrl = true">
                                                 <i class="icon-note"></i> {{l("CopyURL")}}
