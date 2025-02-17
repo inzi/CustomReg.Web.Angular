@@ -118,12 +118,13 @@
         </div>
 
         <div class="mb-5">
-            <input
-                type="password"
-                name="Password"
-                class="form-control form-control-solid h-auto py-7 px-6 rounded-lg fs-h6"
+            <p-password
                 [(ngModel)]="model.adminPassword"
                 #Password="ngModel"
+                [feedback]="true"
+                [toggleMask]="false"
+                name="Password"
+                class="fw-bolder"
                 placeholder="{{ 'AdminPassword' | localize }}"
                 validateEqual="PasswordRepeat"
                 reverse="true"
@@ -133,11 +134,11 @@
                 [requireNonAlphanumeric]="passwordComplexitySetting.requireNonAlphanumeric"
                 [requiredLength]="passwordComplexitySetting.requiredLength"
                 required
-                pPassword
                 [promptLabel]="l('PleaseEnterYourNewPassword')"
                 [weakLabel]="l('weak')"
                 [mediumLabel]="l('medium')"
-                [strongLabel]="l('strong')"/>
+                [strongLabel]="l('strong')">
+            </p-password>
 
             <div [hidden]="registerForm.form.valid || registerForm.form.pristine" class="mb-5">
                 <ul class="form-text text-danger" *ngIf="Password.errors">

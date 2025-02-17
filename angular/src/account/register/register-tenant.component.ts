@@ -21,6 +21,7 @@ import { ReCaptchaV3Service } from 'ngx-captcha';
 
 @Component({
     templateUrl: './register-tenant.component.html',
+    styleUrls: ['./register-tenant.component.css'],
     animations: [accountModuleAnimation()],
 })
 export class RegisterTenantComponent extends AppComponentBase implements OnInit, AfterViewInit {

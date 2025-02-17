@@ -1,0 +1,63 @@
+:root {
+    --password-weak-color: #f64e60;
+    --password-medium-color: #ffa800;
+    --password-strong-color: #1bc5bd;
+}
+
+:host ::ng-deep .p-password {
+    width: 100%;
+    display: block;
+}
+
+:host ::ng-deep .p-password input {
+    width: 100%;
+    padding: 1.75rem 1.5rem;
+    font-size: 1.15rem;
+    border-radius: 0.42rem;
+    background-color: #F3F6F9;
+    border: 0;
+    color: #3F4254;
+}
+
+:host ::ng-deep .p-password input::placeholder {
+    color: #99A1B7;
+    font-weight: 400;
+}
+
+:host ::ng-deep .p-password.p-component.p-inputwrapper {
+    display: block;
+    background-color: #F3F6F9;
+    border-radius: 0.42rem;
+}
+
+:host ::ng-deep .p-password input:enabled:focus {
+    box-shadow: none;
+    border: 0;
+}
+
+:host ::ng-deep .p-password input:hover {
+    background-color: #F3F6F9;
+}
+
+.p-password-meter {
+    height: 6px;
+    background-color: #e9ecef;
+    margin-top: 8px;
+}
+
+.p-password-strength-weak .p-password-meter {
+    background-color: var(--password-weak-color);
+}
+
+.p-password-strength-medium .p-password-meter {
+    background-color: var(--password-medium-color);
+}
+
+.p-password-strength-strong .p-password-meter {
+    background-color: var(--password-strong-color);
+}
+
+:host ::ng-deep .p-password-panel {
+    margin-top: 5px;
+}
+
