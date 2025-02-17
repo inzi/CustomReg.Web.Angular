@@ -165,10 +165,11 @@
         </div>
 
         <div class="mb-5">
-            <input
+            <p-password
                 type="password"
                 name="PasswordRepeat"
-                class="form-control form-control-solid h-auto py-7 px-6 rounded-lg fs-h6"
+                class=""
+                [feedback]="false"
                 [ngModel]="model.passwordRepeat"
                 #PasswordRepeat="ngModel"
                 placeholder="{{ 'PasswordRepeat' | localize }}"
@@ -179,7 +180,8 @@
                 [requireUppercase]="passwordComplexitySetting.requireUppercase"
                 [requireNonAlphanumeric]="passwordComplexitySetting.requireNonAlphanumeric"
                 [requiredLength]="passwordComplexitySetting.requiredLength"
-                required/>
+                required>
+            </p-password>
 
             <div [hidden]="registerForm.form.valid || registerForm.form.pristine" class="mb-5">
                 <ul class="form-text text-danger" *ngIf="PasswordRepeat.errors">
