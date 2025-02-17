@@ -7,8 +7,8 @@
     role="dialog"
     aria-labelledby="tenantChangeModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog">
         <div class="modal-content">
             <form
@@ -16,13 +16,19 @@
                 #changeTenantForm="ngForm"
                 novalidate
                 (ngSubmit)="save()"
-                class="form form-label-right"
-            >
+                class="form form-label-right">
+
                 <div class="modal-header">
-                    <h5 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ 'ChangeTenant' | localize }}</span>
-                    </h5>
-                    <button type="button" class="btn-close" data-dismiss="modal" aria-hidden="true" (click)="close()"></button>
+                    </h3>
+                    <button type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        data-dismiss="modal"
+                        (click)="close()" 
+                        aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
+                    </button>
                 </div>
 
                 <div class="modal-body">
@@ -37,8 +43,8 @@
                                     class="form-check-input"
                                     value="{{ isSwitchToTenant ? 'true' : 'false' }}"
                                     checked="checked"
-                                    (change)="switchToTenant($event)"
-                                />
+                                    (change)="switchToTenant($event)"/>
+
                             </label>
                         </div>
                     </div>
@@ -58,13 +64,12 @@
                                 [disabled]="!isSwitchToTenant"
                                 required
                                 placeholder="{{ isSwitchToTenant ? ('EnterTenancyName' | localize) : '' }}"
-                                maxlength="64"
-                            />
+                                maxlength="64"/>
 
                             <span
                                 *ngIf="isSwitchToTenant && !tenancyNameInput.pristine && !tenancyName"
-                                class="form-text text-danger text-left"
-                            >
+                                class="form-text text-danger text-left">
+
                                 {{ 'TenancyNameRequired' | localize }}
                             </span>
                         </label>
@@ -75,19 +80,19 @@
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
+
                         {{ 'Cancel' | localize }}
                     </button>
 
                     <button
                         type="submit"
-                        class="btn btn-primary fw-bold save-button"
+                        class="btn btn-primary save-button"
                         [disabled]="!changeTenantForm.form.valid"
                         [buttonBusy]="saving"
-                        [busyText]="l('ProcessingWithThreeDot')"
-                    >
+                        [busyText]="l('ProcessingWithThreeDot')">
+
                         <i class="fa fa-arrow-circle-right"></i>
                         <span>{{ submitButtonText }}</span>
                     </button>
