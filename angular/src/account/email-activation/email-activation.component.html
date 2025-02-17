@@ -20,8 +20,8 @@
                 name="emailAddress"
                 required
                 maxlength="256"
-                email
-            />
+                email/>
+
             <validation-messages [formCtrl]="emailAddressInput"></validation-messages>
         </div>
 
@@ -30,18 +30,18 @@
                 [disabled]="saving"
                 routerLink="/account/login"
                 type="button"
-                class="btn btn-light-primary fw-bolder fs-h6 px-8 py-4 my-3"
-            >
+                class="btn btn-secondary fs-h6 px-8 py-4 my-3">
+
                 <i class="fa fa-arrow-left"></i>
                 {{ 'Back' | localize }}
             </button>
             <button
                 type="submit"
-                class="btn btn-primary fw-bolder fs-h6 px-8 py-4 my-3 me-3"
+                class="btn btn-primary fs-h6 px-8 py-4 my-3 me-3"
                 [disabled]="!emailActivationForm.form.valid"
                 [buttonBusy]="saving"
-                [busyText]="l('SavingWithThreeDot')"
-            >
+                [busyText]="l('SavingWithThreeDot')">
+
                 <i class="fa fa-check"></i>
                 {{ 'Submit' | localize }}
             </button>
