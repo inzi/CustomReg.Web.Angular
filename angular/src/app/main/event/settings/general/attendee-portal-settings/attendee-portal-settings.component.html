@@ -17,7 +17,7 @@
     <div class="card-body" *ngIf="settings">
 
         <h4>Top Content</h4>
-        <app-wysiwyg name="topContent" [(ngModel)]="settings.topContent"></app-wysiwyg>
+        <p-editor name="topContent" [(ngModel)]="settings.topContent" [style]="{'height':'200px'}"></p-editor>
 
         <br />
         <br />
@@ -162,7 +162,7 @@
         <br />
 
         <h4>Bottom Content</h4>
-        <app-wysiwyg name="bottomContent" [(ngModel)]="settings.bottomContent"></app-wysiwyg>
+        <p-editor name="bottomContent" [(ngModel)]="settings.bottomContent" [style]="{'height':'200px'}"></p-editor>
 
 
     </div>

@@ -2,11 +2,10 @@ import { Component, OnInit, Injector } from '@angular/core';
 import { EventServiceProxy, EventAttendeePortalSettings } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
 import { AppComponentBase } from '@shared/common/app-component-base';
-
 import { countries, Country } from 'typed-countries';
 import DefaultVisaLetter from './default-visa-letter';
 import DefaultDocument from './default-document';
-
+import { EditorModule } from 'primeng/editor';
 
 @Component({
   selector: 'app-attendee-portal-settings',
