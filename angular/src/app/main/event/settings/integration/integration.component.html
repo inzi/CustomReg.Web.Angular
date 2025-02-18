@@ -10,8 +10,9 @@
                     <div class="card m-2 p-2 shadow-sm">
                         <div class="card-body">
                             <div class="form-group">
-                                <label for="integrationType"
-                                    class="col-sm-2 control-label fw-bold">{{l("IntegrationType")}}</label>
+                                <h4 for="integrationType"
+                                    class="control-label fw-bold">{{l("IntegrationType")}}
+                                </h4>
                                 <div class="position-relative">
                                     <select id="integrationType" class="form-control mb-6" [(ngModel)]="integrationType">
                                         <option [value]="0">{{l('NoIntegration')}}</option>
@@ -22,8 +23,9 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="integrationShowGroupName"
-                                    class="col-sm-2 control-label fw-bold">{{l("IntegrationShowGroupName")}}</label>
+                                <h4 for="integrationShowGroupName"
+                                    class="control-label fw-bold">{{l("IntegrationShowGroupName")}}
+                                </h4>
                                 <input id="integrationShowGroupName" type="text" class="form-control"
                                     [(ngModel)]="integrationShowGroupName" />
                             </div>
@@ -32,8 +34,9 @@
                     <div class="card m-2 p-2 shadow-sm">
                         <div class="card-body">
                             <div class="form-group">
-                                <label for="integrationJSON"
-                                    class="col-sm-2 control-label fw-bold">{{l("IntegrationSettingsJSON")}}</label>
+                                <h4 for="integrationJSON"
+                                    class="control-label fw-bold">{{l("IntegrationSettingsJSON")}}
+                                </h4>
                                 <json-editor [options]="editorOptions" [data]="integrationSettingsJSON"></json-editor>
                             </div>
                         </div>
