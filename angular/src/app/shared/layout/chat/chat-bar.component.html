@@ -8,22 +8,20 @@
     data-kt-drawer-width="{default:'300px', 'md': '500px'}"
     data-kt-drawer-direction="end"
     data-kt-drawer-toggle="#kt_drawer_chat_toggle"
-    data-kt-drawer-close="#kt_drawer_chat_close"
->
+    data-kt-drawer-close="#kt_drawer_chat_close">
+    
     <!-- BEGIN FRIENDS -->
     <div class="card card-flush w-100" id="kt_drawer_chat_friends" [hidden]="selectedUser.friendUserId != null">
         <div class="card-header pt-7" id="kt_chat_contacts_header">
             <div class="card-title">
                 <form class="w-100 position-relative" autocomplete="off">
                     <span
-                        class="
-                            svg-icon svg-icon-2 svg-icon-lg-1 svg-icon-gray-500
+                        class="svg-icon svg-icon-2 svg-icon-lg-1 svg-icon-gray-500
                             position-absolute
                             top-50
                             ms-5
-                            translate-middle-y
-                        "
-                    >
+                            translate-middle-y">
+
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                             <rect
                                 opacity="0.5"
@@ -33,12 +31,12 @@
                                 height="2"
                                 rx="1"
                                 transform="rotate(45 17.0365 15.1223)"
-                                fill="black"
-                            ></rect>
+                                fill="currentColor">
+                            </rect>
                             <path
                                 d="M11 19C6.55556 19 3 15.4444 3 11C3 6.55556 6.55556 3 11 3C15.4444 3 19 6.55556 19 11C19 15.4444 15.4444 19 11 19ZM11 5C7.53333 5 5 7.53333 5 11C5 14.4667 7.53333 17 11 17C14.4667 17 17 14.4667 17 11C17 7.53333 14.4667 5 11 5Z"
-                                fill="black"
-                            ></path>
+                                fill="currentColor">
+                            </path>
                         </svg>
                     </span>
                     <input
@@ -52,8 +50,8 @@
                         data-bs-html="true"
                         data-bs-toggle="popover"
                         data-bs-placement="bottom"
-                        data-bs-content="l('ChatUserSearch_Hint')"
-                    />
+                        data-bs-content="l('ChatUserSearch_Hint')"/>
+
                 </form>
             </div>
             <div class="card-toolbar justify-content-end">
@@ -63,22 +61,22 @@
                     (click)="search()"
                     class="btn w-25px w-lg-40px h-25px h-lg-40px btn-icon btn-light btn-hover-primary"
                     [tooltip]="l('AddFriend')"
-                    [attr.title]="l('AddFriend')"
-                >
+                    [attr.title]="l('AddFriend')">
+
                     <i class="fas fa-user-plus"></i>
                 </a>
                 <a
                     href="javascript:;"
                     (click)="reversePinned()"
-                    class="btn w-25px w-lg-40px h-25px h-lg-40px btn-icon btn-light btn-hover-primary page-quick-sidebar-pinner"
-                >
+                    class="btn w-25px w-lg-40px h-25px h-lg-40px btn-icon btn-light btn-hover-primary page-quick-sidebar-pinner">
+
                     <i class="fa fa-map-pin" [ngClass]="{ 'fa-rotate-90': !pinned }" aria-label="l('Pin')"></i>
                 </a>
                 <a
                     href="#"
                     class="btn w-25px w-lg-40px h-25px h-lg-40px btn-icon btn-light btn-hover-primary"
-                    id="kt_drawer_chat_close"
-                >
+                    id="kt_drawer_chat_close">
+
                     <i class="flaticon2-delete"></i>
                 </a>
             </div>
@@ -91,18 +89,17 @@
                 data-kt-scroll-max-height="auto"
                 data-kt-scroll-dependencies="#kt_header, #kt_toolbar, #kt_footer, #kt_chat_contacts_header"
                 data-kt-scroll-wrappers="#kt_content, #kt_chat_contacts_body"
-                data-kt-scroll-offset="0px"
-            >
+                data-kt-scroll-offset="0px">
+
                 <!--BEGIN FRIEND LIST-->
                 <div
                     class="d-flex flex-stack py-4 chat-user"
-                    *ngFor="let friend of getFilteredFriends(friendDtoState.Accepted, userNameFilter)"
-                >
+                    *ngFor="let friend of getFilteredFriends(friendDtoState.Accepted, userNameFilter)">
                     <chat-friend-list-item
                         class="d-flex flex-stack w-100"
                         [friend]="friend"
-                        (selectChatFriend)="selectFriend(friend)"
-                    ></chat-friend-list-item>
+                        (selectChatFriend)="selectFriend(friend)">
+                    </chat-friend-list-item>
                 </div>
                 <!-- END FRIEND LIST-->
                 <p id="EmptyFriendListInfo" *ngIf="getFilteredFriendsCount(friendDtoState.Accepted) == 0">
@@ -120,13 +117,13 @@
                     data-kt-scroll-dependencies="#kt_header, #kt_toolbar, #kt_footer, #kt_chat_contacts_header"
                     data-kt-scroll-wrappers="#kt_content, #kt_chat_contacts_body"
                     data-kt-scroll-offset="0px"
-                    class="scroll-y me-n5 pe-5 h-200px h-lg-auto chat-users"
-                >
+                    class="scroll-y me-n5 pe-5 h-200px h-lg-auto chat-users">
+
                     <div *ngFor="let friend of getFilteredFriends(friendDtoState.Blocked, userNameFilter)">
                         <chat-friend-list-item
                             [friend]="friend"
-                            (selectChatFriend)="selectFriend(friend)"
-                        ></chat-friend-list-item>
+                            (selectChatFriend)="selectFriend(friend)">
+                        </chat-friend-list-item>
                     </div>
                     <p id="EmptyBlockedFriendListInfo" *ngIf="getFilteredFriendsCount(friendDtoState.Blocked) == 0">
                         {{ 'YouDontHaveAnyBlockedFriend' | localize }}
@@ -140,30 +137,30 @@
     <div
         class="card w-100 rounded-0 border-0"
         id="kt_drawer_chat_messenger"
-        [hidden]="selectedUser.friendUserId == null"
-    >
+        [hidden]="selectedUser.friendUserId == null">
+
         <div class="card-header pe-5" id="kt_drawer_chat_messenger_header">
             <div class="card-title">
                 <div class="d-flex justify-content-center flex-column me-3">
                     <a
                         href="#"
                         id="selectedChatUserName"
-                        class="fs-4 fw-bolder text-gray-900 text-hover-primary me-1 mb-2 lh-1"
-                    >
+                        class="fs-4 fw-bolder text-gray-900 text-hover-primary me-1 mb-2 lh-1">
+
                         {{ getShownUserName(selectedUser.friendTenancyName, selectedUser.friendUserName) }}
                     </a>
                     <div class="mb-0 lh-1" id="selectedChatUserStatus">
                         <span
                             *ngIf="selectedUser.isOnline"
-                            class="badge badge-success badge-circle w-10px h-10px me-1"
-                        ></span>
+                            class="badge badge-success badge-circle w-10px h-10px me-1">
+                        </span>
                         <span *ngIf="selectedUser.isOnline" class="fs-7 fw-bold text-muted">
                             {{ 'Online' | localize }}
                         </span>
                         <span
                             *ngIf="!selectedUser.isOnline"
-                            class="badge badge-secondary badge-circle w-10px h-10px me-1"
-                        ></span>
+                            class="badge badge-secondary badge-circle w-10px h-10px me-1">
+                        </span>
                         <span *ngIf="!selectedUser.isOnline" class="fs-7 fw-bold text-muted">
                             {{ 'Offline' | localize }}
                         </span>
