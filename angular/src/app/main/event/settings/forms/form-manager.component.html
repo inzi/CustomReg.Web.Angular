@@ -140,7 +140,7 @@
                                         *ngIf="modelToSave.type === formTypes.Public && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
                                         <div dropdown class="input-group flex-nowrap">
                                             <div class="input-group-prepend open">
-                                                <button dropdownToggle type="button" class="btn dropdown-toggle"
+                                                <button dropdownToggle type="button" class="btn dropdown-toggle rounded-end-0"
                                                     [class.btn-success]="modelToSave.isActive"
                                                     [class.btn-warning]="!modelToSave.isActive">
                                                     {{ modelToSave.isActive ? l("Active") : l("Inactive") }}
@@ -155,7 +155,7 @@
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <input type="text" class="form-control" style="width: 100%; font-size: clamp(8px, 3vw, 14px);" *ngIf="modelToSave.isActive"
+                                            <input type="text" class="form-control rounded-end" style="width: 100%; font-size: clamp(8px, 3vw, 14px);" *ngIf="modelToSave.isActive"
                                                 #activeUntil name="activeUntil" [(ngModel)]="modelToSave.activeUntil"
                                                 [placeholder]="l('ActiveUntil...')" bsDatepicker>
                                             <div class="input-group-append" *ngIf="modelToSave.isActive">
