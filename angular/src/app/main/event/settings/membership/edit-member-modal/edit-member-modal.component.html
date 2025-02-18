@@ -4,13 +4,15 @@
     <div class="modal-content">
       <form *ngIf="active" #memberForm="ngForm" novalidate (ngSubmit)="save()">
         <div class="modal-header">
-          <h5 class="modal-title">
+          <h3 class="modal-title">
             Add Or Edit Single Member
             <span>{{title}}</span>
-          </h5>
-          <button type="button" class="close" (click)="close()" [attr.aria-label]="l('Close')" [disabled]="saving">
-            <span aria-hidden="true">&times;</span>
+          </h3>
+
+          <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close" [disabled]="saving">
+            <i class="fa fa-times fs-1"></i>
           </button>
+          
         </div>
         <div class="modal-body" *ngIf="member">
 
