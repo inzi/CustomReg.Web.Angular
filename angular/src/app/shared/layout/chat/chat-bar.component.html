@@ -174,8 +174,8 @@
                     [hidden]="!selectedUser.friendUserId"
                     id="kt_quick_sidebar_back"
                     class="btn w-25px w-lg-40px h-25px h-lg-40px btn-icon btn-light btn-hover-primary quick-sidebar-back"
-                    [tooltip]="l('Back')"
-                >
+                    [tooltip]="l('Back')">
+                    
                     <i class="fa fa-arrow-alt-circle-left" aria-label="l('Back')"></i>
                 </a>
                 <a
@@ -184,8 +184,8 @@
                     (click)="block(selectedUser)"
                     id="liBanChatUser"
                     class="btn w-25px w-lg-40px h-25px h-lg-40px btn-icon btn-light btn-hover-primary quick-sidebar-back"
-                    [tooltip]="l('BlockUser')"
-                >
+                    [tooltip]="l('BlockUser')">
+
                     <i class="fa fa-ban" aria-label="l('BlockUser')"></i>
                 </a>
                 <a
@@ -194,8 +194,8 @@
                     (click)="unblock(selectedUser)"
                     id="liUnbanChatUser"
                     class="btn w-25px w-lg-40px h-25px h-lg-40px btn-icon btn-light btn-hover-primary quick-sidebar-back"
-                    [tooltip]="l('UnblockUser')"
-                >
+                    [tooltip]="l('UnblockUser')">
+
                     <i class="fa fa-check" aria-label="l('UnblockUser')"></i>
                 </a>
                 <a
@@ -203,16 +203,16 @@
                     (click)="remove(selectedUser)"
                     id="removeFriend"
                     class="btn w-25px w-lg-40px h-25px h-lg-40px btn-icon btn-light btn-hover-primary quick-sidebar-back"
-                    [tooltip]="l('RemoveFriend')"
-                >
+                    [tooltip]="l('RemoveFriend')">
+
                     <i class="fas fa-minus-circle" aria-label="l('RemoveFriend')"></i>
                 </a>
                 <a
                     href="javascript:;"
                     class="btn w-25px w-lg-40px h-25px h-lg-40px btn-icon btn-light btn-hover-primary"
                     id="kt_drawer_chat_close"
-                    [tooltip]="l('Close')"
-                >
+                    [tooltip]="l('Close')">
+
                     <i class="flaticon2-delete"></i>
                 </a>
             </div>
@@ -227,8 +227,8 @@
                 data-kt-scroll-height="100%"
                 data-kt-scroll-dependencies="#kt_drawer_chat_messenger_header, #kt_drawer_chat_messenger_footer"
                 data-kt-scroll-wrappers="#kt_drawer_chat_messenger_body"
-                data-kt-scroll-offset="0px"
-            >
+                data-kt-scroll-offset="0px">
+
                 <div class="messages" id="UserChatMessages">
                     <div *ngFor="let chatMessage of selectedUser.messages">
                         <!-- Begin Incoming Message -->
@@ -267,8 +267,8 @@
                                 <friend-profile-picture
                                     class="symbol symbol-circle symbol-40 me-3"
                                     [userId]="selectedUser.friendUserId"
-                                    [tenantId]="selectedUser.friendTenantId"
-                                ></friend-profile-picture>
+                                    [tenantId]="selectedUser.friendTenantId">
+                                </friend-profile-picture>
                             </div>
                             <div class="p-5 rounded bg-light-primary text-dark fw-bold mw-lg-400px text-end">
                                 <chat-message [message]="chatMessage"></chat-message>
@@ -292,57 +292,44 @@
                     (keydown.Enter)="sendMessage($event)"
                     [disabled]="selectedUser.state == friendDtoState.Blocked"
                     maxlength="4096"
-                    required
-                ></textarea>
+                    required>
+                </textarea>
                 <div class="d-flex flex-stack">
                     <div class="d-flex align-items-center me-2">
-                        <a href="javascript:;" class="btn btn-sm btn-icon btn-active-light-primary me-1 mb-3"
-                            data-toggle="tooltip" title="{{ 'File' | localize }}">
-                                <p-fileUpload
-                                    customUpload="true"
-                                    (uploadHandler)="uploadImage($event)"
-                                    id="chatImageUpload"
-                                    #chatImageUpload
-                                    name="ChatImageUpload"
-                                    maxFileSize="10000000"
-                                    auto="auto"
-                                    accept="image/*"
-                                    (onBeforeSend)="onBeforeSend($event)"
-                                    chooseIcon="fas fa-paperclip fs-3 icon-lg"
-                                    chooseLabel=" "
-                                ></p-fileUpload>
-
-                        </a>
-                        <a href="javascript:;" class="btn btn-sm btn-icon btn-active-light-primary me-1 mb-3"
-                            data-toggle="tooltip" title="{{ 'Image' | localize }}">
-                            <span class="fileinput-button">
-                                <p-fileUpload
-                                    customUpload="true"
-                                    (uploadHandler)="uploadFile($event)"
-                                    id="chatFileUpload"
-                                    #chatFileUpload
-                                    name="ChatFileUpload"
-                                    [url]="uploadUrl"
-                                    maxFileSize="10000000"
-                                    auto="auto"
-                                    (onBeforeSend)="onBeforeSend($event)"
-                                    chooseIcon="fas fa-camera-retro fs-3"
-                                    chooseLabel=" "
-                                ></p-fileUpload>
-                            </span>
-                        </a>
+                        <button class="btn btn-sm btn-icon btn-active-light-primary me-1 mb-3" 
+                                (click)="fileInput.click()"
+                                data-toggle="tooltip" 
+                                title="{{ 'File' | localize }}">
+                            <i class="fas fa-paperclip fs-3 icon-lg"></i>
+                            <input #fileInput
+                                   type="file"
+                                   (change)="handleFileInput($event)"
+                                   accept="image/*"
+                                   style="display: none">
+                        </button>
+                        <button class="btn btn-sm btn-icon btn-active-light-primary me-1 mb-3" 
+                                (click)="imageInput.click()"
+                                data-toggle="tooltip" 
+                                title="{{ 'Image' | localize }}">
+                            <i class="fas fa-camera-retro fs-3"></i>
+                            <input #imageInput
+                                   type="file"
+                                   (change)="handleImageInput($event)"
+                                   accept="image/*"
+                                   style="display: none">
+                        </button>
                         <a
                             href="javascript:;"
                             class="btn btn-sm btn-icon btn-active-light-primary me-1"
                             id="btnLinkShare"
                             (click)="shareCurrentLink()"
                             data-toggle="tooltip"
-                            title="{{ 'LinkToCurrentPage' | localize }}"
-                        >
+                            title="{{ 'LinkToCurrentPage' | localize }}">
+
                             <span class="fileinput-button">
                                 <i
-                                    class="fas fa-link fs-3"
-                                ></i>
+                                    class="fas fa-link fs-3">
+                                </i>
                             </span>
                         </a>
                     </div>
@@ -351,8 +338,7 @@
                         type="button"
                         data-kt-element="send"
                         id="SendChatMessageButton"
-                        (click)="sendMessage($event)"
-                    >
+                        (click)="sendMessage($event)">
                         {{ 'Reply' | localize }}
                     </button>
                 </div>

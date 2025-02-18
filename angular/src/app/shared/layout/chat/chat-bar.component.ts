@@ -63,6 +63,8 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
     @ViewChild('chatScrollBar', { static: true }) chatScrollBar;
     @ViewChild('chatImageUpload', { static: false }) chatImageUpload: FileUpload;
     @ViewChild('chatFileUpload', { static: false }) chatFileUpload: FileUpload;
+    @ViewChild('fileInput') fileInput: ElementRef;
+    @ViewChild('imageInput') imageInput: ElementRef;
 
     public progress = 0;
     styleOverflow: any = 'hidden';
@@ -170,14 +172,34 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
         this.sendMessage();
     }
 
-    uploadImage(data: { files: File }): void {
+    handleFileInput(event: any): void {
+        const file = event.target.files[0];
+        if (file) {
+            // Check file size (10MB = 10000000 bytes)
+            if (file.size > 10000000) {
+                this.message.error(this.l('FileUploadLimit'));
+                return;
+            }
+            
+            // Call existing uploadImage method with file
+            this.uploadImage({ files: [file] });
+        }
+        // Reset file input so the same file can be uploaded again if needed
+        this.fileInput.nativeElement.value = '';
+    }
+
+    uploadImage(data: { files: File[] }): void {
         const formData: FormData = new FormData();
         const file = data.files[0];
         formData.append('file', file, file.name);
 
         this._httpClient
             .post<any>(this.uploadUrl, formData)
-            .pipe(finalize(() => this.chatImageUpload.clear()))
+            .pipe(finalize(() => {
+                // Since we're not using p-fileUpload anymore, we don't need to clear it
+                this.isFileSelected = false;
+                this.progress = 0;
+            }))
             .subscribe((response) => {
                 this.chatMessage =
                     '[image]{"id":"' +
@@ -188,20 +210,35 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
                     response.result.contentType +
                     '"}';
                 this.sendMessage();
-
-                this.isFileSelected = false;
-                this.progress = 0;
             });
     }
 
-    uploadFile(data: { files: File }): void {
+    handleImageInput(event: any): void {
+        const file = event.target.files[0];
+        if (file) {
+            // Check file size (10MB = 10000000 bytes)
+            if (file.size > 10000000) {
+                this.message.error(this.l('FileUploadLimit'));
+                return;
+            }
+            
+            this.uploadFile({ files: [file] });
+        }
+        // Reset file input so the same file can be uploaded again if needed
+        this.imageInput.nativeElement.value = '';
+    }
+
+    uploadFile(data: { files: File[] }): void {
         const formData: FormData = new FormData();
         const file = data.files[0];
         formData.append('file', file, file.name);
 
         this._httpClient
             .post<any>(this.uploadUrl, formData)
-            .pipe(finalize(() => this.chatFileUpload.clear()))
+            .pipe(finalize(() => {
+                this.isFileSelected = false;
+                this.progress = 0;
+            }))
             .subscribe((response) => {
                 this.chatMessage =
                     '[file]{"id":"' +
@@ -212,9 +249,6 @@ export class ChatBarComponent extends AppComponentBase implements OnInit, AfterV
                     response.result.contentType +
                     '"}';
                 this.sendMessage();
-
-                this.isFileSelected = false;
-                this.progress = 0;
             });
     }
 
