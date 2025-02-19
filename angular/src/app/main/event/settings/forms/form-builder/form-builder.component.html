@@ -63,8 +63,11 @@
                         </div>
                     </div>
                     <div class="card-body form">
-                        <app-wysiwyg name="summaryPageContent" [(ngModel)]="formDefinition.content.summaryPageContent">
-                        </app-wysiwyg>
+                        <p-editor name="summaryPageContent" 
+                            [(ngModel)]="formDefinition.content.summaryPageContent"
+                            [style]="{'height':'300px'}"
+                            [modules]="editorModules">
+                        </p-editor>
 
                         <div id="summary-screen-preview">
                             <div class="row">
