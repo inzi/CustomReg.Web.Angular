@@ -1,28 +1,30 @@
 <div [@routerTransition]>
   <sub-header [title]="'Online Registration Form' | localize">
     <div role="actions">
+      
       <button class="btn btn-primary" routerLink="../../manage">
           <i class="flaticon-app"></i> {{l("RegistrationFormManage")}}
       </button>
+
       <button class="btn btn-secondary" *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Build')"
       [routerLink]="['../../build', formId]">
       <i class="la la-wrench"></i> {{l("RegistrationFormBuild")}}
       </button>
+
       <button class="btn btn-secondary active">
           <i class="la la-magic"></i> {{l("RegistrationFormDesign")}}
       </button>
+
       <button class="btn btn-secondary"
           *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Preview')"
           [routerLink]="['../../preview', formId]">
           <i class="la la-eye"></i> {{l("RegistrationFormPreview")}}
       </button>
-    </div>
-    <div class="kt-subheader__toolbar">
-      <div class="kt-subheader__wrapper">
-        <button class="btn btn-lg btn-primary" (click)="saveAndNavigate()">
-          <i class="la la-save"></i> {{l("SaveDesign")}}
-        </button>
-      </div>
+
+      <button class="btn btn-lg btn-primary" (click)="saveAndNavigate()">
+        <i class="la la-save"></i> {{l("SaveDesign")}}
+      </button>
+
     </div>
   </sub-header>
 
