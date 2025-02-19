@@ -48,3 +48,25 @@
     }
 }
 
+.table {
+    th, td {
+        border: 1px solid var(--kt-border-color);
+    }
+    
+    tbody tr {
+        border: 1px solid var(--kt-border-color);
+    }
+    
+    tbody tr:last-child {
+        border-bottom: 1px solid var(--kt-border-color) !important;
+    }
+    
+    thead tr {
+        border: 1px solid var(--kt-border-color);
+    }
+
+    th:first-child, td:first-child {
+        padding-left: 0.75rem !important;
+    }
+}
+
