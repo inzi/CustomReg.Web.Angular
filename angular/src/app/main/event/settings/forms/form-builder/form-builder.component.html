@@ -170,8 +170,11 @@
                         </div>
                     </div>
                     <div class="card-body form">
-                        <app-wysiwyg name="confirmationPageContent"
-                            [(ngModel)]="formDefinition.content.confirmationPageContent"></app-wysiwyg>
+                        <p-editor name="confirmationPageContent" 
+                            [(ngModel)]="formDefinition.content.confirmationPageContent"
+                            [style]="{'height':'300px'}"
+                            [modules]="editorModules">
+                        </p-editor>
                     </div>
                 </div>
 
