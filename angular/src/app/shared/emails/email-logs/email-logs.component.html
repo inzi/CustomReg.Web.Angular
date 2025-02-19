@@ -10,9 +10,9 @@
         <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show"
             aria-labelledby="panelsStayOpen-headingOne">
             <div class="accordion-body" [collapse]="isCollapsed">
-                <ul class="list-group list-group-flush">
-                    <li class="row list-group-item" *ngIf="!logs?.length">{{l("NoEmailsSent")}}</li>
-                    <li class="row list-group-item" *ngFor="let email of logs" [tooltip]="email.dateSent | luxonFormat: 'MMMM d, yyyy h:mm a'"
+                <ul class="list-group list-group-flush transparent-bg">
+                    <li class="row list-group-item transparent-bg" *ngIf="!logs?.length">{{l("NoEmailsSent")}}</li>
+                    <li class="row list-group-item transparent-bg" *ngFor="let email of logs" [tooltip]="email.dateSent | luxonFormat: 'MMMM d, yyyy h:mm a'"
                         container="body">
                         <a (click)="emailViewer.show(email)" class="kt-link">
                             {{ emailTypeString(email) }}
