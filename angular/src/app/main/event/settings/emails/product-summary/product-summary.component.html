@@ -29,9 +29,9 @@
     <div class="card card-custom shadow-sm mx-13 my-3">
       <div class="card-header">
         <div class="card-title">
-          <h3 class="card-label">
+          <h1 class="card-label">
             {{l("Packages")}}
-          </h3>
+          </h1>
         </div>
       </div>
       <div class="card-body">
@@ -45,14 +45,14 @@
                   <tbody>
                     <tr *ngFor="let package of packages">
                       <td>
-                        <h2>{{package.name}}</h2>
+                        <h3 class="mb-5">{{package.name}}</h3>
                         <div class="form-group mb-8">
-                          <label>Title in Email</label>
+                          <h5>Title in Email</h5>
                           <input class="form-control" type="text" name="emailTitle-{{package.id}}" [(ngModel)]="package.emailTitle" maxlength="500"
                             [disabled]="readonly">
                         </div>
                         <div class="form-group mb-8">
-                          <label>Additional HTML Content in Email</label>
+                          <h5>Additional HTML Content in Email</h5>
                           <p-editor name="emailContent-{{package.id}}" [disabled]="readonly"
                             [(ngModel)]="package.emailContent" [style]="{'height':'320px'}"
                             [modules]="editorModules"></p-editor>
@@ -71,9 +71,9 @@
     <div class="card card-custom shadow-sm mx-13 my-3">
       <div class="card-header">
         <div class="card-title">
-          <h3 class="card-label">
+          <h1 class="card-label">
             {{l("Selections")}}
-          </h3>
+          </h1>
         </div>
       </div>
       <div class="card-body">
@@ -87,14 +87,14 @@
                   <tbody>
                     <tr *ngFor="let selection of selections">
                       <td>
-                        <h2>{{selection.name}}</h2>
+                        <h3 class="mb-5">{{selection.name}}</h3>
                         <div class="form-group mb-8">
-                          <label>Title in Email</label>
+                          <h5>Title in Email</h5>
                           <input class="form-control" type="text" name="emailTitle-{{selection.id}}" [(ngModel)]="selection.emailTitle" maxlength="500"
                             [disabled]="readonly">
                         </div>
                         <div class="form-group mb-8">
-                          <label>Additional HTML Content in Email</label>
+                          <h5>Additional HTML Content in Email</h5>
                           <p-editor name="emailContent-{{selection.id}}" [disabled]="readonly"
                             [(ngModel)]="selection.emailContent" [style]="{'height':'320px'}"
                             [modules]="editorModules" class="theme-aware-wysiwyg"></p-editor>
