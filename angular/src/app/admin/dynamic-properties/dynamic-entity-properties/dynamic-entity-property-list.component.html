@@ -1,10 +1,10 @@
-<div class="row justify-content-end">
+<div class="row justify-content-end px-5 pb-5">
     <div class="col">
         <button
             *ngIf="'Pages.Administration.DynamicEntityProperties.Create' | permission"
             class="btn btn-primary float-end"
-            (click)="addNewDynamicEntityProperty()"
-        >
+            (click)="addNewDynamicEntityProperty()">
+
             <i class="fa fa-plus btn-md-icon"></i>
             <span class="d-none d-md-inline-block">
                 {{ 'AddNewDynamicEntityProperty' | localize }}
@@ -22,8 +22,8 @@
             rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
             [paginator]="false"
             [lazy]="true"
-            [responsive]="primengTableHelper.isResponsive"
-        >
+            [responsive]="primengTableHelper.isResponsive">
+
             <ng-template pTemplate="header">
                 <tr>
                     <th style="width: 100px"></th>
@@ -36,8 +36,7 @@
                         <button
                             class="btn btn-primary"
                             *ngIf="'Pages.Administration.DynamicEntityProperties.Edit' | permission"
-                            (click)="gotoEdit(record.entityFullName)"
-                        >
+                            (click)="gotoEdit(record.entityFullName)">
                             {{ 'Detail' | localize }}
                         </button>
                     </td>
@@ -56,5 +55,5 @@
 <select-and-entity-modal #selectAnEntityModal (modalSave)="gotoEdit($event)"></select-and-entity-modal>
 <manage-dynamic-entity-property-modal
     #manageDynamicEntityPropertyModalComponent
-    (onPropertyChange)="getDynamicEntityProperties()"
-></manage-dynamic-entity-property-modal>
+    (onPropertyChange)="getDynamicEntityProperties()">
+</manage-dynamic-entity-property-modal>

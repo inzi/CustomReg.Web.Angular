@@ -11,8 +11,8 @@
                                     <button
                                         *ngIf="'Pages.Administration.DynamicProperties.Create' | permission"
                                         class="btn btn-primary float-end"
-                                        (click)="addNewDynamicProperty()"
-                                    >
+                                        (click)="addNewDynamicProperty()">
+                                        
                                         <i class="fa fa-plus btn-md-icon"></i>
                                         <span class="d-none d-md-inline-block">
                                             {{ 'AddNewDynamicProperty' | localize }}
@@ -30,8 +30,8 @@
                                     rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
                                     [paginator]="false"
                                     [lazy]="true"
-                                    [responsive]="primengTableHelper.isResponsive"
-                                >
+                                    [responsive]="primengTableHelper.isResponsive">
+
                                     <ng-template pTemplate="header">
                                         <tr>
                                             <th style="width: 130px"></th>
@@ -50,8 +50,8 @@
                                                         type="button"
                                                         class="btn btn-primary btn-sm dropdown-toggle"
                                                         dropdownToggle
-                                                        aria-controls="dropdownMenu"
-                                                    >
+                                                        aria-controls="dropdownMenu">
+
                                                         <i class="fa fa-cog"></i>
                                                         <span class="caret"></span>
                                                         {{ 'Actions' | localize }}
@@ -61,50 +61,41 @@
                                                         class="dropdown-menu"
                                                         role="menu"
                                                         *dropdownMenu
-                                                        aria-labelledby="dropdownButton"
-                                                    >
+                                                        aria-labelledby="dropdownButton">
+
                                                         <li
-                                                            *ngIf="
-                                                                'Pages.Administration.DynamicProperties.Edit'
-                                                                    | permission
-                                                            "
-                                                            role="menuitem"
-                                                        >
+                                                            *ngIf="'Pages.Administration.DynamicProperties.Edit' | permission"
+                                                            role="menuitem">
+
                                                             <a
                                                                 class="dropdown-item"
                                                                 href="javascript:;"
-                                                                (click)="editDynamicProperty(record.id)"
-                                                            >
+                                                                (click)="editDynamicProperty(record.id)">
+
                                                                 {{ 'Edit' | localize }}
                                                             </a>
                                                         </li>
                                                         <li
-                                                            *ngIf="
-                                                                'Pages.Administration.DynamicProperties.Delete'
-                                                                    | permission
-                                                            "
-                                                            role="menuitem"
-                                                        >
+                                                            *ngIf="'Pages.Administration.DynamicProperties.Delete' | permission"
+                                                            role="menuitem">
+
                                                             <a
                                                                 class="dropdown-item"
                                                                 href="javascript:;"
-                                                                (click)="deleteDynamicProperty(record.id)"
-                                                            >
+                                                                (click)="deleteDynamicProperty(record.id)">
+
                                                                 {{ 'Delete' | localize }}
                                                             </a>
                                                         </li>
                                                         <li
-                                                            *ngIf="
-                                                                ('Pages.Administration.DynamicPropertyValue.Edit'
-                                                                    | permission) && hasValues(record.inputType)
-                                                            "
-                                                            role="menuitem"
-                                                        >
+                                                            *ngIf="('Pages.Administration.DynamicPropertyValue.Edit' | permission) && hasValues(record.inputType)"
+                                                            role="menuitem">
+
                                                             <a
                                                                 class="dropdown-item"
                                                                 href="javascript:;"
-                                                                (click)="editValues(record)"
-                                                            >
+                                                                (click)="editValues(record)">
+
                                                                 {{ 'EditValues' | localize }}
                                                             </a>
                                                         </li>
@@ -142,7 +133,7 @@
         <dynamic-property-value-modal #dynamicPropertyValueModal></dynamic-property-value-modal>
         <create-or-edit-dynamic-property-modal
             #createOrEditDynamicProperty
-            (modalSave)="getDynamicProperties()"
-        ></create-or-edit-dynamic-property-modal>
+            (modalSave)="getDynamicProperties()">
+        </create-or-edit-dynamic-property-modal>
     </div>
 </div>
