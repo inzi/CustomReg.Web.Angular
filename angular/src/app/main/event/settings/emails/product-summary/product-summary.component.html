@@ -53,8 +53,9 @@
                         </div>
                         <div class="form-group mb-8">
                           <label>Additional HTML Content in Email</label>
-                          <app-wysiwyg name="emailContent-{{package.id}}" [disabled]="readonly"
-                            [(ngModel)]="package.emailContent"></app-wysiwyg>
+                          <p-editor name="emailContent-{{package.id}}" [disabled]="readonly"
+                            [(ngModel)]="package.emailContent" [style]="{'height':'320px'}"
+                            [modules]="editorModules"></p-editor>
                         </div>
                       </td>
                     </tr>
@@ -94,8 +95,9 @@
                         </div>
                         <div class="form-group mb-8">
                           <label>Additional HTML Content in Email</label>
-                          <app-wysiwyg name="emailContent-{{selection.id}}" [disabled]="readonly"
-                            [(ngModel)]="selection.emailContent" class="theme-aware-wysiwyg"></app-wysiwyg>
+                          <p-editor name="emailContent-{{selection.id}}" [disabled]="readonly"
+                            [(ngModel)]="selection.emailContent" [style]="{'height':'320px'}"
+                            [modules]="editorModules" class="theme-aware-wysiwyg"></p-editor>
                         </div>
                       </td>
                     </tr>
