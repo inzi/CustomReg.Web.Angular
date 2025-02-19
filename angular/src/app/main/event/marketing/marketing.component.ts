@@ -19,6 +19,10 @@ export class MarketingComponent extends AppComponentBase implements OnInit {
 
     loading = false;
     marketingUrl = '';
+    
+    get isDarkMode(): boolean {
+        return this.appSession.theme.baseSettings.layout.darkMode;
+    }
 
     ngOnInit() {
         this.loading = true;

@@ -136,3 +136,7 @@
     color: #fd397a;
     background-color: rgba(253, 57, 122, 0.15);
 }
+
+.dark-mode {
+    filter: invert(88%) hue-rotate(180deg);
+}
