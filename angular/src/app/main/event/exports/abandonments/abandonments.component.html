@@ -48,8 +48,10 @@
                 <div class="row">
                     <div class="card m-3 p-3 shadow-sm" *ngIf="selectedFormId">
                         <div class="card-body" [busyIf]="loading || exporting" [@fadeInOut]>
-                            <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="max-height: 60vh"
-                                [selectionMode]="3">
+                            <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" 
+                                style="max-height: 60vh"
+                                [selectionMode]="3"
+                                [ngClass]="{'dark-mode': isDarkMode}">
                                 <wj-flex-grid-filter #filter></wj-flex-grid-filter>
                                 <wj-flex-grid-column *ngFor="let col of columns" [binding]="col.binding"
                                     [header]="col.header" [dataType]="col.dataType" [format]="col.format">
