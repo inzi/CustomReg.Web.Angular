@@ -18,7 +18,8 @@
                     <div class="col-lg-12" [busyIf]="loading || exporting || flexGrid.isUpdating"
                         *ngIf="enabledColumns?.length">
                         <wj-flex-grid #flexGrid [itemsSource]="dataFiltered" [isReadOnly]="true"
-                            style="max-height: 75vh">
+                            style="max-height: 75vh" 
+                            [ngClass]="{'dark-mode': isDarkMode}">
                             <wj-flex-grid-filter #filter></wj-flex-grid-filter>
                             <wj-flex-grid-column *ngFor="let col of enabledColumns" [binding]="col.binding"
                                 [header]="col.header" [dataType]="col.dataType" [format]="col.format"
