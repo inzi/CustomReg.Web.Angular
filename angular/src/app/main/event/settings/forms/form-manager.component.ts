@@ -35,6 +35,18 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
     swapEnabled = false;
     swappingForm1: FormListDto;
 
+    editorModules = {
+        toolbar: [
+            ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
+            [{ 'align': [] }],                                // text align buttons
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],    // lists
+            [{ 'size': ['small', false, 'large', 'huge'] }],  // custom dropdown
+            [{ 'header': [1, 2, 3, 4, 5, 6, false] }],       // headers
+            ['link', 'image'],                                // link and image
+            ['clean']                                         // remove formatting
+        ]
+    };
+
     constructor(
         private _eventService: EventServiceProxy,
         injector: Injector

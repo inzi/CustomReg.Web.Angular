@@ -315,16 +315,20 @@ div .todo-tasklist-item:hover {
 
 
 :host ::ng-deep .p-editor-container {
-  .p-editor-content {
-      height: 300px;
-  }
-  
-  .ql-editor {
-      background-color: #fff;
-      
-      :host-context([data-theme=dark]) & {
-          background-color: var(--kt-input-bg);
-          color: var(--kt-input-color);
-      }
-  }
+    .p-editor-toolbar {
+        display: none;
+    }
+    
+    .p-editor-content {
+        height: 300px;
+    }
+    
+    .ql-editor {
+        background-color: #fff;
+        
+        :host-context([data-theme=dark]) & {
+            background-color: var(--kt-input-bg);
+            color: var(--kt-input-color);
+        }
+    }
 }
