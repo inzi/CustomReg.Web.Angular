@@ -4,6 +4,7 @@ services:
 
     customreg.web.angular:
         image: customreg-web-angular
+        container_name: customreg-web-angular
         build:
           context: .
           dockerfile: Dockerfile
