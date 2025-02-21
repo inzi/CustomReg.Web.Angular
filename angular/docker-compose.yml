@@ -8,6 +8,15 @@ services:
         build:
           context: .
           dockerfile: Dockerfile
+        hostname: angular
+        restart: always
+        healthcheck:
+          test: ["CMD", "curl", "-f", "http://localhost"]
+          interval: 1m30s
+          timeout: 10s
+          retries: 3
+          start_period: 40s
+          start_interval: 5s    
         ports:
             - "4200:80"
         networks:
