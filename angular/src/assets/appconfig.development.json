@@ -1,5 +1,5 @@
 {
-  "remoteServiceBaseUrl": "http://localhost:44340",
+  "remoteServiceBaseUrl": "https://localhost:44340",
   "appBaseUrl": "http://localhost:4200",
   "applicationInsights_instrumentationKey": "728ff776-19cb-4c3e-b429-84d213fc26f7",
   "spreedly_environment_key": "8wVPCDCVK0tq4RShbo0kyIfzDUh",

@@ -1,0 +1,21 @@
+name: customreg-web-angular
+
+services:
+
+    customreg.web.angular:
+        image: customreg-web-angular
+        build:
+          context: .
+          dockerfile: Dockerfile
+        ports:
+            - "4200:80"
+        networks:
+            - customreg-e2e-test
+        volumes:
+            - "./nginx.conf:/etc/nginx/nginx.conf:ro"
+            
+networks:
+  customreg-e2e-test:
+    name: customreg-e2e-test
+    external: true
+            

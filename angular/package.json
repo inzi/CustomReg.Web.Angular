@@ -6,6 +6,7 @@
   "scripts": {
     "ng": "ng",
     "publish": "gulp build && ng build --configuration production",
+    "publishdevelopment": "gulp build && ng build --configuration development",
     "publishdev": "gulp build && ng build --configuration dev",
     "publishqa": "gulp build && ng build --configuration qa",
     "publishprod": "gulp build && ng build --configuration production",
