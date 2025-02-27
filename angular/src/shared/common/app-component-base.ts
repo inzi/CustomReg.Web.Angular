@@ -68,27 +68,29 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
     }
 
     getPaymentStatus(balanceDue: number): PaymentStatus {
-        return balanceDue > 0 ?
-                PaymentStatus.BalanceOwed :
-                balanceDue < 0 ?
-                    PaymentStatus.RefundDue :
-                    PaymentStatus.PaidInFull;
+        return balanceDue > 0
+            ? PaymentStatus.BalanceOwed
+            : balanceDue < 0
+            ? PaymentStatus.RefundDue
+            : PaymentStatus.PaidInFull;
     }
 
     isCreditCardTransaction(type: JournalEntryType): boolean {
-        return [
-            JournalEntryType.CreditCardPurchase,
-            JournalEntryType.CreditCardVoid,
-            JournalEntryType.CreditCardRefund,
-            JournalEntryType.CreditCardAuthorize,
-            JournalEntryType.CreditCardCapture
-        ].indexOf(type) >= 0;
+        return (
+            [
+                JournalEntryType.CreditCardPurchase,
+                JournalEntryType.CreditCardVoid,
+                JournalEntryType.CreditCardRefund,
+                JournalEntryType.CreditCardAuthorize,
+                JournalEntryType.CreditCardCapture,
+            ].indexOf(type) >= 0
+        );
     }
 
     constructor(
-        injector: Injector,
-//        private _activatedRoute: ActivatedRoute
-        ) {
+        injector: Injector
+        //        private _activatedRoute: ActivatedRoute
+    ) {
         this.localization = injector.get(LocalizationService);
         this.permission = injector.get(PermissionCheckerService);
         this.feature = injector.get(FeatureCheckerService);
@@ -104,16 +106,16 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
         this.ngxSpinnerTextService = injector.get(NgxSpinnerTextService);
         this.activatedRoute = injector.get(ActivatedRoute);
         this.tracking = injector.get(TrackingService);
-        this.titleService = injector.get(Title)
+        this.titleService = injector.get(Title);
 
         this.eventDataService = injector.get(EventDataService);
-        this.eventDataService.$eventChanged.subscribe(e => this.event = e);
-        this.eventDataService.$eventChanged.subscribe(e => {
-            let title = e ? (e.name + ' | CustomReg') : 'CustomReg';
+        this.eventDataService.$eventChanged.subscribe((e) => (this.event = e));
+        this.eventDataService.$eventChanged.subscribe((e) => {
+            let title = e ? e.name + ' | CustomReg' : 'CustomReg';
             this.setTitle(title);
         });
-        this.criService= injector.get(CriService);
-        this.criDTFormats= criDTFormats;
+        this.criService = injector.get(CriService);
+        this.criDTFormats = criDTFormats;
     }
 
     get currentTheme(): UiCustomizationSettingsDto {
@@ -123,7 +125,10 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
     get containerClass(): string {
         if (this.appSession.theme.baseSettings.layout.layoutType === 'fluid') {
             return 'app-container container-fluid';
-        } else if (this.appSession.theme.baseSettings.layout.layoutType === 'fixed' || this.appSession.theme.baseSettings.layout.layoutType === 'fluid-xxl') {
+        } else if (
+            this.appSession.theme.baseSettings.layout.layoutType === 'fixed' ||
+            this.appSession.theme.baseSettings.layout.layoutType === 'fluid-xxl'
+        ) {
             return 'app-container container-xxl';
         }
 
@@ -212,5 +217,9 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
     private unSubscribeAllEvents() {
         this.eventSubscriptions.forEach((s) => abp.event.off(s.eventName, s.callback));
         this.eventSubscriptions = [];
+    }
+
+    nameToSafeClassName(name: string) {
+        return name.replace(/[^a-zA-Z0-9]/g, '-');
     }
 }

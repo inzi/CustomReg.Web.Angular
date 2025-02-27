@@ -4,37 +4,49 @@
     <div [class]="containerClass" [busyIf]="saving">
         <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
-
                 <div class="row" *ngIf="!feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                     <div class="col-lg-4">
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-body" [busyIf]="saving">
-
                                 <div class="form-group">
                                     <label>How would you like to be billed?</label>
 
                                     <div>
                                         <label class="form-check form-switch form-check-inline">
-                                            <input class="form-check-input" type="radio" name="chargeOption"
-                                                [(ngModel)]="billMeApplicationFee" [value]="false">
-                                            <span class="form-check-label">Charge my Registrants a
-                                                {{stripeApplicationFeeLabel}}</span>
+                                            <input
+                                                class="form-check-input"
+                                                type="radio"
+                                                name="chargeOption"
+                                                [(ngModel)]="billMeApplicationFee"
+                                                [value]="false"
+                                            />
+                                            <span class="form-check-label">
+                                                Charge my Registrants a {{ stripeApplicationFeeLabel }}
+                                            </span>
                                         </label>
                                         <label class="form-check form-switch form-check-inline">
-                                            <input class="form-check-input" type="radio" name="chargeOption"
-                                                [(ngModel)]="billMeApplicationFee" [value]="true">
+                                            <input
+                                                class="form-check-input"
+                                                type="radio"
+                                                name="chargeOption"
+                                                [(ngModel)]="billMeApplicationFee"
+                                                [value]="true"
+                                            />
 
                                             <span class="form-check-label">Send me an Invoice</span>
                                         </label>
                                     </div>
-
                                 </div>
-
                             </div>
                             <div class="card-footer">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
-                                        <button class="btn btn-success" type="button" (click)="save()">
+                                        <button
+                                            class="btn btn-success"
+                                            type="button"
+                                            (click)="save()"
+                                            [ngClass]="nameToSafeClassName('pw-payment-save')"
+                                        >
                                             Save
                                         </button>
                                     </div>
@@ -45,29 +57,42 @@
                     <div class="col-lg-4" *ngIf="billMeApplicationFee">
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-body">
-
                                 <form #billMeSettings="ngForm">
                                     <div>
-
                                         <div class="mb-3">
-                                            <label class="form-label" for="serviceFee">{{stripeApplicationFeeLabel}} Per
-                                                Attendee</label>
-                                            <input type="number" min="0" step="0.01" class="form-control"
-                                                name="serviceFee" [(ngModel)]="applicationFee"
-                                                [disabled]="!isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')" />
+                                            <label class="form-label" for="serviceFee">
+                                                {{ stripeApplicationFeeLabel }} Per Attendee
+                                            </label>
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                step="0.01"
+                                                class="form-control"
+                                                name="serviceFee"
+                                                [(ngModel)]="applicationFee"
+                                                [disabled]="
+                                                    !isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')
+                                                "
+                                            />
                                         </div>
                                         <div class="mb-3">
-                                            <label class="form-label"
-                                                for="serviceFeePercentage">{{stripeApplicationFeeLabel}}
-                                                Percentage</label>
-                                            <input type="number" min="0" step="0.01" class="form-control"
-                                                name="serviceFeePercentage" [(ngModel)]="applicationFeePercentage"
-                                                [disabled]="!isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')" />
+                                            <label class="form-label" for="serviceFeePercentage">
+                                                {{ stripeApplicationFeeLabel }} Percentage
+                                            </label>
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                step="0.01"
+                                                class="form-control"
+                                                name="serviceFeePercentage"
+                                                [(ngModel)]="applicationFeePercentage"
+                                                [disabled]="
+                                                    !isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')
+                                                "
+                                            />
                                         </div>
-
                                     </div>
                                 </form>
-
                             </div>
                         </div>
                     </div>
@@ -84,47 +109,71 @@
                     <div class="col-lg-4" *ngIf="!billMeApplicationFee && selectedUserWithStripeAccount">
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-body">
-
                                 <form #stripeSettings="ngForm">
                                     <div>
-
                                         <div class="mb-3">
-                                            <label class="form-label" for="serviceFee">{{stripeApplicationFeeLabel}} Per
-                                                Attendee</label>
-                                            <input type="number" min="0" step="0.01" class="form-control"
-                                                name="serviceFee" [(ngModel)]="stripeApplicationFee"
-                                                [disabled]="!isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')" />
+                                            <label class="form-label" for="serviceFee">
+                                                {{ stripeApplicationFeeLabel }} Per Attendee
+                                            </label>
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                step="0.01"
+                                                class="form-control"
+                                                name="serviceFee"
+                                                [(ngModel)]="stripeApplicationFee"
+                                                [disabled]="
+                                                    !isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')
+                                                "
+                                            />
                                         </div>
                                         <div class="mb-3">
-                                            <label class="form-label"
-                                                for="serviceFeePercentage">{{stripeApplicationFeeLabel}}
-                                                Percentage</label>
-                                            <input type="number" min="0" step="0.01" class="form-control"
-                                                name="serviceFeePercentage" [(ngModel)]="stripeApplicationFeePercentage"
-                                                [disabled]="!isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')" />
+                                            <label class="form-label" for="serviceFeePercentage">
+                                                {{ stripeApplicationFeeLabel }} Percentage
+                                            </label>
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                step="0.01"
+                                                class="form-control"
+                                                name="serviceFeePercentage"
+                                                [(ngModel)]="stripeApplicationFeePercentage"
+                                                [disabled]="
+                                                    !isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')
+                                                "
+                                            />
                                         </div>
                                         <div class="mb-3">
                                             <label class="form-label" for="serviceFeeLabel">Service Fee Label</label>
-                                            <input type="text" class="form-control" value="Service Fee"
-                                                name="serviceFeeLabel" [(ngModel)]="stripeApplicationFeeLabel"
-                                                [disabled]="!isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')" />
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                value="Service Fee"
+                                                name="serviceFeeLabel"
+                                                [(ngModel)]="stripeApplicationFeeLabel"
+                                                [disabled]="
+                                                    !isGranted('Pages.Tenant.Event.Settings.Payment.EditApplicationFee')
+                                                "
+                                            />
                                         </div>
-
                                     </div>
                                 </form>
-
                             </div>
                             <div class="card-footer">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
-                                        <button class="btn btn-success" type="button" (click)="saveStripeSettings()"
-                                            *ngIf="stripeSettings.touched">
+                                        <button
+                                            class="btn btn-success"
+                                            type="button"
+                                            (click)="saveStripeSettings()"
+                                            [ngClass]="nameToSafeClassName('pw-payment-save')"
+                                            *ngIf="stripeSettings.touched"
+                                        >
                                             Save
                                         </button>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
@@ -135,54 +184,76 @@
                             <div class="card-header">
                                 <div class="card-title">
                                     <h3>
-                                        <i class="fab fa-stripe" style="font-size: 3rem;"></i>
+                                        <i class="fab fa-stripe" style="font-size: 3rem"></i>
                                     </h3>
                                 </div>
                             </div>
                             <div class="card-body" [busyIf]="saving || finalizingStripeConnection">
-
-                                <p>CustomReg uses Stripe to get you paid quickly and keep your personal and payment
+                                <p>
+                                    CustomReg uses Stripe to get you paid quickly and keep your personal and payment
                                     information secure.
                                     <br />
                                     Thousands of companies around the world trust Stripe to process payments for their
-                                    users. <br />
+                                    users.
+                                    <br />
                                     Set up a Stripe account to get paid with CustomReg.
                                 </p>
 
                                 <div class="jumbotron jumbotron-fluid" *ngIf="selectedUserWithStripeAccount">
                                     <div class="container">
-                                        <h1 class="display-4">
-                                            Connected To Stripe
-                                        </h1>
-                                        <p class="lead">Account for {{selectedUserWithStripeAccount.name}}
-                                            {{selectedUserWithStripeAccount.surname}}
-                                            ({{selectedUserWithStripeAccount.emailAddress}})</p>
+                                        <h1 class="display-4">Connected To Stripe</h1>
+                                        <p class="lead">
+                                            Account for {{ selectedUserWithStripeAccount.name }}
+                                            {{ selectedUserWithStripeAccount.surname }}
+                                            ({{ selectedUserWithStripeAccount.emailAddress }})
+                                        </p>
                                     </div>
                                 </div>
 
                                 <div *ngIf="!selectedUserWithStripeAccount || usersWithStripeAccounts?.length > 1">
-                                    <button type="button" class="btn btn-primary" (click)="useStripeAccount(user)"
-                                        *ngFor="let user of usersWithStripeAccounts">
-                                        Use Stripe Account for {{user.name}} {{user.surname}} ({{user.emailAddress}})
+                                    <button
+                                        type="button"
+                                        class="btn btn-primary"
+                                        (click)="useStripeAccount(user)"
+                                        *ngFor="let user of usersWithStripeAccounts"
+                                    >
+                                        Use Stripe Account for {{ user.name }} {{ user.surname }} ({{
+                                            user.emailAddress
+                                        }})
                                     </button>
                                 </div>
 
                                 <div class="form-group my-3" *ngIf="!saving">
-                                    <a href="https://connect.stripe.com/oauth/authorize?response_type=code&amp;client_id={{clientId}}&amp;scope=read_write&amp;redirect_uri={{stripeRedirectUrl}}&amp;state={{stripeStateParam}}"
-                                        class="btn" [class.btn-primary]="!usersWithStripeAccounts?.length"
-                                        [class.btn-secondary]="usersWithStripeAccounts?.length && !selectedUserWithStripeAccount">
+                                    <a
+                                        href="https://connect.stripe.com/oauth/authorize?response_type=code&amp;client_id={{
+                                            clientId
+                                        }}&amp;scope=read_write&amp;redirect_uri={{ stripeRedirectUrl }}&amp;state={{
+                                            stripeStateParam
+                                        }}"
+                                        class="btn"
+                                        [class.btn-primary]="!usersWithStripeAccounts?.length"
+                                        [class.btn-secondary]="
+                                            usersWithStripeAccounts?.length && !selectedUserWithStripeAccount
+                                        "
+                                    >
                                         <i class="fab fa-stripe mr-2"></i>
-                                        <span>{{connectWithStripeVerbiage}}</span>
+                                        <span>{{ connectWithStripeVerbiage }}</span>
                                     </a>
                                 </div>
-
                             </div>
-                            <div class="card-footer"
-                                *ngIf="selectedUserWithStripeAccount && isGranted('Pages.Tenant.Event.Settings.Payment.EditPaymentGateway')">
+                            <div
+                                class="card-footer"
+                                *ngIf="
+                                    selectedUserWithStripeAccount &&
+                                    isGranted('Pages.Tenant.Event.Settings.Payment.EditPaymentGateway')
+                                "
+                            >
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
-                                        <button class="btn btn-secondary ml-5"
-                                            (click)="selectedUserWithStripeAccount = null">
+                                        <button
+                                            class="btn btn-secondary ml-5 pw-stripe-gateway-instead"
+                                            (click)="selectedUserWithStripeAccount = null"
+                                        >
                                             Use a Payment Gateway Instead
                                         </button>
                                     </div>
@@ -192,8 +263,14 @@
                     </div>
                 </div>
 
-                <div class="row"
-                    *ngIf="!selectedUserWithStripeAccount && !finalizingStripeConnection && (isGranted('Pages.Tenant.Event.Settings.Payment.EditPaymentGateway') || billMeApplicationFee)">
+                <div
+                    class="row"
+                    *ngIf="
+                        !selectedUserWithStripeAccount &&
+                        !finalizingStripeConnection &&
+                        (isGranted('Pages.Tenant.Event.Settings.Payment.EditPaymentGateway') || billMeApplicationFee)
+                    "
+                >
                     <div class="col-lg-6">
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
@@ -202,38 +279,57 @@
                                         <i class="la la-cc"></i>
                                     </span>
                                     <h3 class="fs-6">
-                                        {{l("PaymentGateway")}}
+                                        {{ l('PaymentGateway') }}
                                     </h3>
                                 </div>
                             </div>
                             <div class="card-body" [busyIf]="saving">
-
                                 <div class="form-group">
                                     <div class="mb-3">
-                                        <label class="form-check form-switch form-check-inline"
-                                            *ngFor="let paymentGateway of paymentGateways">
-                                            <input class="form-check-input" type="radio" name="selectedPaymentGateway"
+                                        <label
+                                            class="form-check form-switch form-check-inline"
+                                            *ngFor="let paymentGateway of paymentGateways"
+                                        >
+                                            <input
+                                                class="form-check-input"
+                                                type="radio"
+                                                name="selectedPaymentGateway"
                                                 [(ngModel)]="selectedPaymentGatewayName"
-                                                value="{{paymentGateway.name}}">
-                                            <span class="form-check-label">{{paymentGateway.description ||
-                                                paymentGateway.name}}</span>
+                                                value="{{ paymentGateway.name }}"
+                                            />
+                                            <span class="form-check-label">
+                                                {{ paymentGateway.description || paymentGateway.name }}
+                                            </span>
                                         </label>
                                     </div>
                                 </div>
-                                <div class="mb-3"
-                                    *ngFor="let credentialName of selectedPaymentGateway?.credentialNames; let i = index">
-                                    <label class="form-label" for="exampleInputPassword1">{{credentialName}}</label>
-                                    <input type="text" class="form-control"
+                                <div
+                                    class="mb-3"
+                                    *ngFor="
+                                        let credentialName of selectedPaymentGateway?.credentialNames;
+                                        let i = index
+                                    "
+                                >
+                                    <label class="form-label" for="exampleInputPassword1">{{ credentialName }}</label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
                                         [(ngModel)]="selectedPaymentGatewayCredentials[i]"
-                                        placeholder="{{credentialName}}">
+                                        placeholder="{{ credentialName }}"
+                                    />
                                 </div>
-
                             </div>
                             <div class="card-footer">
                                 <div class="row align-items-center">
                                     <div class="col-lg-12">
-                                        <button class="btn btn-success" type="button" (click)="savePaymentGateway()"
-                                            [buttonBusy]="saving" *ngIf="selectedPaymentGateway">
+                                        <button
+                                            class="btn btn-success"
+                                            type="button"
+                                            (click)="savePaymentGateway()"
+                                            [ngClass]="nameToSafeClassName('pw-payment-save')"
+                                            [buttonBusy]="saving"
+                                            *ngIf="selectedPaymentGateway"
+                                        >
                                             Save
                                         </button>
                                     </div>
@@ -245,32 +341,32 @@
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <h3>
-                                        Currency
-                                    </h3>
+                                    <h3 class="pw-currency-h3">Currency</h3>
                                 </div>
                             </div>
                             <div class="card-body" [busyIf]="saving">
-
                                 <div class="mb-3">
-                                    <select class="form-select" name="currencyCode" [(ngModel)]="currencyCode"
-                                        (change)="saveCurrencyCode()">
-                                        <option *ngFor="let code of currencyCodes" [value]="code">{{code}}</option>
+                                    <select
+                                        class="form-select"
+                                        name="currencyCode"
+                                        [(ngModel)]="currencyCode"
+                                        (change)="saveCurrencyCode()"
+                                    >
+                                        <option *ngFor="let code of currencyCodes" [value]="code">{{ code }}</option>
                                     </select>
                                 </div>
 
                                 <div class="mb-3">
-                                    <p>Displayed as <strong>{{199 | currency: event.settings.currencyCode}}</strong></p>
+                                    <p>
+                                        Displayed as
+                                        <strong>{{ 199 | currency: event.settings.currencyCode }}</strong>
+                                    </p>
                                 </div>
-
                             </div>
                         </div>
                     </div>
-
                 </div>
-
             </div>
         </div>
     </div>
-
 </div>

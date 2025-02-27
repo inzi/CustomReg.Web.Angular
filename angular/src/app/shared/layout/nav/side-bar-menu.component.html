@@ -35,14 +35,20 @@
             [routerLink]="item.route"
             routerLinkActive="active"
             class="menu-link"
-            [ngClass]="{ 'without-sub': !item.items.length }"
+            [ngClass]="getUnitMenuAnchorTestClass(item, parentItem)"
         >
             <ng-container
                 [ngTemplateOutlet]="mMenuItemText"
                 [ngTemplateOutletContext]="{ item: item, parentItem: parentItem }"
             ></ng-container>
         </a>
-        <a *ngIf="!item.items.length && item.external" [attr.href]="item.route" target="_blank" class="menu-link">
+        <a
+            *ngIf="!item.items.length && item.external"
+            [attr.href]="item.route"
+            target="_blank"
+            class="menu-link"
+            [ngClass]="getUnitMenuAnchorTestClass(item, parentItem)"
+        >
             <ng-container
                 [ngTemplateOutlet]="mMenuItemText"
                 [ngTemplateOutletContext]="{ item: item, parentItem: parentItem }"
@@ -55,6 +61,7 @@
             *ngIf="item.items.length"
             class="menu-link menu-toggle"
             [class]="{ active: isMenuItemIsActive(item) }"
+            [ngClass]="getUnitMenuAnchorTestClass(item, parentItem)"
         >
             <ng-container
                 [ngTemplateOutlet]="mMenuItemText"

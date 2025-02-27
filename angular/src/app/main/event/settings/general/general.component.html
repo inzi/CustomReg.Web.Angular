@@ -1,33 +1,41 @@
 <div [@routerTransition]>
-    <sub-header [title]="'GeneralSettings' | localize"
-        [description]="'GeneralSettingsHeaderInfo' | localize"></sub-header>
+    <sub-header
+        [title]="'GeneralSettings' | localize"
+        [description]="'GeneralSettingsHeaderInfo' | localize"
+    ></sub-header>
 
     <div [class]="containerClass">
         <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
-
                 <div class="row">
                     <div class="col-lg-6" *ngIf="event?.settings" [busyIf]="saving">
-
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-body">
-
                                 <div class="mb-3">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
-                                        <input type="checkbox" class="form-check-input"
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
                                             [(ngModel)]="event.settings.isQualificationEnabled"
-                                            (change)="saveSettings()" name="isQualificationEnabled" />
-                                        <span class="form-check-label">{{l("QualificationEnabled")}}</span>
+                                            (change)="saveSettings()"
+                                            name="isQualificationEnabled"
+                                        />
+                                        <span class="form-check-label">{{ l('QualificationEnabled') }}</span>
                                     </label>
                                     <div class="alert alert-info" *ngIf="event.settings.isQualificationEnabled">
-                                        {{l('QualificationEnabledTooltip')}}</div>
+                                        {{ l('QualificationEnabledTooltip') }}
+                                    </div>
                                 </div>
 
                                 <div class="mb-3">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
-                                        <input type="checkbox" class="form-check-input"
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
                                             [(ngModel)]="event.settings.photoRequiredForCheckin"
-                                            (change)="saveSettings()" name="photoRequiredForCheckin" />
+                                            (change)="saveSettings()"
+                                            name="photoRequiredForCheckin"
+                                        />
                                         <span class="form-check-label">Photo Required for Check-In</span>
                                     </label>
                                     <div class="alert alert-info" *ngIf="event.settings.photoRequiredForCheckin">
@@ -37,24 +45,31 @@
 
                                 <div class="mb-3">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
-                                        <input type="checkbox" class="form-check-input"
-                                            [(ngModel)]="event.settings.checkinEmailEnabled" (change)="saveSettings()"
-                                            name="checkinEmailEnabled" />
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            [(ngModel)]="event.settings.checkinEmailEnabled"
+                                            (change)="saveSettings()"
+                                            name="checkinEmailEnabled"
+                                        />
                                         <span class="form-check-label">Check-In Email Enabled</span>
                                     </label>
                                     <div class="alert alert-info" *ngIf="event.settings.checkinEmailEnabled">
                                         Attendee will be sent an email upon check-in. Can be used as a digital badge, to
-                                        relay information, or
-                                        for sponsorship material.
+                                        relay information, or for sponsorship material.
                                     </div>
                                 </div>
 
                                 <div class="mb-3">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
-                                        <input type="checkbox" class="form-check-input"
-                                            [checked]="event.settings.multiRegEnabled" (change)="toggleMultiReg()"
-                                            name="multiRegEnabled" />
-                                        <span class="form-check-label">{{l("MultiRegEnabled")}}</span>
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            [checked]="event.settings.multiRegEnabled"
+                                            (change)="toggleMultiReg()"
+                                            name="multiRegEnabled"
+                                        />
+                                        <span class="form-check-label">{{ l('MultiRegEnabled') }}</span>
                                     </label>
                                 </div>
 
@@ -64,71 +79,105 @@
                                             <div class="row">
                                                 <div class="col-md-3">
                                                     <div class="mb-3">
-                                                        <label class="form-label"
-                                                            for="multiRegLimit">{{l("MultiRegLimit")}}</label>
-                                                        <input class="form-control" type="number" class="form-control"
-                                                            [(ngModel)]="event.settings.multiRegLimit" min="2"
-                                                            max="10" />
+                                                        <label class="form-label" for="multiRegLimit">
+                                                            {{ l('MultiRegLimit') }}
+                                                        </label>
+                                                        <input
+                                                            class="form-control"
+                                                            type="number"
+                                                            class="form-control"
+                                                            [ngClass]="
+                                                                nameToSafeClassName('pw-multi-reg-discount-number')
+                                                            "
+                                                            [(ngModel)]="event.settings.multiRegLimit"
+                                                            min="2"
+                                                            max="10"
+                                                        />
                                                     </div>
-                                                    <button type="button" class="btn btn-primary"
-                                                        style="margin-top:20px;" (click)="saveMultiReg()">
-                                                        <i class="la la-save"></i> {{l("Save")}}
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-primary"
+                                                        style="margin-top: 20px"
+                                                        (click)="saveMultiReg()"
+                                                    >
+                                                        <i class="la la-save"></i>
+                                                        {{ l('Save') }}
                                                     </button>
                                                 </div>
                                                 <div class="col-md-9">
-                                                    <div class="input-group mb-3"
-                                                        *ngFor="let multiDiscount of multiRegDiscounts | slice:0:event.settings.multiRegLimit-1">
-                                                        <input class="form-control" type="number"
+                                                    <div
+                                                        class="input-group mb-3"
+                                                        *ngFor="
+                                                            let multiDiscount of multiRegDiscounts
+                                                                | slice: 0:event.settings.multiRegLimit - 1;
+                                                            let i = index
+                                                        "
+                                                    >
+                                                        <input
+                                                            class="form-control"
+                                                            type="number"
+                                                            [ngClass]="
+                                                                nameToSafeClassName('pw-multi-reg-discount-' + i)
+                                                            "
                                                             [(ngModel)]="multiDiscount.discountPercent"
-                                                            style="width:80px" min="0" max="100" step="0.01" />
-                                                        <span
-                                                            class="input-group-text">{{l("MultiRegPercentDiscountFor{0}",
-                                                            multiDiscount.quantity)}}</span>
+                                                            style="width: 80px"
+                                                            min="0"
+                                                            max="100"
+                                                            step="0.01"
+                                                        />
+                                                        <span class="input-group-text">
+                                                            {{
+                                                                l(
+                                                                    'MultiRegPercentDiscountFor{0}',
+                                                                    multiDiscount.quantity
+                                                                )
+                                                            }}
+                                                        </span>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
-
                     </div>
 
-
-                    <div class="col-lg-6">
-                    </div>
-
+                    <div class="col-lg-6"></div>
                 </div>
                 <app-attendee-portal-settings></app-attendee-portal-settings>
                 <app-exhibitor-portal-settings></app-exhibitor-portal-settings>
 
-
                 <div class="card m-3 p-3 shadow-sm" [busyIf]="saving">
                     <div class="card-header">
-                        <div class="card-title">
-                            Advanced Reports
-                        </div>
+                        <div class="card-title">Advanced Reports</div>
                     </div>
 
                     <div class="card-body">
-
                         <div class="mb-3">
                             <label class="form-label" for="biWorkSpaceID">PowerBI WorkspaceId</label>
-                            <input type="text" class="form-control" #powerBIWorkspaceIdInput="ngModel" name="biWorkSpaceID"
-                                [(ngModel)]="event.settings.powerBIWorkspaceId" maxlength="128" />
+                            <input
+                                type="text"
+                                class="form-control"
+                                #powerBIWorkspaceIdInput="ngModel"
+                                name="biWorkSpaceID"
+                                [(ngModel)]="event.settings.powerBIWorkspaceId"
+                                maxlength="128"
+                            />
                         </div>
                         <div>
-                            <button class="btn btn-primary" (disabled)="!powerBIWorkspaceIdInput.touched"
-                                (click)="setPowerBIWorkspaceId()" [busyIf]="saving">{{l('Save')}}</button>
+                            <button
+                                class="btn btn-primary"
+                                (disabled)="(!powerBIWorkspaceIdInput.touched)"
+                                (click)="setPowerBIWorkspaceId()"
+                                [busyIf]="saving"
+                            >
+                                {{ l('Save') }}
+                            </button>
                         </div>
-
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-
 </div>

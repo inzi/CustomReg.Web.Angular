@@ -8,7 +8,7 @@ import {
     Renderer2,
     AfterViewInit,
     Input,
-    ChangeDetectorRef
+    ChangeDetectorRef,
 } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AppMenu } from './app-menu';
@@ -23,7 +23,7 @@ import { MenuComponent, DrawerComponent, ToggleComponent, ScrollComponent } from
 @Component({
     templateUrl: './side-bar-menu.component.html',
     selector: 'side-bar-menu',
-    encapsulation: ViewEncapsulation.None
+    encapsulation: ViewEncapsulation.None,
 })
 export class SideBarMenuComponent extends AppComponentBase implements OnInit, AfterViewInit {
     @Input() iconMenu = false;
@@ -56,11 +56,10 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
             .pipe(filter((event) => event instanceof NavigationEnd))
             .subscribe((event) => (this.currentRouteUrl = this.router.url.split(/[?#]/)[0]));
 
-        this.eventDataService.$eventChanged
-            .subscribe(e => {
-                this.menu = this._appNavigationService.getMenu(e);
-                this.changeDetector.detectChanges(); //fixes a display bug when moving in between events.  Menu was not updating until you mouse over it
-            });
+        this.eventDataService.$eventChanged.subscribe((e) => {
+            this.menu = this._appNavigationService.getMenu(e);
+            this.changeDetector.detectChanges(); //fixes a display bug when moving in between events.  Menu was not updating until you mouse over it
+        });
     }
 
     ngAfterViewInit(): void {
@@ -121,7 +120,7 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
 
     scrollToCurrentMenuElement(): void {
         const path = location.pathname;
-        const menuItem = document.querySelector('a[href=\'' + path + '\']');
+        const menuItem = document.querySelector("a[href='" + path + "']");
         if (menuItem) {
             menuItem.scrollIntoView({ block: 'center' });
         }
@@ -156,6 +155,8 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
             classes += ' show';
         }
 
+        classes += ' ' + this.getUnitMenuLiTestClass(item, parentItem);
+
         return classes;
     }
 
@@ -173,5 +174,35 @@ export class SideBarMenuComponent extends AppComponentBase implements OnInit, Af
         }
 
         return classes;
+    }
+
+    /**
+     * generate class for unit tests
+     * @param item: any
+     */
+    getUnitMenuAnchorTestClass(item: any, parentItem?: any): string {
+        let result = 'pw-menu-';
+        if (parentItem) {
+            result += 'parent-' + parentItem.name + '-';
+        }
+        result += 'name-' + item.name;
+        result = this.nameToSafeClassName(result);
+
+        if (!item.items.length) {
+            result += ' without-sub';
+        }
+
+        return result;
+    }
+
+    getUnitMenuLiTestClass(item: any, parentItem?: any): string {
+        let result = 'pw-menu-li-';
+        if (parentItem) {
+            result += 'parent-' + parentItem.name + '-';
+        }
+        result += 'name-' + item.name;
+        result = this.nameToSafeClassName(result);
+
+        return result;
     }
 }
