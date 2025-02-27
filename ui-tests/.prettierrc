@@ -1,6 +1,7 @@
 {
   "arrowParens": "avoid",
-  "printWidth": 120,
+  "printWidth": 240,
   "singleQuote": true,
-  "trailingComma": "all"
+  "trailingComma": "all",
+  "htmlWhitespaceSensitivity": "ignore"
 }

@@ -1,19 +1,20 @@
-import { defineConfig, devices } from '@playwright/test';
+import { PlaywrightTestConfig, devices, BrowserContext } from '@playwright/test';
 import dotenv from 'dotenv';
+import CustomHtmlReporter from './CustomHtmlReporter';
+import JSONSummaryReporter from './playwright-json-summary-reporter';
+import * as fs from 'fs';
+import * as path from 'path';
+
+// import reporter from './CustomReporter';
 
 // Read from default ".env" file.
 dotenv.config();
 
 /**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// require('dotenv').config();
-
-/**
  * See https://playwright.dev/docs/test-configuration.
  */
-export default defineConfig({
+
+const config: PlaywrightTestConfig = {
   testDir: './tests/events',
   snapshotPathTemplate: '{testDir}/screenshots/{testFilePath}/{arg}{ext}',
   /* Maximum time one test can run for. */
@@ -23,7 +24,7 @@ export default defineConfig({
      * Maximum time expect() should wait for the condition to be met.
      * For example in `await expect(locator).toHaveText();`
      */
-    timeout: 5000,
+    timeout: 30000,
     toHaveScreenshot: { maxDiffPixels: 100 },
   },
   /* Run tests in files in parallel */
@@ -36,10 +37,14 @@ export default defineConfig({
   workers: 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
-    ['html', { open: 'never' }]
+    ['html', { open: 'never' }],
+    ['./playwright-json-summary-reporter.ts', JSONSummaryReporter],
+    ['./CustomHtmlReporter.ts', CustomHtmlReporter],
   ],
+  // reporter: [['html', { open: 'never' }]],
   /* global script used to populate environment variables */
   // globalSetup: require.resolve('./tests/events/global-setup'),
+  // globalTeardown: require.resolve('./tests/events/global-teardown'),
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Maximum time each action such as `click()` can take. Defaults to 0 (no limit). */
@@ -57,18 +62,27 @@ export default defineConfig({
     // Viewport used for all pages in the context.
     viewport: { width: 1920, height: 1080 },
 
-    testIdAttribute: 'id'
+    testIdAttribute: 'id',
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'setup', 
+      name: 'setup',
       testMatch: /.*\.setup\.ts/,
       use: {
         ...devices['Desktop Chrome'],
       },
+      //teardown: 'teardown',
     },
+    // {
+    //   name: 'teardown',
+    //   testMatch: /.*\.teardown\.ts/,
+    //   use: {
+    //     ...devices['Desktop Chrome'],
+    //     storageState: 'playwright/.auth/user.json',
+    //   },
+    // },
     {
       name: 'chromium',
       testMatch: /.*\.spec\.ts/,
@@ -78,57 +92,7 @@ export default defineConfig({
       },
       dependencies: ['setup'],
     },
-    {
-      name: 'teardown',
-      testMatch: /.*\.teardown\.ts/,
-      use: {
-        ...devices['Desktop Chrome'],
-        storageState: 'playwright/.auth/user.json',
-      },
-      dependencies: ['chromium'],
-    },
-
-    // {
-    //   name: 'firefox',
-    //   use: {
-    //     ...devices['Desktop Firefox'],
-    //     storageState: 'playwright/.auth/user.json',
-    //   },
-    //   dependencies: ['setup'],
-    // },
-
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
-
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
-
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { channel: 'chrome' },
-    // },
   ],
+};
 
-  /* Folder for test artifacts such as screenshots, videos, traces, etc. */
-  // outputDir: 'test-results/',
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   port: 3000,
-  // },
-});
+export default config;

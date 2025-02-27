@@ -59389,7 +59389,7 @@ class Defaults {
     this.scales = {};
     this.showLine = true;
     this.drawActiveElementsOnTop = true;
-    this.describe(_descriptors);
+    this.xdescribe(_descriptors);
   }
   set(scope, values) {
     return set(this, scope, values);
@@ -59397,7 +59397,7 @@ class Defaults {
   get(scope) {
     return getScope$1(this, scope);
   }
-  describe(scope, values) {
+  xdescribe(scope, values) {
     return set(descriptors, scope, values);
   }
   override(scope, values) {
@@ -61860,7 +61860,7 @@ defaults.set('animation', {
   type: undefined,
 });
 const animationOptions = Object.keys(defaults.animation);
-defaults.describe('animation', {
+defaults.xdescribe('animation', {
   _fallback: false,
   _indexable: false,
   _scriptable: (name) => name !== 'onProgress' && name !== 'onComplete' && name !== 'fn',
@@ -61875,7 +61875,7 @@ defaults.set('animations', {
     properties: numbers
   },
 });
-defaults.describe('animations', {
+defaults.xdescribe('animations', {
   _fallback: 'animation',
 });
 defaults.set('transitions', {
@@ -62886,15 +62886,15 @@ defaults.route('scale.ticks', 'color', '', 'color');
 defaults.route('scale.grid', 'color', '', 'borderColor');
 defaults.route('scale.grid', 'borderColor', '', 'borderColor');
 defaults.route('scale.title', 'color', '', 'color');
-defaults.describe('scale', {
+defaults.xdescribe('scale', {
   _fallback: false,
   _scriptable: (name) => !name.startsWith('before') && !name.startsWith('after') && name !== 'callback' && name !== 'parser',
   _indexable: (name) => name !== 'borderDash' && name !== 'tickBorderDash',
 });
-defaults.describe('scales', {
+defaults.xdescribe('scales', {
   _fallback: 'scale',
 });
-defaults.describe('scale.ticks', {
+defaults.xdescribe('scale.ticks', {
   _scriptable: (name) => name !== 'backdropPadding' && name !== 'callback',
   _indexable: (name) => name !== 'backdropPadding',
 });
@@ -64266,7 +64266,7 @@ function registerDefaults(item, scope, parentScope) {
     routeDefaults(scope, item.defaultRoutes);
   }
   if (item.descriptors) {
-    defaults.describe(scope, item.descriptors);
+    defaults.xdescribe(scope, item.descriptors);
   }
 }
 function routeDefaults(scope, routes) {
