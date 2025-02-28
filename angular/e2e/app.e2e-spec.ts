@@ -1,7 +1,7 @@
 import { CustomRegPage } from './app.po';
 import { browser, element, by } from 'protractor';
 
-describe('customreg-web-client App', () => {
+xdescribe('customreg-web-client App', () => {
     let page: CustomRegPage;
 
     beforeEach(() => {

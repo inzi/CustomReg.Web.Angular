@@ -1,4 +1,13 @@
-import { Component, OnInit, Injector, Input, forwardRef, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import {
+    Component,
+    OnInit,
+    Injector,
+    Input,
+    forwardRef,
+    Output,
+    EventEmitter,
+    ChangeDetectionStrategy,
+} from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AddressDto } from '@shared/service-proxies/service-proxies';
 import { fadeInOutAnimation } from '@shared/animations/componentTransition';
@@ -10,20 +19,18 @@ import {
     ValidationErrors,
     FormGroup,
     FormControl,
-    Validators
+    Validators,
 } from '@angular/forms';
 
 import { countries, Country } from 'typed-countries';
 import { Subscription } from 'rxjs';
 
 //country list overrides
-countries.find(c => c.iso === 'TW').name = 'Taiwan';
+countries.find((c) => c.iso === 'TW').name = 'Taiwan';
 
 //prepend USA and Canada
-countries.unshift(countries.find(c => c.iso === 'CA'));
-countries.unshift(countries.find(c => c.iso === 'US')); 
-
-
+countries.unshift(countries.find((c) => c.iso === 'CA'));
+countries.unshift(countries.find((c) => c.iso === 'US'));
 
 @Component({
     selector: 'app-address-input',
@@ -36,16 +43,16 @@ countries.unshift(countries.find(c => c.iso === 'US'));
             provide: NG_VALUE_ACCESSOR,
             useExisting: forwardRef(() => AddressInputComponent),
             multi: true,
-        }
-    ]
+        },
+    ],
 })
 export class AddressInputComponent extends AppComponentBase implements ControlValueAccessor, OnInit {
-
     @Input() title: string = null;
     @Input() placeholder: string = null;
     @Input() horizontalLayout = false;
     @Input() allowIncompleteAddress = false; //emits values for incomplete addresses
-    
+    @Input() hideStates = false;
+
     countries: Country[] = countries;
     selectedCountry: Country = undefined;
 
@@ -60,15 +67,27 @@ export class AddressInputComponent extends AppComponentBase implements ControlVa
         city: new FormControl(null, Validators.required),
         administrativeDivision: new FormControl(null, this.validateAdministrativeDivision.bind(this)),
         postalCode: new FormControl(null, this.validatePostalCode.bind(this)),
-        country: new FormControl('United States', Validators.required)
+        country: new FormControl('United States', Validators.required),
     });
 
-    get line1() { return this.addressFormGroup.get('line1'); }
-    get line2() { return this.addressFormGroup.get('line2'); }
-    get city() { return this.addressFormGroup.get('city'); }
-    get administrativeDivision() { return this.addressFormGroup.get('administrativeDivision'); }
-    get postalCode() { return this.addressFormGroup.get('postalCode'); }
-    get country() { return this.addressFormGroup.get('country'); }
+    get line1() {
+        return this.addressFormGroup.get('line1');
+    }
+    get line2() {
+        return this.addressFormGroup.get('line2');
+    }
+    get city() {
+        return this.addressFormGroup.get('city');
+    }
+    get administrativeDivision() {
+        return this.addressFormGroup.get('administrativeDivision');
+    }
+    get postalCode() {
+        return this.addressFormGroup.get('postalCode');
+    }
+    get country() {
+        return this.addressFormGroup.get('country');
+    }
 
     onChange;
     onTouched;
@@ -85,12 +104,11 @@ export class AddressInputComponent extends AppComponentBase implements ControlVa
 
     writeValue(obj: AddressDto): void {
         let markTouched = false;
-        if (obj!=null)
-        {
-            if (obj.country===null){
+        if (obj != null) {
+            if (obj.country === null) {
                 obj.country = 'United States';
                 //markTouched = true; // uncomment this to make trigger all the validation on the address component
-            }    
+            }
         }
         this.addressFormGroup.patchValue(obj || {}, { emitEvent: false });
         this.syncSelectedCountry(this.addressFormGroup.get('country').value);
@@ -106,19 +124,16 @@ export class AddressInputComponent extends AppComponentBase implements ControlVa
         isDisabled ? this.addressFormGroup.disable() : this.addressFormGroup.enable();
     }
 
-    constructor(
-        injector: Injector
-    ) {
+    constructor(injector: Injector) {
         super(injector);
     }
 
     ngOnInit() {
-
-        this.subs.forEach(sub => sub.unsubscribe());
+        this.subs.forEach((sub) => sub.unsubscribe());
         this.subs = [];
 
         this.subs.push(
-            this.addressFormGroup.valueChanges.subscribe(value => {
+            this.addressFormGroup.valueChanges.subscribe((value) => {
                 if (this.onChange) {
                     let valid = this.allowIncompleteAddress || this.addressFormGroup.valid;
                     if (value && valid) {
@@ -132,7 +147,7 @@ export class AddressInputComponent extends AppComponentBase implements ControlVa
 
         this.syncSelectedCountry(this.addressFormGroup.get('country').value);
         this.subs.push(
-            this.addressFormGroup.get('country').valueChanges.subscribe(c => {
+            this.addressFormGroup.get('country').valueChanges.subscribe((c) => {
                 this.syncSelectedCountry(c);
                 this.countryChange.emit();
             })
@@ -147,30 +162,31 @@ export class AddressInputComponent extends AppComponentBase implements ControlVa
     }
 
     syncSelectedCountry(countryName: string) {
-        this.selectedCountry = this.countries.find(x => x && x.name && x.name.localeCompare(countryName) === 0);
-        
+        this.selectedCountry = this.countries.find((x) => x && x.name && x.name.localeCompare(countryName) === 0);
+
         //postal code logic
         if (!(this.selectedCountry && this.selectedCountry.hasPostalCodes)) {
             this.postalCode.setValue(null);
         }
 
-        this.canIgnorePostalCodeValidation = this.selectedCountry &&
-            !['United States', 'Canada'].some(c => c === this.selectedCountry.name);
-        if(!this.canIgnorePostalCodeValidation) {
+        this.canIgnorePostalCodeValidation =
+            this.selectedCountry && !['United States', 'Canada'].some((c) => c === this.selectedCountry.name);
+        if (!this.canIgnorePostalCodeValidation) {
             this.ignorePostalCodeValidation = false;
         }
 
         this.postalCode.updateValueAndValidity();
 
-        //state / province logic        
+        //state / province logic
         //if switching to a dropdown of known states and we don't have a valid one typed in the textbox
-        if (this.selectedCountry && !
-            this.selectedCountry.states.some(s => s.name === this.administrativeDivision.value)) {
+        if (
+            this.selectedCountry &&
+            !this.selectedCountry.states.some((s) => s.name === this.administrativeDivision.value)
+        ) {
             this.administrativeDivision.setValue(null);
             this.administrativeDivision.updateValueAndValidity();
         }
     }
-
 
     get showPostalCode() {
         return !this.selectedCountry || this.selectedCountry.hasPostalCodes;
@@ -179,16 +195,29 @@ export class AddressInputComponent extends AppComponentBase implements ControlVa
         return this.selectedCountry && this.selectedCountry.hasPostalCodes;
     }
 
+    // flag to hides states if country doesn't have states
+    get showStates() {
+        return !this.hideStates;
+    }
+
+    get showStatesLabel() {
+        if (this.hideStates) {
+            return this.selectedCountry && this.selectedCountry.states && this.selectedCountry.states.length > 0;
+        }
+        return true;
+    }
+
     validateAdministrativeDivision(c: AbstractControl): ValidationErrors {
-        if (!this.selectedCountry) {  //insure we have a country selected
+        if (!this.selectedCountry) {
+            //insure we have a country selected
             return {
-                required: true
+                required: true,
             };
         }
 
         if (this.selectedCountry.states && this.selectedCountry.states.length && !c.value) {
             return {
-                required: true
+                required: true,
             };
         } else {
             return null; //not required if we don't have a list of known states
@@ -198,13 +227,14 @@ export class AddressInputComponent extends AppComponentBase implements ControlVa
     validatePostalCode(c: AbstractControl): ValidationErrors {
         if (this.postalCodeRequired && !c.value) {
             return {
-                required: true
+                required: true,
             };
         }
 
-        if (!this.selectedCountry) {  //insure we have a country selected
+        if (!this.selectedCountry) {
+            //insure we have a country selected
             return {
-                required: true
+                required: true,
             };
         }
 
@@ -218,13 +248,11 @@ export class AddressInputComponent extends AppComponentBase implements ControlVa
                 return null;
             } else {
                 return {
-                    postalCodeInvalid: true
+                    postalCodeInvalid: true,
                 };
             }
         } else {
             return null;
         }
-
     }
-
 }

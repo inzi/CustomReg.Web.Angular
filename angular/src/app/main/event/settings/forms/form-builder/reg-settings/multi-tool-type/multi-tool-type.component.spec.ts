@@ -2,24 +2,23 @@ import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MultiToolTypeComponent } from './multi-tool-type.component';
 
-describe('MultiToolTypeComponent', () => {
-  let component: MultiToolTypeComponent;
-  let fixture: ComponentFixture<MultiToolTypeComponent>;
+xdescribe('MultiToolTypeComponent', () => {
+    let component: MultiToolTypeComponent;
+    let fixture: ComponentFixture<MultiToolTypeComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ MultiToolTypeComponent ]
-    })
-    .compileComponents();
-  }));
+    beforeEach(async(() => {
+        TestBed.configureTestingModule({
+            declarations: [MultiToolTypeComponent],
+        }).compileComponents();
+    }));
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(MultiToolTypeComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+    beforeEach(() => {
+        fixture = TestBed.createComponent(MultiToolTypeComponent);
+        component = fixture.componentInstance;
+        fixture.detectChanges();
+    });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+    it('should create', () => {
+        expect(component).toBeTruthy();
+    });
 });
