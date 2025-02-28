@@ -67,8 +67,6 @@ describe('CopyEventComponent', () => {
     let criServiceMock: jasmine.SpyObj<CriService>;
     // define mock services the component imports
     let eventServiceProxyMock: jasmine.SpyObj<EventServiceProxy>;
-    // define actual call parameters for spy methods
-    let actualCopyEventToTenantDto: CopyEventToTenantDto;
 
     beforeEach(async(() => {
         // create mock services with the methods that are used by app-component-base and this component
