@@ -1,3 +1,4 @@
+// dependencies
 import { async, ComponentFixture, TestBed, ComponentFixtureAutoDetect } from '@angular/core/testing';
 import {
     ChangeDetectionStrategy,
@@ -7,7 +8,6 @@ import {
     NO_ERRORS_SCHEMA,
 } from '@angular/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { AddressInputComponent } from './address-input.component';
 import { LocalizePipe } from '@shared/common/pipes/localize.pipe';
 import {
     PermissionCheckerService,
@@ -19,8 +19,7 @@ import {
     SettingService,
 } from 'abp-ng2-module';
 import { AppSessionService } from '@shared/common/session/app-session.service';
-import { EventDto, AddressDto } from '@shared/service-proxies/service-proxies';
-import { HttpClient, HttpHandler } from '@angular/common/http';
+import { EventDto, AddressDto, UiCustomizationSettingsDto } from '@shared/service-proxies/service-proxies';
 import { AppUiCustomizationService } from '@shared/common/ui/app-ui-customization.service';
 import { AppUrlService } from '@shared/common/nav/app-url.service';
 import { TrackingService } from '@shared/common/tracking/tracking.service';
@@ -30,10 +29,11 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { NgxSpinnerTextService } from '@app/shared/ngx-spinner-text.service';
 import { ActivatedRoute } from '@angular/router';
 import { CriService } from '@shared/common/cri/cri.service';
-
 // import { PricingService } from '@shared/common/pricing/pricing.service';
 // import { NotifyServiceExtended } from '@shared/common/notifyServiceExtended/NotifyServiceExtended';
 import { BehaviorSubject, Observable } from '@node_modules/rxjs';
+// component under test
+import { AddressInputComponent } from './address-input.component';
 
 describe('AddressInputComponent', () => {
     let component: AddressInputComponent;
@@ -68,6 +68,36 @@ describe('AddressInputComponent', () => {
         messageServiceMock = jasmine.createSpyObj('MessageService', ['info', 'success', 'warn', 'error', 'confirm']);
         abpMultiTenancyServiceMock = jasmine.createSpyObj('AbpMultiTenancyService', ['isEnabled']);
         appSessionServiceMock = jasmine.createSpyObj('AppSessionService', ['theme']);
+        appSessionServiceMock.theme = new UiCustomizationSettingsDto({
+            baseSettings: {
+                layout: {
+                    layoutType: 'fluid',
+                    darkMode: false,
+                    init: function (_data?: any): void {
+                        throw new Error('Function not implemented.');
+                    },
+                    toJSON: function (data?: any) {
+                        throw new Error('Function not implemented.');
+                    },
+                },
+                theme: '',
+                header: undefined,
+                subHeader: undefined,
+                menu: undefined,
+                footer: undefined,
+                init: function (_data?: any): void {
+                    throw new Error('Function not implemented.');
+                },
+                toJSON: function (data?: any) {
+                    throw new Error('Function not implemented.');
+                },
+            },
+            isLeftMenuUsed: true,
+            isTopMenuUsed: false,
+            isTabMenuUsed: false,
+            allowMenuScroll: false,
+        });
+
         appUiCustomizationServiceMock = jasmine.createSpyObj('AppUiCustomizationService', ['init']);
         appUrlServiceMock = jasmine.createSpyObj('AppUrlService', ['appRootUrl']);
         trackingServiceMock = jasmine.createSpyObj('TrackingService', [
