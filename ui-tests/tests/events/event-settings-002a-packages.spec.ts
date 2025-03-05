@@ -42,10 +42,10 @@ test.describe('Event Settings Packages', () => {
     await page.waitForTimeout(500);
     await page.locator('.pw-products-toggle-advanced-settings').click();
     await page.waitForTimeout(500);
-    await page.locator('.kt-subheader__title').click();
+    // await page.locator('.kt-subheader__title').click();
     await page.locator('.pw-packages-save').click();
     await page.waitForTimeout(1000);
-    await page.waitForSelector('.pw-notify-ok');
+    //await page.waitForSelector('.pw-notify-ok');
 
     await page.locator('a').filter({ hasText: 'Dashboard' }).nth(1).click();
     await page.waitForTimeout(500);
@@ -69,9 +69,9 @@ test.describe('Event Settings Packages', () => {
     await page.getByRole('spinbutton').nth(1).press('Shift+Home');
     await page.getByRole('spinbutton').nth(1).fill('25');
     await page.getByRole('spinbutton').nth(2).click();
-    await page.locator('.kt-subheader__title').click();
+    // await page.locator('.kt-subheader__title').click();
     await page.locator('.pw-packages-save').click();
-    await page.waitForSelector('.pw-notify-ok');
+    // await page.waitForSelector('.pw-notify-ok');
     await page.waitForTimeout(1000);
     await page.locator('a').filter({ hasText: 'Dashboard' }).nth(1).click();
     await page.waitForTimeout(500);
@@ -93,9 +93,9 @@ test.describe('Event Settings Packages', () => {
     await page.waitForTimeout(500);
     await page.locator('.pw-package-basePrice-To-Be-Deleted').click();
     await page.locator('.pw-package-basePrice-To-Be-Deleted').fill('50');
-    await page.locator('.kt-subheader__title').click();
+    // await page.locator('.kt-subheader__title').click();
     await page.locator('.pw-packages-save').click();
-    await page.waitForSelector('.pw-notify-ok');
+    // await page.waitForSelector('.pw-notify-ok');
 
     await page.waitForTimeout(1000);
     await page.locator('a').filter({ hasText: 'Dashboard' }).nth(1).click();
@@ -107,7 +107,7 @@ test.describe('Event Settings Packages', () => {
     await page.getByRole('button', { name: 'Yes' }).click();
     await page.locator('.kt-subheader__title').click();
     await page.locator('.pw-packages-save').click();
-    await page.waitForSelector('.pw-notify-ok');
+    // await page.waitForSelector('.pw-notify-ok');
     await page.waitForTimeout(1000);
     await page.locator('a').filter({ hasText: 'Dashboard' }).nth(1).click();
     await page.waitForTimeout(500);

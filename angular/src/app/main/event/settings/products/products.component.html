@@ -4,7 +4,7 @@
             <button
                 role="button"
                 id="saveProducts"
-                class="btn btn-success"
+                class="btn btn-success pw-packages-save"
                 *ngIf="packagesForm.touched"
                 [@fadeInOut]
                 [disabled]="packagesForm.invalid"
@@ -19,7 +19,7 @@
             <button
                 role="button"
                 id="saveSelections"
-                class="btn btn-success"
+                class="btn btn-success pw-selections-save"
                 *ngIf="selectionsForm.touched"
                 [@fadeInOut]
                 [disabled]="selectionsForm.invalid"
@@ -31,13 +31,17 @@
                     <span>{{ l('Save') }} {{ l('Selections') }}</span>
                 </span>
             </button>
-            <button id="pricingPeriods" class="btn kt-subheader__btn-primary" (click)="pricingPeriodsModal.show()">
+            <button
+                id="pricingPeriods"
+                class="btn kt-subheader__btn-primary pw-pricing-periods"
+                (click)="pricingPeriodsModal.show()"
+            >
                 <i class="la la-calendar"></i>
                 {{ l('PricingPeriods') }}
             </button>
             <button
                 id="toggleAdvancedOptions"
-                class="btn kt-subheader__btn-secondary"
+                class="btn kt-subheader__btn-secondary pw-products-toggle-advanced-settings"
                 *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')"
                 [class.active]="showAdvancedSettings"
                 (click)="showAdvancedSettings = !showAdvancedSettings"
@@ -67,7 +71,7 @@
                             <div class="kt-section__content">
                                 <form #packagesForm="ngForm" class="kt-form kt-form--state">
                                     <div class="table-responsive">
-                                        <table class="table table-hover">
+                                        <table class="table table-hover pw-products-table-packages">
                                             <thead>
                                                 <tr>
                                                     <th *ngIf="!readonly"></th>
@@ -335,7 +339,7 @@
                             <div class="kt-section__content">
                                 <form #selectionsForm="ngForm" class="kt-form kt-form--state">
                                     <div class="table-responsive">
-                                        <table class="table table-hover">
+                                        <table class="table table-hover pw-products-table-selections">
                                             <thead>
                                                 <tr>
                                                     <th *ngIf="!readonly"></th>

@@ -81,7 +81,7 @@ test.describe('Event Settings Forms', () => {
     await page.waitForTimeout(500);
 
     // await expect(page.locator('form-builder')).toContainText('Online Registration');
-    await expect(page.locator('.kt-subheader__title')).toContainText('Online Registration');
+    await expect(page.locator('sub-header')).toContainText('Online Registration');
 
     await page.getByText('Member Search').scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
@@ -101,7 +101,7 @@ test.describe('Event Settings Forms', () => {
     await menuHelper.buildOpen(page);
 
     // await expect(page.locator('form-builder')).toContainText('Online Registration');
-    await expect(page.locator('.kt-subheader__title')).toContainText('Online Registration');
+    await expect(page.locator('sub-header')).toContainText('Online Registration');
     await page.waitForTimeout(500);
     await page.getByText('What is your favorite beer').scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
@@ -136,7 +136,7 @@ test.describe('Event Settings Forms', () => {
   test('should hide demographic item based on rule on on-line registration form', { tag: '@create-master' }, async ({ page }) => {
     await menuHelper.buildOpen(page);
     // await expect(page.locator('form-builder')).toContainText('Online Registration');
-    await expect(page.locator('.kt-subheader__title')).toContainText('Online Registration');
+    await expect(page.locator('sub-header')).toContainText('Online Registration');
     await page.waitForTimeout(500);
     await page
       .locator('registration-step-list div')
@@ -196,7 +196,7 @@ test.describe('Event Settings Forms', () => {
 
   test('should add mobile number field to on-line registration form', { tag: '@create-master' }, async ({ page }) => {
     await menuHelper.buildOpen(page);
-    await expect(page.locator('.kt-subheader__title')).toContainText('Online Registration');
+    await expect(page.locator('sub-header')).toContainText('Online Registration');
     await page.waitForTimeout(500);
     await page.getByText('Mobile Phone').scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
@@ -212,7 +212,7 @@ test.describe('Event Settings Forms', () => {
 
   test('should add promocode field to packages step on on-line registration form', { tag: '@create-master' }, async ({ page }) => {
     await menuHelper.buildOpen(page);
-    await expect(page.locator('.kt-subheader__title')).toContainText('Online Registration');
+    await expect(page.locator('sub-header')).toContainText('Online Registration');
     await page.waitForTimeout(500);
     await page.getByTestId('singleFields').getByText('Promo Code').scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);

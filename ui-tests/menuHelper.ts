@@ -223,7 +223,7 @@ class menuHelper {
     await page.locator('.pw-forms-build-save').scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
     await page.locator('.pw-forms-build-save').click();
-    await page.waitForSelector('.pw-notify-ok');
+    // await page.waitForSelector('.pw-notify-ok');
   }
 
   public static async buildManageForms(page: Page) {

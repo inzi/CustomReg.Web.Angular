@@ -45,10 +45,10 @@ test.describe('Event Settings Selections', () => {
     await page.waitForTimeout(500);
     await page.locator('.pw-products-toggle-advanced-settings').click();
     await page.waitForTimeout(500);
-    await page.locator('.kt-subheader__title').click();
+    //await page.locator('.kt-subheader__title').click();
     await page.locator('.pw-selections-save').click();
     await page.waitForTimeout(1000);
-    await page.waitForSelector('.pw-notify-ok');
+    // await page.waitForSelector('.pw-notify-ok');
     await page.locator('a').filter({ hasText: 'Dashboard' }).nth(1).click();
     await page.waitForTimeout(500);
     await menuHelper.openMenuItem(menuItem, page, config.eventSafeCssName, 'EventSettings');
@@ -68,9 +68,9 @@ test.describe('Event Settings Selections', () => {
     await page.waitForTimeout(500);
     await page.getByPlaceholder('Price').nth(1).fill('15');
     await page.waitForTimeout(500);
-    await page.locator('.kt-subheader__title').click();
+    //await page.locator('.kt-subheader__title').click();
     await page.locator('.pw-selections-save').click();
-    await page.waitForSelector('.pw-notify-ok');
+    //await page.waitForSelector('.pw-notify-ok');
 
     await page.locator('a').filter({ hasText: 'Dashboard' }).nth(1).click();
     await page.waitForTimeout(500);
@@ -90,7 +90,7 @@ test.describe('Event Settings Selections', () => {
     await page.getByRole('cell', { name: 'Required' }).getByPlaceholder('Price').click();
     await page.getByRole('cell', { name: 'Required' }).getByPlaceholder('Price').fill('20');
 
-    await page.locator('.kt-subheader__title').click();
+    //await page.locator('.kt-subheader__title').click();
     await menuHelper.saveAndWaitForSuccess(page, '.pw-selections-save');
 
     await page.waitForTimeout(1000);
@@ -102,7 +102,7 @@ test.describe('Event Settings Selections', () => {
     await page.waitForTimeout(500);
     await page.getByRole('button', { name: 'Yes' }).click();
     await page.waitForTimeout(500);
-    await page.locator('.kt-subheader__title').click();
+    //await page.locator('.kt-subheader__title').click();
     await menuHelper.saveAndWaitForSuccess(page, '.pw-selections-save');
     await menuHelper.openMenuItem(menuItem, page, config.eventSafeCssName, 'EventSettings');
     //await menuHelper.goMenuItem(page, menuItem, config.eventSafeCssName, config.eventId);

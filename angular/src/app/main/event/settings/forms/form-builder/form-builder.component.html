@@ -1,25 +1,37 @@
 <div [@routerTransition]>
-    <sub-header title="{{formName}}">
+    <sub-header title="{{ formName }}">
         <div role="actions">
-            <button class="btn btn-secondary" routerLink="../../manage">
-                <i class="flaticon-app"></i> {{l("RegistrationFormManage")}}
+            <button class="btn btn-secondary pw-btn-forms-builder-manage" routerLink="../../manage">
+                <i class="flaticon-app"></i>
+                {{ l('RegistrationFormManage') }}
             </button>
             <span class="kt-subheader__desc">
                 <i class="la la-wrench"></i>
-                {{l("RegistrationFormBuild")}}
+                {{ l('RegistrationFormBuild') }}
             </span>
-            <button class="btn btn-secondary"
+            <button
+                class="btn btn-secondary"
                 *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Design')"
-                [routerLink]="['../../design', formId]">
-                <i class="la la-magic"></i> {{l("RegistrationFormDesign")}}
+                [routerLink]="['../../design', formId]"
+            >
+                <i class="la la-magic"></i>
+                {{ l('RegistrationFormDesign') }}
             </button>
-            <button class="btn btn-secondary"
+            <button
+                class="btn btn-secondary"
                 *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Preview')"
-                [routerLink]="['../../preview', formId]">
-                <i class="la la-eye"></i> {{l("RegistrationFormPreview")}}
+                [routerLink]="['../../preview', formId]"
+            >
+                <i class="la la-eye"></i>
+                {{ l('RegistrationFormPreview') }}
             </button>
-            <button class="btn btn-lg btn-primary" [buttonBusy]="saving" (click)="saveFormDefinition()">
-                <i class="la la-save"></i> {{l("Save")}}
+            <button
+                class="btn btn-lg btn-primary pw-forms-build-save"
+                [buttonBusy]="saving"
+                (click)="saveFormDefinition()"
+            >
+                <i class="la la-save"></i>
+                {{ l('Save') }}
             </button>
         </div>
     </sub-header>
@@ -28,46 +40,43 @@
         <div class="card m-3 p-3 shadow-sm">
             <div class="card-body">
                 <div class="alert alert-info d-block d-lg-none">
-                    {{l("PleaseUseDesktopForThisPage")}}
+                    {{ l('PleaseUseDesktopForThisPage') }}
                 </div>
 
                 <div class="builder-container d-none d-lg-block">
-
                     <div class="toolbox-container">
                         <registration-toolbox [toolboxFields]="toolboxFields"></registration-toolbox>
                     </div>
 
                     <div class="workspace-container">
-
                         <!-- Begin Steps -->
-                        <registration-step-list [registerSteps]="formDefinition?.steps" (onDelete)="resetToolbox()"
-                            (onChange)="isDirty = true"></registration-step-list>
+                        <registration-step-list
+                            [registerSteps]="formDefinition?.steps"
+                            (onDelete)="resetToolbox()"
+                            (onChange)="isDirty = true"
+                        ></registration-step-list>
                         <!-- End Steps -->
-
 
                         <div class="card m-3 p-3 shadow-sm light bg-inverse" *ngIf="formDefinition">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <h3>Summary Page
+                                    <h3>
+                                        Summary Page
                                         <small>Example</small>
                                     </h3>
-                                    <div class="card-subtitle text-muted">
-
-                                    </div>
+                                    <div class="card-subtitle text-muted"></div>
                                 </div>
-                                <div class="card-toolbar">
-                                </div>
+                                <div class="card-toolbar"></div>
                             </div>
                             <div class="card-body form">
-                                <app-wysiwyg name="summaryPageContent"
-                                    [(ngModel)]="formDefinition.content.summaryPageContent">
-                                </app-wysiwyg>
+                                <app-wysiwyg
+                                    name="summaryPageContent"
+                                    [(ngModel)]="formDefinition.content.summaryPageContent"
+                                ></app-wysiwyg>
 
                                 <div id="summary-screen-preview">
                                     <div class="row">
-                                        <div class="col-md-6 col-sm-12">
-
-                                        </div>
+                                        <div class="col-md-6 col-sm-12"></div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-12 col-sm-12">
@@ -76,9 +85,7 @@
                                                     <div class="card-title">
                                                         <h3>
                                                             Shopping Cart
-                                                            <small>
-                                                                Example
-                                                            </small>
+                                                            <small>Example</small>
                                                         </h3>
                                                     </div>
                                                 </div>
@@ -87,31 +94,21 @@
                                                         <table class="table table-hover table-bordered table-striped">
                                                             <thead>
                                                                 <tr>
+                                                                    <th>Product</th>
+                                                                    <th>Price</th>
+                                                                    <th>Quantity</th>
 
-                                                                    <th> Product </th>
-                                                                    <th> Price </th>
-                                                                    <th> Quantity </th>
-
-
-                                                                    <th> Total </th>
+                                                                    <th>Total</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
                                                                 <tr class="package-summary-row">
+                                                                    <td>Example Product</td>
+                                                                    <td>$100</td>
+                                                                    <td>1</td>
 
-                                                                    <td>
-                                                                        Example Product
-                                                                    </td>
-                                                                    <td>
-                                                                        $100
-                                                                    </td>
-                                                                    <td> 1 </td>
-
-                                                                    <td>
-                                                                        $100
-                                                                    </td>
+                                                                    <td>$100</td>
                                                                 </tr>
-
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -120,13 +117,12 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-6"> </div>
+                                        <div class="col-md-6"></div>
                                         <div class="col-md-6">
-
                                             <div class="well mt-3">
                                                 <div class="row static-info align-reverse total">
-                                                    <div class="col-md-8 name"> Grand Total: </div>
-                                                    <div class="col-md-3 value"> $100 </div>
+                                                    <div class="col-md-8 name">Grand Total:</div>
+                                                    <div class="col-md-3 value">$100</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -139,10 +135,8 @@
                             <div class="card-header">
                                 <div class="card-title">
                                     <h3>
-                                        {{l("Payment")}}
-                                        <small>
-                                            Example
-                                        </small>
+                                        {{ l('Payment') }}
+                                        <small>Example</small>
                                     </h3>
                                 </div>
                             </div>
@@ -153,40 +147,33 @@
                                 <div class="card-title">
                                     <h3>
                                         Confirmation Page
-                                        <small>
-                                            Example
-                                        </small>
+                                        <small>Example</small>
                                     </h3>
                                 </div>
-                                <div class="card-toolbar">
-                                </div>
+                                <div class="card-toolbar"></div>
                             </div>
                             <div class="card-body form">
-                                <app-wysiwyg name="confirmationPageContent"
-                                    [(ngModel)]="formDefinition.content.confirmationPageContent"></app-wysiwyg>
+                                <app-wysiwyg
+                                    name="confirmationPageContent"
+                                    [(ngModel)]="formDefinition.content.confirmationPageContent"
+                                ></app-wysiwyg>
                             </div>
                         </div>
                     </div>
 
                     <div class="settings-container">
                         <div *ngIf="currentSelectedField; else nothingSelected" [@fadeInOut]>
-                            <reg-package-group-settings [field]="currentSelectedField">
-                            </reg-package-group-settings>
-                            <reg-selection-group-settings [field]="currentSelectedField">
-                            </reg-selection-group-settings>
+                            <reg-package-group-settings [field]="currentSelectedField"></reg-package-group-settings>
+                            <reg-selection-group-settings [field]="currentSelectedField"></reg-selection-group-settings>
                             <reg-settings [field]="currentSelectedField"></reg-settings>
-                            <reg-validations [field]="currentSelectedField">
-                            </reg-validations>
-                            <reg-visibility [field]="currentSelectedField">
-                            </reg-visibility>
+                            <reg-validations [field]="currentSelectedField"></reg-validations>
+                            <reg-visibility [field]="currentSelectedField"></reg-visibility>
                         </div>
                         <ng-template #nothingSelected>
-                            <div class="note note-info" [@fadeInOut]>{{l("SelectAFieldNote")}}</div>
+                            <div class="note note-info" [@fadeInOut]>{{ l('SelectAFieldNote') }}</div>
                         </ng-template>
                     </div>
-
                 </div>
-
             </div>
         </div>
     </div>

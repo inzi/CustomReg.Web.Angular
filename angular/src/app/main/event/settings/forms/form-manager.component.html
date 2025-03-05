@@ -1,10 +1,14 @@
 <div [@routerTransition]>
-    <sub-header [title]="'FormsSettings' | localize" [description]="'FormsSettingsHeaderInfo' | localize">
+    <sub-header
+        class="pq-form-edit-page"
+        [title]="'FormsSettings' | localize"
+        [description]="'FormsSettingsHeaderInfo' | localize"
+    >
         <div role="actions">
             <ng-container *ngIf="!editingDetailsFor">
                 <button
                     type="button"
-                    class="btn btn-brand"
+                    class="btn btn-brand pw-form-add"
                     [buttonBusy]="saving"
                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Create')"
                     (click)="addForm()"
@@ -17,7 +21,7 @@
                 <!-- TEMP fix : *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delete')" to *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')"-->
                 <ng-container *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')">
                     <button
-                        class="btn-lg btn-primary me-5"
+                        class="btn-lg btn-primary me-5 pw-form-cancelSwap"
                         *ngIf="swapEnabled && swappingForm1 === editingDetailsFor"
                         (click)="cancelSwap()"
                     >
@@ -25,12 +29,16 @@
                         {{ l('CancelSwap') }}
                     </button>
                     <div class="btn-group" dropdown>
-                        <button type="button me-5" dropdownToggle class="btn btn-secondary dropdown-toggle">
+                        <button
+                            type="button me-5 pw-form-manage"
+                            dropdownToggle
+                            class="btn btn-secondary dropdown-toggle"
+                        >
                             {{ l('ManageForm') }}
                         </button>
                         <ul class="dropdown-menu pull-right" *dropdownMenu>
                             <li *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')">
-                                <a (click)="copy()">{{ l('CopyForm') }}</a>
+                                <a class="pw-form-copy" (click)="copy()">{{ l('CopyForm') }}</a>
                             </li>
                             <li
                                 *ngIf="
@@ -38,17 +46,19 @@
                                     permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')
                                 "
                             >
-                                <a (click)="swap(editingDetailsFor)">{{ l('SwapForm') }}</a>
+                                <a (click)="swap(editingDetailsFor)" class="pw-form-swap">{{ l('SwapForm') }}</a>
                             </li>
                             <li class="divider"></li>
                             <li *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Delete')">
-                                <a (click)="delete()">{{ l('DeleteForm') }}</a>
+                                <a (click)="delete()" class="pw-form-delete">{{ l('DeleteForm') }}</a>
                             </li>
                         </ul>
                     </div>
                 </ng-container>
-                <button class="btn btn-success btn-lg me-5 ms-5" (click)="save()">{{ l('Save') }}</button>
-                <button class="btn btn-secondary" (click)="editingDetailsFor = null">{{ l('Cancel') }}</button>
+                <button class="btn btn-success btn-lg me-5 ms-5 pw-form-save" (click)="save()">{{ l('Save') }}</button>
+                <button class="btn btn-secondary pw-form-cancel" (click)="editingDetailsFor = null">
+                    {{ l('Cancel') }}
+                </button>
             </ng-container>
         </div>
     </sub-header>
@@ -67,7 +77,7 @@
                             <div class="card-header">
                                 <div class="card-title">
                                     <button
-                                        class="btn-lg btn-primary"
+                                        class="btn-lg btn-primary pw-form-saveSwap"
                                         *ngIf="swapEnabled && swappingForm1 != form"
                                         (click)="saveSwap(form)"
                                     >
@@ -75,11 +85,13 @@
                                         {{ l('Swap') }}
                                     </button>
                                     {{ form.name }}
-                                    <span class="badge badge-secondary mx-3">{{ getFormTypeName(form.type) }}</span>
+                                    <span class="badge badge-secondary mx-3 pw-form-type">
+                                        {{ getFormTypeName(form.type) }}
+                                    </span>
                                     <!-- TEMP FIX:  *ngIf="!editingDetailsFor && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails', 'Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delet 'Pages.Tenant.Event.Settings.FormManagement.Delete', 'Pages.Tenant.Event.Settings.FormManagement.Analytics')" to  *ngIf="!editingDetailsFor && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails', 'Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delete', 'Pages.Tenant.Event.Settings.FormManagement.Analytics')"-->
                                     <button
                                         type="button"
-                                        class="btn btn-sm btn-secondary ml-3"
+                                        class="btn btn-sm btn-secondary ml-3 pw-form-edit"
                                         (click)="editDetails(form)"
                                         *ngIf="
                                             !editingDetailsFor &&
@@ -92,7 +104,9 @@
 
                                 <div class="card-subtitle mb-2 text-muted" *ngIf="form.type === formTypes.Public">
                                     <div *ngIf="form.active; else inactive">
-                                        <span class="badge bg-warning text-dark mx-3">{{ l('Active') }}</span>
+                                        <span class="badge bg-warning text-dark mx-3 pw-form-active">
+                                            {{ l('Active') }}
+                                        </span>
                                         <span class="" *ngIf="form.activeUntil !== undefined">
                                             <i class="la la-calendar"></i>
                                             {{ l('ActiveUntil') }}:
@@ -122,7 +136,7 @@
                                         <input type="text" class="form-control" [value]="form.url" #formUrl readonly />
                                         <span class="input-group-btn">
                                             <button
-                                                class="btn btn-secondary"
+                                                class="btn btn-secondary pw-form-copyurl"
                                                 [class.btn-success]="form.copiedUrl"
                                                 type="button"
                                                 [ngxClipboard]="formUrl"
@@ -142,14 +156,14 @@
                                     {{ l('RegistrationFormBuild') }}
                                 </a>
                                 <a
-                                    class="card-link"
+                                    class="card-link pw-form-design"
                                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Design')"
                                     [routerLink]="['../design', form.id]"
                                 >
                                     {{ l('RegistrationFormDesign') }}
                                 </a>
                                 <a
-                                    class="card-link"
+                                    class="card-link pw-form-preview"
                                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Preview')"
                                     [routerLink]="['../preview', form.id]"
                                 >

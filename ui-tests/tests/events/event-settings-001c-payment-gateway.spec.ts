@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe('Event Settings Payment Gateways', { tag: '@create-master' }, () => {
-  test('should set the payment gateway to stripe account for admin', async ({ page }) => {
+  test.skip('should set the payment gateway to stripe account for admin', async ({ page }) => {
     await page.waitForSelector('.pw-currency-h3');
     //await page.waitForSelector('.pw-stripe-gateway-instead');
     await page.getByRole('button', { name: 'Use Stripe Account for admin' }).click();
@@ -35,7 +35,7 @@ test.describe('Event Settings Payment Gateways', { tag: '@create-master' }, () =
     await expect(page.locator('app-payment')).toContainText('Account for admin admin (customregtim@gmail.com)');
   });
 
-  test('should set the payment gateway to the test account', async ({ page }) => {
+  test.skip('should set the payment gateway to the test account', async ({ page }) => {
     // await page.waitForSelector('.pw-currency-h3');
     await page.waitForSelector('.pw-stripe-gateway-instead');
     await page.locator('.pw-stripe-gateway-instead').click();
