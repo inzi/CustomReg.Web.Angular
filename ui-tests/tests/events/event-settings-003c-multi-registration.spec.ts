@@ -56,7 +56,7 @@ test.describe('Event Settings Multi-Registration', { tag: '@create-master' }, ()
     await page.locator('.pw-multi-reg-discount-8').click();
     await page.locator('.pw-multi-reg-discount-8').fill('15');
     await page.waitForTimeout(1000);
-    await page.locator('.btn').first().click();
+    await page.locator('.pw-multi-reg-save').click();
     await page.waitForTimeout(1000);
 
     await page.locator('a').filter({ hasText: 'Dashboard' }).nth(1).waitFor();

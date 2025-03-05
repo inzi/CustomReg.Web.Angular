@@ -2,41 +2,53 @@
     <sub-header [title]="'FormsSettings' | localize" [description]="'FormsSettingsHeaderInfo' | localize">
         <div role="actions">
             <ng-container *ngIf="!editingDetailsFor">
-                <button type="button" class="btn btn-brand" [buttonBusy]="saving"
+                <button
+                    type="button"
+                    class="btn btn-brand"
+                    [buttonBusy]="saving"
                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Create')"
-                    (click)="addForm()">
-                    &nbsp; {{l("NewForm")}} &nbsp;
+                    (click)="addForm()"
+                >
+                    &nbsp; {{ l('NewForm') }} &nbsp;
                     <i class="la la-plus"></i>
                 </button>
             </ng-container>
             <ng-container *ngIf="editingDetailsFor">
                 <!-- TEMP fix : *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delete')" to *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')"-->
                 <ng-container *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')">
-                    <button class="btn-lg btn-primary me-5" *ngIf="swapEnabled && swappingForm1 === editingDetailsFor"
-                        (click)="cancelSwap()">
-                        <i class="la la-close"></i> {{l("CancelSwap")}}
+                    <button
+                        class="btn-lg btn-primary me-5"
+                        *ngIf="swapEnabled && swappingForm1 === editingDetailsFor"
+                        (click)="cancelSwap()"
+                    >
+                        <i class="la la-close"></i>
+                        {{ l('CancelSwap') }}
                     </button>
                     <div class="btn-group" dropdown>
                         <button type="button me-5" dropdownToggle class="btn btn-secondary dropdown-toggle">
-                            {{l("ManageForm")}}
+                            {{ l('ManageForm') }}
                         </button>
                         <ul class="dropdown-menu pull-right" *dropdownMenu>
                             <li *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')">
-                                <a (click)="copy()"> {{l("CopyForm")}} </a>
+                                <a (click)="copy()">{{ l('CopyForm') }}</a>
                             </li>
                             <li
-                                *ngIf="forms.length > 1 && permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')">
-                                <a (click)="swap(editingDetailsFor)"> {{l("SwapForm")}} </a>
+                                *ngIf="
+                                    forms.length > 1 &&
+                                    permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')
+                                "
+                            >
+                                <a (click)="swap(editingDetailsFor)">{{ l('SwapForm') }}</a>
                             </li>
-                            <li class="divider"> </li>
+                            <li class="divider"></li>
                             <li *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Delete')">
-                                <a (click)="delete()"> {{l("DeleteForm")}} </a>
+                                <a (click)="delete()">{{ l('DeleteForm') }}</a>
                             </li>
                         </ul>
                     </div>
                 </ng-container>
-                <button class="btn btn-success btn-lg me-5 ms-5" (click)="save()">{{l("Save")}}</button>
-                <button class="btn btn-secondary" (click)="editingDetailsFor = null">{{l("Cancel")}}</button>
+                <button class="btn btn-success btn-lg me-5 ms-5" (click)="save()">{{ l('Save') }}</button>
+                <button class="btn btn-secondary" (click)="editingDetailsFor = null">{{ l('Cancel') }}</button>
             </ng-container>
         </div>
     </sub-header>
@@ -44,42 +56,58 @@
     <div [class]="containerClass" [busyIf]="loading || saving">
         <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
-
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="card m-3 p-3 shadow-sm" *ngFor="let form of forms"
+                        <div
+                            class="card m-3 p-3 shadow-sm"
+                            *ngFor="let form of forms"
                             [class.border-success]="form.active"
-                            [class.greyout]="editingDetailsFor && editingDetailsFor !== form">
+                            [class.greyout]="editingDetailsFor && editingDetailsFor !== form"
+                        >
                             <div class="card-header">
                                 <div class="card-title">
-                                    <button class="btn-lg btn-primary" *ngIf="swapEnabled && swappingForm1 != form"
-                                        (click)="saveSwap(form)">
-                                        <i class="icon-shuffle"></i> {{l("Swap")}}
+                                    <button
+                                        class="btn-lg btn-primary"
+                                        *ngIf="swapEnabled && swappingForm1 != form"
+                                        (click)="saveSwap(form)"
+                                    >
+                                        <i class="icon-shuffle"></i>
+                                        {{ l('Swap') }}
                                     </button>
-                                    {{form.name}}
-                                    <span class="badge badge-secondary mx-3">{{getFormTypeName(form.type)}}</span>
+                                    {{ form.name }}
+                                    <span class="badge badge-secondary mx-3">{{ getFormTypeName(form.type) }}</span>
                                     <!-- TEMP FIX:  *ngIf="!editingDetailsFor && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails', 'Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delet 'Pages.Tenant.Event.Settings.FormManagement.Delete', 'Pages.Tenant.Event.Settings.FormManagement.Analytics')" to  *ngIf="!editingDetailsFor && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails', 'Pages.Tenant.Event.Settings.FormManagement.Copy', 'Pages.Tenant.Event.Settings.FormManagement.Delete', 'Pages.Tenant.Event.Settings.FormManagement.Analytics')"-->
-                                    <button type="button" class="btn btn-sm btn-secondary ml-3"
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-secondary ml-3"
                                         (click)="editDetails(form)"
-                                        *ngIf="!editingDetailsFor && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
-                                        {{l("EditFormDetails")}}
+                                        *ngIf="
+                                            !editingDetailsFor &&
+                                            isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')
+                                        "
+                                    >
+                                        {{ l('EditFormDetails') }}
                                     </button>
                                 </div>
 
                                 <div class="card-subtitle mb-2 text-muted" *ngIf="form.type === formTypes.Public">
                                     <div *ngIf="form.active; else inactive">
-                                        <span class="badge bg-warning text-dark mx-3">{{l("Active")}}</span>
+                                        <span class="badge bg-warning text-dark mx-3">{{ l('Active') }}</span>
                                         <span class="" *ngIf="form.activeUntil !== undefined">
-                                            <i class="la la-calendar"></i> {{l("ActiveUntil")}}:
-                                            {{form.activeUntil | date : 'shortDate' }}
+                                            <i class="la la-calendar"></i>
+                                            {{ l('ActiveUntil') }}:
+                                            {{ form.activeUntil | date: 'shortDate' }}
                                         </span>
                                     </div>
                                     <ng-template #inactive>
                                         <div>
-                                            <span class="badge badge-roundless kt-font-warning">{{l("Inactive")}}</span>
+                                            <span class="badge badge-roundless kt-font-warning">
+                                                {{ l('Inactive') }}
+                                            </span>
                                             <span class="" *ngIf="form.activeUntil !== undefined">
-                                                <i class="la la-calendar"></i> {{l("InactiveSince")}}:
-                                                {{form.activeUntil |  date : 'shortDate' }}
+                                                <i class="la la-calendar"></i>
+                                                {{ l('InactiveSince') }}:
+                                                {{ form.activeUntil | date: 'shortDate' }}
                                             </span>
                                         </div>
                                     </ng-template>
@@ -88,28 +116,45 @@
                             <div class="card-body">
                                 <div class="card-text mb-4">
                                     <div class="m-3" *ngIf="form.description">
-                                        {{form.description}}
+                                        {{ form.description }}
                                     </div>
                                     <div class="input-group" *ngIf="form.type === formTypes.Public">
                                         <input type="text" class="form-control" [value]="form.url" #formUrl readonly />
                                         <span class="input-group-btn">
-                                            <button class="btn btn-secondary" [class.btn-success]="form.copiedUrl"
-                                                type="button" [ngxClipboard]="formUrl"
-                                                (cbOnSuccess)="form.copiedUrl = true">
-                                                <i class="icon-note"></i> {{l("CopyURL")}}
+                                            <button
+                                                class="btn btn-secondary"
+                                                [class.btn-success]="form.copiedUrl"
+                                                type="button"
+                                                [ngxClipboard]="formUrl"
+                                                (cbOnSuccess)="form.copiedUrl = true"
+                                            >
+                                                <i class="icon-note"></i>
+                                                {{ l('CopyURL') }}
                                             </button>
                                         </span>
                                     </div>
                                 </div>
-                                <a class="card-link"
+                                <a
+                                    class="card-link pw-form-build"
                                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Build')"
-                                    [routerLink]="['../build', form.id]">{{l("RegistrationFormBuild")}}</a>
-                                <a class="card-link"
+                                    [routerLink]="['../build', form.id]"
+                                >
+                                    {{ l('RegistrationFormBuild') }}
+                                </a>
+                                <a
+                                    class="card-link"
                                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Design')"
-                                    [routerLink]="['../design', form.id]">{{l("RegistrationFormDesign")}}</a>
-                                <a class="card-link"
+                                    [routerLink]="['../design', form.id]"
+                                >
+                                    {{ l('RegistrationFormDesign') }}
+                                </a>
+                                <a
+                                    class="card-link"
                                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Preview')"
-                                    [routerLink]="['../preview', form.id]">{{l("RegistrationFormPreview")}}</a>
+                                    [routerLink]="['../preview', form.id]"
+                                >
+                                    {{ l('RegistrationFormPreview') }}
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -118,78 +163,119 @@
                             <div class="card-header">
                                 <div class="card-title">
                                     <h3 *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
-                                        <input type="text" class="form-control todo-taskbody-tasktitle" name="name"
-                                            [(ngModel)]="modelToSave.name" placeholder="Form Name...">
+                                        <input
+                                            type="text"
+                                            class="form-control todo-taskbody-tasktitle"
+                                            name="name"
+                                            [(ngModel)]="modelToSave.name"
+                                            placeholder="Form Name..."
+                                        />
                                     </h3>
                                 </div>
                             </div>
                             <div class="card-body">
-
-                                <div class="row mb-3"
-                                    *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
+                                <div
+                                    class="row mb-3"
+                                    *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')"
+                                >
                                     <div class="col-md-12">
-                                        <textarea class="form-control todo-taskbody-taskdesc" rows="3"
-                                            name="description" [(ngModel)]="modelToSave.description"
-                                            placeholder="Form Description..."></textarea>
+                                        <textarea
+                                            class="form-control todo-taskbody-taskdesc"
+                                            rows="3"
+                                            name="description"
+                                            [(ngModel)]="modelToSave.description"
+                                            placeholder="Form Description..."
+                                        ></textarea>
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
-                                    <div class="col-md-6"
-                                        *ngIf="modelToSave.type === formTypes.Public && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
+                                    <div
+                                        class="col-md-6"
+                                        *ngIf="
+                                            modelToSave.type === formTypes.Public &&
+                                            isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')
+                                        "
+                                    >
                                         <div dropdown class="input-group">
                                             <div class="input-group-prepend open">
-                                                <button dropdownToggle type="button" class="btn dropdown-toggle"
+                                                <button
+                                                    dropdownToggle
+                                                    type="button"
+                                                    class="btn dropdown-toggle"
                                                     [class.btn-success]="modelToSave.isActive"
-                                                    [class.btn-warning]="!modelToSave.isActive">
-                                                    {{ modelToSave.isActive ? l("Active") : l("Inactive") }}
+                                                    [class.btn-warning]="!modelToSave.isActive"
+                                                >
+                                                    {{ modelToSave.isActive ? l('Active') : l('Inactive') }}
                                                 </button>
                                                 <ul *dropdownMenu class="dropdown-menu">
                                                     <li>
-                                                        <a (click)="modelToSave.isActive = true"> {{l("Active")}} </a>
+                                                        <a (click)="modelToSave.isActive = true">{{ l('Active') }}</a>
                                                     </li>
                                                     <li>
-                                                        <a (click)="modelToSave.isActive = false"> {{l("Inactive")}}
+                                                        <a (click)="modelToSave.isActive = false">
+                                                            {{ l('Inactive') }}
                                                         </a>
                                                     </li>
                                                 </ul>
                                             </div>
-                                            <input type="text" class="form-control" *ngIf="modelToSave.isActive"
-                                                #activeUntil name="activeUntil" [(ngModel)]="modelToSave.activeUntil"
-                                                [placeholder]="l('ActiveUntil...')" bsDatepicker>
+                                            <input
+                                                type="text"
+                                                class="form-control"
+                                                *ngIf="modelToSave.isActive"
+                                                #activeUntil
+                                                name="activeUntil"
+                                                [(ngModel)]="modelToSave.activeUntil"
+                                                [placeholder]="l('ActiveUntil...')"
+                                                bsDatepicker
+                                            />
                                             <span class="input-group-addon" *ngIf="modelToSave.isActive">
-                                                <i class="la la-question-circle" [tooltip]="l('ActiveUntilTooltip')"
-                                                    container="body"></i>
+                                                <i
+                                                    class="la la-question-circle"
+                                                    [tooltip]="l('ActiveUntilTooltip')"
+                                                    container="body"
+                                                ></i>
                                             </span>
                                         </div>
                                     </div>
                                     <div class="col-md-12" *ngIf="!modelToSave.isActive || modelToSave.activeUntil">
                                         <label>Inactive Form HTML Content</label>
-                                        <app-wysiwyg name="inactiveHtmlContent"
-                                            [(ngModel)]="modelToSave.inactiveHtmlContent"></app-wysiwyg>
+                                        <app-wysiwyg
+                                            name="inactiveHtmlContent"
+                                            [(ngModel)]="modelToSave.inactiveHtmlContent"
+                                        ></app-wysiwyg>
                                     </div>
                                 </div>
 
-                                <div class="mt-5"
-                                    *ngIf="editingDetailsFor.type != formTypes.CreateAttendee && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
+                                <div
+                                    class="mt-5"
+                                    *ngIf="
+                                        editingDetailsFor.type != formTypes.CreateAttendee &&
+                                        isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')
+                                    "
+                                >
                                     <form-analytics-settings [form]="editingDetailsFor"></form-analytics-settings>
                                 </div>
-                                <div class="mt-5"
-                                    *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
+                                <div
+                                    class="mt-5"
+                                    *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')"
+                                >
                                     <form-payment-settings [form]="editingDetailsFor"></form-payment-settings>
                                 </div>
-                                <div class="mt-5"
-                                    *ngIf="editingDetailsFor.type != formTypes.CreateAttendee && isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')">
+                                <div
+                                    class="mt-5"
+                                    *ngIf="
+                                        editingDetailsFor.type != formTypes.CreateAttendee &&
+                                        isGranted('Pages.Tenant.Event.Settings.FormManagement.EditDetails')
+                                    "
+                                >
                                     <form-social-settings [form]="editingDetailsFor"></form-social-settings>
                                 </div>
-
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-
 </div>

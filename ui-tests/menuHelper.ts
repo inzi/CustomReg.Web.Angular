@@ -110,22 +110,25 @@ class menuHelper {
   public static async expandEventSettings(page: Page, eventSafeCssName: string) {
     var _eventSettingsMenuCSS = '.pw-menu-li-parent-' + eventSafeCssName + '-name-EventSettings';
     var _eventSettingsMenuCSSOpen = 'pw-menu-li-parent-' + eventSafeCssName + '-name-EventSettings';
-    // console.log('looking for', _eventSettingsMenuCSS);
+    // console.log('looking for _eventSettingsMenuCSS', _eventSettingsMenuCSS);
+    // console.log('looking for _eventSettingsMenuCSSOpen', _eventSettingsMenuCSSOpen);
 
-    while (!(await page.locator(_eventSettingsMenuCSS).isVisible())) {
-      // console.log('Event Settings not visible, expanding root');
-      await this.expandRootEventMenu(page, eventSafeCssName);
-      await page.waitForTimeout(500);
-    }
+    // while (!(await page.locator(_eventSettingsMenuCSS).isVisible())) {
+    //   console.log('Event Settings not visible, expanding root');
+    //   await this.expandRootEventMenu(page, eventSafeCssName);
+    //   await page.waitForTimeout(500);
+    // }
 
     //kt-menu__item kt-menu__item--submenu kt-menu__item--open kt-menu__item--active pw-menu-li-parent-2024-05-06-12-25-42-event-name-EventSettings ng-star-inserted
 
-    while (!(await page.locator(_eventSettingsMenuCSSOpen).isVisible())) {
-      // console.log('Event Settings not expanded, clicking to expand', _eventSettingsMenuCSSOpen);
-      await page.locator(_eventSettingsMenuCSS).click();
-      await page.waitForTimeout(500);
-    }
-    // await page.locator(_eventSettingsMenuCSS).click();
+    // var count = 0;
+    // while (!((await page.locator(_eventSettingsMenuCSSOpen).isVisible()) || count < 10)) {
+    //   // console.log('Event Settings not expanded, clicking to expand', _eventSettingsMenuCSSOpen);
+    //   await page.locator(_eventSettingsMenuCSS).click();
+    //   await page.waitForTimeout(500);
+    //   count++;
+    // }
+    await page.locator(_eventSettingsMenuCSS).click();
   }
 
   public static async waitForDashboard(page: Page, eventSafeCssName: string) {
@@ -164,11 +167,11 @@ class menuHelper {
     // }
     await this.expandEventSettings(page, eventSafeCssName);
     await page.waitForTimeout(500);
-    while (!(await page.locator(_menuLIItemCSS).isVisible())) {
-      // while (!await page.locator(_menuLIItemCSS).isVisible() && !await this.EventSettingReady(page, eventSafeCssName)) {
-      await this.expandEventSettings(page, eventSafeCssName);
-      await page.waitForTimeout(300);
-    }
+    // while (!(await page.locator(_menuLIItemCSS).isVisible())) {
+    //   // while (!await page.locator(_menuLIItemCSS).isVisible() && !await this.EventSettingReady(page, eventSafeCssName)) {
+    //   await this.expandEventSettings(page, eventSafeCssName);
+    //   await page.waitForTimeout(300);
+    // }
     await page.waitForTimeout(50);
     // console.log('openMenuItem clicking', stringToClick);
     // await page.locator(_menuLIItemCSS).click();
