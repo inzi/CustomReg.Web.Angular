@@ -14,7 +14,7 @@
                             <div class="card-header">
                                 <div class="card-title">
                                     <span class="me-3">
-                                        <i class="la la-filter"></i>
+                                        <i class="la la-filter la-lg"></i>
                                     </span>
                                     <h3 class="">
                                         {{l("ReportFilters")}}
@@ -22,7 +22,7 @@
                                 </div>
                                 <div class="card-toolbar">
                                     <button type="button" class="btn btn-circle btn-secondary" (click)="resetFilters()">
-                                        <i class="la la-undo"></i> {{l("Reset")}}</button>
+                                        <i class="la la-undo la-lg"></i> {{l("Reset")}}</button>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -61,6 +61,9 @@
                         <div class="card m-3 p-3 shadow-sm" *ngIf="packages?.length">
                             <div class="card-header">
                                 <div class="card-title">
+                                    <span>
+                                        <i class="la la-shopping-cart la-lg me-3"></i>&nbsp;
+                                    </span>
                                     <h3>
                                         {{l("Packages")}}
                                     </h3>
@@ -73,14 +76,14 @@
                                         [tooltip]="packagesPricePointsExpanded ? l('DrillUp') : l('DrillDown')"
                                         container="body">
                                         <i
-                                            [class]="packagesPricePointsExpanded ? 'la la-level-up' : 'la la-level-down'"></i>
+                                            [class]="packagesPricePointsExpanded ? 'la la-level-up la-lg' : 'la la-level-down la-lg'"></i>
                                     </button>
                                     <button type="button" 
                                         class="btn btn-outline btn-outline-success btn-active-light-success" 
                                         (click)="exportPackagesToCSV()"
                                         [tooltip]="'You can export both collapsed and expanded versions of this table based on what it is currently set to when you click the export button.'"
                                         container="body">
-                                        <i class="la la-file-excel"></i> 
+                                        <i class="la la-file-excel la-lg"></i> 
                                         {{l("ExportToExcel")}}
                                     </button>
                                 </div>
@@ -168,6 +171,9 @@
                         <div class="card m-2 p-3 shadow-sm" *ngIf="selections?.length">
                             <div class="card-header">
                                 <div class="card-title">
+                                    <span>
+                                        <i class="la la-check-square la-lg me-3"></i>&nbsp;
+                                    </span>
                                     <h3>
                                         {{l("Selections")}}
                                     </h3>
@@ -179,14 +185,14 @@
                                         [tooltip]="selectionsPricePointsExpanded ? l('DrillUp') : l('DrillDown')"
                                         container="body">
                                         <i
-                                            [class]="selectionsPricePointsExpanded ? 'la la-level-up' : 'la la-level-down'"></i>
+                                            [class]="selectionsPricePointsExpanded ? 'la la-level-up la-lg' : 'la la-level-down la-lg'"></i>
                                     </button>
                                     <button type="button" 
                                         class="btn btn-outline btn-outline-success btn-active-light-success" 
                                         (click)="exportSelectionsToCSV()"
                                         [tooltip]="'You can export both collapsed and expanded versions of this table based on what it is currently set to when you click the export button.'"
                                         container="body">
-                                        <i class="la la-file-excel"></i> 
+                                        <i class="la la-file-excel la-lg"></i> 
                                         {{l("ExportToExcel")}}
                                 </button>
                                 </div>
@@ -278,7 +284,7 @@
                             <div class="card-header">
                                 <div class="card-title">
                                     <span>
-                                        <i class="la la-ticket me-3"></i>&nbsp;
+                                        <i class="la la-ticket la-lg me-3"></i>&nbsp;
                                     </span>
                                     <h3>
                                         {{l("Tickets")}} <span class="badge badge-secondary">{{ticketsCount}}</span>
@@ -290,7 +296,7 @@
                                         class="btn btn-outline btn-outline-success btn-active-light-success" 
                                         (click)="exportTicketsToCSV()"
                                         container="body">
-                                        <i class="la la-file-excel"></i> 
+                                        <i class="la la-file-excel la-lg"></i> 
                                         {{l("ExportToExcel")}}
                                     </button>
                                 </div>
