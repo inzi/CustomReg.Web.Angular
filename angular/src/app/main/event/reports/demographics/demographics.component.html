@@ -91,10 +91,17 @@
                                 <div class="card-toolbar d-print-none">
                                     <button type="button" class="btn btn-circle btn-secondary" (click)="collapseAll()"
                                         tooltip="Collapse ALl">
-                                        <i class="la la-level-up"></i></button>
+                                        <i class="la la-level-up"></i>
+                                    </button>
                                     <button type="button" class="btn btn-circle btn-secondary" (click)="expandAll()"
                                         tooltip="Expand ALl">
-                                        <i class="la la-level-down"></i></button>
+                                        <i class="la la-level-down"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-outline btn-outline-success btn-active-light-success" (click)="exportToExcel()"
+                                        tooltip="This button will only export elements in the table that are currently visible. If you want to include all details of a demographic question, make sure the question is expanded before exporting.">
+                                        <i class="la la-file-excel-o"></i>
+                                        {{l("ExportToExcel")}}
+                                    </button>
                                 </div>
                             </div>
                             <div class="card-body">

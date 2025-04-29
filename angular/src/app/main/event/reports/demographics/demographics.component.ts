@@ -121,5 +121,44 @@ export class DemographicsComponent extends AppComponentBase implements OnInit {
         this.questions.forEach(q => q.collapsed = false);
     }
 
-
+    exportToExcel(): void {
+        const csvData = [];
+        const headers = ['Question', 'Answer', 'Responses'];
+        csvData.push(headers);
+        this.questions.forEach(question => {
+            // Add the question row
+            csvData.push([question.prompt, '', question.total]);
+            // Only add answers if the question is expanded
+            if (!question.collapsed) {
+                question.answers.forEach(answer => {
+                    if (this.showOtherAnswers || !answer.isOther) {
+                        csvData.push([
+                            '',
+                            answer.prompt + (answer.isOther ? ' (Other)' : ''),
+                            answer.count
+                        ]);
+                    }
+                });
+                // Add other responses count if not showing other answers
+                if (!this.showOtherAnswers && question.otherResponsesCount > 0) {
+                    csvData.push(['', 'Other', question.otherResponsesCount]);
+                }
+            }
+        });
+        this.downloadCSV(csvData, 'demographics-report.csv');
+    }
+    private downloadCSV(csvData: any[], filename: string): void {
+        const csvContent = csvData.map(row => row.map(cell => `"${cell}"`).join(',')).join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = window.URL.createObjectURL(blob);
+        link.href = url;
+        link.download = filename;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+    }
+    
 }
