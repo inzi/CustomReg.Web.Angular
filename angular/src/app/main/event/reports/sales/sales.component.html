@@ -75,6 +75,14 @@
                                         <i
                                             [class]="packagesPricePointsExpanded ? 'la la-level-up' : 'la la-level-down'"></i>
                                     </button>
+                                    <button type="button" 
+                                        class="btn btn-outline btn-outline-success btn-active-light-success" 
+                                        (click)="exportPackagesToCSV()"
+                                        [tooltip]="'You can export both collapsed and expanded versions of this table based on what it is currently set to when you click the export button.'"
+                                        container="body">
+                                        <i class="la la-file-excel"></i> 
+                                        {{l("ExportToExcel")}}
+                                    </button>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -173,6 +181,14 @@
                                         <i
                                             [class]="selectionsPricePointsExpanded ? 'la la-level-up' : 'la la-level-down'"></i>
                                     </button>
+                                    <button type="button" 
+                                        class="btn btn-outline btn-outline-success btn-active-light-success" 
+                                        (click)="exportSelectionsToCSV()"
+                                        [tooltip]="'You can export both collapsed and expanded versions of this table based on what it is currently set to when you click the export button.'"
+                                        container="body">
+                                        <i class="la la-file-excel"></i> 
+                                        {{l("ExportToExcel")}}
+                                </button>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -268,6 +284,15 @@
                                         {{l("Tickets")}} <span class="badge badge-secondary">{{ticketsCount}}</span>
 
                                     </h3>
+                                </div>
+                                <div class="card-toolbar d-print-none">
+                                    <button type="button" 
+                                        class="btn btn-outline btn-outline-success btn-active-light-success" 
+                                        (click)="exportTicketsToCSV()"
+                                        container="body">
+                                        <i class="la la-file-excel"></i> 
+                                        {{l("ExportToExcel")}}
+                                    </button>
                                 </div>
                             </div>
                             <div class="card-body">
