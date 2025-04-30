@@ -6,9 +6,12 @@
         </span>
     </label>
     <div class="other-input" *ngIf="showOtherTextbox">
-        <input type="text" class="form-control" [formControl]="otherAnswer" />
-        <div class="form-control-feedback" *ngIf="otherAnswer.touched && otherAnswer.hasError('required')">
-            Required. 
+        <input type="text" 
+               class="form-control" 
+               [formControl]="otherAnswer"
+               [ngClass]="{'is-invalid': isOtherInvalid, 'is-valid': !isOtherInvalid && otherAnswer.touched}" />
+        <div class="invalid-feedback" *ngIf="isOtherInvalid">
+            Please provide a value for "Other".
         </div>
     </div>
 </form>
