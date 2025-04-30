@@ -12,9 +12,7 @@
         </ng-container>
     </select>
 
-    <div class="other-input" *ngIf="showOtherTextbox" [ngClass]="{
-        'is-invalid': field.control.touched && field.control.invalid,
-        'is-valid': field.control.touched && field.control.valid }">
+    <div class="other-input" *ngIf="showOtherTextbox">
         <input type="text" class="form-control mt-3" [formControl]="otherAnswer" [ngClass]="{
             'is-invalid': field.control.touched && field.control.invalid,
             'is-valid': field.control.touched && field.control.valid }" />
