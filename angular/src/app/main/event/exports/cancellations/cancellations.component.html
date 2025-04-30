@@ -29,9 +29,11 @@
                 </button> -->
 
                 <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()"
-                    [disabled]="!enabledColumns?.length" [buttonBusy]="exporting"
+                    [disabled]="!enabledColumns?.length || !this.flexGrid?.itemsSource.length || !data?.length" 
+                    [buttonBusy]="exporting"
                     [busyText]="l('SavingWithThreeDot')">
-                    <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}
+                    <i class="la la-file-excel-o"></i> 
+                    {{l("ExportToExcel")}}
                 </button>
             </div>
         </div>
