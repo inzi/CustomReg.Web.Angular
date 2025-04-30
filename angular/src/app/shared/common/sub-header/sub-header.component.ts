@@ -21,6 +21,7 @@ export class BreadcrumbItem {
 @Component({
     selector: 'sub-header',
     templateUrl: './sub-header.component.html',
+    styleUrls: ['./sub-header.component.less']
 })
 export class SubHeaderComponent extends AppComponentBase {
     @Input() title: string;
