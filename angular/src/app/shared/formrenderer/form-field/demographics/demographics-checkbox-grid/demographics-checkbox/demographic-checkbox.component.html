@@ -1,10 +1,14 @@
 <form [formGroup]="formGroup">
-    <label class="form-check form-switch form-check-custom form-check-solid">
+    <label class="form-check form-check-custom d-block mb-3">
         <input type="checkbox" class="form-check-input" [formControl]="selected" />
-        <span class="form-check-label">{{ field.description.text }}</span>
+        <span class="form-check-label">
+            {{ field.description.text }}
+        </span>
     </label>
     <div class="other-input" *ngIf="showOtherTextbox">
         <input type="text" class="form-control" [formControl]="otherAnswer" />
-        <div class="form-control-feedback" *ngIf="otherAnswer.touched && otherAnswer.hasError('required')">Required. </div>
+        <div class="form-control-feedback" *ngIf="otherAnswer.touched && otherAnswer.hasError('required')">
+            Required. 
+        </div>
     </div>
 </form>
