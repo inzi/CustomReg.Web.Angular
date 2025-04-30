@@ -2,7 +2,9 @@
     <select class="form-control kt-input kt-input--air" formControlName="demographicAnswer" [ngClass]="{
         'is-invalid': field.control.touched && field.control.invalid,
         'is-valid': field.control.touched && field.control.valid }">
-        <option value="">{{field.description.placeholder}}</option>
+        <option value="">
+            {{field.description.placeholder}}
+        </option>
         <ng-container *ngFor="let child of field.children">
             <option *ngIf="child.visible" [value]="child.name()" [disabled]="child.disabled">
                 {{child.name()}}
@@ -10,9 +12,14 @@
         </ng-container>
     </select>
 
-    <div class="other-input" *ngIf="showOtherTextbox">
-        <input type="text" class="form-control" [formControl]="otherAnswer" />
-        <div class="form-control-feedback" *ngIf="otherAnswer.touched && otherAnswer.hasError('required')">Required.
+    <div class="other-input" *ngIf="showOtherTextbox" [ngClass]="{
+        'is-invalid': field.control.touched && field.control.invalid,
+        'is-valid': field.control.touched && field.control.valid }">
+        <input type="text" class="form-control mt-3" [formControl]="otherAnswer" [ngClass]="{
+            'is-invalid': field.control.touched && field.control.invalid,
+            'is-valid': field.control.touched && field.control.valid }" />
+        <div class="form-control-feedback" *ngIf="field.control.touched && field.control.invalid">
+            
         </div>
     </div>
 </form>

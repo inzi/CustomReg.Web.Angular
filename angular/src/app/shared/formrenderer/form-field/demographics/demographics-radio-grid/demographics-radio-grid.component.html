@@ -2,7 +2,10 @@
   <div class="kt-radio-list pt-4">
     <ng-container *ngFor="let child of field.children; let i = index">
       <label *ngIf="child.visible" class="form-check d-block mb-3" [class.mt-radio-disabled]="child.disabled">
-        <input type="radio" class="form-check-input me-4" [name]="field.id" [formControl]="demographicAnswer" [value]="child.description.text" />
+        <input type="radio" class="form-check-input me-4" 
+        [name]="field.id" 
+        [formControl]="demographicAnswer" 
+        [value]="child.description.text" />
         {{child.description.text }}
         <span></span>
       </label>
