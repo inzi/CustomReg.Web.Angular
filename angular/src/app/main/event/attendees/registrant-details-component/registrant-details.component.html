@@ -41,10 +41,15 @@
                 <registrant-print-button [registrant]="registrantDetails" (onPrinted)="printed()">
                 </registrant-print-button>
             </div>
-            <div class="pull-right alert alert-danger" *ngIf="registrantDetails?.salesLedger?.balanceDue" [@fadeInOut]>
-                {{registrantDetails.salesLedger?.balanceDue > 0 ? l("PaymentStatusBalanceOwed") :
-                l("PaymentStatusRefundDue")}}: {{registrantDetails.salesLedger.balanceDue
-                | currency: event.settings.currencyCode }}
+        </div>
+
+        <div class="row mb-3" *ngIf="registrantDetails?.salesLedger?.balanceDue" [@fadeInOut]>
+            <div class="col-12">
+                <div class="alert alert-danger w-100 text-center">
+                    {{registrantDetails.salesLedger?.balanceDue > 0 ? l("PaymentStatusBalanceOwed") :
+                    l("PaymentStatusRefundDue")}}: {{registrantDetails.salesLedger.balanceDue
+                    | currency: event.settings.currencyCode }}
+                </div>
             </div>
         </div>
 
