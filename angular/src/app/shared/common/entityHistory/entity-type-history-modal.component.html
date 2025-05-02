@@ -7,8 +7,8 @@
     aria-labelledby="modal"
     (onShown)="shown()"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
@@ -22,7 +22,8 @@
                             ')'
                     }}
                 </h4>
-                <button type="button" class="btn-close" (click)="close()" [attr.aria-label]="l('Close')">
+                <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                    <i class="fa fa-times fs-1"></i>
                 </button>
             </div>
             <div class="modal-body">
@@ -35,8 +36,8 @@
                         rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
                         [paginator]="false"
                         [lazy]="true"
-                        [responsive]="primengTableHelper.isResponsive"
-                    >
+                        [responsive]="primengTableHelper.isResponsive">
+
                         <ng-template pTemplate="header">
                             <tr>
                                 <th style="width: 15%">
@@ -59,8 +60,8 @@
                                     <button
                                         class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"
                                         (click)="showEntityChangeDetails(record)"
-                                        title="{{ 'Select' | localize }}"
-                                    >
+                                        title="{{ 'Select' | localize }}">
+
                                         <i class="la la-chevron-circle-right" [attr.aria-label]="l('Select')"></i>
                                     </button>
                                 </td>
@@ -90,17 +91,15 @@
                             [totalRecords]="primengTableHelper.totalRecordsCount"
                             [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
                             [showCurrentPageReport]="true"
-                            [currentPageReportTemplate]="
-                                'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount
-                            "
-                        ></p-paginator>
+                            [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount">
+                        </p-paginator>
                     </div>
                 </div>
                 <!--<Primeng-TurboTable-End>-->
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                <button type="button" class="btn btn-secondary" (click)="close()">
                     {{ 'Close' | localize }}
                 </button>
             </div>

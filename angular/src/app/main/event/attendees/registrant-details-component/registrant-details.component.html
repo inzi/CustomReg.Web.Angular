@@ -11,8 +11,11 @@
                     {{registrant?.lastName}}
                 </span>
                 <ng-container *ngIf="registrantDetails?.firstNameAlias || registrantDetails?.lastNameAlias">
-                    ({{registrantDetails.firstNameAlias}} {{registrantDetails.lastNameAlias}}) </ng-container>
-                <small *ngIf="registrant?.type">{{registrant?.type}}</small>
+                    ({{registrantDetails.firstNameAlias}} {{registrantDetails.lastNameAlias}}) 
+                </ng-container>
+                <small *ngIf="registrant?.type">
+                    {{registrant?.type}}
+                </small>
             </span>
         </div>
         <div class="card-toolbar">
