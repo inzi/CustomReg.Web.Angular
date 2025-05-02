@@ -29,17 +29,20 @@
         </div>
     </div>
     <div class="card-body">
-        <div class="top-section mb-3 clearfix d-print-none">
-            <div class="pull-left" *ngIf="registrantDetails && !loading" [@fadeInOut]>
-                <div class="btn-group">
-                    <registrant-status-label [registrant]="registrantDetails" (onModified)="updateStatus($event)">
-                    </registrant-status-label>
+        <div class="top-section mb-3 d-print-none">
+            <div class="d-flex flex-wrap">
+                <div class="me-auto mb-2" *ngIf="registrantDetails && !loading" [@fadeInOut]>
+                    <div class="btn-group w-100">
+                        <registrant-status-label [registrant]="registrantDetails" (onModified)="updateStatus($event)">
+                        </registrant-status-label>
+                    </div>
                 </div>
-            </div>
-            <div class="actions pull-right d-print-none"
-                *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
-                <registrant-print-button [registrant]="registrantDetails" (onPrinted)="printed()">
-                </registrant-print-button>
+                <div class="mb-2" *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                    <div class="w-100">
+                        <registrant-print-button [registrant]="registrantDetails" (onPrinted)="printed()">
+                        </registrant-print-button>
+                    </div>
+                </div>
             </div>
         </div>
 
