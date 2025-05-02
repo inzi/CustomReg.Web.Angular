@@ -231,13 +231,17 @@
             </div>
 
             <div class="row">
-                <dt>{{ "PromoCode" | localize }}
+                <dt>
+                    {{ "PromoCode" | localize }}
                     <button type="button" class="btn btn-icon"
                         *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Edit') && !editingPromoCode"
-                        (click)="editingPromoCode = true"><i class="la la-edit" [tooltip]="l('Edit')"></i></button>
+                        (click)="editingPromoCode = true">
+                        <i class="la la-edit" [tooltip]="l('Edit')"></i>
+                    </button>
                 </dt>
                 <ng-container *ngIf="!editingPromoCode; else editingPromoCodeTemplate">
-                    <dl>{{ registrantDetails.promoCodeCode }}
+                    <dl>
+                        {{ registrantDetails.promoCodeCode }}
                         <i *ngIf="registrantDetails.promoCodeDescription" class="la la-question-circle"
                             [tooltip]="registrantDetails.promoCodeDescription"></i>
                     </dl>
@@ -247,9 +251,12 @@
                         <div class="input-group">
                             <input type="text" class="form-control" [(ngModel)]="registrantDetails.promoCodeCode" />
                             <div class="input-group-append">
-                                <button type="button" class="btn btn-primary"
-                                    (click)="applyPromoCode(registrantDetails.promoCodeCode)"><i class="la la-save"></i>
-                                    {{ "Save" | localize }}</button>
+                                <button type="button" class="btn btn-primary" 
+                                    style="border-top-left-radius: 0; border-bottom-left-radius: 0;"
+                                    (click)="applyPromoCode(registrantDetails.promoCodeCode)">
+                                    <i class="la la-save"></i>
+                                    {{ "Save" | localize }}
+                                </button>
                             </div>
                         </div>
                     </dl>
