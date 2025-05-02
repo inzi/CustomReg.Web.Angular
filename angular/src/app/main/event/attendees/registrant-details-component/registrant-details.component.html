@@ -17,7 +17,8 @@
         </div>
         <div class="card-toolbar">
             <span *ngIf="registrantDetails" [@fadeInOut]>
-                <button class="btn btn-sm btn-clean btn-icon" *ngIf="entityHistoryEnabled" (click)="showHistory()"
+                <!-- Something about this history permission isn't working right now. Re-add this check when its fixed. "*ngIf="entityHistoryEnabled"-->
+                <button class="btn btn-sm btn-secondary btn-icon" (click)="showHistory()"
                     [tooltip]="l('History')" container="body">
                     <i class="la la-history"></i>
                 </button>
