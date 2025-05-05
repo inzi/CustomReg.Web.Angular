@@ -1,3 +1,34 @@
 .dark-mode {
     filter: invert(88%) hue-rotate(180deg);
 }
+
+.connected-button-group {
+    display: flex;
+    align-items: stretch;
+}
+
+.connected-button-group .btn-group {
+    display: flex;
+}
+
+.connected-button-group .btn-group .btn {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.connected-button-group .form-control {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+}
+
+.connected-button-group .btn-primary {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: none;
+}
+
+/* Ensure proper z-index for dropdown */
+.connected-button-group .dropdown-menu {
+    z-index: 1050;
+}

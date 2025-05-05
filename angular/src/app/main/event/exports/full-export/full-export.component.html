@@ -1,33 +1,35 @@
 <div [@routerTransition]>
     <sub-header [title]="'FullExport' | localize" [description]=flexGrid?.collectionView?.items?.length>
         <div role="actions">
-            <button type="button" class="btn btn-secondary btn-icon" *ngIf="selectedDefinition"
-                (click)="deleteDefinition(selectedDefinition)">
-                <i class="la la-trash"></i>
-            </button>
             <div class="kt-subheader__wrapper d-flex align-items-center gap-2">
-                <div class="btn-group" dropdown>
-                    <button id="button-basic" dropdownToggle type="button" class="btn btn-secondary dropdown-toggle"
-                        aria-controls="dropdown-basic">
-                        {{ selectedDefinition || "Load" | localize }} <span class="caret"></span>
-                    </button>
-                    <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu"
-                        aria-labelledby="button-basic">
-                        <!-- TEMP FIX: loadDefinition() to loadDefinition('') -->
-                        <li role="menuitem"><a class="dropdown-item" href="javascript:;"
-                                (click)="loadDefinition('')">Default</a></li>
-                        <li role="menuitem" *ngFor="let definition of definitions"><a class="dropdown-item"
-                                href="javascript:;" (click)="loadDefinition(definition)">{{definition}}</a></li>
-                    </ul>
-                </div>
-                <div class="flex-grow-1">
-                    <input type="text" class="form-control" placeholder="Save As..." id="saveAs" #saveAsInput="ngModel"
-                        required name="saveAs" [(ngModel)]="saveAs">
-                </div>
-                <button class="btn btn-primary" (click)="saveDefinition(saveAsInput.value)"
-                    [disabled]="saveAsInput.invalid">
-                    <i class="la la-file-excel-o"></i> {{l("Save")}}
+                <button type="button" class="btn btn-secondary btn-icon" *ngIf="selectedDefinition"
+                    (click)="deleteDefinition(selectedDefinition)">
+                    <i class="la la-trash"></i>
                 </button>
+                <div class="connected-button-group d-flex">
+                    <div class="btn-group" dropdown>
+                        <button id="button-basic" dropdownToggle type="button" class="btn btn-secondary dropdown-toggle rounded-start"
+                            aria-controls="dropdown-basic">
+                            {{ selectedDefinition || "Load" | localize }} <span class="caret"></span>
+                        </button>
+                        <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu"
+                            aria-labelledby="button-basic">
+                            <!-- TEMP FIX: loadDefinition() to loadDefinition('') -->
+                            <li role="menuitem"><a class="dropdown-item" href="javascript:;"
+                                    (click)="loadDefinition('')">Default</a></li>
+                            <li role="menuitem" *ngFor="let definition of definitions"><a class="dropdown-item"
+                                    href="javascript:;" (click)="loadDefinition(definition)">{{definition}}</a></li>
+                        </ul>
+                    </div>
+                    <div class="flex-grow-1">
+                        <input type="text" class="form-control rounded-0" placeholder="Save As..." id="saveAs" #saveAsInput="ngModel"
+                            required name="saveAs" [(ngModel)]="saveAs">
+                    </div>
+                    <button class="btn btn-primary rounded-end" (click)="saveDefinition(saveAsInput.value)"
+                        [disabled]="saveAsInput.invalid">
+                        <i class="la la-file-excel-o"></i> {{l("Save")}}
+                    </button>
+                </div>
 
                 <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()"
                     [disabled]="!flexGrid?.collectionView?.items?.length || !enabledColumns?.length" 
