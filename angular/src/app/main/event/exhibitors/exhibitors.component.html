@@ -1,13 +1,15 @@
 <div [@routerTransition]>
 
-    <sub-header [title]="'Events' | localize" [description]=exhibitingCompanies?.exhibitingCompanies.length>
+    <sub-header [title]="'Exhibitors' | localize" [description]=exhibitingCompanies?.exhibitingCompanies.length>
         <div role="actions">
             <button name="RefreshButton" class="btn btn-secondary kt-subheader__btn-primary" (click)="exhibitingCompanies.reset()">
-                <i class="la la-refresh"></i>{{l("Refresh")}}
+                <i class="la la-refresh"></i>
+                {{l("Refresh")}}
             </button>
             <button *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.Create')"
                 (click)="exhibitingCompanies.add()" class="btn btn-primary">
-                <i class="la la-plus"></i> {{l("AddExhibitingCompany")}}
+                <i class="la la-plus"></i> 
+                {{l("AddExhibitingCompany")}}
             </button>
         </div>
     </sub-header>
@@ -17,14 +19,14 @@
         <div class="row">
             <div [ngClass]="{
                 'col-lg-6': !exhibitingCompanies.bulkEditEnabled,
-                'col-lg-12': exhibitingCompanies.bulkEditEnabled
-            }">
+                'col-lg-12': exhibitingCompanies.bulkEditEnabled}">
                 <app-exhibiting-companies #exhibitingCompanies></app-exhibiting-companies>
                 <div class="card m-3 p-3 shadow-sm">
                     <div class="card-body">
-                        <a [routerLink]="['/exhibitor', event.id]" target="_blank" class="kt-link h3">Exhibitor
-                            Portal
-                            Login Page <i class="la la-external-link"></i></a>
+                        <a [routerLink]="['/exhibitor', event.id]" target="_blank" class="kt-link h3">
+                            Exhibitor Portal Login Page 
+                            <i class="la la-external-link"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -33,12 +35,14 @@
                     *ngIf="exhibitingCompanies?.exhibitingCompanies.length"
                     [exhibitingCompany]="exhibitingCompanies.selectedCompany"
                     (onModified)="exhibitingCompanyMembers.getExhibitingCompanyDetails()"
-                    (onDeleted)="exhibitingCompanies.getExhibitingCompanies()"></app-exhibiting-company-details>
+                    (onDeleted)="exhibitingCompanies.getExhibitingCompanies()">
+                </app-exhibiting-company-details>
                 <app-exhibiting-company-members #exhibitingCompanyMembers
                     *ngIf="exhibitingCompanies?.exhibitingCompanies.length"
                     [exhibitingCompany]="exhibitingCompanies.selectedCompany"
                     (onModified)="exhibitingCompanies.getExhibitingCompanies()"
-                    (onDeleted)="exhibitingCompanies.getExhibitingCompanies()"></app-exhibiting-company-members>
+                    (onDeleted)="exhibitingCompanies.getExhibitingCompanies()">
+                </app-exhibiting-company-members>
             </div>
         </div>
     </div>
