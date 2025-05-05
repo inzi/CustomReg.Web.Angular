@@ -43,11 +43,22 @@
                 <div class="card m-3 p-3 shadow-sm">
                     <div class="card-body">
 
-                        <p-table #groupsGrid [value]="groups" selectionMode="single" [selection]="selectedGroup"
-                            (selectionChange)="selectedGroupChange($event)" styleClass="table table-hover"
-                            sortField="groupName" sortOrder="1" [lazy]="true" (onLazyLoad)="getgroupsLazy($event)"
-                            [paginator]="true" [responsive]="true" [filterDelay]="600" (onFilter)="selectedGroup = null"
-                            [rows]="rows" [totalRecords]="totalRecords"
+                        <p-table #groupsGrid 
+                            [value]="groups" 
+                            selectionMode="single" 
+                            [selection]="selectedGroup"
+                            (selectionChange)="selectedGroupChange($event)" 
+                            styleClass="table table-hover"
+                            sortField="groupName" 
+                            [sortOrder]="1" 
+                            [lazy]="true" 
+                            (onLazyLoad)="getgroupsLazy($event)"
+                            [paginator]="true" 
+                            [responsive]="true" 
+                            [filterDelay]="600" 
+                            (onFilter)="selectedGroup = null"
+                            [rows]="rows" 
+                            [totalRecords]="totalRecords"
                             [loading]="(loading$ | async) || loadingRegistrant">
                             <ng-template pTemplate="header">
                                 <tr>
