@@ -659,135 +659,142 @@
                                 </span>
                             </label>
                         </div>
-                        <div [hidden]="settings.email.useHostDefaultEmailSettings">
-                            <form class="form" #emailSmtpSettingsForm="ngForm" method="post">
-                                <div class="mb-5">
-                                    <label for="DefaultFromAddress">{{ 'DefaultFromAddress' | localize }}</label>
-                                    <input
-                                        id="DefaultFromAddress"
-                                        type="email"
-                                        name="DefaultFromAddress"
-                                        #defaultFromAddressInput="ngModel"
-                                        class="form-control"
-                                        [ngClass]="{ edited: settings.email.defaultFromAddress }"
-                                        [(ngModel)]="settings.email.defaultFromAddress"
-                                        maxlength="128"
-                                        email
-                                    />
-                                    <validation-messages [formCtrl]="defaultFromAddressInput"></validation-messages>
-                                </div>
-                                <div class="mb-5">
-                                    <label for="DefaultFromDisplayName">
-                                        {{ 'DefaultFromDisplayName' | localize }}
-                                    </label>
-                                    <input
-                                        id="DefaultFromDisplayName"
-                                        type="text"
-                                        name="DefaultFromDisplayName"
-                                        class="form-control"
-                                        [ngClass]="{ edited: settings.email.defaultFromDisplayName }"
-                                        [(ngModel)]="settings.email.defaultFromDisplayName"
-                                        maxlength="128"
-                                    />
-                                </div>
-                                <div class="mb-5">
-                                    <label for="SmtpHost">{{ 'SmtpHost' | localize }}</label>
-                                    <input
-                                        id="SmtpHost"
-                                        type="text"
-                                        name="SmtpHost"
-                                        class="form-control"
-                                        [ngClass]="{ edited: settings.email.smtpHost }"
-                                        [(ngModel)]="settings.email.smtpHost"
-                                        maxlength="64"
-                                    />
-                                </div>
-                                <div class="mb-5">
-                                    <label for="SmtpPort">{{ 'SmtpPort' | localize }}</label>
-                                    <input
-                                        id="SmtpPort"
-                                        type="number"
-                                        name="SmtpPort"
-                                        class="form-control"
-                                        [ngClass]="{ edited: settings.email.smtpPort }"
-                                        [(ngModel)]="settings.email.smtpPort"
-                                        maxlength="5"
-                                    />
-                                </div>
-                            </form>
-                            <label
-                                for="Settings_SmtpEnableSsl"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
-                                <input
-                                    id="Settings_SmtpEnableSsl"
-                                    type="checkbox"
-                                    name="SmtpEnableSsl"
-                                    [(ngModel)]="settings.email.smtpEnableSsl"
-                                    class="form-check-input"
-                                />
-                                <span class="form-check-label">
-                                    {{ 'UseSsl' | localize }}
-                                </span>
-                            </label>
-                            <label
-                                for="Settings_SmtpUseDefaultCredentials"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
-                                <input
-                                    id="Settings_SmtpUseDefaultCredentials"
-                                    type="checkbox"
-                                    name="SmtpUseDefaultCredentials"
-                                    [(ngModel)]="settings.email.smtpUseDefaultCredentials"
-                                    class="form-check-input"
-                                />
-                                <span class="form-check-label">
-                                    {{ 'UseDefaultCredentials' | localize }}
-                                </span>
-                            </label>
-                            <div class="mb-5" [hidden]="settings.email.smtpUseDefaultCredentials">
-                                <label for="SmtpDomainName">{{ 'DomainName' | localize }}</label>
-                                <input
-                                    id="SmtpDomainName"
-                                    type="text"
-                                    name="SmtpDomainName"
-                                    class="form-control"
-                                    [ngClass]="{ edited: settings.email.smtpDomain }"
-                                    [(ngModel)]="settings.email.smtpDomain"
-                                    maxlength="128"
-                                />
+                        <div class="card shadow-sm" [hidden]="settings.email.useHostDefaultEmailSettings">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    {{ 'Default Email Settings' | localize }}
+                                </h3>
                             </div>
-                            <div class="mb-5" [hidden]="settings.email.smtpUseDefaultCredentials">
-                                <label for="SmtpUserName">{{ 'UserName' | localize }}</label>
-                                <input
-                                    id="SmtpUserName"
-                                    type="text"
-                                    name="SmtpUserName"
-                                    class="form-control"
-                                    [ngClass]="{ edited: settings.email.smtpUserName }"
-                                    [(ngModel)]="settings.email.smtpUserName"
-                                    maxlength="128"
-                                />
-                            </div>
-                            <div
-                                class="mb-5"
-                                *ngIf="!setRandomPassword"
-                                [hidden]="settings.email.smtpUseDefaultCredentials"
-                            >
-                                <label for="SmtpPassword">{{ 'Password' | localize }}</label>
-                                <input
-                                    id="SmtpPassword"
-                                    type="password"
-                                    name="SmtpPassword"
-                                    class="form-control"
-                                    [ngClass]="{ edited: settings.email.smtpPassword }"
-                                    [(ngModel)]="settings.email.smtpPassword"
-                                    maxlength="128"
-                                />
+                            <div class="card-body">
+                                <form class="form" #emailSmtpSettingsForm="ngForm" method="post">
+                                    <div class="mb-5">
+                                        <label class="fw-bold" for="DefaultFromAddress">{{ 'DefaultFromAddress' | localize }}</label>
+                                        <input
+                                            id="DefaultFromAddress"
+                                            type="email"
+                                            name="DefaultFromAddress"
+                                            #defaultFromAddressInput="ngModel"
+                                            class="form-control"
+                                            [ngClass]="{ edited: settings.email.defaultFromAddress }"
+                                            [(ngModel)]="settings.email.defaultFromAddress"
+                                            maxlength="128"
+                                            email
+                                        />
+                                        <validation-messages [formCtrl]="defaultFromAddressInput"></validation-messages>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="fw-bold" for="DefaultFromDisplayName">
+                                            {{ 'DefaultFromDisplayName' | localize }}
+                                        </label>
+                                        <input
+                                            id="DefaultFromDisplayName"
+                                            type="text"
+                                            name="DefaultFromDisplayName"
+                                            class="form-control"
+                                            [ngClass]="{ edited: settings.email.defaultFromDisplayName }"
+                                            [(ngModel)]="settings.email.defaultFromDisplayName"
+                                            maxlength="128"
+                                        />
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="fw-bold" for="SmtpHost">{{ 'SmtpHost' | localize }}</label>
+                                        <input
+                                            id="SmtpHost"
+                                            type="text"
+                                            name="SmtpHost"
+                                            class="form-control"
+                                            [ngClass]="{ edited: settings.email.smtpHost }"
+                                            [(ngModel)]="settings.email.smtpHost"
+                                            maxlength="64"
+                                        />
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="fw-bold" for="SmtpPort">{{ 'SmtpPort' | localize }}</label>
+                                        <input
+                                            id="SmtpPort"
+                                            type="number"
+                                            name="SmtpPort"
+                                            class="form-control"
+                                            [ngClass]="{ edited: settings.email.smtpPort }"
+                                            [(ngModel)]="settings.email.smtpPort"
+                                            maxlength="5"
+                                        />
+                                    </div>
+                                </form>
+                                <label
+                                    for="Settings_SmtpEnableSsl"
+                                    class="form-check form-check-custom form-check-solid py-1"
+                                >
+                                    <input
+                                        id="Settings_SmtpEnableSsl"
+                                        type="checkbox"
+                                        name="SmtpEnableSsl"
+                                        [(ngModel)]="settings.email.smtpEnableSsl"
+                                        class="form-check-input"
+                                    />
+                                    <span class="form-check-label">
+                                        {{ 'UseSsl' | localize }}
+                                    </span>
+                                </label>
+                                <label
+                                    for="Settings_SmtpUseDefaultCredentials"
+                                    class="form-check form-check-custom form-check-solid py-1"
+                                >
+                                    <input
+                                        id="Settings_SmtpUseDefaultCredentials"
+                                        type="checkbox"
+                                        name="SmtpUseDefaultCredentials"
+                                        [(ngModel)]="settings.email.smtpUseDefaultCredentials"
+                                        class="form-check-input"
+                                    />
+                                    <span class="form-check-label">
+                                        {{ 'UseDefaultCredentials' | localize }}
+                                    </span>
+                                </label>
+                                <div class="mb-5 mt-5" [hidden]="settings.email.smtpUseDefaultCredentials">
+                                    <label class="fw-bold" for="SmtpDomainName">{{ 'DomainName' | localize }}</label>
+                                    <input
+                                        id="SmtpDomainName"
+                                        type="text"
+                                        name="SmtpDomainName"
+                                        class="form-control"
+                                        [ngClass]="{ edited: settings.email.smtpDomain }"
+                                        [(ngModel)]="settings.email.smtpDomain"
+                                        maxlength="128"
+                                    />
+                                </div>
+                                <div class="mb-5" [hidden]="settings.email.smtpUseDefaultCredentials">
+                                    <label class="fw-bold" for="SmtpUserName">{{ 'UserName' | localize }}</label>
+                                    <input
+                                        id="SmtpUserName"
+                                        type="text"
+                                        name="SmtpUserName"
+                                        class="form-control"
+                                        [ngClass]="{ edited: settings.email.smtpUserName }"
+                                        [(ngModel)]="settings.email.smtpUserName"
+                                        maxlength="128"
+                                    />
+                                </div>
+                                <div
+                                    class="mb-5"
+                                    *ngIf="!setRandomPassword"
+                                    [hidden]="settings.email.smtpUseDefaultCredentials"
+                                >
+                                    <label class="fw-bold" for="SmtpPassword">{{ 'Password' | localize }}</label>
+                                    <input
+                                        id="SmtpPassword"
+                                        type="password"
+                                        name="SmtpPassword"
+                                        class="form-control"
+                                        [ngClass]="{ edited: settings.email.smtpPassword }"
+                                        [(ngModel)]="settings.email.smtpPassword"
+                                        maxlength="128"
+                                    />
+                                </div>
                             </div>
                         </div>
                         <hr />
-                        <h5 class="mt-5">{{ 'TestEmailSettingsHeader' | localize }}</h5>
+                        <h3 class="mt-5">{{ 'TestEmailSettingsHeader' | localize }}</h3>
                         <div class="row">
                             <div class="col-md-4">
                                 <form class="form" #emailSmtpSettingsTestForm="ngForm">
