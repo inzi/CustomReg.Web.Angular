@@ -49,7 +49,8 @@
 
                 <!-- Begin Steps -->
                 <registration-step-list [registerSteps]="formDefinition?.steps" (onDelete)="resetToolbox()"
-                    (onChange)="isDirty = true"></registration-step-list>
+                    (onChange)="isDirty = true">
+                </registration-step-list>
                 <!-- End Steps -->
 
 
@@ -183,10 +184,9 @@
                         </p-editor>
                     </div>
                 </div>
-
             </div>
 
-            <div class="settings-container form-toolbox-height mt-11">
+            <div class="settings-container form-toolbox-height mt-7">
                 <div *ngIf="currentSelectedField; else nothingSelected" [@fadeInOut]>
                     <reg-package-group-settings [field]="currentSelectedField">
                     </reg-package-group-settings>
@@ -199,7 +199,9 @@
                     </reg-visibility>
                 </div>
                 <ng-template #nothingSelected>
-                    <div class="note note-info" [@fadeInOut]>{{l("SelectAFieldNote")}}</div>
+                    <div class="note note-info" [@fadeInOut]>
+                        {{l("SelectAFieldNote")}}
+                    </div>
                 </ng-template>
             </div>
 
