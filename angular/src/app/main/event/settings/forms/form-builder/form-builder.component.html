@@ -3,7 +3,8 @@
         <div role="actions">
             
             <button class="btn btn-primary" routerLink="../../manage">
-                <i class="flaticon-app"></i> {{l("RegistrationFormManage")}}
+                <i class="flaticon-app"></i> 
+                {{l("RegistrationFormManage")}}
             </button>
 
             <button class="btn btn-secondary active">
@@ -14,17 +15,20 @@
             <button class="btn btn-secondary"
                 *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Design')"
                 [routerLink]="['../../design', formId]">
-                <i class="la la-magic"></i> {{l("RegistrationFormDesign")}}
+                <i class="la la-magic"></i> 
+                {{l("RegistrationFormDesign")}}
             </button>
 
             <button class="btn btn-secondary"
                 *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Preview')"
                 [routerLink]="['../../preview', formId]">
-                <i class="la la-eye"></i> {{l("RegistrationFormPreview")}}
+                <i class="la la-eye"></i> 
+                {{l("RegistrationFormPreview")}}
             </button>
 
             <button class="btn btn-lg btn-primary" [buttonBusy]="saving" (click)="saveFormDefinition()">
-                <i class="la la-save"></i> {{l("Save")}}
+                <i class="la la-save"></i> 
+                {{l("Save")}}
             </button>
             
         </div>
@@ -37,7 +41,7 @@
 
         <div class="builder-container d-none d-lg-block" style="display: inline-block;">
 
-            <div class="toolbox-container form-toolbox-height card shadow-sm ms-6">
+            <div class="toolbox-container form-toolbox-height card shadow-sm ms-6 mt-11">
                 <registration-toolbox [toolboxFields]="toolboxFields"></registration-toolbox>
             </div>
 
@@ -182,7 +186,7 @@
 
             </div>
 
-            <div class="settings-container form-toolbox-height">
+            <div class="settings-container form-toolbox-height mt-11">
                 <div *ngIf="currentSelectedField; else nothingSelected" [@fadeInOut]>
                     <reg-package-group-settings [field]="currentSelectedField">
                     </reg-package-group-settings>
