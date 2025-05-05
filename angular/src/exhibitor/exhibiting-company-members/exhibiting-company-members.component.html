@@ -2,7 +2,8 @@
     <div class="card-header">
         <div class="card-title">
             <span>
-                <i class="flaticon-users"></i>&nbsp;
+                <i class="flaticon-users" style="font-size: 1.5rem;"></i>
+                &nbsp;
             </span>
             <h3>
                 <span *ngIf="showCompanyNameInHeader; else simpleHeader">
@@ -19,7 +20,8 @@
         <div class="card-toolbar">
             <button class="btn btn-primary" (click)="addExhibitorModal.show()">
                 <i class="la la-plus">
-                </i> {{l("AddStaffMember")}}
+                </i> 
+                {{l("AddStaffMember")}}
             </button>
         </div>
     </div>
@@ -32,8 +34,12 @@
 
             <div class="alert alert-secondary"
                 *ngIf="!loading && !exhibitingCompanyDetails.allotmentsWithRegistrants?.length">
-                <h4 class="block">{{l("NoStaff")}}</h4>
-                <p> {{l("NoStaffInstructions")}} </p>
+                <h4 class="block">
+                    {{l("NoStaff")}}
+                </h4>
+                <p> 
+                    {{l("NoStaffInstructions")}} 
+                </p>
             </div>
 
             <div *ngFor="let allotmentWithRegistrants of exhibitingCompanyDetails.allotmentsWithRegistrants">
@@ -94,16 +100,20 @@
                         <ng-template pTemplate="header">
                             <tr>
                                 <th></th>
-                                <th pSortableColumn="firstName">{{l("FirstName")}}
+                                <th pSortableColumn="firstName">
+                                    {{l("FirstName")}}
                                     <p-sortIcon field="firstName"></p-sortIcon>
                                 </th>
-                                <th pSortableColumn="lastName">{{l("LastName")}}
+                                <th pSortableColumn="lastName">
+                                    {{l("LastName")}}
                                     <p-sortIcon field="lastName"></p-sortIcon>
                                 </th>
-                                <th pSortableColumn="companyName" *ngIf="showCompanyName">{{l("CompanyName")}}
+                                <th pSortableColumn="companyName" *ngIf="showCompanyName">
+                                    {{l("CompanyName")}}
                                     <p-sortIcon field="companyName"></p-sortIcon>
                                 </th>
-                                <th pSortableColumn="creationTime">{{l("DayRegistered")}}
+                                <th pSortableColumn="creationTime">
+                                    {{l("DayRegistered")}}
                                     <p-sortIcon field="creationTime"></p-sortIcon>
                                 </th>
                             </tr>
@@ -119,11 +129,15 @@
                                 <ng-container *ngIf="isGranted('Pages.Tenant.Event.Attendees'); else noBackendLink">
                                     <td>
                                         <a [routerLink]="['/app/main/event/', exhibitingCompanyDetails.eventId, 'attendees', registrant.id]"
-                                            class="kt-link">{{registrant.firstName}}</a>
+                                            class="kt-link">
+                                            {{registrant.firstName}}
+                                        </a>
                                     </td>
                                     <td>
                                         <a [routerLink]="['/app/main/event/', exhibitingCompanyDetails.eventId, 'attendees', registrant.id]"
-                                            class="kt-link">{{registrant.lastName}}</a>
+                                            class="kt-link">
+                                            {{registrant.lastName}}
+                                        </a>
                                     </td>
                                 </ng-container>
                                 <ng-template #noBackendLink>
@@ -168,23 +182,26 @@
                                                     {{l("ConfirmationNumber")}}
                                                 </dt>
                                                 <dd *ngIf="registrant.confirmationNumber">
-                                                    {{registrant.confirmationNumber
-                                                    }}</dd>
+                                                    {{registrant.confirmationNumber}}
+                                                </dd>
                                             </dl>
                                         </div>
                                         <div class="col-lg-6">
                                             <button type="button" class="btn btn-secondary m-2"
                                                 (click)="editRegistrantModal.show(registrant)">
-                                                <i class="la la-edit"></i> {{l("Edit")}}
+                                                <i class="la la-edit"></i> 
+                                                {{l("Edit")}}
                                             </button>
                                             <button type="button" class="btn btn-secondary m-2"
                                                 *ngIf="registrant.emailAddress"
                                                 (click)="sendConfirmationEmail(registrant)">
-                                                <i class="la la-send-o"></i> {{l("ResendConfirmationEmail")}}
+                                                <i class="la la-send-o"></i> 
+                                                {{l("ResendConfirmationEmail")}}
                                             </button>
                                             <button type="button" (click)="delete(registrant)"
                                                 class="btn btn-secondary m-2">
-                                                <i class="la la-trash"></i> {{l("Delete")}}
+                                                <i class="la la-trash"></i> 
+                                                {{l("Delete")}}
                                             </button>
 
                                             <div class="kt-font-danger m-2"
@@ -194,19 +211,14 @@
 
                                             <registrant-print-button class="m-2" [registrant]="registrant">
                                             </registrant-print-button>
-
                                         </div>
                                     </div>
-
                                 </td>
                             </tr>
                         </ng-template>
-
                     </p-table>
                 </div>
-
             </div>
-
         </div>
     </div>
 </div>
