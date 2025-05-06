@@ -223,26 +223,26 @@
                                                     </th>
                                                     <th></th>
                                                     <th *ngIf="optionalColumns.packageName">
-                                                        <p-multiSelect [options]="packageIds" [style]="{'width':'100%'}"
+                                                        <p-multiSelect [options]="packageIds" [style]="{'width':'100%', 'min-width': '150px'}"
                                                             defaultLabel=""
                                                             (onChange)="registrantsGrid.filter($event.value, 'packageIds', 'in')">
                                                         </p-multiSelect>
                                                     </th>
                                                     <th *ngIf="optionalColumns.type">
-                                                        <p-multiSelect [options]="types" [style]="{'width':'100%'}"
+                                                        <p-multiSelect [options]="types" [style]="{'width':'100%', 'min-width': '150px'}"
                                                             defaultLabel=""
                                                             (onChange)="registrantsGrid.filter($event.value, 'type', 'in')">
                                                         </p-multiSelect>
                                                     </th>
                                                     <th *ngIf="optionalColumns.status">
                                                         <p-multiSelect [options]="registrantStatusNames"
-                                                            [style]="{'width':'100%'}" defaultLabel=""
+                                                            [style]="{'width':'100%', 'min-width': '150px'}" defaultLabel=""
                                                             (onChange)="registrantsGrid.filter($event.value, 'status', 'in')">
                                                         </p-multiSelect>
                                                     </th>
                                                     <th *ngIf="optionalColumns.paymentStatus">
                                                         <p-multiSelect [options]="registrantPaymentStatusNames"
-                                                            [style]="{'width':'100%'}" defaultLabel=""
+                                                            [style]="{'width':'100%', 'min-width': '150px'}" defaultLabel=""
                                                             (onChange)="registrantsGrid.filter($event.value, 'paymentStatus', 'in')">
                                                         </p-multiSelect>
                                                     </th>
