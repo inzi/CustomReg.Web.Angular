@@ -33,9 +33,10 @@ setup('authenticate', async ({ page }) => {
 
   // impersenate the Giant Admin
   await page.getByRole('link', { name: ' Clients' }).click();
-  await page.getByTestId('dropdownButton').click();
+  await page.getByRole('row', { name: ' Actions Giant The Giant' }).getByTestId('dropdownButton').click();
   await page.getByRole('link', { name: 'Login as this client' }).click();
-  await page.getByRole('button', { name: 'Select' }).click();
+  await page.getByRole('row', { name: 'Select admin admin (' }).getByRole('button').click();
+
   await expect(page).toHaveURL(/.*events/);
   // await page.getByLabel('dismiss cookie message').click();
   await page.waitForTimeout(500);
