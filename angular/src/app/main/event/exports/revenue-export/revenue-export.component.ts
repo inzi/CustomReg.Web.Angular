@@ -31,6 +31,8 @@ export class RevenueExportComponent extends ExportComponentBase implements OnIni
     { binding: 'gatewayTransactionId', header: 'Gateway Transaction Id', dataType: 'String' },
     { binding: 'currencyCode', header: this.l('CurrencyCode'), dataType: 'String' },
     { binding: 'amount', header: this.l('Amount'), dataType: 'Number', format: 'n2' },
+    { binding: 'serviceFees', header: this.l('ServiceFees'), dataType: 'Number', format: 'n2' },
+    { binding: 'taxationFees', header: this.l('Taxes'), dataType: 'Number', format: 'n2' },
   ];
 
   data;

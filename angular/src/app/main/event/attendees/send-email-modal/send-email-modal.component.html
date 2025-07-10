@@ -1,0 +1,63 @@
+<div bsModal #modal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modal" aria-hidden="true" [config]="{ backdrop: 'static' }">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active" #sendEmailForm="ngForm" novalidate (ngSubmit)="send()" class="kt-form kt-form--label-align-right">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{ l('SendEmail') }} - {{ registrantName }}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" [busyIf]="saving">
+                    <div class="form-body">
+                        <div class="form-group row">
+                            <label class="col-lg-3 col-form-label">{{ l('EmailType') }} <span class="text-danger">*</span></label>
+                            <div class="col-lg-9">
+                                <select class="form-control" name="emailType" [(ngModel)]="selectedEmailType" (ngModelChange)="onEmailTypeChange()" required>
+                                    <option [ngValue]="null">{{ l('SelectEmailType') }}</option>
+                                    <option *ngFor="let option of emailTypeOptions" [ngValue]="option.value">
+                                        {{ option.label }}
+                                    </option>
+                                </select>
+                                <small class="form-text text-muted" *ngIf="selectedEmailType">
+                                    {{ getSelectedEmailTypeDescription() }}
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="form-group row" *ngIf="isCustomEmailSelected()">
+                            <label class="col-lg-3 col-form-label">{{ l('CustomTemplate') }} <span class="text-danger">*</span></label>
+                            <div class="col-lg-9">
+                                <select class="form-control" name="templateId" [(ngModel)]="selectedTemplateId">
+                                    <option [ngValue]="null">{{ l('SelectTemplate') }}</option>
+                                    <option *ngFor="let template of getCustomTemplates()" [ngValue]="template.id">
+                                        {{ template.name }} - {{ template.subject }}
+                                    </option>
+                                </select>
+                                <small class="form-text text-muted">{{ l('SelectCustomEmailTemplate') }}</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-lg-3 col-form-label">{{ l('CustomEmailAddress') }}</label>
+                            <div class="col-lg-9">
+                                <input type="email" class="form-control" name="customEmailAddress" [(ngModel)]="customEmailAddress" 
+                                       [placeholder]="l('OptionalEmailAddressOverride')" />
+                                <small class="form-text text-muted">{{ l('LeaveBlankToUseRegistrantEmail') }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()">{{ l('Cancel') }}</button>
+                    <button type="submit" class="btn btn-primary" [disabled]="!canSend() || saving" [buttonBusy]="saving" [busyText]="l('SendingWithThreeDot')">
+                        <i class="la la-send"></i>
+                        <span>{{ l('SendEmail') }}</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div> 

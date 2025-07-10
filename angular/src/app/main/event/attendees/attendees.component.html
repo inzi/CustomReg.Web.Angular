@@ -118,15 +118,24 @@
                                 </div>
                                 <div class="row">
 
-                                    <p-table #registrantsGrid [value]="registrants" selectionMode="single"
+                                    <p-table #registrantsGrid 
+										[value]="registrants" 
+										selectionMode="single"
                                         [selection]="selectedRegistrant"
                                         (selectionChange)="selectedRegistrantChange($event)"
-                                        styleClass="table table-hover" sortField="creationTime" sortOrder="-1"
-                                        [lazy]="true" (onLazyLoad)="getRegistrantsLazy($event)" [paginator]="true"
-                                        [responsive]="true" [filterDelay]="600" (onFilter)="selectedRegistrant = null"
-                                        [rows]="rows" [totalRecords]="totalRecords"
+                                        styleClass="table table-hover" 
+										sortField="creationTime" 
+										sortOrder="-1"
+										[lazy]="true" 
+										(onLazyLoad)="getRegistrantsLazy($event)" 
+										[paginator]="true"
+										[responsive]="true" 
+										[filterDelay]="600" 
+										(onFilter)="selectedRegistrant = null"
+										[rows]="rows" 
+										[totalRecords]="totalRecords"
                                         [loading]="(loading$ | async) || loadingRegistrant">
-                                        <ng-template pTemplate="header">
+										<ng-template pTemplate="header">
                                             <tr>
                                                 <th pSortableColumn="firstName">{{l("FirstName")}}
                                                     <p-sortIcon field="firstName"></p-sortIcon>

@@ -1,0 +1,9 @@
+﻿.payment-content-wrapper {
+    @media (min-width: 768px) {
+        margin-bottom: 40px;
+    }
+}
+
+.cri-payment-wrapper.kt-wrapper {
+    padding: 0px !important;
+}

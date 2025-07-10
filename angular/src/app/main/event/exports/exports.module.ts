@@ -20,6 +20,9 @@ import { FullExportComponent } from './full-export/full-export.component';
 import { CancellationsComponent } from './cancellations/cancellations.component';
 import { AbandonmentsComponent } from './abandonments/abandonments.component';
 import { RevenueExportComponent } from './revenue-export/revenue-export.component';
+import { ResumeRegistrantModalComponent } from './resume-registration-modal/resume-registrant-modal.component';
+
+import { FormRendererModule } from '@app/shared/formrenderer';
 
 @NgModule({
     imports: [
@@ -39,13 +42,15 @@ import { RevenueExportComponent } from './revenue-export/revenue-export.componen
         WjGridFilterModule,
 
         ExportsRoutingModule,
+	FormRendererModule
     ],
     declarations: [
         SelectionExportComponent,
         FullExportComponent,
         CancellationsComponent,
         AbandonmentsComponent,
-        RevenueExportComponent
+        RevenueExportComponent,
+	ResumeRegistrantModalComponent
     ]
 })
 export class ExportsModule { }

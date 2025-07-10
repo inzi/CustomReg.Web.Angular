@@ -7,6 +7,7 @@ import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { fadeInOutAnimation } from '@shared/animations/componentTransition';
 import * as _ from 'lodash';
+import { ResumeRegistrantModalComponent } from '../resume-registration-modal/resume-registrant-modal.component';
 
 @Component({
   selector: 'app-abandonments',
@@ -23,6 +24,7 @@ export class AbandonmentsComponent extends AppComponentBase {
   selectedFormId: string = undefined;
 
   @ViewChild('flexGrid') flexGrid: FlexGrid;
+  @ViewChild('resumeRegistrantModal') resumeRegistrantModal: ResumeRegistrantModalComponent;
 
   data: AbandonmentDto[] = [];
 
@@ -55,53 +57,76 @@ export class AbandonmentsComponent extends AppComponentBase {
     { binding: 'resumeUrlLink', header: 'Resume Registration Url Link', dataType: 'String' },
   ];
 
-  constructor(
-    injector: Injector,
-    private _reportsService: ReportsServiceProxy
-  ) {
-    super(injector);
-  }
-
-  getAbandonments(id: string) {
-    this.selectedFormId = id;
-    if (id) {
-      this.loading = true;
-      this._reportsService.getAbandonments(this.event.id, id)
-        .pipe(finalize(() => this.loading = false))
-        .subscribe(result => this.data = result.items);
-    } else {
-      this.data = [];
+    constructor(injector: Injector, private _reportsService: ReportsServiceProxy) {
+        super(injector);
     }
-  }
 
-  get fileName() { return this.event.name + '_Abandonments.xlsx'; }
+    onFormatItem(event) {
+        if (event.panel.cellType == 1 && event.panel.columns[event.col].header === 'Resume') {
+            event.cell.innerHTML = `<button class="btn btn-primary resume-row" data-row="` + event.row + `">Resume</button>`;
+        }
+    }
 
-  export() {
-    this.exporting = true;
-    let fileName = this.fileName;
-    let component = this;
-    FlexGridXlsxConverter.saveAsync(this.flexGrid, { includeColumnHeaders: true }, fileName,
-      function (base64) {
-        component.exporting = false;
-      },
-      function (reason) {
-        component.message.error('Error Exporting');
-        component.exporting = false;
-      });
-  }
+    resumeRegistration(grid, row) {
+        console.log('Grid', grid);
+        console.log('Row', row);
+        this.resumeRegistrantModal.abandonmentId = row._data.id;
+        this.resumeRegistrantModal.show();
+    }
 
-  delete(emailAddress: string) {
-    this.message.confirm('Delete Abandonment: ' + emailAddress,'', result => {
-      if (result) {
-        this._reportsService.deleteAbandonment(this.event.id, emailAddress)
-          .subscribe(() => {
-            this.notify.success(this.l('DeletedSuccessfully'));
+    refresh() {
+        this.getAbandonments(this.selectedFormId);
+    }
 
-            let c = this.flexGrid.rows.find(a => emailAddress.localeCompare(a.dataItem.emailAddress) === 0);
-            this.flexGrid.rows.remove(c);
-          });
-      }
-    });
-  }
+    getAbandonments(id: string) {
+        this.selectedFormId = id;
+        if (id) {
+            this.loading = true;
+            this._reportsService
+                .getAbandonments(this.event.id, id)
+                .pipe(finalize(() => (this.loading = false)))
+                .subscribe((result) => (this.data = result.items));
+        } else {
+            this.data = [];
+        }
+    }
 
+    get fileName() {
+        return this.event.name + '_Abandonments.xlsx';
+    }
+
+    export() {
+        this.exporting = true;
+        let fileName = this.fileName;
+        let component = this;
+
+        FlexGridXlsxConverter.saveAsync(
+            this.flexGrid,
+            { 
+                includeColumnHeaders: true,
+                includeColumns: (col) => col.header !== 'Resume'
+            },
+            fileName,
+            function (base64) {
+                component.exporting = false;
+            },
+            function (reason) {
+                component.message.error('Error Exporting');
+                component.exporting = false;
+            }
+        );
+    }
+
+    delete(emailAddress: string) {
+        this.message.confirm('Delete Abandonment: ' + emailAddress, (result) => {
+            if (result) {
+                this._reportsService.deleteAbandonment(this.event.id, emailAddress).subscribe(() => {
+                    this.notify.success(this.l('DeletedSuccessfully'));
+
+                    let c = this.flexGrid.rows.find((a) => emailAddress.localeCompare(a.dataItem.emailAddress) === 0);
+                    this.flexGrid.rows.remove(c);
+                });
+            }
+        });
+    }
 }

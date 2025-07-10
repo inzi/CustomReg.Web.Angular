@@ -1,38 +1,147 @@
-<div [busyIf]="loading">
+<div>
     <wj-flex-grid #flexGrid [itemsSource]="exhibitingCompanies" [allowAddNew]="true" [allowDelete]="true">
-      <wj-flex-grid-column [header]="l('Id')" [binding]="'clientId'" [width]="80" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('BoothNumber')" [binding]="'boothNumber'" [width]="80" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('Name')" [binding]="'companyName'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('EmailAddress')" [binding]="'emailAddress'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('PhoneNumber')" [binding]="'phoneNumber'" [width]="120" [dataType]="'String'"></wj-flex-grid-column>
-      
-      <wj-flex-grid-column [header]="l('AddressLine1')" [binding]="'addressLine1'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('AddressLine2')" [binding]="'addressLine2'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('AddressCity')" [binding]="'addressCity'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('AddressAdministrativeDivision')" [binding]="'addressAdministrativeDivision'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('AddressPostalCode')" [binding]="'addressPostalCode'" [width]="80" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('AddressCountry')" [binding]="'addressCountry'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('Id')"
+            [binding]="'clientId'"
+            [width]="80"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('BoothNumber')"
+            [binding]="'boothNumber'"
+            [width]="80"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('Name')"
+            [binding]="'companyName'"
+            [width]="200"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('EmailAddress')"
+            [binding]="'emailAddress'"
+            [width]="200"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('PhoneNumber')"
+            [binding]="'phoneNumber'"
+            [width]="120"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
 
-      <wj-flex-grid-column [header]="l('Notes')" [binding]="'notes'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('NotesLevel2')" [binding]="'notes2'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column [header]="l('NotesLevel3')" [binding]="'notes3'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>
-            
-      <wj-flex-grid-column header="Exhibitor Portal Message" [binding]="'exhibitorPortalMessage'" [width]="400" [dataType]="'String'"></wj-flex-grid-column>
-      <wj-flex-grid-column header="Exhibitor Portal URL" [binding]="'ssoExhibitorUrl'" [width]="200" [dataType]="'String'" [isReadOnly]="true"></wj-flex-grid-column>    
-    
-      <wj-flex-grid-column *ngFor="let column of allotmentColumns; let i = index" [header]="column.name + ' ' + l('Allotment')" [binding]="'allotment' + (i+1)" [width]="80" [dataType]="'Number'"></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('AddressLine1')"
+            [binding]="'addressLine1'"
+            [width]="200"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('AddressLine2')"
+            [binding]="'addressLine2'"
+            [width]="200"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('AddressCity')"
+            [binding]="'addressCity'"
+            [width]="200"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('AddressAdministrativeDivision')"
+            [binding]="'addressAdministrativeDivision'"
+            [width]="200"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('AddressPostalCode')"
+            [binding]="'addressPostalCode'"
+            [width]="80"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('AddressCountry')"
+            [binding]="'addressCountry'"
+            [width]="200"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
 
+        <wj-flex-grid-column
+            [header]="l('Notes')"
+            [binding]="'notes'"
+            [width]="200"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('NotesLevel2')"
+            [binding]="'notes2'"
+            [width]="200"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            [header]="l('NotesLevel3')"
+            [binding]="'notes3'"
+            [width]="200"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+
+        <wj-flex-grid-column
+            header="Exhibitor Portal Message"
+            [binding]="'exhibitorPortalMessage'"
+            [width]="400"
+            [dataType]="'String'"
+        ></wj-flex-grid-column>
+        <wj-flex-grid-column
+            header="Exhibitor Portal URL"
+            [binding]="'ssoExhibitorUrl'"
+            [width]="200"
+            [dataType]="'String'"
+            [isReadOnly]="true"
+        ></wj-flex-grid-column>
+
+        <wj-flex-grid-column
+            *ngFor="let column of allotmentColumns; let i = index"
+            [header]="column.name + ' ' + l('Allotment')"
+            [binding]="'allotment' + (i + 1)"
+            [width]="80"
+            [dataType]="'Number'"
+        ></wj-flex-grid-column>
     </wj-flex-grid>
-    
+
     <div class="row">
-      <div class="col-lg-6 actions">
-        <button type="button" class="btn btn-primary" (click)="save()" [buttonBusy]="loading" [busyText]="l('SavingWithThreeDot')">{{l("Save")}}</button>
-        <button type="button" class="btn btn-secondary ml-3" (click)="cancel()" [buttonBusy]="loading" [busyText]="l('SavingWithThreeDot')">{{l("Cancel")}}</button>
-      </div>
-      <div class="col-lg-6 well form-inline" *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.BulkExport')">
-        <input type="text" class="form-control" [(ngModel)]="fileNameExcelFile" [placeholder]="l('FileNameOptional')" />
-        <button class="btn btn-secondary" (click)="saveExcelFile()">
-          <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}</button>
-      </div>
+        <div class="col-lg-6 actions">
+            <button
+                type="button"
+                class="btn btn-primary"
+                (click)="save()"
+                [buttonBusy]="loading"
+                [busyText]="l('SavingWithThreeDot')"
+            >
+                {{ l('Save') }}
+            </button>
+            <button
+                type="button"
+                class="btn btn-secondary ml-3"
+                (click)="cancel()"
+                [buttonBusy]="loading"
+                [busyText]="l('SavingWithThreeDot')"
+            >
+                {{ l('Cancel') }}
+            </button>
+        </div>
+        <div class="col-lg-6 well form-inline" *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.BulkExport')">
+            <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="fileNameExcelFile"
+                [placeholder]="l('FileNameOptional')"
+            />
+            <button class="btn btn-secondary" (click)="saveExcelFile()">
+                <i class="la la-file-excel-o"></i>
+                {{ l('ExportToExcel') }}
+            </button>
+        </div>
     </div>
 </div>

@@ -1,11 +1,12 @@
 import { Component, OnInit, Injector, ViewChild, ElementRef } from '@angular/core';
 import { ExportComponentBase } from '../export-component-base.component';
-import { ReportsServiceProxy, RegistrantFullExportDto } from '@shared/service-proxies/service-proxies';
+import { ReportsServiceProxy, RegistrantFullExportDto, JournalEntryType } from '@shared/service-proxies/service-proxies';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
 import { fadeInOutAnimation } from '@shared/animations/componentTransition';
+import { FlexGrid } from '@grapecity/wijmo.grid';
 
 @Component({
     selector: 'app-full-export',
@@ -14,126 +15,194 @@ import { fadeInOutAnimation } from '@shared/animations/componentTransition';
     animations: [appModuleAnimation(), fadeInOutAnimation()]
 })
 export class FullExportComponent extends ExportComponentBase implements OnInit {
-
-    get fileName() { return this.event.name + '_Attendees_Full_Export.xlsx'; }
-
-    constructor(
-        injector: Injector,
-        private _reportsService: ReportsServiceProxy
-    ) {
-        super(injector);
+    get fileName() {
+        return this.event.name + '_Attendees_Full_Export.xlsx';
     }
 
-    data;
+    constructor(injector: Injector, private _reportsService: ReportsServiceProxy) {
+        super(injector);
+    }
+    @ViewChild('flexGrid') flexGrid: WjFlexGrid;
+
+    data = [];
     loading = true;
+    stillFetching = true;
 
     saveAs = '';
     definitions = new Array<string>();
     selectedDefinition = '';
+    pageNumber = 1;
+    pageSize = 1000;
+
+    JournalEntryTypeLabels = [
+        { text: 'Unknown', key: 0 },
+        { text: 'CreditCard Purchase', key: 1 },
+        { text: 'CreditCard Void', key: 2 },
+        { text: 'CreditCard Refund', key: 3 },
+        { text: 'CreditCard Authorize', key: 10 },
+        { text: 'CreditCard Capture', key: 11 },
+        { text: 'Cash', key: 31 },
+        { text: 'Check', key: 41 },
+        { text: 'Purchase Order', key: 51 },
+        { text: 'Other', key: 61 },
+        { text: 'GroupPayment Allocation', key: 71 },
+    ];
+
+    fetchDataChunk(): void {
+        this._reportsService
+            .getRegistrantsFullExportPaged(this.event.id, this.pageNumber, this.pageSize)
+            .pipe(
+                finalize(() => {
+                    this.loading = false;
+                })
+            )
+            .subscribe((result) => {
+                if (result.items.length > 0) {
+                    const mappedChunk = this.mapchunktodata(result.items);
+                    //   this.data.push(... result.items); // Append new data to existing data
+                    this.data = [...this.data, ...mappedChunk];
+                    this.notifyGridDataChanged();
+                    this.pageNumber++;
+                    this.fetchDataChunk(); // Fetch next chunk
+                } else {
+                    this.stillFetching = false;
+                }
+            });
+    }
+
+    mapchunktodata(data: any[]): any[] {
+        return data.map((dto) => {
+            let item = this.mapToRow(dto);
+
+            //flatten dto into item
+            item.salesLedgerProductSalesTotalPrice = dto.salesLedgerProductSalesTotalPrice;
+            item.salesLedgerTotalPaid = dto.salesLedgerTotalPaid;
+            item.salesLedgerBalanceDue = dto.salesLedgerBalanceDue;
+
+            item.packageName = _.get(dto, 'salesLedger.packageSale.package.name', '');
+            item.creationTime = this.flexGridDate(_.get(dto, 'salesLedger.packageSale.creationTime', ''));
+            item.packageSalesPrice = _.get(dto, 'salesLedger.packageSale.salesPrice', '');
+            item.packageDiscountAmount = _.get(dto, 'salesLedger.packageSale.discountAmount', '');
+            item.packageTotalPrice = _.get(dto, 'salesLedger.packageSale.totalPrice', '');
+
+            //pivot selections
+            dto.salesLedger.selectionSales.forEach((selectionSale) => {
+                let key = 'selection-' + selectionSale.selection.id;
+                item[key] = true;
+
+                item[key + '-name'] = selectionSale.selection.name;
+                item[key + '-creationTime'] = this.flexGridDate(selectionSale.creationTime);
+                item[key + '-quantity'] = selectionSale.quantity;
+                item[key + '-salesPrice'] = selectionSale.salesPrice;
+                item[key + '-discountAmount'] = selectionSale.discountAmount;
+                item[key + '-totalPrice'] = selectionSale.totalPrice;
+            });
+
+            let transactionCount = 1;
+            dto.salesLedger.entries.forEach((entry) => {
+                let key = 'transaction-' + transactionCount;
+                item[key] = true;
+                item[key + '-orderId'] = entry.orderId;
+                let textValue = this.JournalEntryTypeLabels.find((label) => label.key === entry.type);
+                if (textValue) {
+                    item[key + '-type'] = textValue.text;
+                } else {
+                    item[key + '-type'] = entry.type;
+                }
+                item[key + '-amount'] = entry.amount.toFixed(2);
+
+                let existingColumn = this.transactionActualColumns.find((col) => col.binding === key + '-orderId');
+                if (!existingColumn) {
+                    this.transactionActualColumns.push({ binding: key + '-orderId', header: key + '-orderId', dataType: 'String', hidden: true });
+                }
+                existingColumn = this.transactionActualColumns.find((col) => col.binding === key + '-type');
+                if (!existingColumn) {
+                    this.transactionActualColumns.push({ binding: key + '-type', header: key + '-type', dataType: 'String', hidden: true });
+                }
+                existingColumn = this.transactionActualColumns.find((col) => col.binding === key + '-amount');
+                if (!existingColumn) {
+                    this.transactionActualColumns.push({ binding: key + '-amount', header: key + '-amount', dataType: 'String', hidden: true });
+                }
+                transactionCount++;
+            });
+
+            //pivot demographics
+            let demoGrouping = _.groupBy(dto.demographicAnswers, (d) => d.prompt);
+            Object.keys(demoGrouping).forEach((prompt) => {
+                let demographicAnswer = demoGrouping[prompt].map((d) => d.value).join(', ');
+                let key = 'demographic-' + prompt;
+                item[key] = demographicAnswer;
+
+                let existingColumn = this.demographicColumns.find((col) => col.binding === key);
+                if (!existingColumn) {
+                    this.demographicColumns.push({ binding: key, header: prompt, dataType: 'String' });
+                }
+            });
+
+            //pivot OtherEmailAddresses
+            let otherEmailsGrouping = _.groupBy(dto.otherEmailAddresses, (d) => d.key);
+            Object.keys(otherEmailsGrouping).forEach((otherKey) => {
+                let otherValues = otherEmailsGrouping[otherKey].map((d) => d.value).join(', ');
+                let key = 'other-' + otherKey;
+                item[key] = otherValues;
+
+                let existingColumn = this.otherFieldsColumns.find((col) => col.binding === key);
+                if (!existingColumn) {
+                    this.otherFieldsColumns.push({ binding: key, header: otherKey, dataType: 'String' });
+                }
+            });
+            //pivot OtherAddresses
+            let otherAddressesGrouping = _.groupBy(dto.otherAddresses, (d) => d.key);
+            Object.keys(otherAddressesGrouping).forEach((otherKey) => {
+                let otherValues = otherAddressesGrouping[otherKey].map((d) => d.value).join(', ');
+                let key = 'other-' + otherKey;
+                item[key] = otherValues;
+
+                let existingColumn = this.otherFieldsColumns.find((col) => col.binding === key);
+                if (!existingColumn) {
+                    this.otherFieldsColumns.push({ binding: key, header: otherKey, dataType: 'String' });
+                }
+            });
+            //pivot OtherPhoneNumbers
+            let otherPhonesGrouping = _.groupBy(dto.otherPhoneNumbers, (d) => d.key);
+            Object.keys(otherPhonesGrouping).forEach((otherKey) => {
+                let otherValues = otherPhonesGrouping[otherKey].map((d) => d.value).join(', ');
+                let key = 'other-' + otherKey;
+                item[key] = otherValues;
+
+                let existingColumn = this.otherFieldsColumns.find((col) => col.binding === key);
+                if (!existingColumn) {
+                    this.otherFieldsColumns.push({ binding: key, header: otherKey, dataType: 'String' });
+                }
+            });
+
+            //pivot otherFields
+            let otherFieldsGrouping = _.groupBy(dto.otherFields, (d) => d.key);
+            Object.keys(otherFieldsGrouping).forEach((otherKey) => {
+                let otherValues = otherFieldsGrouping[otherKey].map((d) => d.value).join(', ');
+                let key = 'other-' + otherKey;
+                item[key] = otherValues;
+
+                let existingColumn = this.otherFieldsColumns.find((col) => col.binding === key);
+                if (!existingColumn) {
+                    this.otherFieldsColumns.push({ binding: key, header: otherKey, dataType: 'String' });
+                }
+            });
+
+            return item;
+        });
+    }
+
+    notifyGridDataChanged(): void {
+        this.flexGrid.invalidate();
+        this.flexGrid.refresh(true);
+    }
 
     ngOnInit() {
         this.loadDefinitions();
 
         this.addColumns();
-
-        this._reportsService.getRegistrantsFullExport(this.event.id)
-            .pipe(
-                finalize(() => this.loading = false)
-            )
-            .subscribe((result) => {
-                this.data = result.items.map(dto => {
-                    let item = this.mapToRow(dto);
-
-                    //flatten dto into item
-                    item.salesLedgerProductSalesTotalPrice = dto.salesLedgerProductSalesTotalPrice;
-                    item.salesLedgerTotalPaid = dto.salesLedgerTotalPaid;
-                    item.salesLedgerBalanceDue = dto.salesLedgerBalanceDue;
-
-                    item.packageName = _.get(dto, 'salesLedger.packageSale.package.name', '');
-                    item.creationTime = this.flexGridDate(_.get(dto, 'salesLedger.packageSale.creationTime', ''));
-                    item.packageSalesPrice = _.get(dto, 'salesLedger.packageSale.salesPrice', '');
-                    item.packageDiscountAmount = _.get(dto, 'salesLedger.packageSale.discountAmount', '');
-                    item.packageTotalPrice = _.get(dto, 'salesLedger.packageSale.totalPrice', '');
-
-                    //pivot selections
-                    dto.salesLedger.selectionSales.forEach(selectionSale => {
-                        let key = 'selection-' + selectionSale.selection.id;
-                        item[key] = true;
-
-                        item[key + '-name'] = selectionSale.selection.name;
-                        item[key + '-creationTime'] = this.flexGridDate(selectionSale.creationTime);
-                        item[key + '-quantity'] = selectionSale.quantity;
-                        item[key + '-salesPrice'] = selectionSale.salesPrice;
-                        item[key + '-discountAmount'] = selectionSale.discountAmount;
-                        item[key + '-totalPrice'] = selectionSale.totalPrice;
-                    });
-
-                    //pivot demographics
-                    let demoGrouping = _.groupBy(dto.demographicAnswers, d => d.prompt);
-                    Object.keys(demoGrouping).forEach(prompt => {
-                        let demographicAnswer = demoGrouping[prompt].map(d => d.value).join(', ');
-                        let key = 'demographic-' + prompt;
-                        item[key] = demographicAnswer;
-
-                        let existingColumn = this.demographicColumns.find(col => col.binding === key);
-                        if (!existingColumn) {
-                            this.demographicColumns.push({ binding: key, header: prompt, dataType: 'String' });
-                        }
-                    });
-
-                    //pivot OtherEmailAddresses
-                    let otherEmailsGrouping = _.groupBy(dto.otherEmailAddresses, d => d.key);
-                    Object.keys(otherEmailsGrouping).forEach(otherKey => {
-                        let otherValues = otherEmailsGrouping[otherKey].map(d => d.value).join(', ');
-                        let key = 'other-' + otherKey;
-                        item[key] = otherValues;
-
-                        let existingColumn = this.otherFieldsColumns.find(col => col.binding === key);
-                        if (!existingColumn) {
-                            this.otherFieldsColumns.push({ binding: key, header: otherKey, dataType: 'String' });
-                        }
-                    });
-                    //pivot OtherAddresses
-                    let otherAddressesGrouping = _.groupBy(dto.otherAddresses, d => d.key);
-                    Object.keys(otherAddressesGrouping).forEach(otherKey => {
-                        let otherValues = otherAddressesGrouping[otherKey].map(d => d.value).join(', ');
-                        let key = 'other-' + otherKey;
-                        item[key] = otherValues;
-
-                        let existingColumn = this.otherFieldsColumns.find(col => col.binding === key);
-                        if (!existingColumn) {
-                            this.otherFieldsColumns.push({ binding: key, header: otherKey, dataType: 'String' });
-                        }
-                    });
-                    //pivot OtherPhoneNumbers
-                    let otherPhonesGrouping = _.groupBy(dto.otherPhoneNumbers, d => d.key);
-                    Object.keys(otherPhonesGrouping).forEach(otherKey => {
-                        let otherValues = otherPhonesGrouping[otherKey].map(d => d.value).join(', ');
-                        let key = 'other-' + otherKey;
-                        item[key] = otherValues;
-
-                        let existingColumn = this.otherFieldsColumns.find(col => col.binding === key);
-                        if (!existingColumn) {
-                            this.otherFieldsColumns.push({ binding: key, header: otherKey, dataType: 'String' });
-                        }
-                    });
-
-                    //pivot otherFields
-                    let otherFieldsGrouping = _.groupBy(dto.otherFields, d => d.key);
-                    Object.keys(otherFieldsGrouping).forEach(otherKey => {
-                        let otherValues = otherFieldsGrouping[otherKey].map(d => d.value).join(', ');
-                        let key = 'other-' + otherKey;
-                        item[key] = otherValues;
-
-                        let existingColumn = this.otherFieldsColumns.find(col => col.binding === key);
-                        if (!existingColumn) {
-                            this.otherFieldsColumns.push({ binding: key, header: otherKey, dataType: 'String' });
-                        }
-                    });
-
-                    return item;
-                });
-            });
+        this.fetchDataChunk();
     }
 
     addColumns() {
@@ -181,6 +250,10 @@ export class FullExportComponent extends ExportComponentBase implements OnInit {
         this.selectionColumnTotalPrice = true;
         this.demographicsPrompt = true;
         this.otherFields = true;
+        
+        // Enable all transaction columns
+        this.transactionColumns.forEach((col) => (col.enabled = true));
+        
     }
     selectNone() {
         this.columns.forEach(col => col.enabled = false);
@@ -192,6 +265,10 @@ export class FullExportComponent extends ExportComponentBase implements OnInit {
         this.selectionColumnTotalPrice = false;
         this.demographicsPrompt = false;
         this.otherFields = false;
+        
+        // Disable all transaction columns
+        this.transactionColumns.forEach((col) => (col.enabled = false));
+        
     }
 
 
@@ -236,13 +313,53 @@ export class FullExportComponent extends ExportComponentBase implements OnInit {
     private loadColumns(name?: string) {
         let storedValue = JSON.parse(localStorage.getItem('fullExportColumns-' + name));
         if (storedValue) {
-            this.columns.forEach(col => {
-                if (storedValue.find(s => s === col.binding)) {
-                    col.enabled = true;
-                } else {
+            // Reset all columns to disabled first
+            this.columns.forEach((col) => {
+                if (col) {
                     col.enabled = false;
                 }
             });
+
+            // Enable regular columns based on stored value
+            this.columns.forEach((col) => {
+                if (col && storedValue.find((s) => s === col.binding)) {
+                    col.enabled = true;
+                }
+            });
+
+            // Handle transaction columns
+            if (this.transactionColumns) {
+                const hasOrderId = storedValue.some(s => s.endsWith('-orderId'));
+                const hasType = storedValue.some(s => s.endsWith('-type'));
+                const hasAmount = storedValue.some(s => s.endsWith('-amount'));
+                
+                this.transactionColumns[0].enabled = hasOrderId;
+                this.transactionColumns[1].enabled = hasType;
+                this.transactionColumns[2].enabled = hasAmount;
+            }
+
+            // Handle selection columns
+            if (this.selectionColumns) {
+                this.selectionColumnName = storedValue.some(s => s.endsWith('-name'));
+                this.selectionColumnSaleDate = storedValue.some(s => s.endsWith('-creationTime'));
+                this.selectionColumnQuantity = storedValue.some(s => s.endsWith('-quantity'));
+                this.selectionColumnSalesPrice = storedValue.some(s => s.endsWith('-salesPrice'));
+                this.selectionColumnDiscountAmount = storedValue.some(s => s.endsWith('-discountAmount'));
+                this.selectionColumnTotalPrice = storedValue.some(s => s.endsWith('-totalPrice'));
+                this.selectionColumnsChanged();
+            }
+
+            // Handle demographic columns
+            if (this.demographicColumns) {
+                this.demographicsPrompt = storedValue.some(s => s.startsWith('demographic-'));
+                this.demographicsColumnsChanged();
+            }
+
+            // Handle other fields
+            if (this.otherFieldsColumns) {
+                this.otherFields = storedValue.some(s => s.startsWith('other-'));
+                this.otherFieldsColumnsChanged();
+            }
         } else {
             this.selectNone();
         }
@@ -319,11 +436,35 @@ export class FullExportComponent extends ExportComponentBase implements OnInit {
         };
     }
 
-
     get columns(): any[] {
+        if (this.transactionColumns[0].enabled) {
+            let orderIds = this.transactionActualColumns.filter((col) => col.binding.endsWith('-orderId'));
+            orderIds.forEach((col) => (col.enabled = true));
+        } else {
+            let orderIds = this.transactionActualColumns.filter((col) => col.binding.endsWith('-orderId'));
+            orderIds.forEach((col) => (col.enabled = false));
+        }
+
+        if (this.transactionColumns[1].enabled) {
+            let orderIds = this.transactionActualColumns.filter((col) => col.binding.endsWith('-type'));
+            orderIds.forEach((col) => (col.enabled = true));
+        } else {
+            let orderIds = this.transactionActualColumns.filter((col) => col.binding.endsWith('-type'));
+            orderIds.forEach((col) => (col.enabled = false));
+        }
+
+        if (this.transactionColumns[2].enabled) {
+            let orderIds = this.transactionActualColumns.filter((col) => col.binding.endsWith('-amount'));
+            orderIds.forEach((col) => (col.enabled = true));
+        } else {
+            let orderIds = this.transactionActualColumns.filter((col) => col.binding.endsWith('-amount'));
+            orderIds.forEach((col) => (col.enabled = false));
+        }
+
         return _.concat(
             this.contactColumns,
             this.salesLedgerColumns,
+            this.transactionActualColumns,
             this.packageColumns,
             _.flatMap(this.selectionColumns, sc => sc.columns),
             this.demographicColumns,
@@ -386,6 +527,14 @@ export class FullExportComponent extends ExportComponentBase implements OnInit {
         { binding: 'salesLedgerTotalPaid', header: 'Total Paid', dataType: 'Number', format: 'n2' },
         { binding: 'salesLedgerBalanceDue', header: 'Balance Due', dataType: 'Number', format: 'n2' },
     ];
+
+    transactionColumns: any[] = [
+        { binding: 'orderId', header: 'OrderID', dataType: 'String' },
+        { binding: 'transactionType', header: 'Type', dataType: 'String' },
+        { binding: 'amount', header: 'Amount', dataType: 'Number', format: 'n2' },
+    ];
+    transactionActualColumns: any[] = [];
+
     packageColumns: any[] = null;
     selectionColumns: any[] = [];
 

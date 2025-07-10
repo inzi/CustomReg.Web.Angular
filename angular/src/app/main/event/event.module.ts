@@ -63,7 +63,7 @@ import { VerifiedsByTypeComponent } from "./event-dashboard/verifieds-by-type/ve
 import { EventOnboardingComponent } from "./event-dashboard/event-onboarding/event-onboarding.component";
 import { RegistrationTrendComponent } from "./event-dashboard/registration-trend/registration-trend.component";
 import { MarketingComponent } from "./marketing/marketing.component";
-import { MultiSelectModule } from "primeng/multiselect";
+import { SendEmailModalComponent } from '@app/main/event/attendees/send-email-modal/send-email-modal.component';
 
 @NgModule({
     imports: [
@@ -122,6 +122,7 @@ import { MultiSelectModule } from "primeng/multiselect";
         EventOnboardingComponent,
         RegistrationTrendComponent,
         MarketingComponent,
+        SendEmailModalComponent
     ],
 })
 export class EventModule {}

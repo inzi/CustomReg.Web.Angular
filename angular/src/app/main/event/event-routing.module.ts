@@ -6,7 +6,6 @@ import { ExhibitorsComponent } from './exhibitors/exhibitors.component';
 import { MarketingComponent } from './marketing/marketing.component';
 import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-groups.component';
 
-
 @NgModule({
     imports: [
         RouterModule.forChild([
@@ -41,7 +40,17 @@ import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-gr
                         path: 'session-scanning',
                         loadChildren: () => import('./session-scanning/session-scanning.module').then(m => m.SessionScanningModule), //Lazy load
                         data: { preload: false, permission: 'Pages.Tenant.Event.Settings.SessionScanning' }
-                    }
+                    },
+                    {
+                        path: 'tools',
+                        loadChildren: () => import('./tools/event-tools.module').then(m => m.EventToolsModule), //Lazy load
+                        data: { preload: true, permission: 'Pages.Tenant.Event.Settings.General' }
+                    },
+                    {
+                        path: 'mobileapp',
+                        loadChildren: () => import('./mobileapp/mobile-app-tools.module').then(m => m.MobileAppToolsModule), //Lazy load
+                        data: { preload: true, permission: 'Pages.Tenant.Event.MobileApp' }
+                    },
                 ]
             }
         ])

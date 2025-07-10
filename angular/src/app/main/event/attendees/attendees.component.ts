@@ -2,7 +2,7 @@ import { Component, OnInit, Injector, ViewChild, ElementRef, OnDestroy } from '@
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
-import { RegistrantServiceProxy, RegistrantListDto, RegistrantStatus, PaymentStatus } from '@shared/service-proxies/service-proxies';
+import { RegistrantServiceProxy, RegistrantListDto, RegistrantStatus, PaymentStatus, EventServiceProxy, EmailTemplateListDto  } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
 import { Subject, fromEvent, BehaviorSubject, Subscription } from 'rxjs';
@@ -32,10 +32,13 @@ export class AttendeesComponent extends AppComponentBase implements OnInit, OnDe
 
     selectedRegistrant: RegistrantListDto;
 
+    emailTemplates: EmailTemplateListDto[] = [];
+
     private loading = new BehaviorSubject(true);
     loading$ = this.loading.asObservable();
 
     loadingRegistrant = false;
+    loadingProducts = false;
 
     subs: Subscription[] = [];
 
@@ -123,7 +126,7 @@ export class AttendeesComponent extends AppComponentBase implements OnInit, OnDe
     ngOnInit() {
         this.subscribeToKeyPresses();
         this.loadOptionalColumns();
-
+        this.loadEmailTemplates();
         this.subs.push(
             this.route.params.subscribe(params => {
                 let registrantId = params['registrantId'];
@@ -182,6 +185,7 @@ export class AttendeesComponent extends AppComponentBase implements OnInit, OnDe
     constructor(
         injector: Injector,
         private _registrantService: RegistrantServiceProxy,
+        private _eventServiceProxy: EventServiceProxy,
         private route: ActivatedRoute,
         private router: Router,
         private location: Location,
@@ -327,6 +331,13 @@ export class AttendeesComponent extends AppComponentBase implements OnInit, OnDe
 
     onUploadExcelError(): void {
         this.notify.error(this.l('ImportRegistrantsUploadFailed'));
+    }
+
+    loadEmailTemplates(): void {
+        this._registrantService.getEmailTemplates(this.event.id)
+            .subscribe(result => {
+                this.emailTemplates = result;
+            });
     }
 
 }

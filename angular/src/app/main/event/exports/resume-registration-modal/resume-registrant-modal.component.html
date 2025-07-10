@@ -1,0 +1,23 @@
+<div bsModal #addModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="addModal" aria-hidden="true" [config]="{ backdrop: 'static' }">
+    <div class="modal-dialog modal-full">
+        <div class="modal-content" *ngIf="active">
+            <div class="modal-header">
+                <h4 class="modal-title">{{ l('CreateNewRegistrant') }}</h4>
+                <button type="button" class="close" (click)="close()" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" [busyIf]="loading">
+                <render-form #resumeAttendeeForm [formId]="formId" [abandonmentId]="abandonmentId" (formCompleted)="modalSave.emit()"></render-form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="reset()">
+                    <i class="la la-undo"></i>
+                    {{ l('Reset') }}
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="close()">
+                    <i class="la la-close"></i>
+                    {{ l('Close') }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

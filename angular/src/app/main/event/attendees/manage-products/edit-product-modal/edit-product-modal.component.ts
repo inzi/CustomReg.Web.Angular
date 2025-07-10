@@ -40,13 +40,15 @@ export class EditProductModalComponent extends AppComponentBase {
 
     package: ProductDisplayDto;
     selection: ProductDisplayDto;
+    private fetchData(): Observable<any[]> {
+        const packagesObservable = this._eventService.getPackagesForDisplay(this.event.id);
+        const selectionsObeservable = this._eventService.getSelectionsForDisplay(this.event.id);
 
+        return forkJoin([packagesObservable, selectionsObeservable]);
+    };
     show(registrantId: string, productSale: ProductSaleListDto): void {
         this.loading = true;
-        forkJoin(
-            this._eventService.getPackagesForDisplay(this.event.id),
-            this._eventService.getSelectionsForDisplay(this.event.id)
-        )
+            this.fetchData()
             .pipe(finalize(() => this.loading = false))
             .subscribe(([p, s]) => {
 

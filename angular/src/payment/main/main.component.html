@@ -1,0 +1,9 @@
+<div class="kt-content payment-review-page" [busyIf]="loading">
+    <div *ngIf="settings?.topContent" [froalaView]="settings?.topContent"></div>
+
+    <div>
+        <render-form *ngIf="formForRender" [form]="formForRender" [registrantId]="registrantId"></render-form>
+    </div>
+
+    <div *ngIf="settings?.bottomContent" [froalaView]="settings?.bottomContent"></div>
+</div>

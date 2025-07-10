@@ -6,7 +6,7 @@
                 [busyText]="l('SavingWithThreeDot')">
                 <i class="la la-trash"></i> {{l("Delete")}}</button>
             <button class="btn btn-outline-success" *ngIf="this.flexGrid?.itemsSource.length" (click)="export()"
-                [disabled]="!data?.length" [buttonBusy]="exporting" [busyText]="l('SavingWithThreeDot')">
+                [disabled]="!selectedFormId || !this.flexGrid?.itemsSource.length || !data?.length" [buttonBusy]="exporting" [busyText]="l('SavingWithThreeDot')">
                 <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
         </div>
     </sub-header>
@@ -50,9 +50,12 @@
                             <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="max-height: 60vh"
                                 [selectionMode]="3">
                                 <wj-flex-grid-filter #filter></wj-flex-grid-filter>
-                                <wj-flex-grid-column *ngFor="let col of columns" [binding]="col.binding"
-                                    [header]="col.header" [dataType]="col.dataType" [format]="col.format">
-                                </wj-flex-grid-column>
+			                    <wj-flex-grid-column [header]="'Resume'" align="center" [width]="120" [isReadOnly]="true">
+			                        <ng-template wjFlexGridCellTemplate [cellType]="'Cell'" let-cell="cell" let-row="row">
+			                            <button class="btn btn-primary resume-row" (click)="resumeRegistration(flexGrid, row)">Resume</button>
+			                        </ng-template>
+			                    </wj-flex-grid-column>
+			                    <wj-flex-grid-column *ngFor="let col of columns" [binding]="col.binding" [header]="col.header" [dataType]="col.dataType" [format]="col.format"></wj-flex-grid-column>
                             </wj-flex-grid>
                         </div>
                     </div>
@@ -61,3 +64,4 @@
         </div>
     </div>
 </div>
+<resume-registrant-modal #resumeRegistrantModal (modalSave)="refresh()"></resume-registrant-modal>

@@ -1,0 +1,92 @@
+<div class="row">
+    <div class="col-md-6 offset-md-3 col-lg-4 offset-lg-4" [hidden]="!setupMode" [busyIf]="loading">
+        <div class="kt-portlet">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <span class="kt-portlet__head-icon">
+                            <i class="flaticon-placeholder-2"></i>
+                        </span>
+                        <h3 class="kt-portlet__head-title">Setup Reg & Go</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <form role="form">
+                    <div class="form-body">
+                        <div class="form-group">
+                            <label for="form_control_1">Select Your Event</label>
+                            <select
+                                class="form-control"
+                                id="eventId"
+                                name="eventId"
+                                [(ngModel)]="eventId"
+                                (ngModelChange)="getCustomCss(); applyCustomCss()"
+                                [disabled]="loading"
+                            >
+                                <option value=""></option>
+                                <option *ngFor="let event of events" [value]="event.id">{{ event.name }}</option>
+                            </select>
+                        </div>
+                        <div class="form-group" [hidden]="!eventId">
+                            <app-select-printer #selectPrinter [eventId]="eventId"></app-select-printer>
+                        </div>
+
+                        <div class="form-group" [hidden]="!eventId">
+                            <label>Success Message</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="successMessage"
+                                [(ngModel)]="successMessage"
+                            />
+                        </div>
+                        <div class="form-group" [hidden]="!eventId">
+                            <label>
+                                Custom CSS
+                                <button
+                                    class="btn btn-sm btn-secondary"
+                                    (click)="customCss = defaultCss; applyCustomCss()"
+                                >
+                                    Reset
+                                </button>
+                            </label>
+                            <textarea
+                                rows="3"
+                                class="form-control"
+                                name="customCss"
+                                [(ngModel)]="customCss"
+                                (ngModelChange)="applyCustomCss()"
+                            ></textarea>
+                        </div>
+                        <div class="form-group" [hidden]="!eventId">
+                            <button
+                                class="btn btn-success"
+                                [disabled]="!selectPrinter.selectedPrinter"
+                                (click)="completeSetup()"
+                            >
+                                {{ l('Go') }}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div #customGreeting></div>
+</div>
+<div #iframeContainer class="row, iframe_container"></div>
+<div class="row">
+    <div class="cri_setupdiv">
+        <button type="button" class="btn btn-sm btn-secondary" *ngIf="!setupMode" (click)="setupMode = true">
+            <i class="la la-gear"></i>
+        </button>
+    </div>
+</div>
+
+<iframe class="iframe_tlprintiframe" #tlPrintIFrame></iframe>
+
+<div #customCssWrapper></div>

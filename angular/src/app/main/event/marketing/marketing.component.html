@@ -1,21 +1,17 @@
 <div [@routerTransition]>
     <sub-header [title]="'Marketing' | localize">
-        <div role="actions">
-        </div>
+        <div role="actions"></div>
     </sub-header>
 
     <div [class]="containerClass">
         <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
-
-
-                <div class="row" *ngIf="!marketingUrl" [busyIf]="loading">
-                    <div class="col-lg-12" style="height:400px;">
+                <div class="row" *ngIf="!marketingUrl">
+                    <div class="col-lg-12" style="height: 400px">
                         &nbsp;
                         <h3 class="kt-infobox__subtitle">Setting Up</h3>
                         <div class="kt-infobox__content">
-                            We are setting this up for you now. Sometimes this takes a few hours. Please
-                            check back
+                            We are setting this up for you now. Sometimes this takes a few hours. Please check back
                             later.
                         </div>
                     </div>
@@ -24,37 +20,30 @@
                 <div class="iframe-container" *ngIf="marketingUrl">
                     <iframe [src]="marketingUrl | safeUrl" allowfullscreen></iframe>
                 </div>
-
             </div>
         </div>
     </div>
-
 </div>
 
-
 <ng-template #popTemplate>
-
     <div class="kt-infobox">
         <div class="kt-infobox__body">
             <div class="kt-infobox__section">
                 <h3 class="kt-infobox__subtitle">Set it and Forget It</h3>
-                <div class="kt-infobox__content">
-                    Create your lists, signup forms, A/B Tests, and email campaigns.
-                </div>
+                <div class="kt-infobox__content">Create your lists, signup forms, A/B Tests, and email campaigns.</div>
             </div>
             <div class="kt-infobox__section">
-                <h3 class="kt-infobox__subtitle">Subscribers are moved to the suppression list when they Register. </h3>
-                <div class="kt-infobox__content">
-                    Saves you time and money and helps your attendees stay happy.
-                </div>
+                <h3 class="kt-infobox__subtitle">Subscribers are moved to the suppression list when they Register.</h3>
+                <div class="kt-infobox__content">Saves you time and money and helps your attendees stay happy.</div>
             </div>
             <div class="kt-infobox__section">
-                <h3 class="kt-infobox__subtitle">Pricing </h3>
+                <h3 class="kt-infobox__subtitle">Pricing</h3>
                 <div class="kt-infobox__content">
-                    $10 per Campaign and <br />$0.05 per Recipient
+                    $10 per Campaign and
+                    <br />
+                    $0.05 per Recipient
                 </div>
             </div>
         </div>
     </div>
-
 </ng-template>

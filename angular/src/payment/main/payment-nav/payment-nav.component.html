@@ -1,0 +1,3 @@
+<p>
+  <button class="btn" [ngClass]="{'btn-primary': isBasicInfoDisplayed, 'btn-secondary' : !isBasicInfoDisplayed}" type="button" (click)="changeView('Basic')">Your Packages</button>&nbsp;<button class="btn" [ngClass]="{'btn-primary': !isBasicInfoDisplayed, 'btn-secondary' : isBasicInfoDisplayed}"  type="button" (click)="changeView('Demographics')">Your Information</button>
+</p>

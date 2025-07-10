@@ -30,7 +30,7 @@
                 </button>
 
                 <button class="btn btn-outline-success" (click)="export()"
-                    [disabled]="!flexGrid?.collectionView?.items?.length" [buttonBusy]="exporting"
+                    [disabled]="stillFetching || !flexGrid?.collectionView?.items?.length || !enabledColumns?.length" [buttonBusy]="exporting"
                     [busyText]="l('SavingWithThreeDot')">
                     <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
             </div>
@@ -87,6 +87,27 @@
                                             </div>
                                             <div class="card-body">
                                                 <div class="form-check m-3" *ngFor="let col of salesLedgerColumns">
+                                                    <input class="form-check-input" type="checkbox"
+                                                        [(ngModel)]="col.enabled" id="{{col.header}}">
+                                                    <label class="form-check-label" for="{{col.header}}">
+                                                        {{col.header}}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+										<div class="card m-3 p-3 shadow-sm">
+                                            <div class="card-header">
+                                                <div class="card-title">
+                                                    <!-- <span class="fs-1">
+                                                    <i class="flaticon-list"></i>
+                                                </span> -->
+                                                    <h3 class="fs-6">
+                                                        {{l("Transactions")}}
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="form-check m-3" *ngFor="let col of transactionColumns">
                                                     <input class="form-check-input" type="checkbox"
                                                         [(ngModel)]="col.enabled" id="{{col.header}}">
                                                     <label class="form-check-label" for="{{col.header}}">

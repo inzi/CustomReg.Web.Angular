@@ -77,6 +77,12 @@
                         Send Confirmation To Me
                     </a>
                 </li>
+                <li role="menuitem">
+                    <a class="dropdown-item" href="javascript:;" (click)="sendEventEmail()">
+                        <i class="la la-envelope"></i>
+                        Send Event Email
+                    </a>
+                </li>
                 <li role="menuitem" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Create')">
                     <a class="dropdown-item" href="javascript:;" (click)="clone()">
                         <i class="la la-users"></i>
@@ -96,12 +102,23 @@
                         {{l("Delete")}}
                     </a>
                 </li>
+                <li role="menuitem" *ngIf="showFeeMenuItems">
+                    <a class="dropdown-item" href="javascript:;" (click)="togglehideZeroDollarItems()">
+                        <i *ngIf="hideZeroDollarItems" class="la la-eye"></i><i *ngIf="!hideZeroDollarItems" class="la la-eye-slash"></i>
+                        {{hideZeroDollarItems ? l("ShowZeroDollarItems") : l("HideZeroDollarItems")}}
+                    </a>
+                </li>
             </ul>
         </div>
 
-        <div *ngIf="registrantDetails && !loading" [@fadeInOut]>
-
-            <div class="details-section margin-top-20">
+        <div *ngIf="registrantDetails && !loading" [@fadeInOut] >
+            <button class="btn w-100 registrantDetailsExpandToggle mb-4" [class.active]="!registrantDetailsCollapsed"
+                [ngClass]="registrantDetailsCollapsed ? 'btn-default': 'btn-success'"
+                (click)="registrantDetailsCollapsed = !registrantDetailsCollapsed">
+                <i class="la" [ngClass]="registrantDetailsCollapsed ? 'la-angle-down': 'la-angle-up'" style="font-weight: bolder;"></i>
+                {{l("RegistrantDetails")}}
+            </button>
+            <div class="details-section margin-top-20" [collapse]="registrantDetailsCollapsed">
 
                 <div class="row" *ngIf="registrantDetails?.photoBase64">
                     <img [src]="'data:image/jpeg;base64,' + registrantDetails.photoBase64" alt="Attendee Photo"
@@ -230,7 +247,24 @@
 
             </div>
 
-            <div class="row">
+            <button *ngIf="showbarcode" class="btn w-100 registrantDetailsExpandToggle mb-4" [class.active]="!registrantBarCodesCollapsed"
+                [ngClass]="registrantBarCodesCollapsed ? 'btn-default': 'btn-success'"
+                (click)="toggleRegistrantBarCodes()">
+                <i class="la" [ngClass]="registrantBarCodesCollapsed ? 'la-angle-down': 'la-angle-up'" style="font-weight: bolder;"></i>
+                {{l("RegistrantBarCodes")}}
+            </button>
+            <div class="row" *ngIf="showbarcode" class="barcodes-section margin-top-20" [collapse]="registrantBarCodesCollapsed">
+                <div class="form-group">
+                    <label for="barcodeType">{{l("SelectBarcodeType")}}</label>
+                    <select class="form-control" id="barcodeType" (change)="onBarcodeTypeChange($event)">
+                        <option value="QR" selected>QR</option>
+                        <option value="PDF417">PDF417</option>
+                    </select>
+                </div>
+                <img *ngIf="barcodeUrl" [src]="barcodeUrl" alt="Barcode" class="img-fluid" />
+            </div>
+
+            <div class="row" >
                 <dt>{{ "PromoCode" | localize }}
                     <button type="button" class="btn btn-icon"
                         *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Edit') && !editingPromoCode"
@@ -263,8 +297,9 @@
             </div>
             <div class="row mb2">
                 <app-manage-payments [payments]="registrantDetails.salesLedger.entriesIncludingGroupEntries"
+					[registrant]="registrantDetails" (paymentsChange)="reCalculateSalesLedger($event)"
                     (paymentsChange)="reCalculateSalesLedger($event)"
-                    [defaultPaymentAmount]="this.registrantDetails.salesLedger.balanceDue"
+					[defaultPaymentAmount]="this.registrantDetails.salesLedger.balanceDue"
                     [name]="registrantDetails.firstLastName" [address]="registrantDetails.address"
                     [onAdd]="addPayment(registrant)" [onEdit]="editPayment(registrant)"
                     [onDelete]="deletePayment(registrant)" [onVoid]="voidPayment(registrant)"
@@ -276,6 +311,10 @@
                     class="pull-right lead text-success fw-bold">
                     {{l("PaymentStatusPaidInFull")}}
                     <i class="la la-check"></i>
+                </div>
+                <div *ngIf="registrantDetails.salesLedger?.balanceDue > 0 && event.settings.enableServiceFee" class="d-flex flex-row lead text-danger">
+                    {{l("PaymentStatusBalanceOwedCashOption")}}:
+                    {{cashPriceDue | currency: event.settings.currencyCode }}
                 </div>
                 <div *ngIf="registrantDetails.salesLedger?.balanceDue > 0" class="pull-right lead text-danger fw-bold">
                     {{l("PaymentStatusBalanceOwed")}}:
@@ -293,4 +332,6 @@
 </div>
 <app-edit-registrant-modal #editRegistrantModal [eventId]="event?.id" (modalSave)="modifiedDetails($event)">
 </app-edit-registrant-modal>
+<send-email-modal #sendEmailModal [eventId]="event?.id" [emailTemplates]="emailTemplates" (modalSave)="getRegistrant()">
+</send-email-modal>
 <entityTypeHistoryModal #entityTypeHistoryModal></entityTypeHistoryModal>

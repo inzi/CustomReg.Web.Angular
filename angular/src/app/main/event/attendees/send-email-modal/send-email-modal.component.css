@@ -1,0 +1,17 @@
+/* Send Email Modal Styles */
+.modal-dialog {
+    max-width: 600px;
+}
+
+.form-text {
+    font-size: 0.875rem;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+}
+
+.btn[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+} 

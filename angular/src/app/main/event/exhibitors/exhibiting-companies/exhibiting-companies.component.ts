@@ -5,7 +5,7 @@ import { ExhibitingCompanyServiceProxy, ExhibitingCompanyListDto } from '@shared
 import { AppConsts } from '@shared/AppConsts';
 
 import { BehaviorSubject } from 'rxjs';
-import { filter, take } from 'rxjs/operators';
+import { filter, finalize, take, timeout } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EditExhibitingCompanyModalComponent } from 'exhibitor/edit-exhibiting-company-modal/edit-exhibiting-company-modal.component';
 
@@ -28,6 +28,7 @@ export class ExhibitingCompaniesComponent extends AppComponentBase implements Af
     @ViewChild('editExhibitingCompanyModal') editExhibitingCompanyModal: EditExhibitingCompanyModalComponent;
 
     public reset() {
+        this.bulkEditEnabled = false;
         this.getExhibitingCompanies();
     }
 
