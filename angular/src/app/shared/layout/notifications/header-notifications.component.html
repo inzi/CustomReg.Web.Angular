@@ -3,14 +3,14 @@
     class="d-flex align-items-center ms-1 ms-lg-3"
     data-toggle="dropdown"
     aria-expanded="true"
-    container="body"
->
+    container="body">
+
     <div dropdownToggle [class]="customStyle" id="notificationIcon">
         <i [class]="iconStyle" *ngIf="unreadNotificationCount"></i>
         <span
             class="position-absolute top-0 start-100 translate-middle badge badge-circle badge-warning"
-            *ngIf="unreadNotificationCount"
-        >
+            *ngIf="unreadNotificationCount">
+
             {{ unreadNotificationCount }}
         </span>
         <i class="flaticon-alarm" *ngIf="!unreadNotificationCount"></i>
@@ -18,16 +18,15 @@
     <ng-container *ngIf="isRight">
         <div
             *dropdownMenu
-            class="dropdown-menu p-0 m-0 dropdown-menu-right dropdown-menu-anim-up dropdown-menu-sm dropdown-menu-lg"
-        >
+            class="dropdown-menu p-0 m-0 dropdown-menu-right dropdown-menu-anim-up dropdown-menu-sm dropdown-menu-lg">
             <ng-container *ngTemplateOutlet="dropdownMenuContent"></ng-container>
         </div>
     </ng-container>
     <ng-container *ngIf="!isRight">
         <div
             *dropdownMenu
-            class="dropdown-menu p-0 m-0 dropdown-menu-left dropdown-menu-anim-up dropdown-menu-sm dropdown-menu-lg"
-        >
+            class="dropdown-menu p-0 m-0 dropdown-menu-left dropdown-menu-anim-up dropdown-menu-sm dropdown-menu-lg">
+
             <ng-container *ngTemplateOutlet="dropdownMenuContent"></ng-container>
         </div>
     </ng-container>
@@ -37,12 +36,12 @@
     <perfect-scrollbar>
         <div
             class="d-flex flex-column pt-5 bgi-size-cover bgi-no-repeat rounded-top bg-primary"
-            style="min-height: 70px"
-        >
+            style="min-height: 70px">
+
             <h4 class="d-flex flex-center" style="align-items: center; justify-content: space-between">
                 <span class="ms-5">
                     <span class="text-white">{{ 'Notifications' | localize }}</span>
-                    <span class="btn btn-text btn-white btn-sm fw-bold btn-font-md ms-2">
+                    <span class="btn btn-text btn-warning btn-sm fw-bold btn-font-md ms-2">
                         {{ unreadNotificationCount }} {{ 'New' | localize }}
                     </span>
                 </span>
@@ -50,8 +49,7 @@
                     id="openNotificationSettingsModalLink"
                     class="btn btn-md btn-icon btn-secondary me-5"
                     href="javascript:;"
-                    (click)="openNotificationSettingsModal()"
-                >
+                    (click)="openNotificationSettingsModal()">
                     <i class="flaticon2-gear"></i>
                 </a>
             </h4>
@@ -62,22 +60,20 @@
                 data-scroll="true"
                 data-height="300"
                 data-mobile-height="200"
-                style="height: 300px; overflow: hidden"
-            >
+                style="height: 300px; overflow: hidden">
+
                 <div
                     *ngFor="let notification of notifications"
                     class="
                         d-flex
                         align-items-sm-center
                         mb-7
-                        user-notification-item-clickable user-notification-item-unread
-                    "
+                        user-notification-item-clickable user-notification-item-unread"
                     (click)="gotoUrl(notification.url)"
                     [ngClass]="{
                         'user-notification-item-clickable': notification.url,
                         'user-notification-item-unread': notification.isUnread
-                    }"
-                >
+                    }">
                     <div class="symbol symbol-50px me-5">
                         <span class="symbol-label">
                             <i class="{{ notification.icon }} {{ notification.iconFontClass }} icon-lg"></i>
@@ -87,8 +83,7 @@
                         <div class="flex-grow-1 me-2">
                             <a
                                 class="text-hover-primary fs-6 fw-bolder"
-                                [ngClass]="{ 'text-muted': !notification.isUnread }"
-                            >
+                                [ngClass]="{ 'text-muted': !notification.isUnread }">
                                 {{ notification.text }}
                             </a>
                         </div>
@@ -104,12 +99,9 @@
                                 fs-7
                                 py-0
                                 my-0
-                                set-notification-as-read
-                            "
+                                set-notification-as-read"
                             (click)="
-                                setNotificationAsRead(notification); $event.preventDefault(); $event.stopPropagation()
-                            "
-                        >
+                                setNotificationAsRead(notification); $event.preventDefault(); $event.stopPropagation()">
                             {{ 'SetAsRead' | localize }}
                         </span>
                     </div>
@@ -123,15 +115,14 @@
             <div
                 class="m-1 mb-4 d-flex"
                 style="align-items: center; justify-content: space-between"
-                *ngIf="notifications.length"
-            >
+                *ngIf="notifications.length">
+
                 <a
                     href="javascript:;"
                     class="btn btn-secondary col-md-6 col-xs-12"
                     (click)="setAllNotificationsAsRead(); $event.preventDefault(); $event.stopPropagation()"
                     id="setAllNotificationsAsReadLink"
-                    *ngIf="unreadNotificationCount"
-                >
+                    *ngIf="unreadNotificationCount">
                     {{ 'SetAllAsRead' | localize }}
                 </a>
 
@@ -139,8 +130,7 @@
                     routerLink="notifications"
                     [class.col-md-6]="unreadNotificationCount"
                     [class.col-md-12]="!unreadNotificationCount"
-                    class="btn btn-primary col-xs-12"
-                >
+                    class="btn btn-primary col-xs-12">
                     {{ 'SeeAllNotifications' | localize }}
                 </a>
             </div>

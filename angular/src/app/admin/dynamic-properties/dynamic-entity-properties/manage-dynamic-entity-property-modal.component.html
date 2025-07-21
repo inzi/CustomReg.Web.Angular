@@ -6,24 +6,27 @@
     role="dialog"
     aria-labelledby="createModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">
+                <h3 class="modal-title">
                     <span>{{ 'AddNewDynamicEntityProperty' | localize }}</span>
-                </h4>
-                <button type="button" class="btn-close" (click)="close()" [attr.aria-label]="l('Close')">
+                </h3>
+                    <button type="button" 
+                    class="btn btn-icon btn-sm text-hover-primary" 
+                    (click)="close()" 
+                    aria-label="Close">
+                    <i class="fa fa-times fs-1"></i>
                 </button>
             </div>
             <div class="modal-body">
                 <div class="col-12" style="height: 40px">
                     <button
                         *ngIf="'Pages.Administration.DynamicEntityProperties.Create' | permission"
-                        class="btn btn-primary float-end"
-                        (click)="addNewDynamicEntityProperty()"
-                    >
+                        class="btn btn-primary float-end mb-5"
+                        (click)="addNewDynamicEntityProperty()">
                         <i class="fa fa-plus"></i>
                         {{ 'AddNewDynamicEntityProperty' | localize }}
                     </button>
@@ -39,8 +42,7 @@
                             rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
                             [paginator]="false"
                             [lazy]="true"
-                            [responsive]="primengTableHelper.isResponsive"
-                        >
+                            [responsive]="primengTableHelper.isResponsive">
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th>{{ 'DynamicProperty' | localize }}</th>
@@ -56,8 +58,7 @@
                                         <button
                                             *ngIf="'Pages.Administration.DynamicEntityProperties.Delete' | permission"
                                             class="btn btn-danger bt-sm"
-                                            (click)="deleteDynamicEntityProperty(record.id)"
-                                        >
+                                            (click)="deleteDynamicEntityProperty(record.id)">
                                             {{ 'Delete' | localize }}
                                         </button>
                                     </td>
@@ -72,7 +73,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                <button type="button" class="btn btn-secondary" (click)="close()">
                     {{ 'Close' | localize }}
                 </button>
             </div>
@@ -82,5 +83,5 @@
 
 <create-dynamic-entity-property-modal
     #createDynamicEntityPropertyModal
-    (modalSave)="handlePropertyChanges()"
-></create-dynamic-entity-property-modal>
+    (modalSave)="handlePropertyChanges()">
+</create-dynamic-entity-property-modal>

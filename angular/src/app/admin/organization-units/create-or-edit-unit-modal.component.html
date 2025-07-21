@@ -7,25 +7,24 @@
     role="dialog"
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static', keyboard: !saving }"
->
+    [config]="{ backdrop: 'static', keyboard: !saving }">
+    
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form *ngIf="active" #editForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h5 class="modal-title">
+                    <h3 class="modal-title">
                         <span *ngIf="organizationUnit.id">
                             {{ 'Edit' | localize }}: {{ organizationUnit.displayName }}
                         </span>
                         <span *ngIf="!organizationUnit.id">{{ 'NewOrganizationUnit' | localize }}</span>
-                    </h5>
-                    <button
-                        type="button"
-                        class="btn-close"
-                        (click)="close()"
-                        [attr.aria-label]="l('Close')"
-                        [disabled]="saving"
-                    >
+                    </h3>
+                    <button type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close"
+                        [disabled]="saving">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
 
@@ -41,8 +40,7 @@
                             [ngClass]="{ edited: organizationUnit.displayName }"
                             [(ngModel)]="organizationUnit.displayName"
                             required
-                            maxlength="128"
-                        />
+                            maxlength="128"/>
                         <validation-messages [formCtrl]="organizationUnitDisplayName"></validation-messages>
                     </div>
                 </div>
@@ -51,18 +49,16 @@
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
                         type="submit"
-                        class="btn btn-primary fw-bold"
+                        class="btn btn-primary"
                         [disabled]="!editForm.form.valid"
                         [buttonBusy]="saving"
-                        [busyText]="l('SavingWithThreeDot')"
-                    >
+                        [busyText]="l('SavingWithThreeDot')">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>

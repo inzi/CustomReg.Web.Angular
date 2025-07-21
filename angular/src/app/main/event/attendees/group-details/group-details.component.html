@@ -1,8 +1,9 @@
-<div class="card m-3 p-3 shadow-sm">
+<div class="card mb-3 mt-3 shadow-sm">
     <div class="card-header">
         <div class="card-title">
             <span class="ml-3">
-                <i class="la la-users"></i>&nbsp;
+                <i class="la la-users" style="font-size: 2rem;"></i>
+                &nbsp;
             </span>
             <h3>
                 {{l("GroupRegistration")}}
@@ -17,8 +18,10 @@
                         (click)="removeAttendee(registrant)"><i class="fa fa-times"></i></button>
                     <a [routerLink]="['/app/main/event/', event.id, 'attendees', registrant.id]" class="kt-link">
                         <i class="la la-user"></i>
-                        {{registrant.firstName || '' + " " + registrant.lastName || ''}}</a>
-                    <span *ngIf="registrant.verified" class="badge badge-success"> {{l("Verified")}}
+                        {{registrant.firstName || '' + " " + registrant.lastName || ''}}
+                    </a>
+                    <span *ngIf="registrant.verified" class="badge badge-success"> 
+                        {{l("Verified")}}
                         <i class="la la-certificate"></i>
                     </span>
                     <span *ngIf="registrant.paymentStatus == paymentStatuses.PaidInFull"
@@ -34,9 +37,10 @@
                         {{l("PaymentStatusRefundDue")}}
                     </span>
                 </li>
-                <li class="list-group-item">
+                <li class="list-group-item bg-transparent">
                     <button type="button" class="btn btn-outline btn-sm" (click)="attendeeSearch()">
-                        <i class="fa fa-plus"></i> Add Attendee To Group
+                        <i class="fa fa-plus"></i> 
+                        Add Attendee To Group
                     </button>
                 </li>
             </ul>
@@ -70,7 +74,8 @@
                     *ngIf="permission.isGranted('Pages.Tenant.Event.Attendees.Create')">
                     <div>
                         <button class="btn btn-sm btn-outline" (click)="sendGroupReceiptEmail()">
-                            <i class="la la-send"></i> {{ l("SendGroupRegistrationReceiptEmail") }}
+                            <i class="la la-send"></i> 
+                            {{ l("SendGroupRegistrationReceiptEmail") }}
                         </button>
                     </div>
                 </div>
@@ -81,7 +86,8 @@
             <dl *ngIf="groupDetails.groupInviteUrl">
                 <dt>
                     <a target="_blank" class="kt-link d-print-none"
-                        [href]="groupDetails.groupInviteUrl">{{l("GroupInviteUrl")}}
+                        [href]="groupDetails.groupInviteUrl">
+                        {{l("GroupInviteUrl")}}
                         <i class="la la-external-link"></i></a>
                     <i class="la la-question" [tooltip]="l('GroupInviteUrlDescription')"></i>
                 </dt>

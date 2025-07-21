@@ -6,16 +6,20 @@
     role="dialog"
     aria-labelledby="myLargeModalLabel"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form *ngIf="active" #changeProfilePictureModalForm="ngForm" (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h5 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ 'ChangeProfilePicture' | localize }}</span>
-                    </h5>
-                    <button type="button" class="btn-close" [attr.aria-label]="l('Close')" (click)="close()">
+                    </h3>
+                    <button type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -26,8 +30,7 @@
                                 type="checkbox"
                                 name="UseGravatarProfilePicture"
                                 [(ngModel)]="useGravatarProfilePicture"
-                                class="form-check-input"
-                            />
+                                class="form-check-input"/>
                             <span class="form-check-label">
                                 {{ 'UseGravatarProfilePicture' | localize }}
                             </span>
@@ -37,18 +40,19 @@
                         <div class="input-group">
                             <div class="custom-file">
                                 <input
+                                    #fileInput
                                     type="file"
                                     id="uploadProfilePicture"
                                     (change)="fileChangeEvent($event)"
                                     [disabled]="useGravatarProfilePicture"
-                                />
-                                <label
-                                    class="custom-file-label"
-                                    #uploadProfilePictureInputLabel
-                                    for="uploadProfilePicture"
-                                >
+                                    style="display: none"/>
+                                <button
+                                    type="button"
+                                    class="btn btn-primary"
+                                    [disabled]="useGravatarProfilePicture"
+                                    (click)="fileInput.click()">
                                     {{ 'ChooseAFile' | localize }}
-                                </label>
+                                </button>
                             </div>
                             <span class="form-text text-muted col-lg-12" [hidden]="useGravatarProfilePicture">
                                 {{ 'ProfilePicture_Change_Info' | localize: maxProfilPictureBytesUserFriendlyValue }}
@@ -68,17 +72,15 @@
                 <div class="modal-footer">
                     <button
                         type="button"
-                        class="btn btn-light-primary fw-bold"
+                        class="btn btn-secondary"
                         (click)="close()"
-                        [disabled]="saving"
-                    >
+                        [disabled]="saving">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
                         type="submit"
-                        class="btn btn-primary fw-bold"
-                        [disabled]="!changeProfilePictureModalForm.form.valid || saving"
-                    >
+                        class="btn btn-primary"
+                        [disabled]="!changeProfilePictureModalForm.form.valid || saving">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>

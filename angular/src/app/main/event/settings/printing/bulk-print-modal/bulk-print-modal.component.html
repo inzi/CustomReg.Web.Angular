@@ -6,8 +6,8 @@
         <h4 class="modal-title">
           <span>{{l("BulkPrint")}}</span>
         </h4>
-        <button type="button" *ngIf="!printing" class="close" (click)="close()" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
+        <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+          <i class="fa fa-times fs-1"></i>
         </button>
       </div>
       <div class="modal-body">
@@ -67,7 +67,7 @@
 
       </div>
       <div class="modal-footer">
-        <button [disabled]="printing" type="button" class="btn btn-default" (click)="close()">{{l("Cancel")}}</button>
+        <button [disabled]="printing" type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
         <button type="button" class="btn btn-primary blue" [disabled]="!data.length" [buttonBusy]="printing"
           [busyText]="'Printing...'" (click)="bulkPrint()">
           <i class="la la-printer"></i>

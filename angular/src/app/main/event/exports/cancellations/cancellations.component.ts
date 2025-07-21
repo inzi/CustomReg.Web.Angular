@@ -31,6 +31,10 @@ export class CancellationsComponent extends ExportComponentBase implements OnIni
     definitions = new Array<string>();
     selectedDefinition = '';
 
+    get isDarkMode(): boolean {
+        return this.appSession.theme.baseSettings.layout.darkMode;
+    }
+
     ngOnInit() {
         this.loadDefinitions();
 

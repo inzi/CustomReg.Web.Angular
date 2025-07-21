@@ -10,3 +10,19 @@ td.selection-product-price {
 .form-control:disabled {
   opacity: 0;
 }
+
+th {
+  font-weight: 600;
+}
+
+tbody tr {
+border-bottom: 1px solid var(--kt-border-color);
+}
+
+tbody tr:last-child {
+border-bottom: none;
+}
+
+thead tr {
+border-bottom: 1px solid var(--kt-border-color);
+}

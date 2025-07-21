@@ -180,14 +180,13 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
     uploadUrl: string = AppConsts.remoteServiceBaseUrl + '/Membership/ImportFromExcel?eventId=' + this.event.id;
     @ViewChild('ExcelFileUpload', { static: true }) excelFileUpload: FileUpload;
 
-    uploadExcel(data: { files: File }): void {
+    uploadExcel(event: any): void {
         const formData: FormData = new FormData();
-        const file = data.files[0];
+        const file = event.target.files[0];
         formData.append('file', file, file.name);
 
         this._httpClient
             .post<any>(this.uploadUrl, formData)
-            .pipe(finalize(() => this.excelFileUpload.clear()))
             .subscribe(response => {
                 if (response.success) {
                     this.notify.success(this.l('ImportMembersProcessStart'));

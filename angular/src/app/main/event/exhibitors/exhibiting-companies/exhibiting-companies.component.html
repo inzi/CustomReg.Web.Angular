@@ -2,8 +2,9 @@
 
     <div class="card-body">
 
-        <app-exhibiting-companies-bulk-edit *ngIf="bulkEditEnabled; else readOnly" (onSave)="reset()"
-            (onCancel)="reset()"></app-exhibiting-companies-bulk-edit>
+        <app-exhibiting-companies-bulk-edit *ngIf="bulkEditEnabled; else readOnly" [event]="event"
+            (onCancel)="bulkEditEnabled = false; getExhibitingCompanies()"
+            (onSave)="bulkEditEnabled = false; getExhibitingCompanies()"></app-exhibiting-companies-bulk-edit>
         <ng-template #readOnly>
             <div class="alert alert-info" *ngIf="!(loading$ | async) && exhibitingCompanies.length === 0">
                 {{l("NoExhibitingCompaniesYet")}}</div>

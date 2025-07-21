@@ -16,8 +16,8 @@
                 [disabled]="saving"
                 routerLink="/account/login"
                 type="button"
-                class="btn btn-light-primary btn-elevate fw-bolder"
-            >
+                class="btn btn-secondary btn-elevate">
+
                 {{ 'Back' | localize }}
             </button>
         </div>
@@ -26,7 +26,7 @@
     <div class="separator separator-border-dashed"></div>
 
     <form #registerForm="ngForm" role="form" novalidate (submit)="save()" class="login-form form mt-2">
-        <h5 class="mt-2">
+        <h5 class="mt-6">
             {{ 'TenantInformations' | localize }}
         </h5>
 
@@ -41,8 +41,8 @@
                 name="tenancyName"
                 required
                 maxlength="64"
-                pattern="^[a-zA-Z][a-zA-Z0-9_-]{1,}$"
-            />
+                pattern="^[a-zA-Z][a-zA-Z0-9_-]{1,}$"/>
+
             <div *ngIf="!tenancyName.valid && !tenancyName.pristine">
                 <span class="form-text text-danger text-left">{{ 'TenantName_Regex_Description' | localize }}</span>
             </div>
@@ -57,8 +57,8 @@
                 [(ngModel)]="model.name"
                 name="Name"
                 required
-                maxlength="128"
-            />
+                maxlength="128"/>
+
             <validation-messages [formCtrl]="nameInput"></validation-messages>
         </div>
 
@@ -77,8 +77,8 @@
                 [(ngModel)]="model.adminName"
                 [ngClass]="{ edited: model.adminName }"
                 required
-                maxlength="64"
-            />
+                maxlength="64"/>
+
             <validation-messages [formCtrl]="adminNameInput"></validation-messages>
         </div>
 
@@ -93,8 +93,8 @@
                 [(ngModel)]="model.adminSurname"
                 [ngClass]="{ edited: model.adminSurname }"
                 required
-                maxlength="64"
-            />
+                maxlength="64"/>
+
             <span class="form-text text-danger">
                 <validation-messages [formCtrl]="adminSurnameInput"></validation-messages>
             </span>
@@ -110,20 +110,21 @@
                 name="adminEmailAddress"
                 required
                 maxlength="256"
-                email
-            />
+                email/>
+
             <span class="form-text text-danger">
                 <validation-messages [formCtrl]="adminEmailAddressInput"></validation-messages>
             </span>
         </div>
 
         <div class="mb-5">
-            <input
-                type="password"
-                name="Password"
-                class="form-control form-control-solid h-auto py-7 px-6 rounded-lg fs-h6"
+            <p-password
                 [(ngModel)]="model.adminPassword"
                 #Password="ngModel"
+                [feedback]="true"
+                [toggleMask]="false"
+                name="Password"
+                class="fw-bolder"
                 placeholder="{{ 'AdminPassword' | localize }}"
                 validateEqual="PasswordRepeat"
                 reverse="true"
@@ -133,12 +134,12 @@
                 [requireNonAlphanumeric]="passwordComplexitySetting.requireNonAlphanumeric"
                 [requiredLength]="passwordComplexitySetting.requiredLength"
                 required
-                pPassword
                 [promptLabel]="l('PleaseEnterYourNewPassword')"
                 [weakLabel]="l('weak')"
                 [mediumLabel]="l('medium')"
-                [strongLabel]="l('strong')"
-            />
+                [strongLabel]="l('strong')">
+            </p-password>
+
             <div [hidden]="registerForm.form.valid || registerForm.form.pristine" class="mb-5">
                 <ul class="form-text text-danger" *ngIf="Password.errors">
                     <li [hidden]="!Password.errors.requireDigit">
@@ -164,10 +165,11 @@
         </div>
 
         <div class="mb-5">
-            <input
+            <p-password
                 type="password"
                 name="PasswordRepeat"
-                class="form-control form-control-solid h-auto py-7 px-6 rounded-lg fs-h6"
+                class=""
+                [feedback]="false"
                 [ngModel]="model.passwordRepeat"
                 #PasswordRepeat="ngModel"
                 placeholder="{{ 'PasswordRepeat' | localize }}"
@@ -178,8 +180,9 @@
                 [requireUppercase]="passwordComplexitySetting.requireUppercase"
                 [requireNonAlphanumeric]="passwordComplexitySetting.requireNonAlphanumeric"
                 [requiredLength]="passwordComplexitySetting.requiredLength"
-                required
-            />
+                required>
+            </p-password>
+
             <div [hidden]="registerForm.form.valid || registerForm.form.pristine" class="mb-5">
                 <ul class="form-text text-danger" *ngIf="PasswordRepeat.errors">
                     <li [hidden]="!PasswordRepeat.errors.requireDigit">
@@ -208,11 +211,11 @@
         <div class="pb-lg-0 pb-5">
             <button
                 type="submit"
-                class="btn w-100 btn-primary fw-bolder fs-h6 px-8 py-4 mb-5"
+                class="btn w-100 btn-primary fs-h6 px-8 py-4 mb-5"
                 [disabled]="!registerForm.form.valid"
                 [buttonBusy]="saving"
-                [busyText]="l('SavingWithThreeDot')"
-            >
+                [busyText]="l('SavingWithThreeDot')">
+
                 <i class="fa fa-check"></i>
                 {{ 'Submit' | localize }}
             </button>

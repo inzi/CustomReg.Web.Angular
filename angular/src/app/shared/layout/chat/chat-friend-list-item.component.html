@@ -1,10 +1,10 @@
 <div class="d-flex align-items-center chat-user" (click)="selectChatFriend.emit($event)">
     <div class="symbol symbol-45px symbol-circle">
         <friend-profile-picture
-        class="symbol symbol-45px symbol-circle"
-        [userId]="friend.friendUserId"
-        [tenantId]="friend.friendTenantId"
-    ></friend-profile-picture>
+            class="symbol symbol-45px symbol-circle"
+            [userId]="friend.friendUserId"
+            [tenantId]="friend.friendTenantId">
+        </friend-profile-picture>
 
     <div *ngIf="friend.isOnline" class="symbol-badge bg-success start-100 top-100 border-4 h-15px w-15px ms-n2 mt-n2"></div>
     <div *ngIf="!friend.isOnline" class="symbol-badge bg-secondary start-100 top-100 border-4 h-15px w-15px ms-n2 mt-n2"></div>

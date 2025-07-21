@@ -2,7 +2,8 @@
     <div class="card-header">
         <div class="card-title">
             <span class="kt-portlet__head-icon">
-                <i class="flaticon-suitcase"></i>&nbsp;
+                <i class="flaticon-suitcase" style="font-size: 1.5rem;"></i>
+                &nbsp;
             </span>
             <h3>
                 <span *ngIf="showCompanyNameInHeader; else simpleHeader">
@@ -10,8 +11,10 @@
                     <span
                         *ngIf="!loading && exhibitingCompanyDetails && permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails')">
                         <a target="_blank" [href]="exhibitingCompanyDetails.ssoExhibitorUrl" target="_blank"
-                            class="kt-link ml-2">{{exhibitingCompany?.companyName || 'Company'}} <i
-                                class="la la-external-link"></i></a>
+                            class="kt-link ml-2">
+                            {{exhibitingCompany?.companyName || 'Company'}} 
+                            <i class="la la-external-link"></i>
+                        </a>
                     </span>
                     <ng-template #readOnlyName>
                         <span>{{exhibitingCompany?.companyName}}</span>
@@ -63,16 +66,22 @@
                     </dd>
                 </dl>
 
-                <button type="button" class="btn btn-sm btn-secondary mt-3"
-                    *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.Delete')"
-                    (click)="delete(exhibitingCompany)">
-                    <i class="la la-trash"></i> {{l('Delete')}}
-                </button>
-
-                <button type="button" class="btn btn-sm btn-secondary mt-3" (click)="sendGroupEmail()">
-                    Send Group Confirmation
-                </button>
-
+                <div>
+                    <div>
+                        <button type="button" class="btn btn-sm btn-secondary mt-3"
+                            *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.Delete')"
+                            (click)="delete(exhibitingCompany)">
+                            <i class="la la-trash"></i> 
+                            {{l('Delete')}}
+                        </button>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-sm btn-secondary mt-3" (click)="sendGroupEmail()">
+                            <i class="la la-envelope"></i> 
+                            Send Group Confirmation
+                        </button>
+                    </div>
+                </div>
 
             </div>
 
@@ -89,16 +98,17 @@
                         <div class="send-welcome-email"
                             *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.SendWelcomeEmail')">
                             <span>{{l("WelcomeEmailSent")}}: </span>
-                            <span class="text-uppercase bold">{{ exhibitingCompanyDetails.welcomeEmailSent ? l("Yes") :
-                                l("No") }}</span>
+                            <span class="text-uppercase bold">
+                                {{ exhibitingCompanyDetails.welcomeEmailSent ? l("Yes") : l("No") }}
+                            </span>
                             <div>
                                 <button class="btn btn-secondary"
                                     *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.SendWelcomeEmail')"
                                     (click)="sendWelcomeEmail()">
                                     <i
                                         [class]="exhibitingCompanyDetails.welcomeEmailSent ? 'la la-send' : 'la la-send-o'">
-                                    </i>{{ exhibitingCompanyDetails.welcomeEmailSent ? l("ReSendWelcomeEmail") :
-                                    l("SendWelcomeEmail")}}
+                                    </i>
+                                    {{ exhibitingCompanyDetails.welcomeEmailSent ? l("ReSendWelcomeEmail") : l("SendWelcomeEmail")}}
                                 </button>
                             </div>
                         </div>
@@ -110,7 +120,9 @@
 
                     </div>
                     <ng-template #noEmailAddress>
-                        <div class="alert alert-warning">{{l("NoEmailAddressYet")}}</div>
+                        <div class="alert alert-warning">
+                            {{l("NoEmailAddressYet")}}
+                        </div>
                     </ng-template>
 
                 </ng-template>

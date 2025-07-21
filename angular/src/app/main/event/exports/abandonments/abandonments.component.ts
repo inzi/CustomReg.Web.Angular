@@ -104,4 +104,8 @@ export class AbandonmentsComponent extends AppComponentBase {
     });
   }
 
+  get isDarkMode(): boolean {
+    return this.appSession.theme.baseSettings.layout.darkMode;
+  }
+
 }

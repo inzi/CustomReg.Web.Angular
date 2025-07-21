@@ -23,7 +23,7 @@ export class DemographicCheckboxComponent extends FormFieldComponent implements 
 
     formGroup = new FormGroup({
         selected: new FormControl(false),
-        otherAnswer: new FormControl('', Validators.required),
+        otherAnswer: new FormControl('', [Validators.required, Validators.pattern(/\S/)]),
     });
 
     get selected() { return this.formGroup.get('selected'); }
@@ -31,6 +31,9 @@ export class DemographicCheckboxComponent extends FormFieldComponent implements 
 
     get showOtherTextbox() { return this.selected.value && this.field.description.isOther; }
 
+    get isOtherInvalid() { 
+        return this.showOtherTextbox && this.otherAnswer.invalid;
+    }
 
     sub: Subscription;
 
@@ -47,20 +50,26 @@ export class DemographicCheckboxComponent extends FormFieldComponent implements 
             this.selected.setValue(false, { emitEvent: false });
         }
     }
+
     registerOnChange(fn: any): void {
         this.onChange = fn;
     }
+
     registerOnTouched(fn: any): void {
         this.onTouched = fn;
     }
+
     setDisabledState(isDisabled: boolean): void {
         isDisabled ? this.formGroup.disable() : this.formGroup.enable();
     }
 
     ngOnInit() {
         this.sub = this.formGroup.valueChanges.subscribe(value => {
-            let valid = this.showOtherTextbox ? this.formGroup.valid : true;
-            if (valid && this.selected.value) {
+            const isValid = this.showOtherTextbox ? 
+                this.otherAnswer.valid : 
+                true;
+
+            if (isValid && this.selected.value) {
                 this.onChange(new DemographicItemAnswerInRegistrantDto({
                     demographicItemId: this.field.description.demographicItemId,
                     demographicItemAnswer: new DemographicItemAnswer({
@@ -81,5 +90,4 @@ export class DemographicCheckboxComponent extends FormFieldComponent implements 
     ngOnDestroy() {
         this.sub.unsubscribe();
     }
-
 }

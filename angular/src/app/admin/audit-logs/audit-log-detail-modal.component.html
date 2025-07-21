@@ -6,16 +6,21 @@
     role="dialog"
     aria-labelledby="auditLogDetailModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+    
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form *ngIf="active" #roleForm="ngForm">
                 <div class="modal-header">
-                    <h4 class="modal-title">
+                    <h3 class="modal-title">
                         <span *ngIf="auditLog.userId">{{ 'AuditLogDetail' | localize }}</span>
-                    </h4>
-                    <button type="button" class="btn-close" (click)="close()" [attr.aria-label]="l('Close')"></button>
+                    </h3>
+                    <button type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <h3>
@@ -130,7 +135,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                    <button type="button" class="btn btn-secondary" (click)="close()">
                         {{ 'Close' | localize }}
                     </button>
                 </div>

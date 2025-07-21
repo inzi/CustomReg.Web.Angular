@@ -1,4 +1,4 @@
-<div (mouseleave)="field.control.markAsTouched()">
+<div (mouseleave)="field.control.markAsTouched()" class="pt-4">
 
     <ng-container *ngFor="let child of field.children">
         <demographic-checkbox *ngIf="child.visible" [field]="child" [formControl]="child.control" [prompt]="field.name()"></demographic-checkbox>

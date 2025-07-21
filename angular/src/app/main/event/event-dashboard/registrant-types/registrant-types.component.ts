@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, AfterViewInit } from '@angular/core';
 import { EventStatisticsDto } from '@shared/service-proxies/service-proxies';
 
 @Component({
@@ -6,7 +6,7 @@ import { EventStatisticsDto } from '@shared/service-proxies/service-proxies';
   templateUrl: './registrant-types.component.html',
   styleUrls: ['./registrant-types.component.css']
 })
-export class RegistrantTypesComponent implements OnChanges {
+export class RegistrantTypesComponent implements OnInit, AfterViewInit {
 
   @Input() eventStatistics: EventStatisticsDto = null;
 
@@ -21,7 +21,30 @@ export class RegistrantTypesComponent implements OnChanges {
     ]
   };
 
+  containerWidth: number;
+  containerHeight: number;
+
   constructor() { }
+
+  ngOnInit() {
+    this.updateChartSize();
+  }
+
+  ngAfterViewInit() {
+    this.updateChartSize();
+  }
+
+  onResize() {
+    this.updateChartSize();
+  }
+
+  private updateChartSize() {
+    const container = document.querySelector('.chart-container');
+    if (container) {
+      this.containerWidth = container.clientWidth;
+      this.containerHeight = Math.min(container.clientHeight, container.clientWidth * 0.7); // Maintain aspect ratio
+    }
+  }
 
   ngOnChanges() {
     this.chartData = this.eventStatistics ?

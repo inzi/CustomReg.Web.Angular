@@ -2,3 +2,25 @@
     font-size: 1.2rem;
     font-weight: 600;
 }
+
+th {
+    font-weight: 600;
+  }
+  
+tbody tr {
+  border: 1px solid var(--kt-border-color);
+}
+  
+tbody tr:last-child {
+  border-bottom: 1px solid var(--kt-border-color) !important;
+}
+  
+thead tr {
+  border: 1px solid var(--kt-border-color);
+}
+
+:host ::ng-deep .restore-first-column-padding tr:first-child th:first-child,
+:host ::ng-deep .restore-first-column-padding thead th:first-child,
+:host ::ng-deep .restore-first-column-padding tbody td:first-child {
+    padding-left: 1rem !important;
+}

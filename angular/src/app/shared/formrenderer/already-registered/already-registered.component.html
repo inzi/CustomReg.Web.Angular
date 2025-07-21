@@ -1,5 +1,5 @@
 <button type="button" class="btn btn-secondary" (click)="active = true" *ngIf="!active; else activeTemplate">
-  {{l("AlreadyRegistered?")}}
+  {{l("Already Registered?")}}
 </button>
 
 <ng-template #activeTemplate>
@@ -11,7 +11,7 @@
             <i class="flaticon-user-ok"></i>
           </span>
           <h3 class="kt-portlet__head-title">
-            {{l("AlreadyRegistered?")}}
+            {{l("Already Registered?")}}
           </h3>
         </div>
       </div>

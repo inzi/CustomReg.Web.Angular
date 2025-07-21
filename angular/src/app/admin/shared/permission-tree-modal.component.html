@@ -10,15 +10,19 @@
     role="dialog"
     aria-labelledby="permissionTreeModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog modal-lg permissionFilterTreeModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">
+                <h3 class="modal-title">
                     {{ 'SelectPermissions' | localize }}
-                </h4>
-                <button type="button" class="btn-close" (click)="closePermissionTreeModal()" [attr.aria-label]="l('Close')">
+                </h3>
+                <button type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="closePermissionTreeModal()"
+                        aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                 </button>
             </div>
             <div class="modal-body">
@@ -29,7 +33,7 @@
                 ></permission-tree>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary fw-bold" (click)="closePermissionTreeModal()">
+                <button type="button" class="btn btn-primary" (click)="closePermissionTreeModal()">
                     {{ 'Select' | localize }}
                 </button>
             </div>

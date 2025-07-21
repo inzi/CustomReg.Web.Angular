@@ -136,7 +136,7 @@ export class GeographicComponent extends AppComponentBase implements OnInit, Aft
         // #TODO: This is failing with .vectorMap is not a function. Need to look at alternate change
         $('#worldMap').vectorMap({
             map: 'world_en',
-            backgroundColor: '#fff',
+            backgroundColor: 'transparent',
             color: '#ffffff',
             hoverOpacity: 0.7,
             selectedColor: '#666666',
@@ -165,7 +165,7 @@ export class GeographicComponent extends AppComponentBase implements OnInit, Aft
         $('#usMap').replaceWith('<div id="usMap" class="mb-5" style="height: 500px; width: 100%;"></div>');
         $('#usMap').vectorMap({
             map: 'usa_en',
-            backgroundColor: '#fff',
+            backgroundColor: 'transparent',
             color: '#ffffff',
             hoverOpacity: 0.7,
             selectedColor: '#666666',

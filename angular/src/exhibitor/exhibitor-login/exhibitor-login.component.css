@@ -1,1 +1,11 @@
-﻿
+﻿.kt-checkboxgrid__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 85vh;
+}
+
+.kt-checkboxgrid__item .kt-checkboxlogin__container {
+    width: 100%;
+    margin: 0 auto;
+}

@@ -13,7 +13,7 @@
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <span class="fs-1">
+                                    <span class="fs-1 me-3">
                                         <i class="la la-filter"></i>
                                     </span>
                                     <h3 class="fs-6">
@@ -26,14 +26,14 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="form-group row">
+                                <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("DateRange")}}</label>
                                     <div class="col-md-9">
                                         <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
                                             (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
                                     </div>
                                 </div>
-                                <div class="form-group row">
+                                <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("Type")}}</label>
                                     <div class="col-md-9" *ngIf="!loading">
                                         <select [(ngModel)]="registrantType" (ngModelChange)="filter()"
@@ -44,7 +44,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="form-group row">
+                                <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("Status")}}</label>
                                     <div class="col-md-9" *ngIf="!loading">
                                         <report-filter-status [(status)]="status" (statusChange)="filter()">
@@ -54,17 +54,21 @@
                                 <div class="form-group row">
                                     <label class="col-3 col-form-label">Other Answers</label>
                                     <div class="col-9">
-                                        <div class="kt-radio-list">
-                                            <label class="kt-radio">
-                                                <input type="radio" name="showOtherAnswers"
-                                                    [(ngModel)]="showOtherAnswers" [value]="false"> Hide
-                                                <span></span>
-                                            </label>
-                                            <label class="kt-radio">
-                                                <input type="radio" name="showOtherAnswers"
-                                                    [(ngModel)]="showOtherAnswers" [value]="true"> Show
-                                                <span></span>
-                                            </label>
+                                        <div class="form-check-group">
+                                            <div class="form-check form-check-custom form-check-solid mb-5">
+                                                <input class="form-check-input" type="radio" name="showOtherAnswers"
+                                                    [(ngModel)]="showOtherAnswers" [value]="false">
+                                                <label class="form-check-label">
+                                                    Hide
+                                                </label>
+                                            </div>
+                                            <div class="form-check form-check-custom form-check-solid mb-5">
+                                                <input class="form-check-input" type="radio" name="showOtherAnswers"
+                                                    [(ngModel)]="showOtherAnswers" [value]="true">
+                                                <label class="form-check-label">
+                                                    Show
+                                                </label>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -77,7 +81,7 @@
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <span class="fs-1">
+                                    <span class="fs-1 me-3">
                                         <i class="la la-list"></i>
                                     </span>
                                     <h3 class="fs-6">
@@ -87,10 +91,17 @@
                                 <div class="card-toolbar d-print-none">
                                     <button type="button" class="btn btn-circle btn-secondary" (click)="collapseAll()"
                                         tooltip="Collapse ALl">
-                                        <i class="la la-level-up"></i></button>
+                                        <i class="la la-level-up"></i>
+                                    </button>
                                     <button type="button" class="btn btn-circle btn-secondary" (click)="expandAll()"
                                         tooltip="Expand ALl">
-                                        <i class="la la-level-down"></i></button>
+                                        <i class="la la-level-down"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-outline btn-outline-success btn-active-light-success" (click)="exportToExcel()"
+                                        tooltip="This button will only export elements in the table that are currently visible. If you want to include all details of a demographic question, make sure the question is expanded before exporting.">
+                                        <i class="la la-file-excel-o"></i>
+                                        {{l("ExportToExcel")}}
+                                    </button>
                                 </div>
                             </div>
                             <div class="card-body">
@@ -104,40 +115,40 @@
                                     <table class="table table-hover">
                                         <thead>
                                             <tr>
-                                                <th> Question </th>
+                                                <th class="ps-3"> Question </th>
                                                 <th> Answer </th>
-                                                <th> Responses </th>
+                                                <th class="pe-3"> Responses </th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <ng-container *ngFor="let question of questions; let i = index">
                                                 <ng-container *ngFor="let answer of question.answers; let j = index">
-                                                    <tr *ngIf="j===0" class="kt-font-bolder">
-                                                        <td (click)="question.collapsed = !question.collapsed">
+                                                    <tr *ngIf="j===0" class="fw-bold" (click)="question.collapsed = !question.collapsed" style="cursor: pointer;">
+                                                        <td class="ps-3">
                                                             <i class="la d-print-none"
                                                                 [class.la-chevron-right]="question.collapsed"
                                                                 [class.la-chevron-down]="!question.collapsed"></i>
                                                             {{question.prompt}}
                                                         </td>
                                                         <td></td>
-                                                        <td>{{question.total}}</td>
+                                                        <td class="pe-3">{{question.total}}</td>
                                                     </tr>
                                                     <tr
                                                         *ngIf="!question.collapsed && (showOtherAnswers || !answer.isOther)">
                                                         <td></td>
-                                                        <td>{{answer.prompt}}
+                                                        <td class="ps-3">{{answer.prompt}}
                                                             <span *ngIf="answer.isOther">
                                                                 (Other)
                                                             </span>
                                                         </td>
-                                                        <td>{{answer.count}}</td>
+                                                        <td class="pe-3">{{answer.count}}</td>
                                                     </tr>
                                                 </ng-container>
                                                 <tr
                                                     *ngIf="!question.collapsed && (!showOtherAnswers && question.otherResponsesCount)">
                                                     <td></td>
-                                                    <td>Other</td>
-                                                    <td>{{question.otherResponsesCount}}</td>
+                                                    <td class="ps-3">Other</td>
+                                                    <td class="pe-3">{{question.otherResponsesCount}}</td>
                                                 </tr>
                                             </ng-container>
                                         </tbody>
@@ -147,9 +158,7 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-
 </div>

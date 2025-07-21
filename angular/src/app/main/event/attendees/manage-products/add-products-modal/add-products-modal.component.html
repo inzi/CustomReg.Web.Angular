@@ -10,19 +10,17 @@
                     <h4 class="modal-title">
                         <span>{{l("EditProducts")}}</span>
                     </h4>
-                    <button type="button" class="close" (click)="close()" aria-label="Close">
-                        <span aria-hidden="true">
-                                ×
-                        </span>
+                    <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
 
                 <div class="modal-body products-form">
 
                     <div class="form-group" *ngIf="registrant && packages?.length && packageSale">
-                        <label>{{l("Package")}}</label>
+                        <label class="fw-bold">{{l("Package")}}</label>
                         <div class="row" *ngFor="let package of packages">
-                            <div class="col-md-10 mb-3">
+                            <div class="col-md-9 mb-3">
                                 <label class="form-check form-switch form-check-custom form-check-solid">
                                     <input class="form-check-input" type="radio"
                                            name="package"
@@ -34,7 +32,7 @@
                                         <span class="form-check-label">{{package.name}} <ng-container *ngIf="package.maximumCapacityReached"> - {{l('SoldOut')}}</ng-container></span>
                                 </label>
                             </div>
-                            <div class="col-md-2"
+                            <div class="col-md-3"
                                  [class.bold]="packageSale?.productId == package.id"
                                  [class.kt-font-metal]="package.maximumCapacityReached">
                                 {{package | productPrice: event.settings.currencyCode}}
@@ -43,10 +41,10 @@
                     </div>
 
                     <div class="form-group" *ngIf="registrant && selections?.length">
-                        <label>{{l("Selections")}}</label>
+                        <label class="fw-bold">{{l("Selections")}}</label>
                         <div class="mb-3">
-                            <div class="row selection-row" *ngFor="let selection of selections">
-                                <div class="col-md-7">
+                            <div class="row selection-row mb-3" *ngFor="let selection of selections">
+                                <div class="col-md-6">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
                                         <input class="form-check-input" type="checkbox" id="selection-{{selection.id}}"
                                                [checked]="isSelected(selection.id)"
@@ -64,25 +62,25 @@
                                         <!--<label for="selection-quantity-{{selection.id}}">Quantity</label>-->
                                     </div>
                                 </div>
-                                <div class="col-md-1 bold" *ngIf="isSelected(selection.id); else notSelected"
+                                <div class="col-md-3 bold" *ngIf="isSelected(selection.id); else notSelected"
                                      [class.kt-font-metal]="selection.maximumCapacityReached">{{ { currentPrice: selectionSale(selection.id)?.salesPrice, zeroPriceDisplayText: selection.zeroPriceDisplayText } | productPrice: event.settings.currencyCode : selectionSale(selection.id)?.quantity || 1}}</div>
                                 <ng-template #notSelected>
-                                    <div class="col-md-1"
+                                    <div class="col-md-3"
                                         [class.kt-font-metal]="selection.maximumCapacityReached">{{ selection | productPrice: event.settings.currencyCode }}</div>
                                 </ng-template>
                             </div>
                         </div>
                     </div>
 
-                    <blockquote class="pull-right lead" *ngIf="registrant.salesLedger">
-                        {{l("GrandTotal")}}: <span class="kt-font-bolder">{{totalPrice | currency: event.settings.currencyCode }}</span>
+                    <blockquote style="font-weight:600;" class="pull-right lead mb-1" *ngIf="registrant.salesLedger">
+                        {{l("GrandTotal")}}: <span>{{totalPrice | currency: event.settings.currencyCode }}</span>
                     </blockquote>
 
                 </div>
 
                 <div class="modal-footer">
                     <ng-container *ngIf="!loading">
-                        <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()" [buttonBusy]="saving">{{l("Cancel")}}</button>
+                        <button [disabled]="saving" type="button" class="btn btn-secondary" (click)="close()" [buttonBusy]="saving">{{l("Cancel")}}</button>
                         <button type="submit" class="btn btn-primary blue" [disabled]="!productForm.form.valid" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')"><i class="la la-save"></i> <span>{{l("Save")}}</span></button>
                     </ng-container>
                 </div>

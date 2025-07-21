@@ -18,7 +18,7 @@
                 <span class="kt-subheader__separator kt-subheader__separator--v"></span>
             </ng-container>
             <div class="btn-group" dropdown>
-                <button dropdownToggle type="button" class="btn btn-secondary btn-md dropdown-toggle"
+                <button dropdownToggle type="button" class="btn btn-secondary btn-md dropdown-toggle me-1"
                     aria-haspopup="true" aria-controls="dropdown-basic">
                     {{ year || ('Year' | localize)}} <span class="caret"></span>
                 </button>
@@ -33,7 +33,7 @@
             <button (click)="createEventModal.show()" *ngIf="isGranted('Pages.Tenant.Events.Create')"
                 class="btn btn-primary">
                 <i class="la la-plus"></i>
-                <span>{{l("CreateNewEvent")}}</span>
+                <span>{{l("Create New Event")}}</span>
             </button>
         </div>
     </sub-header>
@@ -60,7 +60,7 @@
                                             <th pSortableColumn="name" [style]="{'flex-grow':'100'}">
                                                 <p-sortIcon field="name"></p-sortIcon>
                                             </th>
-                                            <th pSortableColumn="startDay" [style]="{'width':'100px'}">{{l("StartDay")}}
+                                            <th pSortableColumn="startDay" [style]="{'width':'100px', 'white-space':'nowrap', 'font-size':'13px'}">{{l("Start Day")}}
                                                 <p-sortIcon field="startDay"></p-sortIcon>
                                             </th>
                                         </tr>
@@ -93,23 +93,24 @@
                                                         <div>
                                                             <div>
                                                                 <div class="row">
-                                                                    <div class="col-1">
+                                                                    <div class="col-3">
                                                                         <a [routerLink]="['/app/main/event/', event.id]"
                                                                             class="btn btn-lg btn-primary m-btn mr-4"
                                                                             (click)="navigatingToEvent = event.id"
                                                                             [class.disabled]="navigatingToEvent === event.id"
                                                                             [buttonBusy]="navigatingToEvent === event.id"
-                                                                            [busyText]="l('LoadWithThreeDot')">
+                                                                            [busyText]="l('LoadWithThreeDot')"
+                                                                            style="white-space:nowrap">
                                                                             <i class="mr-3 flaticon-calendar-1"></i>
                                                                             <span>{{l("Go")}}</span>
                                                                         </a>
                                                                     </div>
-                                                                    <div class="col-11">
-                                                                        <span class="mt-3 h4">{{event.name}}</span>
+                                                                    <div class="col-9  event-title">
+                                                                        <span class="mt-3 h1">{{event.name}}</span>
                                                                     </div>
                                                                 </div>
                                                                 <div class="row">
-                                                                    <div class="event-stats col-12">
+                                                                    <div class="event-stats col-12 event-info">
                                                                         <div *ngIf="event.pendingRegistrants"
                                                                             class="kt-font-warning">
                                                                             <span class="number">
@@ -117,7 +118,7 @@
                                                                             </span>
                                                                             <br>
                                                                             <span class="label">
-                                                                                {{l("TotalPendingRegistrants")}}
+                                                                                {{l("Total Pending Registrants")}}
                                                                             </span>
                                                                         </div>
                                                                         <div *ngIf="event.verifiedRegistrants"
@@ -127,7 +128,7 @@
                                                                             </span>
                                                                             <br>
                                                                             <span class="label">
-                                                                                {{l("TotalVerifiedRegistrants")}}
+                                                                                {{l("Total Verified Registrants")}}
                                                                             </span>
                                                                         </div>
                                                                         <div *ngIf="event.registrantsTotal">
@@ -136,18 +137,18 @@
                                                                             </span>
                                                                             <br>
                                                                             <span class="label">
-                                                                                {{l("TotalRegistrants")}}
+                                                                                {{l("Total Registrants")}}
                                                                             </span>
                                                                         </div>
                                                                         <div *ngIf="event.salesTotal"
-                                                                            class="kt-font-success">
+                                                                            class="text-success">
                                                                             <span class="number">
                                                                                 {{event.salesTotal | currency:
                                                                                 event.currencyCode }}
                                                                             </span>
                                                                             <br>
                                                                             <span class="label">
-                                                                                {{l("TotalSales")}}
+                                                                                {{l("Total Sales")}}
                                                                             </span>
                                                                         </div>
                                                                     </div>
@@ -160,7 +161,7 @@
                                             </td>
                                             <td style="width:100px">
                                                 <!-- <span class="ui-column-title">{{l("StartDay")}}</span> -->
-                                                <span class="mt-3">
+                                                <span class="mt-3" style="font-weight:500; font-size: 15px">
                                                     {{event.startDay | luxonFormat: criDTFormats.paddedLocal }}
                                                 </span>
                                             </td>
@@ -169,13 +170,18 @@
                                     <ng-template pTemplate="emptymessage" let-columns>
                                         <tr *ngIf="!loading">
                                             <td colspan="2">
-                                                <div class="alert alert-info">
-                                                    <h3>{{l("NoEventsTitle")}}</h3>
+                                                <div class="container-fluid">
+                                                    <div class="row">
+                                                        <div class="col-12">
+                                                            <div class="alert alert-info">
+                                                                <h3>{{l("No Events")}}</h3>
+                                                            </div>
+                                                            <p class="alert alert-secondary" *ngIf="!year && isGranted('Pages.Tenant.Events.Create')">
+                                                                {{l("Adding an event is easy. Click the 'Create New Event' button above to create your first event.")}}
+                                                            </p>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <p class="alert alert-secondary"
-                                                    *ngIf="!year && isGranted('Pages.Tenant.Events.Create')">
-                                                    {{l("NoEventsMessage")}}
-                                                </p>
                                             </td>
                                         </tr>
                                     </ng-template>

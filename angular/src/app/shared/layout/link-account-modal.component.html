@@ -7,16 +7,21 @@
     role="dialog"
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog">
         <div class="modal-content">
             <form *ngIf="active" #linkAccountForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h5 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ 'LinkNewAccount' | localize }}</span>
-                    </h5>
-                    <button type="button" class="btn-close" (click)="close()" [attr.aria-label]="l('Close')">
+                    </h3>
+                    <button
+                        type="button"
+                        class="btn btn-icon btn-sm text-hover-primary"
+                        (click)="close()"
+                        aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
 
@@ -31,8 +36,8 @@
                             class="form-control"
                             [ngClass]="{ edited: linkUser.tenancyName }"
                             [(ngModel)]="linkUser.tenancyName"
-                            maxlength="64"
-                        />
+                            maxlength="64"/>
+
                     </div>
 
                     <div class="mb-5">
@@ -62,8 +67,8 @@
                             class="form-control"
                             [(ngModel)]="linkUser.password"
                             required
-                            maxlength="128"
-                        />
+                            maxlength="128"/>
+
                         <validation-messages [formCtrl]="passwordInput"></validation-messages>
                     </div>
                 </div>
@@ -72,18 +77,16 @@
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
                         type="submit"
-                        class="btn btn-primary fw-bold"
+                        class="btn btn-primary"
                         [disabled]="!linkAccountForm.form.valid"
                         [buttonBusy]="saving"
-                        [busyText]="l('SavingWithThreeDot')"
-                    >
+                        [busyText]="l('SavingWithThreeDot')">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>

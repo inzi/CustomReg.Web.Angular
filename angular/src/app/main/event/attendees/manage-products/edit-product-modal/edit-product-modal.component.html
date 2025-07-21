@@ -10,10 +10,8 @@
                     <h4 class="modal-title">
                         <span>{{l("EditProduct")}} - {{productName}}</span>
                     </h4>
-                    <button type="button" class="close" (click)="close()" aria-label="Close">
-                        <span aria-hidden="true">
-                            x
-                        </span>
+                    <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
 
@@ -86,7 +84,7 @@
                             (click)="manualPricingEnabled = !manualPricingEnabled">
                             Override Pricing
                         </button>
-                        <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()"
+                        <button [disabled]="saving" type="button" class="btn btn-secondary" (click)="close()"
                             [buttonBusy]="saving">{{l("Cancel")}}</button>
                         <button type="submit" *ngIf="canEditAnyFields" class="btn btn-primary blue"
                             [disabled]="!productForm.form.valid" [buttonBusy]="saving"

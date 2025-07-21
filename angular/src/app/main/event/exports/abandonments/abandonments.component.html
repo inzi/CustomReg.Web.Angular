@@ -1,13 +1,19 @@
 <div [@routerTransition]>
     <sub-header [title]="'Abandonments' | localize" [description]=flexGrid?.collectionView?.items?.length>
         <div role="actions">
-            <button class="btn btn-outline-secondary" *ngIf="this.flexGrid?.selectedItems[0]"
+            <button class="btn btn-secondary" *ngIf="this.flexGrid?.selectedItems[0]"
                 (click)="delete(this.flexGrid.selectedItems[0].emailAddress)" [buttonBusy]="exporting"
                 [busyText]="l('SavingWithThreeDot')">
-                <i class="la la-trash"></i> {{l("Delete")}}</button>
-            <button class="btn btn-outline-success" *ngIf="this.flexGrid?.itemsSource.length" (click)="export()"
-                [disabled]="!data?.length" [buttonBusy]="exporting" [busyText]="l('SavingWithThreeDot')">
-                <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
+                <i class="la la-trash"></i> {{l("Delete")}}
+            </button>
+            <button class="btn btn-outline btn-outline-success btn-active-light-success" 
+            [disabled]="!selectedFormId || !this.flexGrid?.itemsSource.length || !data?.length" 
+            (click)="export()" 
+            [buttonBusy]="exporting" 
+            [busyText]="l('SavingWithThreeDot')">
+                <i class="la la-file-excel-o"></i>
+                {{ l('ExportToExcel') }}
+            </button>
         </div>
     </sub-header>
 
@@ -16,14 +22,14 @@
             <div class="card-body">
 
                 <div class="row">
-                    <div class="col-lg-4" [busyIf]="loading || exporting">
+                    <div class="" [busyIf]="loading || exporting">
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <span class="fs-1">
+                                    <span class="fs-1 me-2">
                                         <i class="la la-filter"></i>
                                     </span>
-                                    <h3 class="fs-6">
+                                    <h3 class="">
                                         {{l("Filters")}}
                                     </h3>
                                 </div>
@@ -47,8 +53,10 @@
                 <div class="row">
                     <div class="card m-3 p-3 shadow-sm" *ngIf="selectedFormId">
                         <div class="card-body" [busyIf]="loading || exporting" [@fadeInOut]>
-                            <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="max-height: 60vh"
-                                [selectionMode]="3">
+                            <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" 
+                                style="max-height: 60vh"
+                                [selectionMode]="3"
+                                [ngClass]="{'dark-mode': isDarkMode}">
                                 <wj-flex-grid-filter #filter></wj-flex-grid-filter>
                                 <wj-flex-grid-column *ngFor="let col of columns" [binding]="col.binding"
                                     [header]="col.header" [dataType]="col.dataType" [format]="col.format">

@@ -68,7 +68,7 @@
                                                 <div *ngFor="let p of inventoryItem.products">
                                                     <span
                                                         *ngIf="inventoryItem.editingSharedMax && inventoryItem.products.length > 1">
-                                                        <button class="btn btn-sm btn-secondary"
+                                                        <button class="btn btn-sm btn-secondary mb-2"
                                                             [tooltip]="l('RemoveFromSharedMaxGroup')" container="body"
                                                             (click)="packagesUnshareMax(inventoryItem, p)">
                                                             <i class="la la-unlink"></i>
@@ -112,7 +112,7 @@
                                                                     <label
                                                                         class="kt-radio kt-radio--single kt-radio--state"
                                                                         [class.kt-radio--state-success]="inventoryItem.maximumCapacity != null">
-                                                                        <input type="checkbox"
+                                                                        <input type="checkbox" class="form-check-input"
                                                                             [checked]="inventoryItem.maximumCapacity != null"
                                                                             (click)="inventoryItem.maximumCapacity = inventoryItem.maximumCapacity === null ? '' : null">
                                                                         <span></span>
@@ -132,17 +132,17 @@
                                                             <p>{{ inventoryItem.products.length > 1 ?
                                                                 l("WhatToDoOnSharedMaximumCapacityReached")
                                                                 : l("WhatToDoOnMaximumCapacityReached")}}</p>
-                                                            <div class="kt-radio-list">
-                                                                <label class="kt-radio">
-                                                                    <input type="radio" required
+                                                            <div class="kt-radio-list form-check-group">
+                                                                <label class="kt-radio form-check mb-5">
+                                                                    <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
                                                                         [value]="1"> {{l("Hide")}}
                                                                     <span></span>
                                                                 </label>
-                                                                <label class="kt-radio" [tooltip]="l('DisableTooltip')"
-                                                                    container="body">
-                                                                    <input type="radio" required
+                                                                <label class="kt-radio form-check" [tooltip]="l('DisableTooltip')"
+                                                                    placement="left" container="body">
+                                                                    <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
                                                                         [value]="2"> {{l("Disable")}}
@@ -159,10 +159,10 @@
                             </div>
                         </form>
                     </div>
-                    <div class="card-footer text-right"
+                    <div class="card-footer text-end"
                         *ngIf="editPackagesEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
                         <span *ngIf="packagesForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
-                        <button role="button" class="btn btn-success" *ngIf="packagesForm.touched" [@fadeInOut]
+                        <button role="button" class="btn btn-success" [@fadeInOut]
                             [disabled]="packagesForm.invalid" [buttonBusy]="loadingPackages" (click)="savePackages()">
                             <span>
                                 <i class="la la-save"></i>
@@ -234,7 +234,7 @@
                                                 <div *ngFor="let p of inventoryItem.products">
                                                     <span
                                                         *ngIf="inventoryItem.editingSharedMax && inventoryItem.products.length > 1">
-                                                        <button class="btn btn-sm btn-secondary"
+                                                        <button class="btn btn-sm btn-secondary mb-2"
                                                             [tooltip]="l('RemoveFromSharedMaxGroup')" container="body"
                                                             (click)="selectionsUnshareMax(inventoryItem, p)">
                                                             <i class="la la-unlink"></i>
@@ -278,7 +278,7 @@
                                                                     <label
                                                                         class="kt-radio kt-radio--single kt-radio--state"
                                                                         [class.kt-radio--state-success]="inventoryItem.maximumCapacity != null">
-                                                                        <input type="checkbox"
+                                                                        <input type="checkbox" class="form-check-input"
                                                                             [checked]="inventoryItem.maximumCapacity != null"
                                                                             (click)="inventoryItem.maximumCapacity = inventoryItem.maximumCapacity === null ? '' : null">
                                                                         <span></span>
@@ -298,17 +298,17 @@
                                                             <p>{{ inventoryItem.products.length > 1 ?
                                                                 l("WhatToDoOnSharedMaximumCapacityReached")
                                                                 : l("WhatToDoOnMaximumCapacityReached")}}</p>
-                                                            <div class="kt-radio-list">
-                                                                <label class="kt-radio">
-                                                                    <input type="radio" required
+                                                            <div class="kt-radio-list form-check-group">
+                                                                <label class="kt-radio form-check mb-5">
+                                                                    <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
                                                                         [value]="1"> {{l("Hide")}}
                                                                     <span></span>
                                                                 </label>
-                                                                <label class="kt-radio" [tooltip]="l('DisableTooltip')"
-                                                                    container="body">
-                                                                    <input type="radio" required
+                                                                <label class="kt-radio form-check" [tooltip]="l('DisableTooltip')"
+                                                                    placement="left" container="body">
+                                                                    <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
                                                                         [value]="2"> {{l("Disable")}}
@@ -325,10 +325,10 @@
                             </div>
                         </form>
                     </div>
-                    <div class="card-footer text-right"
+                    <div class="card-footer text-end"
                         *ngIf="editSelectionsEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
                         <span *ngIf="selectionsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
-                        <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched" [@fadeInOut]
+                        <button role="button" class="btn btn-success" [@fadeInOut]
                             [disabled]="selectionsForm.invalid" [buttonBusy]="loadingSelections"
                             (click)="saveSelections()">
                             <span>

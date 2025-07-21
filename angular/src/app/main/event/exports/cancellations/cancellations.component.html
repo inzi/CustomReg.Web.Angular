@@ -28,26 +28,29 @@
                     <i class="la la-file-excel-o"></i> {{l("Save")}}
                 </button> -->
 
-                <button class="btn btn-outline-success" (click)="export()"
-                    [disabled]="!flexGrid?.collectionView?.items?.length" [buttonBusy]="exporting"
+                <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()"
+                    [disabled]="!enabledColumns?.length || !this.flexGrid?.itemsSource.length || !data?.length" 
+                    [buttonBusy]="exporting"
                     [busyText]="l('SavingWithThreeDot')">
-                    <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}</button>
+                    <i class="la la-file-excel-o"></i> 
+                    {{l("ExportToExcel")}}
+                </button>
             </div>
         </div>
     </sub-header>
 
     <div [class]="containerClass">
         <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
-            <div class="card-body">
+            <div class="">
                 <div class="row" [busyIf]="loading || exporting">
                     <div class="col-md-4">
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                    <span class="fs-1">
-                                        <i class="flaticon-list"></i>
+                                    <span class="me-2">
+                                        <i class="flaticon-list" style="font-size: 1.25em;"></i>
                                     </span>
-                                    <h3 class="fs-6">
+                                    <h3 class="">
                                         Columns
                                     </h3>
                                 </div>
@@ -58,7 +61,7 @@
                                         [tooltip]="'Select No Columns'" container="body">None</button>
                                 </div>
                             </div>
-                            <div class="card-body" *ngIf="!loading" [@fadeInOut]>
+                            <div class="" *ngIf="!loading" [@fadeInOut]>
                                 <div class="row">
 
                                     <div class="col-md-6">
@@ -69,18 +72,18 @@
                                     </div>
 
                                     <div class="col-md-6">
-                                        <div class="card m-3 p-3 shadow-sm">
-                                            <div class="card-header">
+                                        <div class="card p-3">
+                                            <div class="card-header mb-3 px-0">
                                                 <div class="card-title">
                                                     <!-- <span class="fs-1">
                                                     <i class="flaticon-list"></i>
                                                 </span> -->
-                                                    <h3 class="fs-6">
+                                                    <h3 class="fs-6 fw-bold">
                                                         {{l("SalesLedger")}}
                                                     </h3>
                                                 </div>
                                             </div>
-                                            <div class="card-body">
+                                            <div class="">
                                                 <label class="form-check m-3" *ngFor="let col of salesLedgerColumns">
                                                     <input class="form-check-input" type="checkbox"
                                                         [(ngModel)]="col.enabled">
@@ -203,7 +206,9 @@
                             <p>{{flexGrid?.collectionView?.items?.length}} rows, {{enabledColumns?.length}} columns</p>
                         </div>
 
-                        <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="max-height: 75vh">
+                        <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" 
+                        style="max-height: 75vh" 
+                        [ngClass]="{'dark-mode': isDarkMode}">
                             <wj-flex-grid-filter #filter></wj-flex-grid-filter>
                             <wj-flex-grid-column *ngFor="let col of enabledColumns" [binding]="col.binding"
                                 [header]="col.header" [dataType]="col.dataType" [format]="col.format"

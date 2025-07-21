@@ -15,6 +15,7 @@ import { DragulaModule } from 'ng2-dragula';
 import { ClipboardModule } from 'ngx-clipboard';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
+import { EditorModule } from 'primeng/editor';
 
 import { FormBuilderService } from './form-builder/formbuilder.service';
 import { SelectedFieldService } from './form-builder/selected-field.service';
@@ -68,7 +69,8 @@ import { MultiToolTypeComponent } from './form-builder/reg-settings/multi-tool-t
 
         FormBuilderRoutingModule,
 
-        FormRendererModule
+        FormRendererModule,
+        EditorModule,
     ],
     declarations: [
         FormManagerComponent,

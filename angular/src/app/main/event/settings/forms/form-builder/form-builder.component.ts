@@ -43,6 +43,25 @@ export class FormBuilderComponent extends AppComponentBase implements ComponentC
     get toolboxFields(): FieldDto[] { return this._formBuilderService.visibleToolboxFields; }
     currentSelectedField: any = undefined;
 
+    editorModules = {
+        toolbar: [
+            ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
+            [{ 'align': [] }],                                // text align buttons
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],    // lists
+            [{ 'size': ['small', false, 'large', 'huge'] }],  // custom dropdown
+            [{ 'header': [1, 2, 3, 4, 5, 6, false] }],       // headers
+            [{ 'color': [] }, { 'background': [] }],          // dropdown with colors
+            [{ 'font': [] }],                                 // font family
+            [{ 'indent': '-1'}, { 'indent': '+1' }],         // outdent/indent
+            [{ 'direction': 'rtl' }],                         // text direction
+            [{ 'script': 'sub'}, { 'script': 'super' }],     // subscript/superscript
+            ['blockquote', 'code-block'],                     // blocks
+            ['link', 'image', 'video', 'formula', 'table'],   // embeds
+            ['hr'],                                           // horizontal rule
+            ['clean']                                         // remove formatting
+        ]
+    };
+
     constructor(
         private _route: ActivatedRoute,
         _dragula: DragulaService,

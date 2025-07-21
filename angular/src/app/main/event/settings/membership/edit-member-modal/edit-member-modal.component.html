@@ -4,16 +4,19 @@
     <div class="modal-content">
       <form *ngIf="active" #memberForm="ngForm" novalidate (ngSubmit)="save()">
         <div class="modal-header">
-          <h5 class="modal-title">
+          <h3 class="modal-title">
+            Add Or Edit Single Member
             <span>{{title}}</span>
-          </h5>
-          <button type="button" class="close" (click)="close()" [attr.aria-label]="l('Close')" [disabled]="saving">
-            <span aria-hidden="true">&times;</span>
+          </h3>
+
+          <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close" [disabled]="saving">
+            <i class="fa fa-times fs-1"></i>
           </button>
+          
         </div>
         <div class="modal-body" *ngIf="member">
 
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Member Number</label>
             <input type="text" class="form-control" #memberIdInput="ngModel" name="memberId" [(ngModel)]="member.memberId" (ngModelChange)="memberIdSubject.next($event)"
               required maxlength="200"
@@ -23,7 +26,7 @@
             <div class="valid-feedback" *ngIf="existingMember">Existing Member</div>
             <div *ngIf="memberIdInput.touched && !existingMember">New Member</div>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-3">
             <label>Type</label>
             <input type="text" class="form-control" #typeInput="ngModel" name="type"
               [(ngModel)]="member.type" maxlength="128"
@@ -31,16 +34,16 @@
               [class.is-invalid]="typeInput.touched && typeInput.invalid" />
             <validation-messages [formCtrl]="typeInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <div class="mb-3">
-              <label class="form-check form-switch form-check-custom form-check-solid">
+              <label class="form-check form-check-custom form-check-solid">
                 <input class="form-check-input" type="checkbox" #allowReuseInput="ngModel" name="allowReuse" [(ngModel)]="member.allowReuse">
                 <span class="form-check-label">Allow Reuse</span>
               </label>
             </div>
             <validation-messages [formCtrl]="allowReuseInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>First Name</label>
             <input type="text" class="form-control" #firstNameInput="ngModel" name="firstName"
               [(ngModel)]="member.firstName" maxlength="128"
@@ -48,7 +51,7 @@
               [class.is-invalid]="firstNameInput.touched && firstNameInput.invalid" />
             <validation-messages [formCtrl]="firstNameInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Last Name</label>
             <input type="text" class="form-control" #lastNameInput="ngModel" name="lastName"
               [(ngModel)]="member.lastName" maxlength="128"
@@ -56,7 +59,7 @@
               [class.is-invalid]="lastNameInput.touched && lastNameInput.invalid" />
             <validation-messages [formCtrl]="lastNameInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Prefix</label>
             <input type="text" class="form-control" #prefixInput="ngModel" name="prefix"
               [(ngModel)]="member.prefix" maxlength="128"
@@ -64,7 +67,7 @@
               [class.is-invalid]="prefixInput.touched && prefixInput.invalid" />
             <validation-messages [formCtrl]="prefixInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Credentials</label>
             <input type="text" class="form-control" #credentialsInput="ngModel" name="credentials"
               [(ngModel)]="member.credentials" maxlength="128"
@@ -72,7 +75,7 @@
               [class.is-invalid]="credentialsInput.touched && credentialsInput.invalid" />
             <validation-messages [formCtrl]="credentialsInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Title</label>
             <input type="text" class="form-control" #titleInput="ngModel" name="title"
               [(ngModel)]="member.title" maxlength="128"
@@ -80,7 +83,7 @@
               [class.is-invalid]="titleInput.touched && titleInput.invalid" />
             <validation-messages [formCtrl]="titleInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Email Address</label>
             <input type="text" class="form-control" #emailAddressInput="ngModel" name="emailAddress"
               [(ngModel)]="member.emailAddress" maxlength="128"
@@ -88,7 +91,7 @@
               [class.is-invalid]="emailAddressInput.touched && emailAddressInput.invalid" />
             <validation-messages [formCtrl]="emailAddressInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Company Name</label>
             <input type="text" class="form-control" #companyNameInput="ngModel" name="companyName"
               [(ngModel)]="member.companyName" maxlength="128"
@@ -96,7 +99,7 @@
               [class.is-invalid]="companyNameInput.touched && companyNameInput.invalid" />
             <validation-messages [formCtrl]="companyNameInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Phone Number</label>
             <input type="text" class="form-control" #phoneNumberInput="ngModel" name="phoneNumber"
               [(ngModel)]="member.phoneNumber" maxlength="128"
@@ -104,7 +107,7 @@
               [class.is-invalid]="phoneNumberInput.touched && phoneNumberInput.invalid" />
             <validation-messages [formCtrl]="phoneNumberInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Address Line1</label>
             <input type="text" class="form-control" #addressLine1Input="ngModel" name="addressLine1"
               [(ngModel)]="member.addressLine1" maxlength="128"
@@ -112,7 +115,7 @@
               [class.is-invalid]="addressLine1Input.touched && addressLine1Input.invalid" />
             <validation-messages [formCtrl]="addressLine1Input"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Address Line2</label>
             <input type="text" class="form-control" #addressLine2Input="ngModel" name="addressLine2"
               [(ngModel)]="member.addressLine2" maxlength="128"
@@ -120,7 +123,7 @@
               [class.is-invalid]="addressLine2Input.touched && addressLine2Input.invalid" />
             <validation-messages [formCtrl]="addressLine2Input"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Address City</label>
             <input type="text" class="form-control" #addressCityInput="ngModel" name="addressCity"
               [(ngModel)]="member.addressCity" maxlength="128"
@@ -128,7 +131,7 @@
               [class.is-invalid]="addressCityInput.touched && addressCityInput.invalid" />
             <validation-messages [formCtrl]="addressCityInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Address Administrative Division</label>
             <input type="text" class="form-control" #addressAdministrativeDivisionInput="ngModel" name="addressAdministrativeDivision"
               [(ngModel)]="member.addressAdministrativeDivision" maxlength="128"
@@ -136,7 +139,7 @@
               [class.is-invalid]="addressAdministrativeDivisionInput.touched && addressAdministrativeDivisionInput.invalid" />
             <validation-messages [formCtrl]="addressAdministrativeDivisionInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-6">
             <label>Address Postal Code</label>
             <input type="text" class="form-control" #addressPostalCodeInput="ngModel" name="addressPostalCode"
               [(ngModel)]="member.addressPostalCode" maxlength="128"

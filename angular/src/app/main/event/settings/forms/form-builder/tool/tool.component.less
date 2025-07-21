@@ -1,4 +1,5 @@
 @highlight-border: 2px solid green;
+@highlight-background: rgba(93, 120, 255, 0.1); // Light blue background with opacity
 
 
 .tool {
@@ -7,6 +8,7 @@
 
     &.highlight {
         border: @highlight-border;
+        background-color: @highlight-background;
     }
 
     .grouped-tool {
@@ -14,6 +16,7 @@
 
         .highlight {
             border: @highlight-border;
+            background-color: @highlight-background;
         }
     }
 

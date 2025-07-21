@@ -43,6 +43,13 @@ export class DesignTicketsComponent extends AppComponentBase {
       this.ticketDto = this.ticketTemplates.find(item => item.templateFileId === id);
       this.editingTemplateId = id;
       this.printingTemplateDesignUrl = this.printingBaseUrl + id;
+      
+      setTimeout(() => {
+          const actionsElement = document.getElementById('ticketActions');
+          if (actionsElement) {
+              actionsElement.scrollIntoView({behavior: 'smooth', block: 'start'})
+          }
+      }, 100);
   }
 
 }

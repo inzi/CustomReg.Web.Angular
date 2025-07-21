@@ -1,15 +1,15 @@
 <div class="card m-3 p-3 shadow-sm" [busyIf]="loading">
     <div class="card-header">
         <div class="card-title">
-            <span class="fs-1">
+            <span class="fs-1 me-2">
                 <i class="la la-briefcase"></i>
             </span>
-            <h3 class="fs-6">
+            <h3 class="">
                 {{l("ExhibitorPortal")}}
             </h3>
         </div>
         <div class="card-toolbar">
-            <button role="button" class="btn btn-brand" (click)="saveSettings()">
+            <button role="button" class="btn btn-primary" (click)="saveSettings()">
                 <i class="la la-save"></i> {{l("Save")}}
             </button>
         </div>
@@ -17,13 +17,13 @@
     <div class="card-body" *ngIf="settings">
 
         <h4>Top Content</h4>
-        <app-wysiwyg name="topContent" [(ngModel)]="settings.topContent"></app-wysiwyg>
+        <p-editor name="topContent" [(ngModel)]="settings.topContent" [style]="{'height':'200px'}"></p-editor>
 
         <br />
         <br />
 
         <h4>Bottom Content</h4>
-        <app-wysiwyg name="bottomContent" [(ngModel)]="settings.bottomContent"></app-wysiwyg>
+        <p-editor name="bottomContent" [(ngModel)]="settings.bottomContent" [style]="{'height':'200px'}"></p-editor>
 
     </div>
 </div>

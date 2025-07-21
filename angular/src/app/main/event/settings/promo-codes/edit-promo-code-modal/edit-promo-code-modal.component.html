@@ -5,15 +5,15 @@
       <form *ngIf="active" #promoCodeForm="ngForm" novalidate (ngSubmit)="save()">
         <div class="modal-header">
           <h5 class="modal-title">
-            <span>{{title}}</span>
+            <span>Add Or Edit Promo Code</span>
           </h5>
-          <button type="button" class="close" (click)="close()" [attr.aria-label]="l('Close')" [disabled]="saving">
-            <span aria-hidden="true">&times;</span>
+          <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" [attr.aria-label]="l('Close')" aria-label="Close" [disabled]="saving">
+            <i class="fa fa-times fs-1"></i>
           </button>
         </div>
         <div class="modal-body" *ngIf="promoCode">
 
-          <div class="form-group">
+          <div class="form-group mb-3">
             <label>Code</label>
             <input type="text" class="form-control" #codeInput="ngModel" name="code" [(ngModel)]="promoCode.code" (ngModelChange)="promoCodeChanged($event)"
               [typeahead]="promoCodes" typeaheadOptionField="code" required maxlength="40"
@@ -22,7 +22,7 @@
             <validation-messages [formCtrl]="codeInput"></validation-messages>
             <div class="valid-feedback" *ngIf="existingCode">Existing Code</div>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-3">
             <label>Type</label>
             <input type="text" class="form-control" #typeInput="ngModel" name="type"
               [(ngModel)]="promoCode.type" maxlength="128"
@@ -30,7 +30,7 @@
               [class.is-invalid]="typeInput.touched && typeInput.invalid" />
             <validation-messages [formCtrl]="typeInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-3">
             <label>Description</label>
             <input type="text" class="form-control" #descriptionInput="ngModel" name="description"
               [(ngModel)]="promoCode.description" maxlength="400"
@@ -38,14 +38,14 @@
               [class.is-invalid]="descriptionInput.touched && descriptionInput.invalid" />
             <validation-messages [formCtrl]="descriptionInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-3">
             <label>Maximum Uses</label>
             <input type="number" class="form-control" #maxUsesInput="ngModel" name="maximumUses"
               [(ngModel)]="promoCode.maximumUses" [class.is-valid]="maxUsesInput.touched && maxUsesInput.valid"
               [class.is-invalid]="maxUsesInput.touched && maxUsesInput.invalid" />
             <validation-messages [formCtrl]="maxUsesInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-3">
             <div class="mb-3">
               <label class="form-check form-switch form-check-custom form-check-solid">
                 <input class="form-check-input" type="checkbox" #activeInput="ngModel" name="active" [(ngModel)]="promoCode.isActive">
@@ -54,32 +54,50 @@
             </div>
             <validation-messages [formCtrl]="activeInput"></validation-messages>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-3">
             <label>Expires</label>
-            <input type="text" class="form-control" #activeUntilInput="ngModel" name="activeUntil"
-              [(ngModel)]="promoCode.activeUntil" bsDatepicker
-              [class.is-valid]="activeUntilInput.touched && activeUntilInput.valid"
-              [class.is-invalid]="activeUntilInput.touched && activeUntilInput.invalid" />
+            <input type="text" 
+                   class="form-control" 
+                   #activeUntilInput="ngModel" 
+                   name="activeUntil"
+                   [(ngModel)]="promoCode.activeUntil" 
+                   bsDatepicker
+                   [placement]="'top'"
+                   [class.is-valid]="activeUntilInput.touched && activeUntilInput.valid"
+                   [class.is-invalid]="activeUntilInput.touched && activeUntilInput.invalid" />
             <validation-messages [formCtrl]="activeUntilInput"></validation-messages>
           </div>
 
-          <div class="form-group" *ngFor="let discount of promoCode.packageDiscounts; let i = index">
-            <div class="input-group">
+          <div class="form-group mb-3" *ngFor="let discount of promoCode.packageDiscounts; let i = index">
+            <div class="input-group d-flex flex-nowrap">
               <div class="input-group-prepend">
-                <button type="button" class="btn btn-secondary btn-icon" (click)="deletePackage(discount)"><i
-                    class="la la-trash"></i></button>
+                <button type="button" class="btn btn-secondary btn-icon" (click)="deletePackage(discount)">
+                  <i class="la la-trash"></i>
+                </button>
               </div>
               <div class="input-group-prepend">
-                <select class="btn btn-secondary dropdown-toggle" #productInput name="packageId-{{i}}"
-                  [(ngModel)]="discount.productId" required>
+                <select class="form-select" 
+                        style="max-width: 200px; font-size: 0.8em; height: 45px;"
+                        #productInput 
+                        name="packageId-{{i}}"
+                        [(ngModel)]="discount.productId" 
+                        required>
                   <option [ngValue]="null">-- Choose a Package --</option>
                   <option *ngFor="let product of event.packages" [value]="product.id">{{product.name}}</option>
                 </select>
               </div>
-              <input type="number" class="form-control" #amountInput name="packageAmount-{{i}}"
-                [(ngModel)]="discount.amount" required>
+              <input type="number" 
+                     class="form-control" 
+                     style="width: 100px; flex: 0 0 auto;" 
+                     #amountInput 
+                     name="packageAmount-{{i}}"
+                     [(ngModel)]="discount.amount" 
+                     required>
               <div class="input-group-append">
-                <select class="btn btn-secondary dropdown-toggle" name="packageType-{{i}}" [(ngModel)]="discount.type">
+                <select class="form-select" 
+                        name="packageType-{{i}}" 
+                        [(ngModel)]="discount.type"
+                        style="max-width: 150px;">
                   <option [value]="discountTypes.DollarsOff">Dollars Off</option>
                   <option [value]="discountTypes.PercentageOff">Percentage Off</option>
                   <option [value]="discountTypes.FixedCost">Fixed Cost</option>
@@ -87,20 +105,22 @@
               </div>
             </div>
           </div>
-          <div class="form-group">
+          <div class="form-group mb-3">
             <button type="button" class="btn btn-primary" (click)="addPackage()"><i class="la la-plus"></i> Add Package
               Discount</button>
           </div>
 
-          <div class="form-group" *ngFor="let discount of promoCode.selectionDiscounts; let i = index">
+          <div class="form-group mb-3" *ngFor="let discount of promoCode.selectionDiscounts; let i = index">
             <div class="input-group">
               <div class="input-group-prepend">
                 <button type="button" class="btn btn-secondary btn-icon" (click)="deleteSelection(discount)"><i
                     class="la la-trash"></i></button>
               </div>
               <div class="input-group-prepend">
-                <select class="btn btn-secondary dropdown-toggle" #productInput name="selectionId--{{i}}"
-                  [(ngModel)]="discount.productId" required>
+                <select class="form-select" #productInput name="selectionId--{{i}}"
+                  [(ngModel)]="discount.productId" 
+                  style="max-width: 200px; font-size: 0.8em; height: 45px;"
+                  required>
                   <option [ngValue]="null">-- Choose a Selection --</option>
                   <option *ngFor="let product of event.selections" [value]="product.id">{{product.name}}</option>
                 </select>
@@ -108,8 +128,9 @@
               <input type="number" class="form-control" #amountInput name="selectionAmount--{{i}}"
                 [(ngModel)]="discount.amount" required>
               <div class="input-group-append">
-                <select class="btn btn-secondary dropdown-toggle" name="selectionType--{{i}}"
-                  [(ngModel)]="discount.type">
+                <select class="form-select" name="selectionType--{{i}}"
+                  [(ngModel)]="discount.type"
+                  style="max-width: 163px; font-size: 0.8em; height: 45px;">
                   <option [value]="discountTypes.DollarsOff">{{"ProductDiscountType" | localize}}</option>
                   <option [value]="discountTypes.PercentageOff">{{"ProductDiscountTypePercentageOff" | localize}}</option>
                   <option [value]="discountTypes.FixedCost">{{"ProductDiscountTypeFixedCost" | localize}}</option>

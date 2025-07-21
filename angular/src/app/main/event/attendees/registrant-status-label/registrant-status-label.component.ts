@@ -50,7 +50,7 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
                 this.class = 'btn-danger';
                 this.icon = 'la la-minus';
                 if (this.registrant.cancellationTime) {
-                    this.tooltip = this.registrant.cancellationTime.toFormat('llll');
+                    this.tooltip = this.registrant.cancellationTime.toFormat('MMMM dd, yyyy hh:mm a');
                 }
                 break;
             }
@@ -101,7 +101,7 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
                 this.class = 'btn-brand';
                 this.icon = 'la la-certificate';
                 if (this.registrant.verifiedTime) {
-                    this.tooltip = this.registrant.verifiedTime.toFormat('llll');
+                    this.tooltip = this.registrant.verifiedTime.toFormat('MMMM dd, yyyy hh:mm a');
                 }
                 break;
             }

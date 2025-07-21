@@ -1,0 +1,71 @@
+::ng-deep .jsoneditor {
+    border: 1px solid var(--kt-gray-200) !important;
+    border-radius: 0.475rem;
+}
+  
+::ng-deep .jsoneditor-menu {
+  background-color: var(--kt-primary);
+  border-bottom: 1px solid var(--kt-gray-200);
+  border-top-left-radius: 0.475rem;
+  border-top-right-radius: 0.475rem;
+}
+  
+/* Toolbar styling like background color */
+::ng-deep .jsoneditor-outer {
+  padding: 0;
+  margin: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--kt-primary) 30%,    /* Blue half */
+    var(--kt-gray-200) 30%    /* Gray half */
+  );
+  border-bottom-left-radius: 0.475rem;
+  border-bottom-right-radius: 0.475rem;
+}
+  
+::ng-deep .jsoneditor-tree {
+  background-color: var(--kt-input-bg);
+  color: var(--kt-input-color);
+  border-bottom-left-radius: 0.475rem;
+  border-bottom-right-radius: 0.475rem;
+}
+  
+::ng-deep .jsoneditor-field {
+  color: var(--kt-primary);
+}
+  
+::ng-deep .jsoneditor-value {
+  color: var(--kt-input-color);
+}
+
+::ng-deep .jsoneditor-select {
+  padding: 1rem;
+  background-color: var(--kt-input-bg);
+  color: var(--kt-input-color);
+  font-style: italic;
+}
+
+::ng-deep .jsoneditor-frame {
+  background-color: var(--kt-input-bg);
+  border-color: var(--kt-gray-200);
+}
+
+/* Search input styling for search bar text*/
+::ng-deep .jsoneditor-search input {
+  color: var(--kt-input-color);
+  background-color: var(--kt-input-bg);
+}
+
+/* Everything below is a font color edit */
+::ng-deep .jsoneditor-tree .jsoneditor-value.jsoneditor-string,
+::ng-deep .jsoneditor-tree .jsoneditor-value.jsoneditor-number,
+::ng-deep .jsoneditor-tree .jsoneditor-value.jsoneditor-boolean,
+::ng-deep .jsoneditor-tree .jsoneditor-value.jsoneditor-null,
+::ng-deep .jsoneditor-tree .jsoneditor-object {
+  
+  color: var(--kt-gray-600);
+}
+
+::ng-deep .jsoneditor-tree .jsoneditor-field {
+  color: var(--kt-gray-400);
+}

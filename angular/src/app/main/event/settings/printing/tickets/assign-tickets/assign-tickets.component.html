@@ -34,7 +34,7 @@
                                                 {{package.productName}}
                                             </td>
                                             <td *ngIf="!package.editEnabled; else editingPackage">
-                                                <span class="kt-badge kt-badge--primary kt-badge--inline"
+                                                <span class="badge badge-primary me-1"
                                                     *ngFor="let ticket of package.tickets">{{ticket}}</span>
                                             </td>
                                             <ng-template #editingPackage>
@@ -106,7 +106,7 @@
                                                 {{l("Guest")}}
                                             </td>
                                             <td *ngIf="!guestTickets.editEnabled; else editingGuestTickets">
-                                                <span class="kt-badge kt-badge--primary kt-badge--inline"
+                                                <span class="badge badge-primary me-1"
                                                     *ngFor="let ticket of guestTickets.tickets">{{ticket}}</span>
                                             </td>
                                             <ng-template #editingGuestTickets>
@@ -182,7 +182,7 @@
                                             </td>
 
                                             <td *ngIf="!selection.editEnabled; else editingSelection">
-                                                <span class="kt-badge kt-badge--primary kt-badge--inline"
+                                                <span class="badge badge-primary me-1"
                                                     *ngFor="let ticket of selection.tickets">{{ticket}}</span>
                                             </td>
                                             <ng-template #editingSelection>
@@ -228,7 +228,7 @@
         <div class="card m-3 p-3 shadow-sm" [busyIf]="creatingTicket">
             <div class="card-header">
                 <div class="card-title dflex">
-                        <span class="fs-1">
+                        <span class="fs-1 me-2">
                             <i class="la la-ticket"></i>
                         </span>
                         <h3 class="fs-2">
@@ -238,7 +238,7 @@
             </div>
             <div class="card-body">
                 <div class="form-group">
-                    <div *ngFor="let ticket of event.tickets">
+                    <div *ngFor="let ticket of event.tickets" class="mb-3">
                         <button class="btn btn-sm btn-secondary mr-2 d-print-none"
                             *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Create')"
                             (click)="deleteTicket(ticket)"><i class="la la-trash"></i></button>
@@ -250,12 +250,12 @@
                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Create')">
                 <form (ngSubmit)="addTicket(createTicketName)">
                     <div class="form-group">
-                        <label>{{l('CreateTicket')}}</label>
+                        <label style="font-weight: 600;">{{l('CreateTicket')}}</label>
                         <div class="input-group">
                             <input type="text" class="form-control" [placeholder]="l('Name')" name="createTicketName"
                                 [(ngModel)]="createTicketName">
                             <span class="input-group-btn">
-                                <button class="btn btn-primary" type="submit"><i class="la la-plus"></i></button>
+                                <button class="btn btn-primary rounded-start-0" type="submit"><i class="la la-plus"></i></button>
                             </span>
                         </div>
                         <!-- /input-group -->

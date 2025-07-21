@@ -1,13 +1,13 @@
 <div [@routerTransition]>
 
-    <sub-header [title]="'AttendeeGroups' | localize">
+    <sub-header [title]="'Attendee Groups' | localize">
         <div role="actions">
             <div class="btn-group" dropdown *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')">
-                <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle"
+                <button dropdownToggle type="button" class="btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1"
                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
                 </button>
-                <div class="dropdown-menu dropdown-menu-right dropdown-excel-operations" *dropdownMenu>
+                <div class="dropdown-menu dropdown-menu-end w-auto text-center" style="min-width: 100%;" *dropdownMenu>
                     <a class="dropdown-item" id="ExportGroupsToExcelButton" (click)="exportToExcel()"
                         href="javascript:;">
                         <i class="fa fa-download" style="font-size: 1rem;"></i>
@@ -43,11 +43,22 @@
                 <div class="card m-3 p-3 shadow-sm">
                     <div class="card-body">
 
-                        <p-table #groupsGrid [value]="groups" selectionMode="single" [selection]="selectedGroup"
-                            (selectionChange)="selectedGroupChange($event)" styleClass="table table-hover"
-                            sortField="groupName" sortOrder="1" [lazy]="true" (onLazyLoad)="getgroupsLazy($event)"
-                            [paginator]="true" [responsive]="true" [filterDelay]="600" (onFilter)="selectedGroup = null"
-                            [rows]="rows" [totalRecords]="totalRecords"
+                        <p-table #groupsGrid 
+                            [value]="groups" 
+                            selectionMode="single" 
+                            [selection]="selectedGroup"
+                            (selectionChange)="selectedGroupChange($event)" 
+                            styleClass="table table-hover"
+                            sortField="groupName" 
+                            [sortOrder]="1" 
+                            [lazy]="true" 
+                            (onLazyLoad)="getgroupsLazy($event)"
+                            [paginator]="true" 
+                            [responsive]="true" 
+                            [filterDelay]="600" 
+                            (onFilter)="selectedGroup = null"
+                            [rows]="rows" 
+                            [totalRecords]="totalRecords"
                             [loading]="(loading$ | async) || loadingRegistrant">
                             <ng-template pTemplate="header">
                                 <tr>
@@ -99,15 +110,15 @@
                             <ng-template pTemplate="body" let-group>
                                 <tr [pSelectableRow]="group">
                                     <td>
-                                        <span class="ui-column-title">{{l("GroupName")}}</span>
+                                        <span class="ui-column-title"></span>
                                         {{group.groupName}}
                                     </td>
                                     <td>
-                                        <span class="ui-column-title">{{l("EmailAddress")}}</span>
+                                        <span class="ui-column-title"></span>
                                         {{group.emailAddress}}
                                     </td>
-                                    <td class="text-right">
-                                        <span class="ui-column-title">{{l("Registrants")}}</span>
+                                    <td class="text-center">
+                                        <span class="ui-column-title"></span>
                                         {{group.registrantsCount}}
                                     </td>
                                 </tr>

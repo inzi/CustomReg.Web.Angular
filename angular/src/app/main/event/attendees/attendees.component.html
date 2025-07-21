@@ -3,7 +3,7 @@
     <sub-header [title]="'Attendees' | localize" [description]=totalRecords>
         <div role="actions">
             <div class="btn-group" dropdown *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')">
-                <button dropdownToggle type="button" class="btn btn-outline-success dropdown-toggle"
+                <button dropdownToggle type="button" class="btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1"
                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
                 </button>
@@ -16,11 +16,16 @@
                     <a href="javascript:;" *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')"
                         class="no-padding">
                         <span class="fileinput-button">
-                            <p-fileUpload customUpload="true" name="ExcelFileUpload" #ExcelFileUpload
-                                maxFileSize="10000000" auto="auto" accept=".csv,.xls,.xlsx"
-                                (uploadHandler)="uploadExcel($event)" (onError)="onUploadExcelError()"
-                                chooseLabel="{{'ImportFromExcel' | localize}}">
-                            </p-fileUpload>
+                            <input type="file" #fileInput
+                                (change)="uploadExcel($event)"
+                                accept=".csv,.xls,.xlsx"
+                                style="display: none;">
+                            <button type="button" 
+                                class="dropdown-item text-center"
+                                (click)="fileInput.click()">
+                                <i class="fa fa-upload" style="font-size: 1rem;"></i>
+                                {{'ImportFromExcel' | localize}}
+                            </button>
                         </span>
                     </a>
                     <div class="dropdown-divider"></div>
@@ -35,14 +40,14 @@
                 *ngIf="lazyRefreshEvent" (click)="reset()">
                 <i class="la la-refresh"></i>
             </button>
-            <button class="kt-btn btn btn-secondary" type="button" [tooltip]="'Edit Columns'" container="body"
+            <button class="kt-btn btn btn-secondary me-1" type="button" [tooltip]="'Edit Columns'" container="body"
                 [class.active]="editingColumns" (click)="editingColumns = !editingColumns">
                 <i class="la la-columns"></i>
             </button>
             <div class="btn-group" role="group" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Create')">
                 <button class="btn btn-primary" type="button" (click)="addRegistrantModal.show()">
                     <i class="la la-plus"></i>
-                    {{l("CreateNewRegistrant")}}
+                    {{l("Add New Attendee")}}
                 </button>
             </div>
         </div>
@@ -52,50 +57,50 @@
         <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
             <div class="card-body">
                 <div class="row">
-                    <div class="col-lg-8 d-print-none">
+                    <div class="col-lg-8 col-12 d-print-none">
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-body">
                                 <div class="kt-portlet kt-portlet--mobile">
                                     <div class="row" [collapse]="!editingColumns">
                                         <h3>Edit Columns</h3>
                                         <div class="mb-3">
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.packageName"
                                                     (ngModelChange)="optionalColumns.packageName = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("Package")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.type"
                                                     (ngModelChange)="optionalColumns.type = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("Type")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.status"
                                                     (ngModelChange)="optionalColumns.status = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("Status")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.paymentStatus"
                                                     (ngModelChange)="optionalColumns.paymentStatus = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("PaymentStatus")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.confirmationNumber"
                                                     (ngModelChange)="optionalColumns.confirmationNumber = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("ConfirmationNumber")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.email"
                                                     (ngModelChange)="optionalColumns.email = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("EmailAddress")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid"
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3"
                                                 *ngIf="optionalColumns.clientId ||feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.clientId"
                                                     (ngModelChange)="optionalColumns.clientId = $event; saveOptionalColumns()">
                                                 <span class="form-check-label">{{l("Id")}}</span>
                                             </label>
-                                            <label class="form-check form-switch form-check-custom form-check-solid"
+                                            <label class="form-check form-switch form-check-custom form-check-solid mb-3"
                                                 *ngIf="optionalColumns.memberId ||feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
                                                 <input class="form-check-input" type="checkbox" [ngModel]="optionalColumns.memberId"
                                                     (ngModelChange)="optionalColumns.memberId = $event; saveOptionalColumns()">
@@ -113,7 +118,9 @@
                                         <p-table #registrantsGrid [value]="registrants" selectionMode="single"
                                             [selection]="selectedRegistrant"
                                             (selectionChange)="selectedRegistrantChange($event)"
-                                            styleClass="table table-hover" sortField="creationTime" sortOrder="-1"
+                                            styleClass="table table-hover" 
+                                            [sortField]="'creationTime'"
+                                            [sortOrder]="-1"
                                             [lazy]="true" (onLazyLoad)="getRegistrantsLazy($event)" [paginator]="true"
                                             [responsive]="true" [filterDelay]="600"
                                             (onFilter)="selectedRegistrant = null" [rows]="rows"
@@ -121,16 +128,16 @@
                                             [loading]="(loading$ | async) || loadingRegistrant">
                                             <ng-template pTemplate="header">
                                                 <tr>
-                                                    <th pSortableColumn="firstName">{{l("FirstName")}}
+                                                    <th pSortableColumn="firstName">{{l("First Name")}}
                                                         <p-sortIcon field="firstName"></p-sortIcon>
                                                     </th>
-                                                    <th pSortableColumn="lastName">{{l("LastName")}}
+                                                    <th pSortableColumn="lastName">{{l("Last Name")}}
                                                         <p-sortIcon field="lastName"></p-sortIcon>
                                                     </th>
-                                                    <th pSortableColumn="companyName">{{l("CompanyName")}}
+                                                    <th pSortableColumn="companyName">{{l("Company Name")}}
                                                         <p-sortIcon field="companyName"></p-sortIcon>
                                                     </th>
-                                                    <th pSortableColumn="creationTime">{{l("DayRegistered")}}
+                                                    <th pSortableColumn="creationTime">{{l("Day Registered")}}
                                                         <p-sortIcon field="creationTime"></p-sortIcon>
                                                     </th>
                                                     <th *ngIf="optionalColumns.packageName">{{l("Package")}}
@@ -216,26 +223,26 @@
                                                     </th>
                                                     <th></th>
                                                     <th *ngIf="optionalColumns.packageName">
-                                                        <p-multiSelect [options]="packageIds" [style]="{'width':'100%'}"
+                                                        <p-multiSelect [options]="packageIds" [style]="{'width':'100%', 'min-width': '150px'}"
                                                             defaultLabel=""
                                                             (onChange)="registrantsGrid.filter($event.value, 'packageIds', 'in')">
                                                         </p-multiSelect>
                                                     </th>
                                                     <th *ngIf="optionalColumns.type">
-                                                        <p-multiSelect [options]="types" [style]="{'width':'100%'}"
+                                                        <p-multiSelect [options]="types" [style]="{'width':'100%', 'min-width': '150px'}"
                                                             defaultLabel=""
                                                             (onChange)="registrantsGrid.filter($event.value, 'type', 'in')">
                                                         </p-multiSelect>
                                                     </th>
                                                     <th *ngIf="optionalColumns.status">
                                                         <p-multiSelect [options]="registrantStatusNames"
-                                                            [style]="{'width':'100%'}" defaultLabel=""
+                                                            [style]="{'width':'100%', 'min-width': '150px'}" defaultLabel=""
                                                             (onChange)="registrantsGrid.filter($event.value, 'status', 'in')">
                                                         </p-multiSelect>
                                                     </th>
                                                     <th *ngIf="optionalColumns.paymentStatus">
                                                         <p-multiSelect [options]="registrantPaymentStatusNames"
-                                                            [style]="{'width':'100%'}" defaultLabel=""
+                                                            [style]="{'width':'100%', 'min-width': '150px'}" defaultLabel=""
                                                             (onChange)="registrantsGrid.filter($event.value, 'paymentStatus', 'in')">
                                                         </p-multiSelect>
                                                     </th>
@@ -329,10 +336,10 @@
                                                         <!-- <span class="ui-column-title">{{l("CompanyName")}}</span> -->
                                                         {{registrant.companyName}}
                                                     </td>
-                                                    <td [tooltip]="registrant.creationTime | luxonFormat: 'llll'"
+                                                    <td [tooltip]="registrant.creationTime | luxonFormat: 'MMMM dd, yyyy hh:mm a'"
                                                         container="body">
                                                         <!-- <span class="ui-column-title">{{l("DayRegistered")}}</span> -->
-                                                        {{registrant.creationTime | luxonFormat: 'l'}}
+                                                        {{registrant.creationTime | luxonFormat: 'M/dd/yyyy'}}
                                                     </td>
                                                     <td *ngIf="optionalColumns.packageName">
                                                         <!-- <span class="ui-column-title">{{l("Package")}}</span> -->
@@ -376,7 +383,7 @@
                                                 <tr *ngIf="!(loading$ | async)">
                                                     <td colspan="4">
                                                         <div class="alert alert-info">
-                                                            <h4>{{l("NoAttendeesFound")}}</h4>
+                                                            <h4>{{l("No Attendees Found")}}</h4>
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -389,26 +396,24 @@
                         </div>
                     </div>
                     <div class="col-lg-4">
-                        <div class="kt-portlet" *ngIf="selectedRegistrant?.parentRegistrantId">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
-                                        <span class="kt-portlet__head-icon">
-                                            <i class="la la-user-plus"></i>
-                                        </span>
-                                        <h3 class="kt-portlet__head-title">
-                                            {{selectedRegistrant.relationshipToParentRegistrant}} of <a
-                                                [routerLink]="['/app/main/event/', event.id, 'attendees', selectedRegistrant.parentRegistrantId]"
-                                                class="kt-link ml-2">{{selectedRegistrant?.parentRegistrantFullName}}</a>
-                                        </h3>
-                                    </div>
+                        <div class="card shadow-sm my-3" *ngIf="selectedRegistrant?.parentRegistrantId">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="me-2">
+                                        <i class="la la-user-plus"></i>
+                                    </span>
+                                    <h3 class="kt-portlet__head-title">
+                                        {{selectedRegistrant.relationshipToParentRegistrant}} of <a
+                                            [routerLink]="['/app/main/event/', event.id, 'attendees', selectedRegistrant.parentRegistrantId]"
+                                            class="kt-link ml-2">{{selectedRegistrant?.parentRegistrantFullName}}</a>
+                                    </h3>
                                 </div>
                             </div>
                         </div>
-                        <div class="kt-portlet" *ngIf="selectedRegistrant?.guests?.length">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
+                        <div class="card shadow-sm my-3" *ngIf="selectedRegistrant?.guests?.length">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="me-2">
                                         <span class="kt-portlet__head-icon">
                                             <i class="la la-users"></i>
                                         </span>
@@ -416,10 +421,10 @@
                                             {{selectedRegistrant.guests.length > 1 ? l("Guests") : l("Guest")}}
                                             <small>({{selectedRegistrant?.guests?.length}})</small>
                                         </h3>
-                                    </div>
+                                    </span>
                                 </div>
                             </div>
-                            <div class="kt-portlet__body">
+                            <div class="card-body">
                                 <ul class="list-group list-group-flush">
                                     <li class="list-group-item" *ngFor="let guest of selectedRegistrant?.guests">
                                         <a [routerLink]="['/app/main/event/', event.id, 'attendees', guest.id]"
@@ -440,10 +445,10 @@
                                 </ul>
                             </div>
                         </div>
-                        <div class="kt-portlet" *ngIf="selectedRegistrant?.exhibitingCompanyId">
-                            <div class="kt-portlet__head">
-                                <div class="kt-portlet__head-label">
-                                    <div class="kt-portlet__head-label">
+                        <div class="card shadow-sm my-3" *ngIf="selectedRegistrant?.exhibitingCompanyId">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="me-2">
                                         <span class="kt-portlet__head-icon">
                                             <i class="la la-briefcase"></i>
                                         </span>
@@ -452,9 +457,10 @@
                                             <a [routerLink]="['/app/main/event/', event.id, 'exhibitors', selectedRegistrant.exhibitingCompanyId]"
                                                 class="kt-link ml-2">{{selectedRegistrant.exhibitingCompanyCompanyName
                                                 ||
-                                                'Company'}} </a>
+                                                'Company'}} 
+                                            </a>
                                         </h3>
-                                    </div>
+                                    </span>
                                 </div>
                             </div>
                         </div>

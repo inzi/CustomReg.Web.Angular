@@ -6,25 +6,25 @@
     role="dialog"
     aria-labelledby="editModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static', keyboard: !saving }"
->
+    [config]="{ backdrop: 'static', keyboard: !saving }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form #userForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h4 class="modal-title">
+                    <h3 class="modal-title">
                         <span>
                             {{ 'Permissions' | localize }}
                             <span *ngIf="userName">- {{ userName }}</span>
                         </span>
-                    </h4>
+                    </h3>
                     <button
                         type="button"
-                        class="btn-close"
+                        class="btn btn-icon btn-sm text-hover-primary"
                         (click)="close()"
-                        [attr.aria-label]="l('Close')"
-                        [disabled]="saving"
-                    >
+                        aria-label="Close"
+                        [disabled]="saving">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -40,27 +40,27 @@
                         [buttonBusy]="resettingPermissions"
                         [busyText]="l('SavingWithThreeDot')"
                         type="button"
-                        class="btn btn-light-primary fw-bold pull-left"
+                        class="btn btn-warning pull-left"
                         (click)="resetPermissions()"
-                        tooltip="{{ 'ResetPermissionsTooltip' | localize }}"
-                    >
+                        tooltip="{{ 'ResetPermissionsTooltip' | localize }}">
+
                         <span>{{ 'ResetSpecialPermissions' | localize }}</span>
                     </button>
                     <button
                         [disabled]="saving || resettingPermissions"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
+
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
                         type="submit"
-                        class="btn btn-primary fw-bold"
+                        class="btn btn-primary"
                         [disabled]="!userForm.form.valid || resettingPermissions"
                         [buttonBusy]="saving"
-                        [busyText]="l('SavingWithThreeDot')"
-                    >
+                        [busyText]="l('SavingWithThreeDot')">
+
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>

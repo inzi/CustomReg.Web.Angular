@@ -11,10 +11,11 @@
         <div class="modal-content">
             <form #addWidgetModalForm="ngForm" (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h5 class="modal-title">
-                        <span>{{ 'AddWidget' | localize }}</span>
-                    </h5>
-                    <button type="button" class="btn-close" [attr.aria-label]="l('Close')" (click)="close()">
+                    <h3 class="modal-title">
+                        {{ 'AddWidget' | localize }}
+                    </h3>
+                    <button type="button" class="btn btn-icon btn-sm text-hover-primary" [attr.aria-label]="l('Close')" (click)="close()" aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -38,10 +39,9 @@
                 <div class="modal-footer">
                     <button
                         type="button"
-                        class="btn btn-light-primary fw-bold"
+                        class="btn btn-secondary"
                         (click)="close()"
-                        [disabled]="saving"
-                    >
+                        [disabled]="saving">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button type="submit" class="btn btn-primary fw-bold" [disabled]="saving">

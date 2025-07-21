@@ -1,0 +1,11 @@
+th {
+    font-weight: 600;
+}
+  
+.kt-link {
+    color: var(--kt-primary);
+}
+
+.kt-link:hover {
+    color:blue;
+}

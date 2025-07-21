@@ -1,25 +1,21 @@
-<div class="kt-portlet">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="flaticon-analytics"></i>
-                </span>
-                <h3 class="kt-portlet__head-title">
-                    Social Media
-                </h3>
-            </div>
+<div class="card mb-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon-chat-2"></i>
+            </span>
+            <h3 class="card-title">
+                Social Media
+            </h3>
         </div>
-        <div class="kt-portlet__head-toolbar">
-            <div class="kt-portlet__head-group">
-                <button class="btn btn-sm btn-secondary" *ngIf="!editEnabled"
-                    (click)="editEnabled = true;">{{l("Edit")}}</button>
-                <button class="btn btn-sm btn-secondary active" *ngIf="editEnabled"
-                    (click)="editEnabled = false;">{{l("Cancel")}}</button>
-            </div>
+        <div class="card-toolbar">
+            <button class="btn btn-sm btn-secondary" *ngIf="!editEnabled"
+                (click)="editEnabled = true;">{{l("Edit")}}</button>
+            <button class="btn btn-sm btn-secondary active" *ngIf="editEnabled"
+                (click)="editEnabled = false;">{{l("Cancel")}}</button>
         </div>
     </div>
-    <div class="kt-portlet__body" [busyIf]="saving">
+    <div class="card-body" [busyIf]="saving">
 
 
         <ng-template #readOnly>
@@ -53,8 +49,8 @@
         </div>
 
     </div>
-    <div class="kt-portlet__foot text-right" *ngIf="editEnabled">
-        <button class="btn btn-brand" type="button" (click)="save()">
+    <div class="card-footer text-end" *ngIf="editEnabled">
+        <button class="btn btn-primary" type="button" (click)="save()">
             Save Social Media Settings
         </button>
     </div>

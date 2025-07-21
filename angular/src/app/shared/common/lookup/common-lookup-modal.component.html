@@ -15,7 +15,8 @@
                 <h4 class="modal-title">
                     {{ options.title }}
                 </h4>
-                <button type="button" class="btn-close" (click)="close()" [attr.aria-label]="l('Close')">
+                <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                    <i class="fa fa-times fs-1"></i>
                 </button>
             </div>
             <div class="modal-body">
@@ -30,7 +31,7 @@
                             type="text"
                         />
                         <div class="input-group-append">
-                            <button class="btn btn btn-primary" type="submit">
+                            <button class="btn btn btn-primary" type="submit" style="border-radius: 0 0.475rem 0.475rem 0;">
                                 <i class="flaticon-search-1" [attr.aria-label]="l('Search')"></i>
                             </button>
                         </div>
@@ -97,7 +98,7 @@
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                <button type="button" class="btn btn-secondary" (click)="close()">
                     {{ 'Cancel' | localize }}
                 </button>
             </div>

@@ -82,7 +82,7 @@ export class StatusComponent extends AppComponentBase implements OnChanges {
       }
       case RegistrantStatus.Verified: {
         this.name = this.l('StatusVerified');
-        this.class = 'btn-brand';
+        this.class = 'btn-success';
         this.icon = 'la la-certificate';
         break;
       }

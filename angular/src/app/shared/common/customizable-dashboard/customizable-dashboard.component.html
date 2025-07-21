@@ -4,9 +4,8 @@
             <button
                 type="button"
                 *ngIf="!loading && userDashboard && userDashboard.filters && userDashboard.filters.length > 0"
-                class="btn btn-light-primary btn-filter"
-                (click)="filterModal.show()"
-            >
+                class="btn btn-primary me-2"
+                (click)="filterModal.show()">
                 <i class="fa fa-filter"></i>
                 {{ 'Filter' | localize }}
             </button>
@@ -210,10 +209,12 @@
         <div class="modal-dialog modal-md">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">
-                        <span>{{ 'DashboardFilters' | localize }}</span>
-                    </h5>
-                    <button type="button" class="btn-close" (click)="close()" [attr.aria-label]="l('Close')"></button>
+                    <h3 class="modal-title">
+                        {{ 'DashboardFilters' | localize }}
+                    </h3>
+                    <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close"  [attr.aria-label]="l('Close')">
+                        <i class="fa fa-times fs-1"></i>
+                    </button>
                 </div>
                 <div class="modal-body" *ngIf="userDashboard">
                     <div *ngFor="let filter of userDashboard.filters; let i = index">
@@ -227,7 +228,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light-primary fw-bold" (click)="close()">
+                    <button type="button" class="btn btn-secondary" (click)="close()">
                         {{ 'Close' | localize }}
                     </button>
                 </div>

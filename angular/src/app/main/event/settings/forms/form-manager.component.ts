@@ -7,6 +7,7 @@ import { EventServiceProxy, FormListDto, FormEditDetailsDto, FormType } from '@s
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
 import { DateTime } from 'luxon';
+import * as moment from 'moment';
 
 @Component({
     selector: 'form-manager',
@@ -33,6 +34,25 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
 
     swapEnabled = false;
     swappingForm1: FormListDto;
+
+    editorModules = {
+        toolbar: [
+            ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
+            [{ 'align': [] }],                                // text align buttons
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],    // lists
+            [{ 'size': ['small', false, 'large', 'huge'] }],  // custom dropdown
+            [{ 'header': [1, 2, 3, 4, 5, 6, false] }],       // headers
+            [{ 'color': [] }, { 'background': [] }],          // dropdown with colors
+            [{ 'font': [] }],                                 // font family
+            [{ 'indent': '-1'}, { 'indent': '+1' }],         // outdent/indent
+            [{ 'direction': 'rtl' }],                         // text direction
+            [{ 'script': 'sub'}, { 'script': 'super' }],     // subscript/superscript
+            ['blockquote', 'code-block'],                     // blocks
+            ['link', 'image', 'video', 'formula', 'table'],   // embeds
+            ['hr'],                                           // horizontal rule
+            ['clean']                                         // remove formatting
+        ]
+    };
 
     constructor(
         private _eventService: EventServiceProxy,
@@ -66,15 +86,12 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
         }
     }
 
-    editDetails(form: FormListDto) {
+    editDetails(form: any) {
         this.editingDetailsFor = form;
         this.modelToSave = {
-            type: form.type,
-            name: form.name,
-            description: form.description,
-            isActive: form.isActive,
-            activeUntil: form.activeUntil.toJSDate() && form.activeUntil.toJSDate(),
-            inactiveHtmlContent: form.inactiveHtmlContent
+            ...form,
+            // Only convert activeUntil if it exists
+            activeUntil: form.activeUntil ? moment(form.activeUntil).toDate() : null
         };
     }
 

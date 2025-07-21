@@ -191,4 +191,160 @@ export class SalesComponent extends AppComponentBase implements OnInit {
         this.ticketsFiltered = _.map(ticketsByNameGrouping, (value, key) => new TicketRow(key, _.sumBy(value, t => t.quantity))).sort((a, b) => a.name.localeCompare(b.name));
     }
 
+    exportPackagesToCSV() {
+        const csvData = [];
+        const headers = ['Package Name', 'Price', 'Quantity', 'Total Sales'];
+        csvData.push(headers);
+
+        // Add data rows
+        this.packages.forEach(package_ => {
+            if (this.packagesPricePointsExpanded) {
+                // Add individual price points
+                package_.pricePoints.forEach(pricing => {
+                    csvData.push([
+                        package_.name,
+                        pricing.pricePoint,
+                        pricing.quantity,
+                        pricing.totalPrice
+                    ]);
+                });
+                // Add subtotal for this package
+                csvData.push([
+                    package_.name + ' Total',
+                    '',
+                    package_.quantity,
+                    package_.totalPrice
+                ]);
+            } else {
+                // Add summary row only
+                csvData.push([
+                    package_.name,
+                    '',
+                    package_.quantity,
+                    package_.totalPrice
+                ]);
+            }
+        });
+
+        // Add grand total
+        csvData.push([
+            'Total',
+            '',
+            this.packagesTotalQuantity,
+            this.packagesTotalPrice
+        ]);
+
+        // Convert to CSV string
+        const csvString = csvData.map(row => row.join(',')).join('\n');
+
+        // Create and trigger download
+        const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        if (link.download !== undefined) {
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'packages_report.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    }
+
+    exportSelectionsToCSV() {
+        const csvData = [];
+        const headers = ['Selection Name', 'Price', 'Quantity', 'Total Sales'];
+        csvData.push(headers);
+
+        // Add data rows
+        this.selections.forEach(selection => {
+            if (this.selectionsPricePointsExpanded) {
+                // Add individual price points
+                selection.pricePoints.forEach(pricing => {
+                    csvData.push([
+                        selection.name,
+                        pricing.pricePoint,
+                        pricing.quantity,
+                        pricing.totalPrice
+                    ]);
+                });
+                // Add subtotal for this selection
+                csvData.push([
+                    selection.name + ' Total',
+                    '',
+                    selection.quantity,
+                    selection.totalPrice
+                ]);
+            } else {
+                // Add summary row only
+                csvData.push([
+                    selection.name,
+                    '',
+                    selection.quantity,
+                    selection.totalPrice
+                ]);
+            }
+        });
+
+        // Add grand total
+        csvData.push([
+            'Total',
+            '',
+            this.selectionsTotalQuantity,
+            this.selectionsTotalPrice
+        ]);
+
+        // Convert to CSV string
+        const csvString = csvData.map(row => row.join(',')).join('\n');
+
+        // Create and trigger download
+        const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        if (link.download !== undefined) {
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'selections_report.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    }
+
+    exportTicketsToCSV() {
+        const csvData = [];
+        const headers = ['Ticket Name', 'Quantity'];
+        csvData.push(headers);
+
+        // Add data rows
+        this.ticketsFiltered.forEach(ticket => {
+            csvData.push([
+                ticket.name,
+                ticket.quantity
+            ]);
+        });
+
+        // Add total row
+        csvData.push([
+            'Total',
+            this.ticketsCount
+        ]);
+
+        // Convert to CSV string
+        const csvString = csvData.map(row => row.join(',')).join('\n');
+
+        // Create and trigger download
+        const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        if (link.download !== undefined) {
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'tickets_report.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    }
+
 }

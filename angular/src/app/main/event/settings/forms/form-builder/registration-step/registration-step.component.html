@@ -1,11 +1,10 @@
-<div class="kt-portlet">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <h3 class="kt-portlet__head-title">
+<div class="card shadow-sm mb-6">
+    <div class="card-header">
+        <div class="card-title">
+            <div class="card-title">
                     <span class="caption-subject font-blue-sharp bold uppercase" *ngIf="!editable; else editName">
                         {{ step.name }}
-                        <button class="btn btn-sm btn-default" (click)="editable = !editable"
+                        <button class="btn btn-sm btn-secondary" (click)="editable = !editable"
                             [tooltip]="l('EditStepName')" container="body">
                             <i class="la la-edit"></i>
                         </button>
@@ -19,27 +18,26 @@
                             </button>
                         </div>
                     </ng-template>
-                </h3>
             </div>
         </div>
-        <div class="kt-portlet__head-toolbar">
-            <div class="kt-portlet__head-group">
-                <button class="btn btn-clean btn-sm" *ngIf="moveUpEnabled" (click)="moveUp.emit(step)"
+        <div class="card-toolbar">
+            <div class="card-group">
+                <button class="btn btn-secondary btn-sm" *ngIf="moveUpEnabled" (click)="moveUp.emit(step)"
                     [tooltip]="'Move Up'" container="body">
                     <i class="la la-arrow-up"></i>
                 </button>
-                <button class="btn btn-clean btn-sm" *ngIf="moveDownEnabled" (click)="moveDown.emit(step)"
+                <button class="btn btn-secondary btn-sm" *ngIf="moveDownEnabled" (click)="moveDown.emit(step)"
                     [tooltip]="'Move Down'" container="body">
                     <i class="la la-arrow-down"></i>
                 </button>
-                <button class="btn btn-clean btn-sm" *ngIf="deleteEnabled" (click)="deleteStep()"
+                <button class="btn btn-secondary btn-sm" *ngIf="deleteEnabled" (click)="deleteStep()"
                     [tooltip]="l('Delete')" container="body">
                     <i class="la la-close"></i>
                 </button>
             </div>
         </div>
     </div>
-    <div class="kt-portlet__body">
+    <div class="card-body">
         <div class="selected-tools" [dragula]='"register-steps-bag"' [(dragulaModel)]='step.fields'>
             <form-builder-tool *ngFor="let field of step.fields" [field]="field" [attr.data-unique]="field.unique"></form-builder-tool>
         </div>

@@ -6,8 +6,8 @@
             class="form-control"
             [(ngModel)]="addOrEditKey"
             placeholder="{{ keyPlaceHolder }}"
-            (change)="onKeyChange()"
-        />
+            (change)="onKeyChange()"/>
+            
         <input type="text" class="form-control" [(ngModel)]="addOrEditValue" placeholder="{{ valuePlaceHolder }}" />
         <button class="btn btn-primary" (click)="addOrEdit()" type="button">
             <span *ngIf="!isEdit">{{ 'Add' | localize }}</span>
@@ -17,11 +17,11 @@
     <div class="key-value-items-list" *ngIf="items">
         <div
             *ngFor="let keyValueItem of items"
-            class="alert alert-custom alert-white alert-bold m-1 min-h-60px"
-            [class.alert-white]="addOrEditKey !== keyValueItem.key"
+            class="alert alert-custom alert-secondary m-1 min-h-60px"
+            [class.alert-secondary]="addOrEditKey !== keyValueItem.key"
             [class.alert-warning]="addOrEditKey === keyValueItem.key"
-            role="alert"
-        >
+            role="alert">
+
             "{{ keyValueItem.key }}" : "{{ keyValueItem.value }}"
 
             <button type="button" class="btn btn-danger float-end btn-sm m-0 p-3" data-dismiss="alert" aria-label="Close">

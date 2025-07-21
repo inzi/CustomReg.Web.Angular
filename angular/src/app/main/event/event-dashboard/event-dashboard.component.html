@@ -2,19 +2,21 @@
 
     <sub-header [title]="'Dashboard' | localize">
         <div role="actions">
-            <button name="RefreshButton"
-                *ngIf="selectedDateRange[0] == defaultDateRange[0] && selectedDateRange[1] == defaultDateRange[1]"
-                class="btn kt-subheader__btn-primary d-print-none" (click)="getEventStatistics(selectedDateRange)">
-                <i class="la la-refresh"></i>{{l("Refresh")}}
-            </button>
-            <button name="resetSelectedDateRange"
-                *ngIf="selectedDateRange[0] != defaultDateRange[0] && selectedDateRange[1] != defaultDateRange[1]"
-                class="btn kt-subheader__btn-secondary d-print-none" (click)="reset()">
-                <i class="la la-undo"></i>{{ "AllTime" | localize}}
-            </button>
-            <input type="text" class="btn kt-subheader__btn-primary date-range-filter"
+            <input type="text" class="btn btn-secondary date-range-filter me-1"
+                readonly
                 #dateRangePicker="bsDaterangepicker" [(ngModel)]="selectedDateRange"
                 (ngModelChange)="getEventStatistics($event)" bsDaterangepicker [placeholder]="'AllTime' | localize" />
+            <button name="RefreshButton"
+                *ngIf="selectedDateRange[0] == defaultDateRange[0] && selectedDateRange[1] == defaultDateRange[1]"
+                class="btn btn-primary kt-subheader__btn-primary d-print-none me-7" (click)="getEventStatistics(selectedDateRange)">
+                <i class="la la-refresh me-2"></i>{{l("Refresh")}}
+            </button>
+            <button name="resetSelectedDateRange"
+                    *ngIf="selectedDateRange[0] != defaultDateRange[0] && selectedDateRange[1] != defaultDateRange[1]"
+                    class="btn btn-secondary d-print-none me-7" (click)="reset()">
+                    <i class="la la-undo me-2"></i>{{ "AllTime" | localize}}
+            </button>
+            
         </div>
     </sub-header>
 
@@ -25,7 +27,7 @@
                 <!-- Onboarding Section -->
                 <div class="row" *ngIf="eventStatistics?.registrantsTotal === 0 && !selectedDateRange[0]">
                     <div class="col-lg-6 col-xs-12 col-sm-12">
-                        <widget-event-onboarding></widget-event-onboarding>
+                        <widget-event-onboarding class="col"></widget-event-onboarding>
                     </div>
                     <div class="col-lg-6 col-xs-12 col-sm-12"
                         *ngIf="isGranted('Pages.Tenant.Event.Settings.FormManagement')">

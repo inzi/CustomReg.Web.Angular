@@ -9,23 +9,21 @@
                         class="p-5"
                         heading="{{ 'General' | localize }}"
                         *ngIf="showTimezoneSelection"
-                        [active]="activeTabIndex == 0"
-                    >
+                        [active]="activeTabIndex == 0">
                         <div class="mb-5" *ngIf="showTimezoneSelection">
                             <label for="Timezone" class="form-label">{{ 'Timezone' | localize }}</label>
                             <timezone-combo
                                 name="Timezone"
                                 [(ngModel)]="settings.general.timezone"
-                                defaultTimezoneScope="{{ defaultTimezoneScope }}"
-                            ></timezone-combo>
+                                defaultTimezoneScope="{{ defaultTimezoneScope }}">
+                            </timezone-combo>
                         </div>
                     </tab>
                     <tab
                         class="p-5"
                         *ngIf="true"
                         heading="{{ 'Appearance' | localize }}"
-                        [active]="activeTabIndex == 1"
-                    >
+                        [active]="activeTabIndex == 1">
                         <div class="row m-form">
                             <div class="col-md-6">
                                 <h5 class="mt-5">{{ 'ApplicationLogo' | localize }}</h5>
@@ -36,25 +34,19 @@
                                         style="
                                             background: url(/assets/common/images/transparent_background.png);
                                             width: 50%;
-                                            padding: 5px;
-                                        "
-                                    >
+                                            padding: 5px;">
                                         <a
                                             [href]="
                                                 remoteServiceBaseUrl +
                                                 '/TenantCustomization/GetLogo?tenantId=' +
-                                                appSession.tenant.id
-                                            "
-                                            target="_blank"
-                                        >
+                                                appSession.tenant.id"
+                                            target="_blank">
                                             <img
                                                 height="38"
                                                 [src]="
                                                     remoteServiceBaseUrl +
                                                     '/TenantCustomization/GetLogo?tenantId=' +
-                                                    appSession.tenant.id
-                                                "
-                                            />
+                                                    appSession.tenant.id"/>
                                         </a>
                                     </div>
 
@@ -66,15 +58,7 @@
                                                 id="uploadLogoInput"
                                                 ng2FileSelect
                                                 [uploader]="logoUploader"
-                                                (change)="onUploadLogoInputChange($event.target.files)"
-                                            />
-                                            <label
-                                                class="custom-file-label"
-                                                #uploadLogoInputLabel
-                                                for="uploadLogoInput"
-                                            >
-                                                {{ 'ChooseAFile' | localize }}
-                                            </label>
+                                                (change)="onUploadLogoInputChange($event.target.files)"/>
                                         </div>
                                         <span class="form-text text-muted col-lg-12">
                                             {{ 'UploadLogo_Info' | localize }}
@@ -84,7 +68,7 @@
                                     <button class="btn btn-primary" type="button" (click)="uploadLogo()">
                                         {{ 'Upload' | localize }}
                                     </button>
-                                    <button class="btn btn-default" type="button" (click)="clearLogo()">
+                                    <button class="btn btn-secondary" type="button" (click)="clearLogo()">
                                         {{ 'Clear' | localize }}
                                     </button>
                                 </form>
@@ -98,8 +82,7 @@
                                             '/TenantCustomization/GetCustomCss?tenantId=' +
                                             appSession.tenant.id
                                         "
-                                        target="_blank"
-                                    >
+                                        target="_blank">
                                         {{ 'Download' | localize }}
                                     </a>
                                 </p>
@@ -112,25 +95,14 @@
                                                 id="uploadCustomCSSInput"
                                                 ng2FileSelect
                                                 [uploader]="customCssUploader"
-                                                (change)="onUploadCustomCSSInputChange($event.target.files)"
-                                            />
-                                            <label
-                                                class="custom-file-label"
-                                                #uploadCustomCSSInputLabel
-                                                for="uploadCustomCSSInput"
-                                            >
-                                                {{ 'ChooseAFile' | localize }}
-                                            </label>
+                                                (change)="onUploadCustomCSSInputChange($event.target.files)"/>
                                         </div>
-                                        <span class="form-text text-muted col-lg-12">
-                                            {{ 'UploadCSS_Info' | localize }}
-                                        </span>
                                     </div>
 
                                     <button class="btn btn-primary" type="button" (click)="uploadCustomCss()">
                                         {{ 'Upload' | localize }}
                                     </button>
-                                    <button class="btn btn-default" type="button" (click)="clearCustomCss()">
+                                    <button class="btn btn-secondary" type="button" (click)="clearCustomCss()">
                                         {{ 'Clear' | localize }}
                                     </button>
                                 </form>
@@ -144,15 +116,13 @@
                                 <label
                                     for="Setting_AllowSelfRegistration"
                                     class="form-check form-check-custom form-check-solid py-1"
-                                    style="margin-bottom: 0"
-                                >
+                                    style="margin-bottom: 0">
                                     <input
                                         id="Setting_AllowSelfRegistration"
                                         class="form-check-input"
                                         type="checkbox"
                                         name="AllowSelfRegistration"
-                                        [(ngModel)]="settings.userManagement.allowSelfRegistration"
-                                    />
+                                        [(ngModel)]="settings.userManagement.allowSelfRegistration"/>
                                     <span class="form-check-label">
                                         {{ 'AllowUsersToRegisterThemselves' | localize }}
                                     </span>
@@ -165,15 +135,13 @@
                                 <label
                                     for="Setting_IsNewRegisteredUserActiveByDefault"
                                     class="form-check form-check-custom form-check-solid py-1"
-                                    style="margin-bottom: 0"
-                                >
+                                    style="margin-bottom: 0">
                                     <input
                                         id="Setting_IsNewRegisteredUserActiveByDefault"
                                         type="checkbox"
                                         name="IsNewRegisteredUserActiveByDefault"
                                         [(ngModel)]="settings.userManagement.isNewRegisteredUserActiveByDefault"
-                                        class="form-check-input"
-                                    />
+                                        class="form-check-input"/>
                                     <span class="form-check-label">
                                         {{ 'NewRegisteredUsersIsActiveByDefault' | localize }}
                                     </span>
@@ -185,15 +153,13 @@
                             <div class="mb-5" [hidden]="!settings.userManagement.allowSelfRegistration">
                                 <label
                                     for="Setting_UseCaptchaOnRegistration"
-                                    class="form-check form-check-custom form-check-solid py-1"
-                                >
+                                    class="form-check form-check-custom form-check-solid py-1">
                                     <input
                                         id="Setting_UseCaptchaOnRegistration"
                                         type="checkbox"
                                         name="UseCaptchaOnRegistration"
                                         [(ngModel)]="settings.userManagement.useCaptchaOnRegistration"
-                                        class="form-check-input"
-                                    />
+                                        class="form-check-input"/>
                                     <span class="form-check-label">
                                         {{ 'UseCaptchaOnRegistration' | localize }}
                                     </span>
@@ -202,15 +168,13 @@
                             <div class="mb-5">
                                 <label
                                     for="Setting_UseCaptchaOnLogin"
-                                    class="form-check form-check-custom form-check-solid py-1"
-                                >
+                                    class="form-check form-check-custom form-check-solid py-1">
                                     <input
                                         id="Setting_UseCaptchaOnLogin"
                                         type="checkbox"
                                         name="UseCaptchaOnLogin"
                                         [(ngModel)]="settings.userManagement.useCaptchaOnLogin"
-                                        class="form-check-input"
-                                    />
+                                        class="form-check-input"/>
                                     <span class="form-check-label">
                                         {{ 'UseCaptchaOnLogin' | localize }}
                                     </span>
@@ -219,15 +183,13 @@
                             <h5 class="mt-5">{{ 'CookieConsent' | localize }}</h5>
                             <label
                                 for="Settings_IsCookieConsentEnabled"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
+                                class="form-check form-check-custom form-check-solid py-1">
                                 <input
                                     id="Settings_IsCookieConsentEnabled"
                                     class="form-check-input"
                                     type="checkbox"
                                     name="IsCookieConsentEnabled"
-                                    [(ngModel)]="settings.userManagement.isCookieConsentEnabled"
-                                />
+                                    [(ngModel)]="settings.userManagement.isCookieConsentEnabled"/>
                                 <span class="form-check-label">
                                     {{ 'IsCookieConsentEnabled' | localize }}
                                 </span>
@@ -235,15 +197,13 @@
                             <h5 class="mt-5">{{ 'SessionTimeOut' | localize }}</h5>
                             <label
                                 for="Setting_IsSessionTimeOutEnabled"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
+                                class="form-check form-check-custom form-check-solid py-1">
                                 <input
                                     id="Setting_IsSessionTimeOutEnabled"
                                     class="form-check-input"
                                     type="checkbox"
                                     name="IsEnabled"
-                                    [(ngModel)]="settings.userManagement.sessionTimeOutSettings.isEnabled"
-                                />
+                                    [(ngModel)]="settings.userManagement.sessionTimeOutSettings.isEnabled"/>
                                 <span class="form-check-label">
                                     {{ 'IsSessionTimeOutEnabled' | localize }}
                                 </span>
@@ -251,17 +211,14 @@
                             <label
                                 *ngIf="settings.userManagement.sessionTimeOutSettings.isEnabled"
                                 for="Setting_ShowLockScreenWhenTimedOut"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
+                                class="form-check form-check-custom form-check-solid py-1">
                                 <input
                                     id="Setting_ShowLockScreenWhenTimedOut"
                                     class="form-check-input"
                                     type="checkbox"
                                     name="IsEnabled"
                                     [(ngModel)]="
-                                        settings.userManagement.sessionTimeOutSettings.showLockScreenWhenTimedOut
-                                    "
-                                />
+                                        settings.userManagement.sessionTimeOutSettings.showLockScreenWhenTimedOut"/>
                                 <span class="form-check-label">
                                     {{ 'ShowLockScreenWhenTimedOut' | localize }}
                                 </span>
@@ -277,10 +234,8 @@
                                     class="form-control"
                                     min="1"
                                     [ngClass]="{
-                                        edited: settings.userManagement.sessionTimeOutSettings.timeOutSecond
-                                    }"
-                                    [(ngModel)]="settings.userManagement.sessionTimeOutSettings.timeOutSecond"
-                                />
+                                        edited: settings.userManagement.sessionTimeOutSettings.timeOutSecond}"
+                                    [(ngModel)]="settings.userManagement.sessionTimeOutSettings.timeOutSecond"/>
                             </div>
                             <div class="mb-5" *ngIf="settings.userManagement.sessionTimeOutSettings.isEnabled">
                                 <label class="form-label" for="Setting_ShowTimeOutNotificationSecond">
@@ -298,16 +253,14 @@
                                     }"
                                     [(ngModel)]="
                                         settings.userManagement.sessionTimeOutSettings.showTimeOutNotificationSecond
-                                    "
-                                />
+                                    "/>
                             </div>
                         </div>
                         <div *ngIf="settings.ldap.isModuleEnabled">
                             <h5 class="mt-4">{{ 'LdapSettings' | localize }}</h5>
                             <label
                                 for="Setting_LdapIsEnabled"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
+                                class="form-check form-check-custom form-check-solid py-1">
                                 <input
                                     id="Setting_LdapIsEnabled"
                                     type="checkbox"
@@ -706,135 +659,142 @@
                                 </span>
                             </label>
                         </div>
-                        <div [hidden]="settings.email.useHostDefaultEmailSettings">
-                            <form class="form" #emailSmtpSettingsForm="ngForm" method="post">
-                                <div class="mb-5">
-                                    <label for="DefaultFromAddress">{{ 'DefaultFromAddress' | localize }}</label>
-                                    <input
-                                        id="DefaultFromAddress"
-                                        type="email"
-                                        name="DefaultFromAddress"
-                                        #defaultFromAddressInput="ngModel"
-                                        class="form-control"
-                                        [ngClass]="{ edited: settings.email.defaultFromAddress }"
-                                        [(ngModel)]="settings.email.defaultFromAddress"
-                                        maxlength="128"
-                                        email
-                                    />
-                                    <validation-messages [formCtrl]="defaultFromAddressInput"></validation-messages>
-                                </div>
-                                <div class="mb-5">
-                                    <label for="DefaultFromDisplayName">
-                                        {{ 'DefaultFromDisplayName' | localize }}
-                                    </label>
-                                    <input
-                                        id="DefaultFromDisplayName"
-                                        type="text"
-                                        name="DefaultFromDisplayName"
-                                        class="form-control"
-                                        [ngClass]="{ edited: settings.email.defaultFromDisplayName }"
-                                        [(ngModel)]="settings.email.defaultFromDisplayName"
-                                        maxlength="128"
-                                    />
-                                </div>
-                                <div class="mb-5">
-                                    <label for="SmtpHost">{{ 'SmtpHost' | localize }}</label>
-                                    <input
-                                        id="SmtpHost"
-                                        type="text"
-                                        name="SmtpHost"
-                                        class="form-control"
-                                        [ngClass]="{ edited: settings.email.smtpHost }"
-                                        [(ngModel)]="settings.email.smtpHost"
-                                        maxlength="64"
-                                    />
-                                </div>
-                                <div class="mb-5">
-                                    <label for="SmtpPort">{{ 'SmtpPort' | localize }}</label>
-                                    <input
-                                        id="SmtpPort"
-                                        type="number"
-                                        name="SmtpPort"
-                                        class="form-control"
-                                        [ngClass]="{ edited: settings.email.smtpPort }"
-                                        [(ngModel)]="settings.email.smtpPort"
-                                        maxlength="5"
-                                    />
-                                </div>
-                            </form>
-                            <label
-                                for="Settings_SmtpEnableSsl"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
-                                <input
-                                    id="Settings_SmtpEnableSsl"
-                                    type="checkbox"
-                                    name="SmtpEnableSsl"
-                                    [(ngModel)]="settings.email.smtpEnableSsl"
-                                    class="form-check-input"
-                                />
-                                <span class="form-check-label">
-                                    {{ 'UseSsl' | localize }}
-                                </span>
-                            </label>
-                            <label
-                                for="Settings_SmtpUseDefaultCredentials"
-                                class="form-check form-check-custom form-check-solid py-1"
-                            >
-                                <input
-                                    id="Settings_SmtpUseDefaultCredentials"
-                                    type="checkbox"
-                                    name="SmtpUseDefaultCredentials"
-                                    [(ngModel)]="settings.email.smtpUseDefaultCredentials"
-                                    class="form-check-input"
-                                />
-                                <span class="form-check-label">
-                                    {{ 'UseDefaultCredentials' | localize }}
-                                </span>
-                            </label>
-                            <div class="mb-5" [hidden]="settings.email.smtpUseDefaultCredentials">
-                                <label for="SmtpDomainName">{{ 'DomainName' | localize }}</label>
-                                <input
-                                    id="SmtpDomainName"
-                                    type="text"
-                                    name="SmtpDomainName"
-                                    class="form-control"
-                                    [ngClass]="{ edited: settings.email.smtpDomain }"
-                                    [(ngModel)]="settings.email.smtpDomain"
-                                    maxlength="128"
-                                />
+                        <div class="card shadow-sm" [hidden]="settings.email.useHostDefaultEmailSettings">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    {{ 'Default Email Settings' | localize }}
+                                </h3>
                             </div>
-                            <div class="mb-5" [hidden]="settings.email.smtpUseDefaultCredentials">
-                                <label for="SmtpUserName">{{ 'UserName' | localize }}</label>
-                                <input
-                                    id="SmtpUserName"
-                                    type="text"
-                                    name="SmtpUserName"
-                                    class="form-control"
-                                    [ngClass]="{ edited: settings.email.smtpUserName }"
-                                    [(ngModel)]="settings.email.smtpUserName"
-                                    maxlength="128"
-                                />
-                            </div>
-                            <div
-                                class="mb-5"
-                                *ngIf="!setRandomPassword"
-                                [hidden]="settings.email.smtpUseDefaultCredentials"
-                            >
-                                <label for="SmtpPassword">{{ 'Password' | localize }}</label>
-                                <input
-                                    id="SmtpPassword"
-                                    type="password"
-                                    name="SmtpPassword"
-                                    class="form-control"
-                                    [ngClass]="{ edited: settings.email.smtpPassword }"
-                                    [(ngModel)]="settings.email.smtpPassword"
-                                    maxlength="128"
-                                />
+                            <div class="card-body">
+                                <form class="form" #emailSmtpSettingsForm="ngForm" method="post">
+                                    <div class="mb-5">
+                                        <label class="fw-bold" for="DefaultFromAddress">{{ 'DefaultFromAddress' | localize }}</label>
+                                        <input
+                                            id="DefaultFromAddress"
+                                            type="email"
+                                            name="DefaultFromAddress"
+                                            #defaultFromAddressInput="ngModel"
+                                            class="form-control"
+                                            [ngClass]="{ edited: settings.email.defaultFromAddress }"
+                                            [(ngModel)]="settings.email.defaultFromAddress"
+                                            maxlength="128"
+                                            email
+                                        />
+                                        <validation-messages [formCtrl]="defaultFromAddressInput"></validation-messages>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="fw-bold" for="DefaultFromDisplayName">
+                                            {{ 'DefaultFromDisplayName' | localize }}
+                                        </label>
+                                        <input
+                                            id="DefaultFromDisplayName"
+                                            type="text"
+                                            name="DefaultFromDisplayName"
+                                            class="form-control"
+                                            [ngClass]="{ edited: settings.email.defaultFromDisplayName }"
+                                            [(ngModel)]="settings.email.defaultFromDisplayName"
+                                            maxlength="128"
+                                        />
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="fw-bold" for="SmtpHost">{{ 'SmtpHost' | localize }}</label>
+                                        <input
+                                            id="SmtpHost"
+                                            type="text"
+                                            name="SmtpHost"
+                                            class="form-control"
+                                            [ngClass]="{ edited: settings.email.smtpHost }"
+                                            [(ngModel)]="settings.email.smtpHost"
+                                            maxlength="64"
+                                        />
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="fw-bold" for="SmtpPort">{{ 'SmtpPort' | localize }}</label>
+                                        <input
+                                            id="SmtpPort"
+                                            type="number"
+                                            name="SmtpPort"
+                                            class="form-control"
+                                            [ngClass]="{ edited: settings.email.smtpPort }"
+                                            [(ngModel)]="settings.email.smtpPort"
+                                            maxlength="5"
+                                        />
+                                    </div>
+                                </form>
+                                <label
+                                    for="Settings_SmtpEnableSsl"
+                                    class="form-check form-check-custom form-check-solid py-1"
+                                >
+                                    <input
+                                        id="Settings_SmtpEnableSsl"
+                                        type="checkbox"
+                                        name="SmtpEnableSsl"
+                                        [(ngModel)]="settings.email.smtpEnableSsl"
+                                        class="form-check-input"
+                                    />
+                                    <span class="form-check-label">
+                                        {{ 'UseSsl' | localize }}
+                                    </span>
+                                </label>
+                                <label
+                                    for="Settings_SmtpUseDefaultCredentials"
+                                    class="form-check form-check-custom form-check-solid py-1"
+                                >
+                                    <input
+                                        id="Settings_SmtpUseDefaultCredentials"
+                                        type="checkbox"
+                                        name="SmtpUseDefaultCredentials"
+                                        [(ngModel)]="settings.email.smtpUseDefaultCredentials"
+                                        class="form-check-input"
+                                    />
+                                    <span class="form-check-label">
+                                        {{ 'UseDefaultCredentials' | localize }}
+                                    </span>
+                                </label>
+                                <div class="mb-5 mt-5" [hidden]="settings.email.smtpUseDefaultCredentials">
+                                    <label class="fw-bold" for="SmtpDomainName">{{ 'DomainName' | localize }}</label>
+                                    <input
+                                        id="SmtpDomainName"
+                                        type="text"
+                                        name="SmtpDomainName"
+                                        class="form-control"
+                                        [ngClass]="{ edited: settings.email.smtpDomain }"
+                                        [(ngModel)]="settings.email.smtpDomain"
+                                        maxlength="128"
+                                    />
+                                </div>
+                                <div class="mb-5" [hidden]="settings.email.smtpUseDefaultCredentials">
+                                    <label class="fw-bold" for="SmtpUserName">{{ 'UserName' | localize }}</label>
+                                    <input
+                                        id="SmtpUserName"
+                                        type="text"
+                                        name="SmtpUserName"
+                                        class="form-control"
+                                        [ngClass]="{ edited: settings.email.smtpUserName }"
+                                        [(ngModel)]="settings.email.smtpUserName"
+                                        maxlength="128"
+                                    />
+                                </div>
+                                <div
+                                    class="mb-5"
+                                    *ngIf="!setRandomPassword"
+                                    [hidden]="settings.email.smtpUseDefaultCredentials"
+                                >
+                                    <label class="fw-bold" for="SmtpPassword">{{ 'Password' | localize }}</label>
+                                    <input
+                                        id="SmtpPassword"
+                                        type="password"
+                                        name="SmtpPassword"
+                                        class="form-control"
+                                        [ngClass]="{ edited: settings.email.smtpPassword }"
+                                        [(ngModel)]="settings.email.smtpPassword"
+                                        maxlength="128"
+                                    />
+                                </div>
                             </div>
                         </div>
                         <hr />
-                        <h5 class="mt-5">{{ 'TestEmailSettingsHeader' | localize }}</h5>
+                        <h3 class="mt-5">{{ 'TestEmailSettingsHeader' | localize }}</h3>
                         <div class="row">
                             <div class="col-md-4">
                                 <form class="form" #emailSmtpSettingsTestForm="ngForm">

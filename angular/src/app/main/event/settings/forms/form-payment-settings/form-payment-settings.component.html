@@ -1,10 +1,10 @@
-<div class="card m-3 p-3 shadow-sm">
+<div class="card mb-3 p-3 shadow-sm">
     <div class="card-header">
         <div class="card-title">
-            <span class="fs-1">
+            <span class="card-icon">
                 <i class="flaticon-coins"></i>
             </span>
-            <h3 class="fs-6">
+            <h3 class="card-title">
                 {{l("PaymentSettings")}}
             </h3>
         </div>
@@ -28,7 +28,7 @@
 
         <div *ngIf="editEnabled; else readOnly">
             <div class="mb-3">
-                <label class="form-check form-switch form-check-custom form-check-solid">
+                <label class="form-check form-switch form-check-custom form-check-solid mb-3">
                     <input class="form-check-input" id="AcceptCC" type="checkbox" name="AcceptCC"
                         [(ngModel)]="updateDto.acceptCC">
                     <span class="form-check-label">{{l("CreditCard")}}</span>
@@ -43,8 +43,8 @@
         </div>
 
     </div>
-    <div class="card-footer text-right" *ngIf="editEnabled">
-        <button class="btn btn-brand" type="button" (click)="save()">
+    <div class="card-footer text-end" *ngIf="editEnabled">
+        <button class="btn btn-primary" type="button" (click)="save()">
             {{l("Save")}}
         </button>
     </div>

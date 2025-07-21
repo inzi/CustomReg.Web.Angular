@@ -44,6 +44,10 @@ export class RevenueExportComponent extends ExportComponentBase implements OnIni
     super(injector);
   }
 
+  get isDarkMode(): boolean {
+    return this.appSession.theme.baseSettings.layout.darkMode;
+}
+
   ngOnInit() {
     this.loading = true;
     this._reportsService.getRevenueExport(this.event.id)

@@ -7,8 +7,8 @@
           <h5 class="modal-title">
             <span>{{l("PricingPeriods")}}</span>
           </h5>
-          <button type="button" class="close" (click)="close()" [attr.aria-label]="l('Close')" [disabled]="saving">
-            <span aria-hidden="true">&times;</span>
+          <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close" [disabled]="saving">
+            <i class="fa fa-times fs-1"></i>
           </button>
         </div>
         <div class="modal-body" [busyIf]="saving">
@@ -31,8 +31,22 @@
                 </td>
                 <td> <span class="mx-3">until</span> </td>
                 <td *ngIf="!period.endTimeFixedToEventMilestone">
-                  <datetime-picker name="endTime-{{period.id}}" [(ngModel)]="period.endTime" (ngModelChange)="sort()"
-                    required></datetime-picker>
+                  <input type="text"
+                         class="form-control"
+                         name="endTime-{{period.id}}"
+                         bsDatepicker
+                         datePickerLuxonModifier
+                         [withTimepicker]="true"
+                         [(date)]="period.endTime"
+                         (dateChange)="sort()"
+                         [bsConfig]="{ 
+                            
+                           dateInputFormat: 'MM/DD/YYYY h:mm A', 
+                           adaptivePosition: true,
+                           outsideClick: false,
+                           allowClickOnDatepicker: true
+                         }"
+                         required />
                 </td>
                 <td *ngIf="period.endTimeFixedToEventMilestone">
                   <span class="badge badge-secondary">{{ "EndOfEvent" | localize }}</span>

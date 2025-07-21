@@ -18,14 +18,14 @@
                                         [(ngModel)]="filter"
                                         class="form-control"
                                         [attr.placeholder]="l('SearchWithThreeDot')"
-                                        value=""
-                                    />
+                                        value=""/>
+
                                     <span class="input-group-append">
                                         <button
                                             id="GetLoginAttemptsButton"
-                                            class="btn btn-primary"
-                                            (click)="getLoginAttempts()"
-                                        >
+                                            class="btn btn-primary rounded-start-0"
+                                            (click)="getLoginAttempts()">
+
                                             <i class="flaticon-search-1" [attr.aria-label]="l('Search')"></i>
                                         </button>
                                     </span>
@@ -45,8 +45,7 @@
                                     readonly="readonly"
                                     bsDaterangepicker
                                     dateRangePickerLuxonModifier
-                                    [(date)]="dateRange"
-                                />
+                                    [(date)]="dateRange"/>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -80,8 +79,8 @@
                             rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
                             [paginator]="false"
                             [lazy]="true"
-                            [responsive]="primengTableHelper.isResponsive"
-                        >
+                            [responsive]="primengTableHelper.isResponsive">
+
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th pSortableColumn="clientIpAddress">
@@ -148,10 +147,8 @@
                                 [totalRecords]="primengTableHelper.totalRecordsCount"
                                 [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
                                 [showCurrentPageReport]="true"
-                                [currentPageReportTemplate]="
-                                    'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount
-                                "
-                            ></p-paginator>
+                                [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount">
+                            </p-paginator>
                         </div>
                     </div>
                     <!--<Primeng-TurboTable-End>-->

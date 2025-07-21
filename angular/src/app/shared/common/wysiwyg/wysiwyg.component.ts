@@ -71,6 +71,11 @@ export class WysiwygComponent implements ControlValueAccessor, OnInit {
     onTouched = () => {};
     writeValue(content: any): void {
         this.model = content;
+        if (content) {
+            setTimeout(() => {
+                this.onChange(content);
+            });
+        }
     }
     registerOnChange(fn: (_: any) => void): void { this.onChange = fn; }
     registerOnTouched(fn: () => void): void { this.onTouched = fn; }
@@ -84,11 +89,20 @@ export class WysiwygComponent implements ControlValueAccessor, OnInit {
 
     ngOnInit() {
         Object.assign(this.froalaOptions, this.defaultOptions, this.fileUploadOptions, this.options, {
-            placeholderText: this.placeholder
+            placeholderText: this.placeholder,
+            events: {
+                'initialized': () => {
+                    // Force a re-render of the model after initialization
+                    const currentContent = this.model;
+                    this.model = null;
+                    setTimeout(() => {
+                        this.model = currentContent;
+                    });
+                }
+            }
         });
 
         if (this.isEmail) {
-            //https://www.froala.com/blog/wysiwyg-editor/styling-emails-with-wysiwyg-html-editors
             Object.assign(this.froalaOptions, {
                 useClasses: false,
                 fullPage: true

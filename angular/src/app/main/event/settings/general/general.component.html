@@ -1,5 +1,5 @@
 <div [@routerTransition]>
-    <sub-header [title]="'GeneralSettings' | localize"
+    <sub-header [title]="'General Settings' | localize"
         [description]="'GeneralSettingsHeaderInfo' | localize"></sub-header>
 
     <div [class]="containerClass">
@@ -7,9 +7,19 @@
             <div class="card-body">
 
                 <div class="row">
-                    <div class="col-lg-6" *ngIf="event?.settings" [busyIf]="saving">
+                    <div class="" *ngIf="event?.settings" [busyIf]="saving">
 
-                        <div class="card m-3 p-3 shadow-sm">
+                        <div class="card m-3 shadow-sm">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <span class="fs-1 me-2">
+                                        <i class="la la-gear"></i>
+                                    </span>
+                                    <h3 class="">
+                                        {{l("General")}}
+                                    </h3>
+                                </div>
+                            </div>
                             <div class="card-body">
 
                                 <div class="mb-3">
@@ -19,7 +29,7 @@
                                             (change)="saveSettings()" name="isQualificationEnabled" />
                                         <span class="form-check-label">{{l("QualificationEnabled")}}</span>
                                     </label>
-                                    <div class="alert alert-info" *ngIf="event.settings.isQualificationEnabled">
+                                    <div class="alert alert-info mt-2" *ngIf="event.settings.isQualificationEnabled">
                                         {{l('QualificationEnabledTooltip')}}</div>
                                 </div>
 
@@ -30,7 +40,7 @@
                                             (change)="saveSettings()" name="photoRequiredForCheckin" />
                                         <span class="form-check-label">Photo Required for Check-In</span>
                                     </label>
-                                    <div class="alert alert-info" *ngIf="event.settings.photoRequiredForCheckin">
+                                    <div class="alert alert-info mt-2" *ngIf="event.settings.photoRequiredForCheckin">
                                         Photo must be on the attendee's record before printing badge.
                                     </div>
                                 </div>
@@ -42,7 +52,7 @@
                                             name="checkinEmailEnabled" />
                                         <span class="form-check-label">Check-In Email Enabled</span>
                                     </label>
-                                    <div class="alert alert-info" *ngIf="event.settings.checkinEmailEnabled">
+                                    <div class="alert alert-info mt-2" *ngIf="event.settings.checkinEmailEnabled">
                                         Attendee will be sent an email upon check-in. Can be used as a digital badge, to
                                         relay information, or
                                         for sponsorship material.
@@ -71,7 +81,8 @@
                                                             max="10" />
                                                     </div>
                                                     <button type="button" class="btn btn-primary"
-                                                        style="margin-top:20px;" (click)="saveMultiReg()">
+                                                        style="margin-top:20px;" (click)="saveMultiReg()"
+                                                        [busyIf]="saving">
                                                         <i class="la la-save"></i> {{l("Save")}}
                                                     </button>
                                                 </div>
@@ -108,7 +119,12 @@
                 <div class="card m-3 p-3 shadow-sm" [busyIf]="saving">
                     <div class="card-header">
                         <div class="card-title">
-                            Advanced Reports
+                            <span class="fs-1 me-2">
+                                <i class="la la-chart-bar"></i>
+                            </span>
+                            <h3>
+                                Advanced Reports
+                            </h3>
                         </div>
                     </div>
 
@@ -121,7 +137,7 @@
                         </div>
                         <div>
                             <button class="btn btn-primary" (disabled)="!powerBIWorkspaceIdInput.touched"
-                                (click)="setPowerBIWorkspaceId()" [busyIf]="saving">{{l('Save')}}</button>
+                                (click)="setPowerBIWorkspaceId()" [busyIf]="saving"><i class="la la-save"></i>{{l('Save')}}</button>
                         </div>
 
                     </div>

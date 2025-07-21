@@ -187,4 +187,8 @@ export class SelectionExportComponent extends ExportComponentBase {
         };
     }
 
+    get isDarkMode(): boolean {
+        return this.appSession.theme.baseSettings.layout.darkMode;
+    }
+
 }

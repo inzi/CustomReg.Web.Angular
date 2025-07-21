@@ -1,30 +1,39 @@
-<div bsModal #changePhotoModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" [config]="{backdrop: 'static'}">
+<div bsModal #changePhotoModal="bs-modal" class="modal fade edit-registrant-photo-modal shadow-sm" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true" 
+    [config]="{backdrop: true, ignoreBackdropClick: true}">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form *ngIf="active" #changePhotoModalForm="ngForm" (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h5 class="modal-title">
+                    <h3 class="modal-title">
                         <span *ngIf="!cropping">Upload Photo</span>
                         <span *ngIf="cropping">Crop Photo</span>
-                    </h5>
-                    <button type="button" class="close" [attr.aria-label]="l('Close')" (click)="close()">
-                        <span aria-hidden="true">&times;</span>
+                    </h3>
+                    <button type="button" 
+                    class="btn btn-icon btn-sm text-hover-primary" 
+                    (click)="close()" 
+                    aria-label="Close" 
+                    [attr.aria-label]="l('Close')">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <ng-container *ngIf="!cropping; else croppingTemplate">   
                     <ng-container *ngIf="!showWebcam; else webcamTemplate">
                         <div class="modal-body">
+                            <span class="help-block ml-5 fw-bold">{{"ProfilePicture_Change_Info" | localize:maxProfilPictureBytesUserFriendlyValue}}</span>
                             <div class="form-group">
-                                <input type="file" (change)="fileChangeEvent($event)" class="btn btn-primary" />
-                                <span class="help-block ml-5">{{"ProfilePicture_Change_Info" | localize:maxProfilPictureBytesUserFriendlyValue}}</span>
+                                <label class="custom-file-upload my-3">
+                                    <input type="file" (change)="fileChangeEvent($event)" class="btn btn-primary" hidden />
+                                    <i class="la la-upload"></i> 
+                                    Upload Photo
+                                </label>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group fw-bold mb-3">
                                 OR
                             </div>
-                            <div class="form-group">
+                            <div class="form-group mb-3">
                                 <button class="btn btn-primary" (click)="toggleWebcam()"><i class="la la-camera"></i> Take Photo Using Webcam</button>
                             </div>
-                        </div>    
+                        </div>   
                     </ng-container>                 
                     <ng-template #webcamTemplate>
                         <div class="modal-body text-center">
@@ -59,7 +68,7 @@
                         [maintainAspectRatio]="true"
                         [aspectRatio]="4 / 4"
                         [resizeToWidth]="300"
-                        [imageBase64]="webcamImage.imageAsDataUrl"
+                        [imageBase64]="!imageChangedEvent ? webcamImage?.imageAsDataUrl : null"
                         format="png"
                         (imageCroppedFile)="imageCroppedFile($event)"
                     ></image-cropper>

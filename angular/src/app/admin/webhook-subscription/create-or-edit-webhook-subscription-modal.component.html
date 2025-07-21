@@ -6,23 +6,22 @@
     role="dialog"
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static', keyboard: !saving }"
->
+    [config]="{ backdrop: 'static', keyboard: !saving }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div *ngIf="active">
                 <div class="modal-header">
-                    <h4 class="modal-title">
+                    <h3 class="modal-title">
                         <span *ngIf="webhookSubscriptionId">{{ 'EditWebhookSubscription' | localize }}</span>
                         <span *ngIf="!webhookSubscriptionId">{{ 'AddNewWebhookSubscription' | localize }}</span>
-                    </h4>
-                    <button
-                        type="button"
-                        class="btn-close"
-                        (click)="close()"
-                        [attr.aria-label]="l('Close')"
-                        [disabled]="saving"
-                    >
+                    </h3>
+                    <button type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close"
+                        [disabled]="saving">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -38,8 +37,7 @@
                                 name="Name"
                                 [(ngModel)]="webhookSubscription.webhookUri"
                                 required
-                                pattern="https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)"
-                            />
+                                pattern="https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)"/>
                             <validation-messages [formCtrl]="endPointUrl"></validation-messages>
                         </div>
                         <div class="mb-5">
@@ -54,8 +52,8 @@
                                 id="MultiSelectInput"
                                 [multiple]="true"
                                 inputStyleClass="form-control"
-                                styleClass="width-percent-100"
-                            ></p-autoComplete>
+                                styleClass="width-percent-100">
+                            </p-autoComplete>
                         </div>
                         <div class="mb-2">
                             <key-value-list-manager
@@ -63,8 +61,8 @@
                                 [header]="l('AdditionalWebhookHeaders')"
                                 [keyPlaceHolder]="l('HeaderKey')"
                                 [valuePlaceHolder]="l('HeaderValue')"
-                                [items]="headers"
-                            ></key-value-list-manager>
+                                [items]="headers">
+                            </key-value-list-manager>
                         </div>
                     </div>
                 </div>
@@ -72,20 +70,18 @@
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
 
                     <button
                         type="button"
-                        class="btn btn-primary fw-bold"
+                        class="btn btn-primary"
                         (click)="save()"
                         [disabled]="!webhookSubscription.webhookUri || !webhooks || webhooks.length == 0"
                         [buttonBusy]="saving"
-                        [busyText]="l('SavingWithThreeDot')"
-                    >
+                        [busyText]="l('SavingWithThreeDot')">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>

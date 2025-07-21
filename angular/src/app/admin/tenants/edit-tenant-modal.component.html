@@ -7,8 +7,8 @@
     role="dialog"
     aria-labelledby="editModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static', keyboard: !saving }"
->
+    [config]="{ backdrop: 'static', keyboard: !saving }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form
@@ -17,19 +17,18 @@
                 novalidate
                 class="form-validation"
                 (submit)="save()"
-                *ngIf="tenant && active"
-            >
+                *ngIf="tenant && active">
                 <div class="modal-header">
-                    <h5 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ 'EditTenant' | localize }}: {{ tenant.tenancyName }}</span>
-                    </h5>
-                    <button
-                        type="button"
-                        class="btn-close"
-                        (click)="close()"
-                        [attr.aria-label]="l('Close')"
-                        [disabled]="saving"
-                    >
+                    </h3>
+                    <button 
+                        type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close"
+                        [disabled]="saving">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
 
@@ -45,8 +44,8 @@
                             [ngClass]="{ edited: tenant.name }"
                             [(ngModel)]="tenant.name"
                             required
-                            maxlength="128"
-                        />
+                            maxlength="128"/>
+
                         <validation-messages [formCtrl]="nameInput"></validation-messages>
                     </div>
 
@@ -60,8 +59,8 @@
                             class="form-control"
                             [(ngModel)]="tenant.connectionString"
                             required
-                            maxlength="1024"
-                        />
+                            maxlength="1024"/>
+
                         <validation-messages [formCtrl]="connectionStringInput"></validation-messages>
                     </div>
 
@@ -78,8 +77,8 @@
                             name="edition"
                             class="form-select"
                             [(ngModel)]="tenant.editionId"
-                            (change)="onEditionChange()"
-                        >
+                            (change)="onEditionChange()">
+
                             <option *ngFor="let edition of editions" [value]="edition.value">
                                 {{ edition.displayText }}
                             </option>
@@ -93,8 +92,8 @@
                             name="IsUnlimited"
                             [(ngModel)]="isUnlimited"
                             class="form-check-input"
-                            (ngModelChange)="onUnlimitedChange()"
-                        />
+                            (ngModelChange)="onUnlimitedChange()"/>
+
                         <span class="form-check-label">
                             {{ 'UnlimitedTimeSubscription' | localize }}
                         </span>
@@ -103,8 +102,8 @@
                     <div
                         [hidden]="isUnlimited || !isSubscriptionFieldsVisible"
                         class="mb-5"
-                        [ngClass]="{ 'has-error': !subscriptionEndDateUtcIsValid }"
-                    >
+                        [ngClass]="{ 'has-error': !subscriptionEndDateUtcIsValid }">
+
                         <label for="SubscriptionEndDateUtc">{{ 'SubscriptionEndDateUtc' | localize }}</label>
                         <input
                             id="SubscriptionEndDateUtc"
@@ -118,8 +117,8 @@
                             [(date)]="tenant.subscriptionEndDateUtc"
                             [isUtc]="true"
                             [bsConfig]="{ adaptivePosition: true }"
-                            [required]="!isUnlimited"
-                        />
+                            [required]="!isUnlimited"/>
+
                     </div>
 
                     <label class="form-check form-check-custom form-check-solid py-1" [hidden]="isUnlimited || !isSubscriptionFieldsVisible">
@@ -129,8 +128,8 @@
                             name="IsInTrialPeriod"
                             [disabled]="selectedEditionIsFree()"
                             [(ngModel)]="tenant.isInTrialPeriod"
-                            class="form-check-input"
-                        />
+                            class="form-check-input"/>
+
                         <span class="form-check-label">
                             {{ 'IsInTrialPeriod' | localize }}
                         </span>
@@ -141,8 +140,8 @@
                             type="checkbox"
                             name="IsActive"
                             [(ngModel)]="tenant.isActive"
-                            class="form-check-input"
-                        />
+                            class="form-check-input"/>
+
                         <span class="form-check-label">
                             {{ 'Active' | localize }}
                         </span>
@@ -152,18 +151,16 @@
                     <button
                         type="button"
                         [disabled]="saving"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
                         type="submit"
                         [buttonBusy]="saving"
                         [busyText]="l('SavingWithThreeDot')"
-                        class="btn btn-primary fw-bold"
-                        [disabled]="!tenantEditForm.form.valid || saving || !subscriptionEndDateUtcIsValid"
-                    >
+                        class="btn btn-primary"
+                        [disabled]="!tenantEditForm.form.valid || saving || !subscriptionEndDateUtcIsValid">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>

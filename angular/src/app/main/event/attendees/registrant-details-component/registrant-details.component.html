@@ -1,8 +1,9 @@
-<div class="card card-strech gutter-b m-3 p-3 shadow-sm">
+<div class="card card-strech gutter-b mb-3 mt-3 shadow-sm">
     <div class="card-header">
         <div class="card-title">
             <span>
-                <i class="la la-user"></i>&nbsp;
+                <i class="la la-user" style="font-size: 1.5rem;"></i>
+                &nbsp;
             </span>
             <span>
                 <span class="h3">
@@ -10,13 +11,17 @@
                     {{registrant?.lastName}}
                 </span>
                 <ng-container *ngIf="registrantDetails?.firstNameAlias || registrantDetails?.lastNameAlias">
-                    ({{registrantDetails.firstNameAlias}} {{registrantDetails.lastNameAlias}}) </ng-container>
-                <small *ngIf="registrant?.type">{{registrant?.type}}</small>
+                    ({{registrantDetails.firstNameAlias}} {{registrantDetails.lastNameAlias}}) 
+                </ng-container>
+                <small *ngIf="registrant?.type">
+                    {{registrant?.type}}
+                </small>
             </span>
         </div>
         <div class="card-toolbar">
             <span *ngIf="registrantDetails" [@fadeInOut]>
-                <button class="btn btn-sm btn-clean btn-icon" *ngIf="entityHistoryEnabled" (click)="showHistory()"
+                <!-- Something about this history permission isn't working right now. Re-add this check when its fixed. "*ngIf="entityHistoryEnabled"-->
+                <button class="btn btn-sm btn-secondary btn-icon" (click)="showHistory()"
                     [tooltip]="l('History')" container="body">
                     <i class="la la-history"></i>
                 </button>
@@ -28,22 +33,30 @@
         </div>
     </div>
     <div class="card-body">
-        <div class="top-section mb-3 clearfix d-print-none">
-            <div class="pull-left" *ngIf="registrantDetails && !loading" [@fadeInOut]>
-                <div class="btn-group">
-                    <registrant-status-label [registrant]="registrantDetails" (onModified)="updateStatus($event)">
-                    </registrant-status-label>
+        <div class="top-section mb-3 d-print-none">
+            <div class="d-flex flex-wrap">
+                <div class="me-auto mb-2" *ngIf="registrantDetails && !loading" [@fadeInOut]>
+                    <div class="btn-group w-100">
+                        <registrant-status-label [registrant]="registrantDetails" (onModified)="updateStatus($event)">
+                        </registrant-status-label>
+                    </div>
+                </div>
+                <div class="mb-2" *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
+                    <div class="w-100">
+                        <registrant-print-button [registrant]="registrantDetails" (onPrinted)="printed()">
+                        </registrant-print-button>
+                    </div>
                 </div>
             </div>
-            <div class="actions pull-right d-print-none"
-                *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">
-                <registrant-print-button [registrant]="registrantDetails" (onPrinted)="printed()">
-                </registrant-print-button>
-            </div>
-            <div class="pull-right alert alert-danger" *ngIf="registrantDetails?.salesLedger?.balanceDue" [@fadeInOut]>
-                {{registrantDetails.salesLedger?.balanceDue > 0 ? l("PaymentStatusBalanceOwed") :
-                l("PaymentStatusRefundDue")}}: {{registrantDetails.salesLedger.balanceDue
-                | currency: event.settings.currencyCode }}
+        </div>
+
+        <div class="row mb-3" *ngIf="registrantDetails?.salesLedger?.balanceDue" [@fadeInOut]>
+            <div class="col-12">
+                <div class="alert alert-danger w-100 text-center">
+                    {{registrantDetails.salesLedger?.balanceDue > 0 ? l("PaymentStatusBalanceOwed") :
+                    l("PaymentStatusRefundDue")}}: {{registrantDetails.salesLedger.balanceDue
+                    | currency: event.settings.currencyCode }}
+                </div>
             </div>
         </div>
 
@@ -231,13 +244,18 @@
             </div>
 
             <div class="row">
-                <dt>{{ "PromoCode" | localize }}
-                    <button type="button" class="btn btn-icon"
+                <dt>
+                    {{ "PromoCode" | localize }}
+                    <button type="button" class="btn btn-sm btn-secondary btn-icon"
                         *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Edit') && !editingPromoCode"
-                        (click)="editingPromoCode = true"><i class="la la-edit" [tooltip]="l('Edit')"></i></button>
+                        (click)="editingPromoCode = true"
+                        [tooltip]="l('Edit')">
+                        <i class="la la-edit"></i>
+                    </button>
                 </dt>
                 <ng-container *ngIf="!editingPromoCode; else editingPromoCodeTemplate">
-                    <dl>{{ registrantDetails.promoCodeCode }}
+                    <dl>
+                        {{ registrantDetails.promoCodeCode }}
                         <i *ngIf="registrantDetails.promoCodeDescription" class="la la-question-circle"
                             [tooltip]="registrantDetails.promoCodeDescription"></i>
                     </dl>
@@ -247,21 +265,25 @@
                         <div class="input-group">
                             <input type="text" class="form-control" [(ngModel)]="registrantDetails.promoCodeCode" />
                             <div class="input-group-append">
-                                <button type="button" class="btn btn-primary"
-                                    (click)="applyPromoCode(registrantDetails.promoCodeCode)"><i class="la la-save"></i>
-                                    {{ "Save" | localize }}</button>
+                                <button type="button" class="btn btn-primary" 
+                                    style="border-top-left-radius: 0; border-bottom-left-radius: 0;"
+                                    (click)="applyPromoCode(registrantDetails.promoCodeCode)">
+                                    <i class="la la-save"></i>
+                                    {{ "Save" | localize }}
+                                </button>
                             </div>
                         </div>
                     </dl>
                 </ng-template>
             </div>
 
-            <div class="row mb-2">
-                <registrant-manage-products *ngIf="
-                                isGranted('Pages.Tenant.Event.Attendees.Payment')" [registrant]="registrantDetails"
-                    (salesChanged)="getRegistrant()"></registrant-manage-products>
+            <div class="row mb-2 mx-n6">
+                <registrant-manage-products *ngIf="isGranted('Pages.Tenant.Event.Attendees.Payment')" 
+                    [registrant]="registrantDetails"
+                    (salesChanged)="getRegistrant()">
+                </registrant-manage-products>
             </div>
-            <div class="row mb2">
+            <div class="row mb-2 mx-n6">
                 <app-manage-payments [payments]="registrantDetails.salesLedger.entriesIncludingGroupEntries"
                     (paymentsChange)="reCalculateSalesLedger($event)"
                     [defaultPaymentAmount]="this.registrantDetails.salesLedger.balanceDue"

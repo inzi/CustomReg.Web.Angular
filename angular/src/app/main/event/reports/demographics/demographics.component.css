@@ -1,0 +1,31 @@
+.table-scrollable {
+    overflow-x: auto;
+    width: 100%;
+}
+
+table {
+    border: 2px solid var(--kt-border-color);
+    width: 100%;
+}
+
+th {
+    font-weight: 600;
+}
+
+tr {
+    border-bottom: 1px solid var(--kt-border-color);
+}
+
+.table th:nth-child(1),
+.table th:nth-child(2) {
+    width: 42.5%;
+}
+
+.table th:nth-child(3) {
+    width: 15%;
+}
+
+.la-chevron-right,
+.la-chevron-down {
+    font-weight: 900 !important;
+}

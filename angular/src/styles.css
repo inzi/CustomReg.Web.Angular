@@ -211,3 +211,31 @@ bs-days-calendar-view {
 
 
 }
+
+.event-title {
+    text-align: left;
+}
+
+.event-info {
+    display:flex;
+    justify-content:right;
+    text-align: center !important;
+}
+
+.btn-spacer {
+    margin-right: 5px;
+}
+
+.form-toolbox-height {
+    height: 67% !important;
+    top: 153px !important;
+}
+
+.hide-overflow {
+    overflow: hidden;
+}
+
+.move-date-picker {
+    transform: translate3d(400px, 140px, 0px) !important;
+    top: 200px !important;
+}

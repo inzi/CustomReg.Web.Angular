@@ -1,60 +1,58 @@
-<div class="kt-portlet">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
+<div class="card mb-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <div class="card-icon">
+                <span class="card-icon">
                     <i class="flaticon-list-3"></i>
                 </span>
-                <h3 class="kt-portlet__head-title">
-                    {{l("Settings")}}
-                </h3>
+                {{l("Settings")}}
             </div>
         </div>
-        <div class="kt-portlet__head-toolbar">
-            <div class="kt-portlet__head-group">
+        <div class="card-toolbar">
+            <div class="card-group">
             </div>
         </div>
     </div>
-    <div class="kt-portlet__body">
+    <div class="card-body">
 
         <app-multi-tool-type [(type)]="field.type"></app-multi-tool-type>
 
-        <div *ngIf="field.label != null" class="form-group">
-            <label>{{l("Label")}}</label>
+        <div *ngIf="field.label != null" class="form-group mb-6">
+            <label class="form-label fs-6 fw-bold">{{l("Label")}}</label>
             <input type="text" class="form-control" maxlength="128" [(ngModel)]="field.label"
                 [class.edited]="field.label" name="label" [disabled]="field.demographicItemId">
             <span class="help-block"></span>
         </div>
-        <div *ngIf="field.text != null" class="form-group">
-            <label>{{l("Text")}}</label>
+        <div *ngIf="field.text != null" class="form-group mb-6">
+            <label class="form-label fs-6 fw-bold">{{l("Text")}}</label>
             <input type="text" class="form-control" maxlength="512" [(ngModel)]="field.text" [class.edited]="field.text"
                 name="text">
             <span class="help-block"></span>
         </div>
-        <div *ngIf="field.header != null" class="form-group">
-            <label>{{l("Header")}}</label>
+        <div *ngIf="field.header != null" class="form-group mb-6">
+            <label class="form-label fs-6 fw-bold">{{l("Header")}}</label>
             <input type="text" class="form-control" maxlength="128" [(ngModel)]="field.header"
                 [class.edited]="field.header" name="header">
             <span class="help-block"></span>
         </div>
-        <div *ngIf="field.placeholder != null" class="form-group">
-            <label>{{l("Placeholder")}}</label>
+        <div *ngIf="field.placeholder != null" class="form-group mb-6">
+            <label class="form-label fs-6 fw-bold">{{l("Placeholder")}}</label>
             <input type="text" class="form-control" maxlength="128" [(ngModel)]="field.placeholder"
                 [class.edited]="field.placeholder" name="placeholder">
             <span class="help-block"></span>
         </div>
-        <div *ngIf="field.tooltip != null" class="form-group">
-            <label>{{l("Tooltip")}}</label>
+        <div *ngIf="field.tooltip != null" class="form-group mb-6">
+            <label class="form-label fs-6 fw-bold">{{l("Tooltip")}}</label>
             <app-wysiwyg name="tooltip" [(ngModel)]="field.tooltip" [inline]="true"></app-wysiwyg>
         </div>
-        <div *ngIf="field.afterText != null" class="form-group">
-            <label>{{l("AfterText")}}</label>
+        <div *ngIf="field.afterText != null" class="form-group mb-6">
+            <label class="form-label fs-6 fw-bold">{{l("AfterText")}}</label>
             <input type="text" class="form-control" maxlength="512" [(ngModel)]="field.afterText"
                 [class.edited]="field.afterText" name="afterText">
             <span class="help-block"></span>
         </div>
-        <div *ngIf="field.value != null" class="form-group has-info">
-            <label>{{l("Value")}}</label>
+        <div *ngIf="field.value != null" class="form-group has-info mb-6">
+            <label class="form-label fs-6 fw-bold">{{l("Value")}}</label>
             <input type="text" class="form-control" maxlength="512" [(ngModel)]="field.value"
                 [class.edited]="field.value" name="value">
             <span class="help-block"></span>
@@ -71,25 +69,25 @@
                         <label></label>
                     </div>
                 </div>-->
-        <div *ngIf="field.html != null" class="form-group">
-            <label>{{l("HtmlContent")}}</label>
+        <div *ngIf="field.html != null" class="form-group mb-6">
+            <label class="form-label fs-6 fw-bold">{{l("HtmlContent")}}</label>
             <app-wysiwyg name="htmlContent" [(ngModel)]="field.html" [inline]="true"></app-wysiwyg>
         </div>
-        <div *ngIf="field.seatSectionName != null" class="form-group">
-            <label>Section Name (Must be Unique)</label>
+        <div *ngIf="field.seatSectionName != null" class="form-group mb-6">
+            <label class="form-label fs-6 fw-bold">Section Name (Must be Unique)</label>
             <input type="text" class="form-control" maxlength="128" [(ngModel)]="field.seatSectionName"
                 [class.edited]="field.seatSectionName" name="seatSectionName">
             <span class="help-block"></span>
         </div>
-        <div *ngIf="field.quantityFromSelectionId != null" class="form-group">
-            <label>Quantity: 1 or Get from Selection:</label>
+        <div *ngIf="field.quantityFromSelectionId != null" class="form-group mb-6">
+            <label class="form-label fs-6 fw-bold">Quantity: 1 or Get from Selection:</label>
             <select class="form-control" [(ngModel)]="field.quantityFromSelectionId">
                 <option [ngValue]="null"></option>
                 <option [ngValue]="selection.id"*ngFor="let selection of event.selections">{{selection.name}}</option>
             </select>
         </div>
-        <div *ngIf="field.seatMap != null" class="form-group">
-            <label>Seat Map</label>
+        <div *ngIf="field.seatMap != null" class="form-group mb-6">
+            <label class="form-label fs-6 fw-bold">Seat Map</label>
             <textarea name="seatMap" [(ngModel)]="field.seatMap" rows="7" cols="50" class="form-control"></textarea>
             <strong>a</strong> represents a seat.  <br />
             <strong>_</strong> (underscore) represents a spot where there is no seat.

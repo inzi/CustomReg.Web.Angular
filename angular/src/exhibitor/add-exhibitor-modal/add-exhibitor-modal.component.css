@@ -1,0 +1,4 @@
+:host ::ng-deep .modal-full {
+    max-width: 98%;
+    margin: 10px auto;
+}

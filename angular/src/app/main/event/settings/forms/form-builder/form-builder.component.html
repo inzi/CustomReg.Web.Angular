@@ -1,47 +1,47 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-
-            <button class="btn btn-secondary" routerLink="../../manage">
-                <i class="flaticon-app"></i> {{l("RegistrationFormManage")}}
+    <sub-header [title]="'Online Registration Form' | localize">
+        <div role="actions">
+            
+            <button class="btn btn-primary" routerLink="../../manage">
+                <i class="flaticon-app"></i> 
+                {{l("RegistrationFormManage")}}
             </button>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <h3 class="kt-subheader__title">
-                <span>{{formName}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc">
+
+            <button class="btn btn-secondary active">
                 <i class="la la-wrench"></i>
                 {{l("RegistrationFormBuild")}}
-            </span>
+            </button>
+
             <button class="btn btn-secondary"
                 *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Design')"
                 [routerLink]="['../../design', formId]">
-                <i class="la la-magic"></i> {{l("RegistrationFormDesign")}}
+                <i class="la la-magic"></i> 
+                {{l("RegistrationFormDesign")}}
             </button>
+
             <button class="btn btn-secondary"
                 *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Preview')"
                 [routerLink]="['../../preview', formId]">
-                <i class="la la-eye"></i> {{l("RegistrationFormPreview")}}
+                <i class="la la-eye"></i> 
+                {{l("RegistrationFormPreview")}}
             </button>
+
+            <button class="btn btn-lg btn-primary" [buttonBusy]="saving" (click)="saveFormDefinition()">
+                <i class="la la-save"></i> 
+                {{l("Save")}}
+            </button>
+            
         </div>
-        <div class="kt-subheader__toolbar">
-            <div class="kt-subheader__wrapper">
-                <button class="btn btn-lg btn-primary" [buttonBusy]="saving" (click)="saveFormDefinition()">
-                    <i class="la la-save"></i> {{l("Save")}}
-                </button>
-            </div>
-        </div>
-    </div>
+    </sub-header>
 
     <div class="kt-content">
         <div class="alert alert-info d-block d-lg-none">
-            {{l("PleaseUseDesktopForThisPage")}}
+            {{l("Please Use Desktop For This Page")}}
         </div>
 
-        <div class="builder-container d-none d-lg-block">
+        <div class="builder-container d-none d-lg-block" style="display: inline-block;">
 
-            <div class="toolbox-container">
+            <div class="toolbox-container form-toolbox-height card shadow-sm ms-6 mt-11">
                 <registration-toolbox [toolboxFields]="toolboxFields"></registration-toolbox>
             </div>
 
@@ -49,30 +49,32 @@
 
                 <!-- Begin Steps -->
                 <registration-step-list [registerSteps]="formDefinition?.steps" (onDelete)="resetToolbox()"
-                    (onChange)="isDirty = true"></registration-step-list>
+                    (onChange)="isDirty = true">
+                </registration-step-list>
                 <!-- End Steps -->
 
 
-                <div class="kt-portlet light bg-inverse" *ngIf="formDefinition">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    Summary Page
-                                    <small>
-                                        Example
-                                    </small>
-                                </h3>
+                <div class="card light bg-inverse shadow-sm mb-6" *ngIf="formDefinition">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-title">
+                                Summary Page
+                                <small class="mx-3">
+                                    Example
+                                </small>
                             </div>
                         </div>
-                        <div class="kt-portlet__head-toolbar">
-                            <div class="kt-portlet__head-group">
+                        <div class="card-toolbar">
+                            <div class="card-group">
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body form">
-                        <app-wysiwyg name="summaryPageContent" [(ngModel)]="formDefinition.content.summaryPageContent">
-                        </app-wysiwyg>
+                    <div class="card-body form">
+                        <p-editor name="summaryPageContent" 
+                            [(ngModel)]="formDefinition.content.summaryPageContent"
+                            [style]="{'height':'300px'}"
+                            [modules]="editorModules">
+                        </p-editor>
 
                         <div id="summary-screen-preview">
                             <div class="row">
@@ -82,24 +84,22 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12 col-sm-12">
-                                    <div class="kt-portlet grey solid">
-                                        <div class="kt-portlet__head">
-                                            <div class="kt-portlet__head-label">
-                                                <div class="kt-portlet__head-label">
-                                                    <h3 class="kt-portlet__head-title">
-                                                        Shopping Cart
-                                                        <small>
-                                                            Example
-                                                        </small>
-                                                    </h3>
+                                    <div class="card grey solid">
+                                        <div class="card-header">
+                                            <div class="card-title">
+                                                <div class="card-title">
+                                                    Shopping Cart
+                                                    <small class="mx-3">
+                                                        Example
+                                                    </small>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="kt-portlet__body">
+                                        <div class="card-body">
                                             <div class="table-responsive">
                                                 <table class="table table-hover table-bordered table-striped">
                                                     <thead>
-                                                        <tr>
+                                                        <tr style="font-weight: 600; border: 1px solid var(--kt-border-color);">
 
                                                             <th> Product </th>
                                                             <th> Price </th>
@@ -110,7 +110,7 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <tr class="package-summary-row">
+                                                        <tr class="package-summary-row" style="border: 1px solid var(--kt-border-color);">
 
                                                             <td>
                                                                 Example Product
@@ -148,47 +148,45 @@
                     </div>
                 </div>
 
-                <div class="kt-portlet box blue-oleo">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    {{l("Payment")}}
-                                    <small>
-                                        Example
-                                    </small>
-                                </h3>
+                <div class="card box blue-oleo shadow-sm mb-6">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-title">
+                                {{l("Payment")}}
+                                <small class="mx-3">
+                                    Example
+                                </small>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="kt-portlet light bg-inverse" *ngIf="formDefinition">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <h3 class="kt-portlet__head-title">
-                                    Confirmation Page
-                                    <small>
-                                        Example
-                                    </small>
-                                </h3>
+                <div class="card light bg-inverse shadow-sm mb-6" *ngIf="formDefinition">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-title">
+                                Confirmation Page
+                                <small class="mx-3">
+                                    Example
+                                </small>
                             </div>
                         </div>
-                        <div class="kt-portlet__head-toolbar">
-                            <div class="kt-portlet__head-group">
+                        <div class="card-toolbar">
+                            <div class="card-group">
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body form">
-                        <app-wysiwyg name="confirmationPageContent"
-                            [(ngModel)]="formDefinition.content.confirmationPageContent"></app-wysiwyg>
+                    <div class="card-body form">
+                        <p-editor name="confirmationPageContent" 
+                            [(ngModel)]="formDefinition.content.confirmationPageContent"
+                            [style]="{'height':'300px'}"
+                            [modules]="editorModules">
+                        </p-editor>
                     </div>
                 </div>
-
             </div>
 
-            <div class="settings-container">
+            <div class="settings-container form-toolbox-height mt-7">
                 <div *ngIf="currentSelectedField; else nothingSelected" [@fadeInOut]>
                     <reg-package-group-settings [field]="currentSelectedField">
                     </reg-package-group-settings>
@@ -201,7 +199,9 @@
                     </reg-visibility>
                 </div>
                 <ng-template #nothingSelected>
-                    <div class="note note-info" [@fadeInOut]>{{l("SelectAFieldNote")}}</div>
+                    <div class="note note-info" [@fadeInOut]>
+                        {{l("SelectAFieldNote")}}
+                    </div>
                 </ng-template>
             </div>
 

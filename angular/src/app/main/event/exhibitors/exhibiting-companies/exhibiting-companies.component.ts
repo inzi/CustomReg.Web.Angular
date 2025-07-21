@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, Injector, ViewChild, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, Injector, ViewChild, Output, EventEmitter, ChangeDetectorRef, Input } from '@angular/core';
 import { Location } from '@angular/common';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ExhibitingCompanyServiceProxy, ExhibitingCompanyListDto } from '@shared/service-proxies/service-proxies';
@@ -8,6 +8,7 @@ import { BehaviorSubject } from 'rxjs';
 import { filter, take } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EditExhibitingCompanyModalComponent } from 'exhibitor/edit-exhibiting-company-modal/edit-exhibiting-company-modal.component';
+import { EventDto } from '@shared/service-proxies/service-proxies';
 
 @Component({
     selector: 'app-exhibiting-companies',
@@ -26,6 +27,8 @@ export class ExhibitingCompaniesComponent extends AppComponentBase implements Af
     bulkEditEnabled = false;
 
     @ViewChild('editExhibitingCompanyModal') editExhibitingCompanyModal: EditExhibitingCompanyModalComponent;
+
+    @Input() event: EventDto;
 
     public reset() {
         this.getExhibitingCompanies();

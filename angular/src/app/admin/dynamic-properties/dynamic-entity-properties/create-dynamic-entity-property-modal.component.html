@@ -6,22 +6,22 @@
     role="dialog"
     aria-labelledby="createModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static', keyboard: !saving }"
->
+    [config]="{ backdrop: 'static', keyboard: !saving }">
+
     <div class="modal-dialog modal-lg" *ngIf="initialized">
         <div class="modal-content">
             <div *ngIf="initialized">
                 <div class="modal-header">
-                    <h4 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ 'AddNewDynamicEntityProperty' | localize }}</span>
-                    </h4>
+                    </h3>
                     <button
                         type="button"
-                        class="btn-close"
-                        (click)="close()"
-                        [attr.aria-label]="l('Close')"
-                        [disabled]="saving"
-                    >
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close"
+                        [disabled]="saving">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
@@ -29,7 +29,7 @@
                         <div class="mb-5">
                             <label class="form-label" for="Name">{{ 'Parameter' | localize }} *</label>
                             <select class="form-select" [(ngModel)]="dynamicEntityProperty.dynamicPropertyId" required>
-                                <option value="">{{ 'SelectADynamicProperty' | localize }}</option>
+                                <option [ngValue]="undefined" selected>{{ 'SelectADynamicProperty' | localize }}</option>
                                 <option *ngFor="let parameter of allDynamicProperties" [value]="parameter.id">
                                     {{ parameter.propertyName }}
                                 </option>
@@ -41,20 +41,18 @@
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
 
                     <button
                         type="button"
-                        class="btn btn-primary fw-bold"
+                        class="btn btn-primary"
                         (click)="save()"
                         [disabled]="!dynamicEntityProperty.entityFullName || !dynamicEntityProperty.dynamicPropertyId"
                         [buttonBusy]="saving"
-                        [busyText]="l('SavingWithThreeDot')"
-                    >
+                        [busyText]="l('SavingWithThreeDot')">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>

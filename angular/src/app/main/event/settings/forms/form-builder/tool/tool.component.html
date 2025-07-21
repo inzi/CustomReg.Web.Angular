@@ -7,9 +7,9 @@
     </div>
   </ng-template>
 
-  <div class="card grouped-tool" *ngIf="field?.children?.length; else noChildren">
+  <div class="card grouped-tool border border-secondary border-1" style="background: rgba(137, 137, 137, 0.1);" *ngIf="field?.children?.length; else noChildren">
 
-    <div class="card-header" (click)="selectField(field)">
+    <div class="card-title m-1 fs-7 fw-bold" (click)="selectField(field)">
       <div>
         <span class="required-indicator">{{isRequired ? '*' : '&nbsp;'}}</span>
         <span [innerHtml]="name(field) || (field.html | safeHtml)"></span>

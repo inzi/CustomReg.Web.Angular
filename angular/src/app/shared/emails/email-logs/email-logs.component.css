@@ -1,1 +1,19 @@
-﻿
+﻿.transparent-bg {
+    background-color: transparent !important;
+}
+
+/* Base styles */
+.list-group-item {
+    background-color: transparent !important;
+    
+}
+
+/* Dark theme */
+[data-bs-theme="dark"] .list-group-item.row {
+    border-color: rgba(145, 145, 145, 0.1) !important;
+}
+
+/* Light theme */
+[data-bs-theme="light"] .list-group-item.row {
+    border-color: rgba(0, 0, 0, 0.125) !important;
+}

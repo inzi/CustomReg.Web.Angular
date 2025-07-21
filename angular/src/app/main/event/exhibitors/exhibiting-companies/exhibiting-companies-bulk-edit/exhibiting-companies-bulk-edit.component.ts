@@ -1,8 +1,8 @@
-import { Component, OnInit, ViewChild, Injector, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, ViewChild, Injector, Output, EventEmitter, Input } from '@angular/core';
 import { FlexGrid } from '@grapecity/wijmo.grid';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
-import { ExhibitingCompanyServiceProxy, BulkEditExhibitingCompanyDto } from '@shared/service-proxies/service-proxies';
+import { ExhibitingCompanyServiceProxy, BulkEditExhibitingCompanyDto, EventDto } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
 
 import { v4 as uuidv4 } from 'uuid';
@@ -14,6 +14,7 @@ import { v4 as uuidv4 } from 'uuid';
 })
 export class ExhibitingCompaniesBulkEditComponent extends AppComponentBase implements OnInit {
 
+  @Input() event: EventDto; 
   @Output() onSave = new EventEmitter();
   @Output() onCancel = new EventEmitter();
 

@@ -5,21 +5,21 @@
             <form *ngIf="active" #eventForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
                     <div class="modal-title">
-                        <span>{{l("CreateNewEvent")}}</span>
+                        <h3>{{l("Create New Event")}}</h3>
                     </div>
-                    <button type="button" class="close" (click)="close()" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                    <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
 
-                    <div class="form-group form-md-line-input form-md-floating-label no-hint">
-                        <label>{{l("EventName")}}</label>
+                    <div class="form-group form-md-line-input form-md-floating-label no-hint mb-4">
+                        <label class="fw-bold">{{l("Event Name")}}</label>
                         <input #nameInput class="form-control" type="text" name="name" [(ngModel)]="name" required maxlength="128">
                     </div>
 
                     <div class="form-group">
-                        <label class="control-label">{{l("ShowDays")}}</label>
+                        <label class="control-label fw-bold">{{l("Show Days")}}</label>
                         <input type="text"
                         class="form-control"
                         #dateRangePicker="bsDaterangepicker"
@@ -30,8 +30,8 @@
 
                 </div>
                 <div class="modal-footer">
-                    <button [disabled]="saving" type="button" class="btn btn-default" (click)="close()">{{l("Cancel")}}</button>
-                    <button type="submit" class="btn btn-primary blue" [disabled]="!eventForm.form.valid" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
+                    <button [disabled]="saving" type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
+                    <button type="submit" class="btn btn-primary" [disabled]="!eventForm.form.valid" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
                         <i class="la la-save"></i>
                         <span>{{l("Save")}}</span>
                     </button>

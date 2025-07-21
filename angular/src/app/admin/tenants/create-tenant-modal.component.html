@@ -7,8 +7,8 @@
     role="dialog"
     aria-labelledby="createModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static', keyboard: !saving }"
->
+    [config]="{ backdrop: 'static', keyboard: !saving }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form
@@ -17,19 +17,18 @@
                 novalidate
                 class="form-validation"
                 *ngIf="active"
-                (submit)="save()"
-            >
+                (submit)="save()">
                 <div class="modal-header">
-                    <h5 class="modal-title">
+                    <h3 class="modal-title">
                         <span>{{ 'CreateNewTenant' | localize }}</span>
-                    </h5>
-                    <button
-                        type="button"
-                        class="btn-close"
-                        (click)="close()"
-                        [attr.aria-label]="l('Close')"
-                        [disabled]="saving"
-                    >
+                    </h3>
+                    <button 
+                        type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close"
+                        [disabled]="saving">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
 
@@ -47,8 +46,8 @@
                             #tenancyName="ngModel"
                             required
                             maxlength="64"
-                            pattern="^[a-zA-Z][a-zA-Z0-9_-]{1,}$"
-                        />
+                            pattern="^[a-zA-Z][a-zA-Z0-9_-]{1,}$"/>
+
                         <validation-messages [formCtrl]="tenancyNameInput"></validation-messages>
                     </div>
                     <div>
@@ -68,8 +67,8 @@
                             [ngClass]="{ edited: tenant.name }"
                             [(ngModel)]="tenant.name"
                             required
-                            maxlength="128"
-                        />
+                            maxlength="128"/>
+
                         <validation-messages [formCtrl]="nameInput"></validation-messages>
                     </div>
 
@@ -79,8 +78,7 @@
                             type="checkbox"
                             name="UseHostDb"
                             [(ngModel)]="useHostDb"
-                            class="form-check-input"
-                        />
+                            class="form-check-input"/>
                         <span class="form-check-label">
                             {{ 'UseHostDatabase' | localize }}
                         </span>
@@ -97,8 +95,8 @@
                             [(ngModel)]="tenant.connectionString"
                             [ngClass]="{ edited: tenant.connectionString }"
                             required
-                            maxlength="1024"
-                        />
+                            maxlength="1024"/>
+
                         <validation-messages [formCtrl]="connectionStringInput"></validation-messages>
                     </div>
 
@@ -113,8 +111,8 @@
                             [(ngModel)]="tenant.adminName"
                             [ngClass]="{ edited: tenant.adminName }"
                             required
-                            maxlength="64"
-                        />
+                            maxlength="64"/>
+
                         <validation-messages [formCtrl]="adminNameInput"></validation-messages>
                     </div>
 
@@ -129,8 +127,8 @@
                             [(ngModel)]="tenant.adminSurname"
                             [ngClass]="{ edited: tenant.adminSurname }"
                             required
-                            maxlength="64"
-                        />
+                            maxlength="64"/>
+
                         <validation-messages [formCtrl]="adminSurnameInput"></validation-messages>
                     </div>
 
@@ -146,8 +144,8 @@
                             [ngClass]="{ edited: tenant.adminEmailAddress }"
                             required
                             pattern="^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$"
-                            maxlength="256"
-                        />
+                            maxlength="256"/>
+
                         <validation-messages [formCtrl]="adminEmailAddressInput"></validation-messages>
                     </div>
 
@@ -157,8 +155,8 @@
                             type="checkbox"
                             name="SetRandomPassword"
                             [(ngModel)]="setRandomPassword"
-                            class="form-check-input"
-                        />
+                            class="form-check-input"/>
+
                         <span class="form-check-label">
                             {{ 'SetRandomPassword' | localize }}
                         </span>
@@ -183,8 +181,7 @@
                             [requireLowercase]="passwordComplexitySetting.requireLowercase"
                             [requireUppercase]="passwordComplexitySetting.requireUppercase"
                             [requireNonAlphanumeric]="passwordComplexitySetting.requireNonAlphanumeric"
-                            [requiredLength]="passwordComplexitySetting.requiredLength"
-                        />
+                            [requiredLength]="passwordComplexitySetting.requiredLength"/>
                     </div>
 
                     <div [hidden]="tenantCreateForm.form.valid || tenantCreateForm.form.pristine">
@@ -192,9 +189,8 @@
                             class="help-block text-danger"
                             *ngIf="
                                 tenantCreateForm.controls['adminPassword'] &&
-                                tenantCreateForm.controls['adminPassword'].errors
-                            "
-                        >
+                                tenantCreateForm.controls['adminPassword'].errors">
+
                             <li [hidden]="!tenantCreateForm.controls['adminPassword'].errors.requireDigit">
                                 {{ 'PasswordComplexity_RequireDigit_Hint' | localize }}
                             </li>
@@ -233,8 +229,8 @@
                             [requireNonAlphanumeric]="passwordComplexitySetting.requireNonAlphanumeric"
                             [requiredLength]="passwordComplexitySetting.requiredLength"
                             validateEqual="adminPassword"
-                            maxlength="32"
-                        />
+                            maxlength="32"/>
+
                     </div>
 
                     <div [hidden]="tenantCreateForm.form.valid || tenantCreateForm.form.pristine">
@@ -242,9 +238,7 @@
                             class="help-block text-danger"
                             *ngIf="
                                 tenantCreateForm.controls['adminPasswordRepeat'] &&
-                                tenantCreateForm.controls['adminPasswordRepeat'].errors
-                            "
-                        >
+                                tenantCreateForm.controls['adminPasswordRepeat'].errors">
                             <li [hidden]="!tenantCreateForm.controls['adminPasswordRepeat'].errors.requireDigit">
                                 {{ 'PasswordComplexity_RequireDigit_Hint' | localize }}
                             </li>
@@ -256,9 +250,7 @@
                             </li>
                             <li
                                 [hidden]="
-                                    !tenantCreateForm.controls['adminPasswordRepeat'].errors.requireNonAlphanumeric
-                                "
-                            >
+                                    !tenantCreateForm.controls['adminPasswordRepeat'].errors.requireNonAlphanumeric">
                                 {{ 'PasswordComplexity_RequireNonAlphanumeric_Hint' | localize }}
                             </li>
                             <li [hidden]="!tenantCreateForm.controls['adminPasswordRepeat'].errors.requiredLength">
@@ -280,8 +272,8 @@
                             name="edition"
                             class="form-select"
                             [(ngModel)]="tenant.editionId"
-                            (change)="onEditionChange()"
-                        >
+                            (change)="onEditionChange()">
+
                             <option *ngFor="let edition of editions" [value]="edition.value">
                                 {{ edition.displayText }}
                             </option>
@@ -295,8 +287,7 @@
                             name="IsUnlimited"
                             [(ngModel)]="isUnlimited"
                             class="form-check-input"
-                            (change)="onIsUnlimitedChange()"
-                        />
+                            (change)="onIsUnlimitedChange()"/>
                         <span class="form-check-label">
                             {{ 'UnlimitedTimeSubscription' | localize }}
                         </span>
@@ -305,8 +296,7 @@
                     <div
                         [hidden]="isUnlimited || !isSubscriptionFieldsVisible"
                         class="mb-5"
-                        [ngClass]="{ 'has-error': !subscriptionEndDateIsValid() }"
-                    >
+                        [ngClass]="{ 'has-error': !subscriptionEndDateIsValid() }">
                         <label for="SubscriptionEndDate">{{ 'SubscriptionEndDate' | localize }}</label>
                         <input
                             id="SubscriptionEndDate"
@@ -318,8 +308,7 @@
                             datePickerLuxonModifier
                             [(date)]="tenant.subscriptionEndDateUtc"
                             [bsConfig]="{ adaptivePosition: true }"
-                            autocomplete="new-password"
-                        />
+                            autocomplete="new-password"/>
                     </div>
 
                     <label class="form-check form-check-custom form-check-solid py-1" [hidden]="isUnlimited || !isSubscriptionFieldsVisible">
@@ -329,8 +318,7 @@
                             name="IsInTrialPeriod"
                             [(ngModel)]="tenant.isInTrialPeriod"
                             class="form-check-input"
-                            [disabled]="isSelectedEditionFree"
-                        />
+                            [disabled]="isSelectedEditionFree"/>
                         <span class="form-check-label">
                             {{ 'IsInTrialPeriod' | localize }}
                         </span>
@@ -342,8 +330,7 @@
                                 type="checkbox"
                                 name="ShouldChangePasswordOnNextLogin"
                                 [(ngModel)]="tenant.shouldChangePasswordOnNextLogin"
-                                class="form-check-input"
-                            />
+                                class="form-check-input"/>
                             <span class="form-check-label">
                             {{ 'ShouldChangePasswordOnNextLogin' | localize }}
                             </span>
@@ -354,8 +341,7 @@
                                 type="checkbox"
                                 name="SendActivationEmail"
                                 [(ngModel)]="tenant.sendActivationEmail"
-                                class="form-check-input"
-                            />
+                                class="form-check-input"/>
                             <span class="form-check-label">
                             {{ 'SendActivationEmail' | localize }}
                             </span>
@@ -366,8 +352,8 @@
                                 type="checkbox"
                                 name="IsActive"
                                 [(ngModel)]="tenant.isActive"
-                                class="form-check-input"
-                            />
+                                class="form-check-input"/>
+
                             <span class="form-check-label">
                                 {{ 'Active' | localize }}
                             </span>
@@ -377,18 +363,16 @@
                     <button
                         type="button"
                         [disabled]="saving"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
                         type="submit"
                         [buttonBusy]="saving"
                         [busyText]="l('SavingWithThreeDot')"
-                        class="btn btn-primary fw-bold"
-                        [disabled]="!tenantCreateForm.form.valid || saving || !subscriptionEndDateIsValid()"
-                    >
+                        class="btn btn-primary"
+                        [disabled]="!tenantCreateForm.form.valid || saving || !subscriptionEndDateIsValid()">
                         <i class="fa fa-save"></i>
                         <span>{{ 'Save' | localize }}</span>
                     </button>

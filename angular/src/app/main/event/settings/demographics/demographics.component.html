@@ -114,7 +114,7 @@
                                                     <input type="text" class="form-control" name="option-{{i}}-{{j}}"
                                                         [(ngModel)]="option.value" required
                                                         placeholder="{{l('DemographicAnswer')}}">
-                                                    <span class="input-group-addon"
+                                                    <span class="input-group-addon d-flex align-items-center mx-3"
                                                         [tooltip]="l('OtherOptionDescription')"
                                                         container="body">{{l('IsOtherOption')}}</span>
                                                 </div>
@@ -124,7 +124,7 @@
                                                         placeholder="{{l('DemographicAnswer')}}" />
                                                 </ng-template>
                                             </div>
-                                            <div class="col-lg-6">
+                                            <div class="col-lg-6 d-flex align-items-center">
                                                 <button class="btn btn-secondary btn-sm"
                                                     (click)="moveUp(demographicQuestion, option)"
                                                     [disabled]="demographicQuestion.options.indexOf(option) === 0">
@@ -154,7 +154,7 @@
                                     (dblclick)="message.confirm('Keith Mode Activated')">
                                     <i class="la la-sort-alpha-asc"></i>
                                 </button>
-                                <button type="button" class="btn btn-sm btn-secondary"
+                                <button type="button" class="btn btn-secondary"
                                     (click)="deleteDemographicItem(demographicQuestion)" [tooltip]="l('Delete')"
                                     container="body">
                                     <i class="la la-trash"></i>

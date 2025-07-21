@@ -10,3 +10,8 @@
   box-shadow: 4px 4px 10px 0px rgba(50, 50, 50, 0.75);
   margin-bottom: 12px;
 }
+
+.same-width-dropdown {
+  min-width: 100%;
+  width: 100%;
+}
