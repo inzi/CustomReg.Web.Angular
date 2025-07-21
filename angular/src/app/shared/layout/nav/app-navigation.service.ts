@@ -252,6 +252,7 @@ export class AppNavigationService {
             new AppMenuItem('PromoCodes', 'Pages.Tenant.Event.Reports.PromoCodes', 'la la-tags', '/app/main/event/' + event.id + '/reports/promo-codes'),
             new AppMenuItem('Geographic', 'Pages.Tenant.Event.Reports.Geographic', 'la la-globe', '/app/main/event/' + event.id + '/reports/geographic'),
             new AppMenuItem('Demographics', 'Pages.Tenant.Event.Reports.Demographics', 'la la-venus-mars', '/app/main/event/' + event.id + '/reports/demographics'),
+            new AppMenuItem('ShowAnalysis', 'Pages.Tenant.Event.Reports.ShowAnalysis', 'flaticon-statistics', '/app/main/event/' + event.id + '/reports/show-analysis'),
         ]);
 
         if(event.settings.powerBIWorkspaceId) {

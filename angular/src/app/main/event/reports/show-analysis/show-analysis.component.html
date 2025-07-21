@@ -1,0 +1,509 @@
+<div [@routerTransition]>
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+                <span>
+                    {{ 'Show Analysis Report' | localize }}
+                </span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+        </div>
+        <div class="kt-subheader__toolbar d-print-none">
+
+            <button type="button" class="btn btn-secondary btn-icon" *ngIf="selectedDefinition" (click)="deleteDefinition(selectedDefinition)">
+                <i class="la la-trash"></i>
+            </button>
+
+            <div class="kt-subheader__wrapper">
+                <!-- Saving/Loading Stuff-->
+                <div class="btn-group" dropdown>
+                    <button id="button-basic" dropdownToggle type="button" class="btn btn-secondary dropdown-toggle" aria-controls="dropdown-basic">
+                        {{ selectedDefinition || 'Load' | localize }}
+                        <span class="caret"></span>
+                    </button>
+                    <ul id="dropdown-basic" *dropdownMenu class="dropdown-menu" role="menu" aria-labelledby="button-basic">
+                        <li role="menuitem"><a class="dropdown-item" href="javascript:;" (click)="loadDefinition()">Default</a></li>
+                        <li role="menuitem" *ngFor="let definition of definitions">
+                            <a class="dropdown-item" href="javascript:;" (click)="loadDefinition(definition)">{{ definition }}</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="kt-input-icon--right kt-subheader__search">
+                    <input type="text" class="form-control" placeholder="Save As..." id="saveAs" #saveAsInput="ngModel" required name="saveAs" [(ngModel)]="saveAs" />
+                </div>
+                <button class="btn btn-primary" (click)="saveDefinition(saveAsInput.value)" [disabled]="saveAsInput.invalid">
+                    <i class="la la-file-excel-o"></i>
+                    {{ l('Save') }}
+                </button>
+
+                <button class="btn btn-outline-success" (click)="export()" 
+                    [disabled]="stillFetching || !(showCount || showRevenue || showDiscounts)"
+                    [buttonBusy]="exporting" 
+                    [busyText]="l('SavingWithThreeDot')">
+                    <i class="la la-file-excel-o"></i>
+                    {{ l('ExportToExcel') }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="kt-content" [busyIf]="loading">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="kt-portlet kt-portlet--mobile">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <span class="kt-portlet__head-icon">
+                                    <i class="la la-filter"></i>
+                                </span>
+                                <h3 class="kt-portlet__head-title">
+                                    {{l("ReportFilters")}}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="kt-portlet__head-toolbar d-print-none">
+                            <div class="kt-portlet__head-group">
+                                <button type="button" class="btn btn-circle btn-secondary" (click)="resetFilters()">
+                                    <i class="la la-undo"></i>
+                                    {{l("Reset")}}
+                                </button>
+                                <button type="button" class="btn btn-circle btn-secondary" (click)="filtersCollapsed = !filtersCollapsed">
+                                    <i [class]="filtersCollapsed ? 'la la-chevron-down' : 'la la-chevron-up'"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body" [class.d-none]="filtersCollapsed">
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">
+                                {{l("DateRange")}}
+                            </label>
+                            <div class="col-md-9">
+                                <input type="text"
+                                       class="form-control w-100"
+                                       bsDaterangepicker
+                                       [(bsValue)]="dateRange"
+                                       [bsConfig]="bsConfig"
+                                       (bsValueChange)="onDateRangeChange()"
+                                       placeholder="Select date range">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">
+                                {{l("Status")}}
+                            </label>
+                            <div class="col-md-9">
+                                <report-filter-status [(status)]="status" (statusChange)="onStatusChange($event)"> 
+                                </report-filter-status>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">
+                                {{l("Time Window")}}
+                            </label>
+                            <div class="col-md-9">
+                                <div class="kt-radio-list kt-radio-inline">
+                                    <label class="kt-radio" [tooltip]="'Using this hourly option can result in a large number of columns. This may slow down the processing of the report when using large date ranges.'" container="body">
+                                        <input type="radio" name="timeWindow" [(ngModel)]="timeWindow" value="hourly" (ngModelChange)="onTimeWindowChange()">
+                                        Hourly
+                                        <span></span>
+                                    </label>
+                                    <label class="kt-radio">
+                                        <input type="radio" name="timeWindow" [(ngModel)]="timeWindow" value="daily" (ngModelChange)="onTimeWindowChange()">
+                                        Daily
+                                        <span></span>
+                                    </label>
+                                    <label class="kt-radio">
+                                        <input type="radio" name="timeWindow" [(ngModel)]="timeWindow" value="weekly" (ngModelChange)="onTimeWindowChange()">
+                                        Weekly
+                                        <span></span>
+                                    </label>
+                                    <label class="kt-radio">
+                                        <input type="radio" name="timeWindow" [(ngModel)]="timeWindow" value="monthly" (ngModelChange)="onTimeWindowChange()">
+                                        Monthly
+                                        <span></span>
+                                    </label>
+                                    <label class="kt-radio">
+                                        <input type="radio" name="timeWindow" [(ngModel)]="timeWindow" value="yearly" (ngModelChange)="onTimeWindowChange()">
+                                        Yearly
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">
+                                {{l("Sales Data")}}
+                                <i class="la la-question-circle" [tooltip]="'At least one Sales Data filter should be selected.'" container="body"></i>
+                            </label>
+                            <div class="col-md-9">
+                                <div class="kt-checkbox-list kt-checkbox-inline">
+                                    <label class="kt-checkbox">
+                                        <input type="checkbox" id="showCount" [(ngModel)]="showCount" (ngModelChange)="onColumnVisibilityChange()">
+                                        Quantity
+                                        <span></span>
+                                    </label>
+                                    <label class="kt-checkbox">
+                                        <input type="checkbox" id="showRevenue" [(ngModel)]="showRevenue" (ngModelChange)="onColumnVisibilityChange()">
+                                        Sales
+                                        <span></span>
+                                    </label>
+                                    <label class="kt-checkbox">
+                                        <input type="checkbox" id="showDiscounts" [(ngModel)]="showDiscounts" (ngModelChange)="onColumnVisibilityChange()">
+                                        Discounts
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-md-3 control-label">
+                                {{l("Extra Filter Options")}}
+                            </label>
+                            <div class="col-md-9">
+                                <div class="kt-checkbox-list">
+                                    <label class="kt-checkbox">
+                                        <input type="checkbox" [(ngModel)]="hideEmptyColumns" (ngModelChange)="applyFilter()">
+                                        {{l("Hide columns with no entries")}}
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kt-portlet kt-portlet--mobile">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <div class="kt-portlet__head-label">
+                        <span class="kt-portlet__head-icon">
+                            <i class="la la-table"></i>
+                        </span>
+                        <h3 class="kt-portlet__head-title">
+                            {{l("Show Analysis Report")}}
+                        </h3>
+                    </div>
+                </div>
+                <div class="kt-portlet__head-toolbar d-print-none">
+                    <button type="button"
+                        class="btn btn-circle btn-secondary mr-2"
+                        [class.active]="pricePointsExpanded"
+                        (click)="pricePointsExpanded = !pricePointsExpanded; onDrillDownToggle()"
+                        [tooltip]="pricePointsExpanded ? l('DrillUp') : l('DrillDown')"
+                        container="body">
+                        <i
+                            [class]="pricePointsExpanded ? 'la la-level-up' : 'la la-level-down'">
+                        </i>
+                    </button>
+                    <button type="button" 
+                        class="btn btn-circle btn-secondary"
+                        [class.active]="splitTableExpanded"
+                        (click)="splitTableExpanded = !splitTableExpanded"
+                        [tooltip]="splitTableExpanded ? l('Merge Table') : l('Split Table')"
+                        container="body">
+                        <i 
+                            [class]="splitTableExpanded ? 'la la-compress' : 'la la-columns'">
+                        </i>
+                    </button>
+                </div>
+            </div>
+            <div class="kt-portlet__body">
+                <div class="row">
+                    <div class="col-md-12 position-relative">
+                        <!-- Loading spinner moved outside table-responsive -->
+                        <div *ngIf="loading" class="loading-overlay d-flex align-items-center justify-content-center">
+                            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+
+                        <!-- Tables for default (Merged) table mode -->
+                        <h4 class="mb-3" *ngIf="!splitTableExpanded">
+                            All In One Table
+                        </h4>
+                        <div class="table-responsive" style="overflow-x: auto;" *ngIf="!splitTableExpanded">
+                            <div style="display: flex;">
+                                <!-- Single table with fixed and scrollable sections -->
+                                <div style="position: relative; width: 100%;">
+                                    <table class="table table-bordered" style="margin: 0; border-color: #c8c8c8 !important; width: 100%;">
+                                        <thead>
+                                            <tr style="height: 60px; background-color: #f7f8fa;">
+                                                <!-- Fixed Package/Selections Column -->
+                                                <th class="fixed-left-column table-header font-weight-bold">
+                                                    {{l("Product")}} | 
+                                                    <span *ngIf="timeWindow === 'hourly'">{{l("Hour")}}</span>
+                                                    <span *ngIf="timeWindow === 'daily'">{{l("Day")}}</span>
+                                                    <span *ngIf="timeWindow === 'weekly'">{{l("Week")}}</span>
+                                                    <span *ngIf="timeWindow === 'monthly'">{{l("Month")}}</span>
+                                                    <span *ngIf="timeWindow === 'yearly'">{{l("Year")}}</span>
+                                                </th>
+                                                <!-- Fixed price point column -->
+                                                <th *ngIf="pricePointsExpanded" class="fixed-price-point-column table-header font-weight-bold">
+                                                    {{l("PricePoint")}}
+                                                </th>
+                                                <!-- Scrollable columns -->
+                                                <th *ngFor="let week of getFilteredWeeklyData(); trackBy: trackByWeek" class="scrollable-column table-header font-weight-bold">
+                                                    <div>
+                                                        <span *ngIf="timeWindow === 'hourly'">
+                                                            {{ week.timeStart | date:'MMM d, y h:mm a' }} - {{ week.timeEnd | date:'h:mm a' }}
+                                                        </span>
+                                                        <span *ngIf="timeWindow === 'daily'">
+                                                            {{ week.timeStart | date:'MMM d, y' }}
+                                                        </span>
+                                                        <span *ngIf="timeWindow === 'weekly'">
+                                                            {{ week.timeStart | date:'MMM d' }} - {{ week.timeEnd | date:'MMM d, y' }}
+                                                        </span>
+                                                        <span *ngIf="timeWindow === 'monthly'">
+                                                            {{ week.timeStart | date:'MMM y' }}
+                                                        </span>
+                                                        <span *ngIf="timeWindow === 'yearly'">
+                                                            {{ week.timeStart | date:'y' }}
+                                                        </span>
+                                                    </div>
+                                                    <div>
+                                                        <small>
+                                                            <span *ngIf="showCount">Quantity</span>
+                                                            <span *ngIf="showCount && (showRevenue || showDiscounts)"> | </span>
+                                                            <span *ngIf="showRevenue">Sales</span>
+                                                            <span *ngIf="showRevenue && showDiscounts"> | </span>
+                                                            <span *ngIf="showDiscounts">Discounts</span>
+                                                        </small>
+                                                    </div>
+                                                </th>
+                                                <th class="scrollable-column table-header font-weight-bold">
+                                                    {{l("Product Totals")}}
+                                                    <br>
+                                                    <small>
+                                                        <span *ngIf="showCount">Quantity</span>
+                                                        <span *ngIf="showCount && (showRevenue || showDiscounts)"> | </span>
+                                                        <span *ngIf="showRevenue">Sales</span>
+                                                        <span *ngIf="showRevenue && showDiscounts"> | </span>
+                                                        <span *ngIf="showDiscounts">Discounts</span>
+                                                    </small>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let item of getDisplayItems(); trackBy: trackByItem; let i = index" 
+                                                class="table-row"
+                                                [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 !== 0) : (i % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 === 0) : (i % 2 === 0)}" 
+                                                [class.font-weight-bold]="item.isTotalRow">
+                                                <!-- Fixed Package/Selections Column -->
+                                                <td class="fixed-left-column" 
+                                                    [class.font-weight-bold]="!pricePointsExpanded || item.isTotalRow" 
+                                                    [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 !== 0) : (i % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 === 0) : (i % 2 === 0)}">
+                                                    {{ item.isTotalRow ? (item.name + ' Total') : item.name }}
+                                                </td>
+                                                <!-- Fixed price point column -->
+                                                <td *ngIf="pricePointsExpanded" 
+                                                    class="fixed-price-point-column"
+                                                    [ngClass]="{'totals-row': true}">
+                                                    {{ item.isTotalRow ? '' : (item.pricePoint | currency: event.settings.currencyCode) }}
+                                                </td>
+                                                <!-- Scrollable columns -->
+                                                <td *ngFor="let week of getFilteredWeeklyData(); trackBy: trackByWeek" class="scrollable-column">
+                                                    <div>
+                                                        <span *ngIf="showCount">{{ getDataPoint(week, item, 'count') || 0 }}</span>
+                                                        <span *ngIf="showCount && (showRevenue || showDiscounts)"> | </span>
+                                                        <span *ngIf="showRevenue">{{ getDataPoint(week, item, 'revenue') | currency: event.settings.currencyCode }}</span>
+                                                        <span *ngIf="showRevenue && showDiscounts"> | </span>
+                                                        <span *ngIf="showDiscounts">{{ getDataPoint(week, item, 'discounts') | currency: event.settings.currencyCode }}</span>
+                                                    </div>
+                                                </td>
+                                                <td style="width: 250px; min-width: 250px; vertical-align: middle;" [class.font-weight-bold]="!pricePointsExpanded || item.isTotalRow">
+                                                    <div style="white-space: nowrap;">
+                                                        <span *ngIf="showCount">{{ getColumnTotalsForItem(item).count }}</span>
+                                                        <span *ngIf="showCount && (showRevenue || showDiscounts)"> | </span>
+                                                        <span *ngIf="showRevenue">{{ getColumnTotalsForItem(item).revenue | currency: event.settings.currencyCode }}</span>
+                                                        <span *ngIf="showRevenue && showDiscounts"> | </span>
+                                                        <span *ngIf="showDiscounts">{{ getColumnTotalsForItem(item).discounts | currency: event.settings.currencyCode }}</span>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <!-- Totals row -->
+                                            <tr class="table-row font-weight-bold"
+                                                [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 === 0) : (getDisplayItems().length % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 !== 0) : (getDisplayItems().length % 2 === 0)}">
+                                                <td class="fixed-left-column" 
+                                                    [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 === 0) : (getDisplayItems().length % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 !== 0) : (getDisplayItems().length % 2 === 0)}">
+                                                    {{l(timeWindow.charAt(0).toUpperCase() + timeWindow.slice(1) + " Totals")}}
+                                                </td>
+                                                <!-- Fixed price point column -->
+                                                <td *ngIf="pricePointsExpanded" 
+                                                    class="fixed-price-point-column"
+                                                    [ngClass]="{'alternate-row': getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 === 0, 'white-row': getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 !== 0}">
+                                                </td>
+                                                <td *ngFor="let week of getFilteredWeeklyData(); trackBy: trackByWeek" style="width: 250px; min-width: 250px; vertical-align: middle;">
+                                                    <div style="white-space: nowrap;">
+                                                        <span *ngIf="showCount">{{ getRowTotals(week).count }}</span>
+                                                        <span *ngIf="showCount && (showRevenue || showDiscounts)"> | </span>
+                                                        <span *ngIf="showRevenue">{{ getRowTotals(week).revenue | currency: event.settings.currencyCode }}</span>
+                                                        <span *ngIf="showRevenue && showDiscounts"> | </span>
+                                                        <span *ngIf="showDiscounts">{{ getRowTotals(week).discounts | currency: event.settings.currencyCode }}</span>
+                                                    </div>
+                                                </td>
+                                                <td style="width: 250px; min-width: 250px; vertical-align: middle;">
+                                                    <div style="white-space: nowrap;">
+                                                        <span *ngIf="showCount">{{ getGrandTotals().count }}</span>
+                                                        <span *ngIf="showCount && (showRevenue || showDiscounts)"> | </span>
+                                                        <span *ngIf="showRevenue">{{ getGrandTotals().revenue | currency: event.settings.currencyCode }}</span>
+                                                        <span *ngIf="showRevenue && showDiscounts"> | </span>
+                                                        <span *ngIf="showDiscounts">{{ getGrandTotals().discounts | currency: event.settings.currencyCode }}</span>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Split Up Tables -->
+                        <ng-container *ngIf="splitTableExpanded">
+                            <div *ngFor="let tableType of getVisibleTables(); trackBy: trackByTableType" class="mb-4">
+                                <h4 class="mb-3">{{ getTableTitle(tableType) }}</h4>
+                                <div class="table-responsive" style="overflow-x: auto;">
+                                    <div style="display: flex;">
+                                        <!-- Single table with fixed and scrollable sections -->
+                                        <div style="position: relative; width: 100%;">
+                                            <table class="table table-bordered" style="margin: 0; border-color: #c8c8c8 !important; width: 100%;">
+                                                <thead>
+                                                    <tr style="height: 60px; background-color: #f7f8fa;">
+                                                        <!-- Fixed Package/Selections Column -->
+                                                        <th class="fixed-left-column table-header font-weight-bold">
+                                                            {{l("Product")}} | 
+                                                            <span *ngIf="timeWindow === 'hourly'">{{l("Hour")}}</span>
+                                                            <span *ngIf="timeWindow === 'daily'">{{l("Day")}}</span>
+                                                            <span *ngIf="timeWindow === 'weekly'">{{l("Week")}}</span>
+                                                            <span *ngIf="timeWindow === 'monthly'">{{l("Month")}}</span>
+                                                            <span *ngIf="timeWindow === 'yearly'">{{l("Year")}}</span>
+                                                        </th>
+                                                        <!-- Fixed price point column -->
+                                                        <th *ngIf="pricePointsExpanded" class="fixed-price-point-column table-header font-weight-bold">
+                                                            {{l("PricePoint")}}
+                                                        </th>
+                                                        <!-- Scrollable columns -->
+                                                        <th *ngFor="let week of getFilteredWeeklyData(); trackBy: trackByWeek" class="scrollable-column table-header font-weight-bold">
+                                                            <div>
+                                                                <span *ngIf="timeWindow === 'hourly'">
+                                                                    {{ week.timeStart | date:'MMM d, y h:mm a' }} - {{ week.timeEnd | date:'h:mm a' }}
+                                                                </span>
+                                                                <span *ngIf="timeWindow === 'daily'">
+                                                                    {{ week.timeStart | date:'MMM d, y' }}
+                                                                </span>
+                                                                <span *ngIf="timeWindow === 'weekly'">
+                                                                    {{ week.timeStart | date:'MMM d' }} - {{ week.timeEnd | date:'MMM d, y' }}
+                                                                </span>
+                                                                <span *ngIf="timeWindow === 'monthly'">
+                                                                    {{ week.timeStart | date:'MMM y' }}
+                                                                </span>
+                                                                <span *ngIf="timeWindow === 'yearly'">
+                                                                    {{ week.timeStart | date:'y' }}
+                                                                </span>
+                                                            </div>
+                                                        </th>
+                                                        <th class="scrollable-column table-header font-weight-bold">
+                                                            {{l("Product Totals")}}
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let item of getDisplayItems(); trackBy: trackByItem; let i = index" 
+                                                        class="table-row"
+                                                        [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 !== 0) : (i % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 === 0) : (i % 2 === 0)}" 
+                                                        [class.font-weight-bold]="item.isTotalRow">
+                                                        <!-- Fixed Package/Selections Column -->
+                                                        <td class="fixed-left-column" 
+                                                            [class.font-weight-bold]="!pricePointsExpanded || item.isTotalRow" 
+                                                            [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 !== 0) : (i % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 === 0) : (i % 2 === 0)}">
+                                                            {{ item.isTotalRow ? (item.name + ' Total') : item.name }}
+                                                        </td>
+                                                        <!-- Fixed price point column -->
+                                                        <td *ngIf="pricePointsExpanded" 
+                                                            class="fixed-price-point-column"
+                                                            [ngClass]="{'totals-row': true}">
+                                                            {{ item.isTotalRow ? '' : (item.pricePoint | currency: event.settings.currencyCode) }}
+                                                        </td>
+                                                        <!-- Scrollable columns -->
+                                                        <td *ngFor="let week of getFilteredWeeklyData(); trackBy: trackByWeek" class="scrollable-column">
+                                                            <div>
+                                                                <span *ngIf="tableType === 'count'">
+                                                                    {{ getSplitTableDataPoint(week, item, tableType) }}
+                                                                </span>
+                                                                <span *ngIf="tableType === 'revenue'">
+                                                                    {{ getSplitTableDataPoint(week, item, tableType) | currency: event.settings.currencyCode }}
+                                                                </span>
+                                                                <span *ngIf="tableType === 'discounts'">
+                                                                    {{ getSplitTableDataPoint(week, item, tableType) | currency: event.settings.currencyCode }}
+                                                                </span>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 250px; min-width: 250px; vertical-align: middle;" [class.font-weight-bold]="!pricePointsExpanded || item.isTotalRow">
+                                                            <div style="white-space: nowrap;">
+                                                                <span *ngIf="tableType === 'count'">
+                                                                    {{ getSplitTableColumnTotalsForItem(item, tableType) }}
+                                                                </span>
+                                                                <span *ngIf="tableType === 'revenue'">
+                                                                    {{ getSplitTableColumnTotalsForItem(item, tableType) | currency: event.settings.currencyCode }}
+                                                                </span>
+                                                                <span *ngIf="tableType === 'discounts'">
+                                                                    {{ getSplitTableColumnTotalsForItem(item, tableType) | currency: event.settings.currencyCode }}
+                                                                </span>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <!-- Totals row -->
+                                                    <tr class="table-row font-weight-bold"
+                                                        [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 === 0) : (getDisplayItems().length % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 !== 0) : (getDisplayItems().length % 2 === 0)}">
+                                                        <td class="fixed-left-column" 
+                                                            [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 === 0) : (getDisplayItems().length % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 !== 0) : (getDisplayItems().length % 2 === 0)}">
+                                                            {{l(timeWindow.charAt(0).toUpperCase() + timeWindow.slice(1) + " Totals")}}
+                                                        </td>
+                                                        <!-- Fixed price point column -->
+                                                        <td *ngIf="pricePointsExpanded" 
+                                                            class="fixed-price-point-column"
+                                                            [ngClass]="{'alternate-row': getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 === 0, 'white-row': getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 !== 0}">
+                                                        </td>
+                                                        <td *ngFor="let week of getFilteredWeeklyData(); trackBy: trackByWeek" style="width: 250px; min-width: 250px; vertical-align: middle;">
+                                                            <div style="white-space: nowrap;">
+                                                                <span *ngIf="tableType === 'count'">
+                                                                    {{ getTableRowTotals(week, tableType) }}
+                                                                </span>
+                                                                <span *ngIf="tableType === 'revenue'">
+                                                                    {{ getTableRowTotals(week, tableType) | currency: event.settings.currencyCode }}
+                                                                </span>
+                                                                <span *ngIf="tableType === 'discounts'">
+                                                                    {{ getTableRowTotals(week, tableType) | currency: event.settings.currencyCode }}
+                                                                </span>
+                                                            </div>
+                                                        </td>
+                                                        <td style="width: 250px; min-width: 250px; vertical-align: middle;">
+                                                            <div style="white-space: nowrap;">
+                                                                <span *ngIf="tableType === 'count'">
+                                                                    {{ getTableTotals(tableType) }}
+                                                                </span>
+                                                                <span *ngIf="tableType === 'revenue'">
+                                                                    {{ getTableTotals(tableType) | currency: event.settings.currencyCode }}
+                                                                </span>
+                                                                <span *ngIf="tableType === 'discounts'">
+                                                                    {{ getTableTotals(tableType) | currency: event.settings.currencyCode }}
+                                                                </span>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -22,6 +22,7 @@ import { PromoCodesComponent } from './promo-codes/promo-codes.component';
 import { GeographicComponent } from '@app/main/event/reports/geographic/geographic.component';
 import { DemographicsComponent } from '@app/main/event/reports/demographics/demographics.component';
 import { StatusComponent } from './filters/status/status.component';
+import { ShowAnalysisComponent } from './show-analysis/show-analysis.component';
 
 @NgModule({
     imports: [
@@ -32,6 +33,7 @@ import { StatusComponent } from './filters/status/status.component';
             { path: 'promo-codes', component: PromoCodesComponent, data: { permission: 'Pages.Tenant.Event.Reports.PromoCodes' } },
             { path: 'geographic', component: GeographicComponent, data: { permission: 'Pages.Tenant.Event.Reports.Geographic' } },
             { path: 'demographics', component: DemographicsComponent, data: { permission: 'Pages.Tenant.Event.Reports.Demographics' } },
+            { path: 'show-analysis', component: ShowAnalysisComponent, data: { permission: 'Pages.Tenant.Event.Reports.ShowAnalysis' } },
         ]),
 
         CommonModule,
@@ -57,6 +59,7 @@ import { StatusComponent } from './filters/status/status.component';
         DemographicsComponent,
         StatusComponent,
         PromoCodesComponent,
+        ShowAnalysisComponent,
     ],
     exports: [RouterModule]
 })
