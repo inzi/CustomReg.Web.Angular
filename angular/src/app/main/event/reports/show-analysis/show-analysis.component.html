@@ -27,7 +27,7 @@
                     {{ l('Save') }}
                 </button>
 
-                <button class="btn btn-outline-success ms-2" (click)="export()" 
+                <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()" 
                     [disabled]="stillFetching || !(showCount || showRevenue || showDiscounts)"
                     [buttonBusy]="exporting" 
                     [busyText]="l('SavingWithThreeDot')">
