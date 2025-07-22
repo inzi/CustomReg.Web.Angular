@@ -162,8 +162,12 @@
                     <div class="card-footer text-end"
                         *ngIf="editPackagesEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
                         <span *ngIf="packagesForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
-                        <button role="button" class="btn btn-success" [@fadeInOut]
-                            [disabled]="packagesForm.invalid" [buttonBusy]="loadingPackages" (click)="savePackages()">
+                        <button role="button" 
+                            class="btn btn-success PackagesEditButton" 
+                            [@fadeInOut] 
+                            [disabled]="packagesForm.invalid" 
+                            [buttonBusy]="loadingPackages" 
+                            (click)="savePackages()">
                             <span>
                                 <i class="la la-save"></i>
                                 <span>{{l("Save")}}</span>
@@ -181,7 +185,7 @@
                         <div class="card-toolbar">
                             <div
                                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Inventory.EditMaximums')">
-                                <button type="button" class="btn btn-primary"
+                                <button type="button" class="btn btn-primary SelectionsEditButton"
                                     *ngIf="!editSelectionsEnabled; else cancelSelectionsEdit"
                                     (click)="editSelectionsEnabled = true">
                                     <span>
@@ -328,9 +332,13 @@
                     <div class="card-footer text-end"
                         *ngIf="editSelectionsEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
                         <span *ngIf="selectionsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
-                        <button role="button" class="btn btn-success" [@fadeInOut]
-                            [disabled]="selectionsForm.invalid" [buttonBusy]="loadingSelections"
-                            (click)="saveSelections()">
+                        <button role="button" 
+                            class="btn btn-success" 
+                            [@fadeInOut] 
+                            [disabled]="selectionsForm.invalid" 
+                            [buttonBusy]="loadingSelections" 
+                            (click)="saveSelections()"
+                            [class.SelectionsEditButton]="editSelectionsEnabled">
                             <span>
                                 <i class="la la-save"></i>
                                 <span>{{l("Save")}}</span>
