@@ -1,7 +1,7 @@
 import { Component, ViewChild, Injector, ElementRef, Input, Output, EventEmitter } from '@angular/core';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead';
-import { RegistrantServiceProxy, RegistrantDto, RegistrantEditDto, RegistrantListDto, PhoneNumberEditDto, EmailAddressRelationship, EmailAddressEditDto, ExhibitingCompanyServiceProxy } from '@shared/service-proxies/service-proxies';
+import { RegistrantServiceProxy, RegistrantDto, RegistrantEditDto, RegistrantListDto, PhoneNumberEditDto, EmailAddressRelationship, EmailAddressEditDto, ExhibitingCompanyServiceProxy, EventServiceProxy, FormDefinitionDto, FieldDto, RegistrantOtherFieldDto, FormType } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
 import { finalize, mergeMap } from 'rxjs/operators';
@@ -51,10 +51,15 @@ export class EditRegistrantModalComponent extends AppComponentBase {
 
     photoBase64: string;
 
+    // New properties for form definition
+    formDefinition: FormDefinitionDto;
+    allOtherFields: RegistrantOtherFieldDto[] = [];
+
     constructor(
         injector: Injector,
         private _registrantService: RegistrantServiceProxy,
         private _exhibitingCompanyService: ExhibitingCompanyServiceProxy,
+        private _eventService: EventServiceProxy,
     ) {
         super(injector);
         
@@ -117,12 +122,108 @@ export class EditRegistrantModalComponent extends AppComponentBase {
             !!(this.registrant.prefix || this.registrant.credentials || this.registrant.title);
         this.otherNameFieldsCollaped = !hasOtherNameFields;
 
+        // Load form definition and populate other fields
+        this.loadFormDefinitionAndPopulateOtherFields();
+
+
         this.modal.show();
 
         if (!this.title) {
             this.title = this.l('EditRegistrant');
         }
     }
+
+    private loadFormDefinitionAndPopulateOtherFields(): void {
+        if (this.registrationFormId) {
+            // If registrant has a specific form, use that.
+            this._eventService.getFormDefinition(this.eventId, this.registrationFormId)
+                .subscribe(formDefinition => {
+                    this.formDefinition = formDefinition;
+                    this.populateAllOtherFields();
+                });
+        } else {
+            // If registrant doesn't have a form (e.g., imported registrant), get the default CreateAttendee form.
+            this._eventService.getFormByType(this.eventId, FormType.CreateAttendee)
+                .subscribe(form => {
+                    if (form && form.id) {
+                        this._eventService.getFormDefinition(this.eventId, form.id)
+                            .subscribe(formDefinition => {
+                                this.formDefinition = formDefinition;
+                                this.populateAllOtherFields();
+                            });
+                    }
+                });
+        }
+    }
+
+    private populateAllOtherFields(): void {
+        if (!this.formDefinition || !this.formDefinition.steps) {
+            return;
+        }
+
+        // Get all fields from the form definition
+        const allFormFields: FieldDto[] = [];
+        this.formDefinition.steps.forEach(step => {
+            if (step.fields) {
+                allFormFields.push(...step.fields);
+            }
+        });
+
+        // Define the standard field names that are handled by nameToBinding method. These fields have specific bindings and should NOT appear in "Other Fields".
+        const standardFieldNames = [
+            'first-name', 'last-name', 'firstNameAlias', 'lastNameAlias', 
+            'prefix', 'credentials', 'title', 'email', 'email-cc', 'phone', 
+            'address', 'date-of-birth', 'company-name', 'ada-requirements', 
+            'dietery-restrictions', 'marketing-consent-this-event', 
+            'marketing-consent-future-events', 'marketing-consent-other-events',
+            'promo-code', 'member-number', 'photo', 'seat-selection',
+            'phone-other', 'phone-mobile', 'address-other', 'file-upload', 'guest', 'products'
+        ];
+
+        // Filter for fields that are specifically designed to be "other fields"
+        // These are text-field or text-area types that are NOT standard fields
+        // They will fall through to the default case in nameToBinding and get 'otherFields' binding
+        const otherFields = allFormFields.filter(field => 
+            (field.type === 'text-field' || field.type === 'text-area') &&
+            !standardFieldNames.includes(field.name)
+        );
+
+        // Create a map of existing other fields by key for easy lookup
+        const existingFieldsMap = new Map<string, RegistrantOtherFieldDto>();
+        if (this.registrant.otherFields) {
+            this.registrant.otherFields.forEach(field => {
+                existingFieldsMap.set(field.key, field);
+            });
+        }
+
+        // Create the complete list of other fields
+        const textOtherFields = otherFields.map(field => {
+            const existingField = existingFieldsMap.get(field.label || field.text || field.name);
+            if (existingField) {
+                return existingField;
+            } else {
+                // Create a new field with empty value
+                return new RegistrantOtherFieldDto({
+                    key: field.label || field.text || field.name,
+                    value: '',
+                    type: field.type
+                });
+            }
+        });
+
+        // Get existing non-text fields (like checkboxes, hidden fields, etc.)
+        const existingNonTextFields = this.registrant.otherFields ? 
+            this.registrant.otherFields.filter(field => 
+                field.type !== 'text-field' && field.type !== 'text-area'
+            ) : [];
+
+        // Combine text fields with existing non-text fields
+        this.allOtherFields = [...textOtherFields, ...existingNonTextFields];
+
+        // Update the registrant's otherFields to include all fields
+        this.registrant.otherFields = this.allOtherFields;
+    }
+
 
     onShown(): void {
         this.firstNameInput.nativeElement.focus();
@@ -137,6 +238,11 @@ export class EditRegistrantModalComponent extends AppComponentBase {
     }
 
     save(): void {
+        // Ensure otherFields is synchronized with allOtherFields
+        if (this.allOtherFields && this.allOtherFields.length > 0) {
+            this.registrant.otherFields = this.allOtherFields;
+        }
+        
         this.saving = true;
         //this._registrantService.putRegistrant(this.eventId, this.registrantId, this.registrant, this.exhibitingCompanyId, this.parentRegistrantId, this.relationshipToParentRegistrant)
         this._registrantService.putRegistrant(this.eventId, this.registrantId, this.exhibitingCompanyId, this.parentRegistrantId, this.relationshipToParentRegistrant, this.registrant)

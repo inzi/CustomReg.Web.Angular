@@ -250,51 +250,8 @@
                                 <div class="form-group row mb-3 mt-6">
                                     <app-edit-demographics #editDemographics name="demographics"
                                         [(ngModel)]="registrant.demographicAnswers" [formId]="registrationFormId">
-                                     </app-edit-demographics>
+                                    </app-edit-demographics>
                                 </div>
-                            </tab>
-                        </ng-container>
-                        <ng-container *ngIf="registrant.otherFields?.length">
-                            <tab>
-                                <ng-template tabHeading>
-                                    <span><i class="la la-intersex"></i> {{l('OtherFields')}}</span>
-                                </ng-template>
-                                <ng-container *ngFor="let field of registrant.otherFields; let i = index">
-                                    <ng-container [ngSwitch]="field.type">
-
-                                        <div class="form-group row mb-3 mt-6" *ngSwitchCase="'text-field'">
-                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
-                                            <div class="col-lg-6">
-                                                <input type="text" class="form-control" name="otherField-{{i}}"
-                                                    [(ngModel)]="field.value" maxlength="1200" />
-                                            </div>
-                                        </div>
-                                        <div class="form-group row mb-3" *ngSwitchCase="'text-area'">
-                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
-                                            <div class="col-lg-6">
-                                                <textarea class="form-control" name="otherField-{{i}}"
-                                                    [(ngModel)]="field.value" maxlength="1200"></textarea>
-                                            </div>
-                                        </div>
-                                        <div class="form-group row mb-3" *ngSwitchCase="'hidden-field'">
-                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
-                                            <div class="col-lg-6">
-                                                <input type="text" class="form-control" name="otherField-{{i}}"
-                                                    [(ngModel)]="field.value" maxlength="1200" />
-                                            </div>
-                                        </div>
-                                        <div class="form-group row mb-3" *ngSwitchCase="'checkbox'">
-                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
-                                            <div class="col-lg-6">
-                                                <label class="mt-checkbox mt-checkbox-outline">
-                                                    <input type="checkbox" name="otherField-{{i}}"
-                                                        [(ngModel)]="field.value">
-                                                    <span></span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </ng-container>
-                                </ng-container>
                             </tab>
                         </ng-container>
                         <ng-container *ngIf="isGranted('Pages.Tenant.Event.Attendees.EditDetails')">
@@ -349,8 +306,48 @@
                                 </div>
                             </tab>
                         </ng-container>
+                        <ng-container *ngIf="allOtherFields?.length">
+                            <tab>
+                                <ng-template tabHeading>
+                                    <span>
+                                        <i class="la la-list"></i>
+                                        {{ l('OtherFields') }}
+                                    </span>
+                                </ng-template>
+                                <ng-container *ngFor="let field of allOtherFields; let i = index">
+                                    <ng-container [ngSwitch]="field.type">
+                                        <div class="form-group row" *ngSwitchCase="'text-field'">
+                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
+                                            <div class="col-lg-6">
+                                                <input type="text" class="form-control" name="otherField-{{ i }}" [(ngModel)]="field.value" maxlength="1200" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group row" *ngSwitchCase="'text-area'">
+                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
+                                            <div class="col-lg-6">
+                                                <textarea class="form-control" name="otherField-{{ i }}" [(ngModel)]="field.value" maxlength="8192"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row" *ngSwitchCase="'hidden-field'">
+                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
+                                            <div class="col-lg-6">
+                                                <input type="text" class="form-control" name="otherField-{{ i }}" [(ngModel)]="field.value" maxlength="1200" />
+                                            </div>
+                                        </div>
+                                        <div class="form-group row" *ngSwitchCase="'checkbox'">
+                                            <label class="col-lg-3 col-form-label">{{ field.key }}</label>
+                                            <div class="col-lg-6">
+                                                <label class="mt-checkbox mt-checkbox-outline">
+                                                    <input type="checkbox" name="otherField-{{ i }}" [(ngModel)]="field.value" />
+                                                    <span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </ng-container>
+                            </tab>
+                        </ng-container>
                     </tabset>
-
                 </div>
                 <div class="modal-footer">
                     <button [disabled]="saving" type="button" class="btn btn-secondary"
