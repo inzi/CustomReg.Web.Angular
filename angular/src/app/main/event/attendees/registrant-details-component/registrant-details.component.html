@@ -246,7 +246,8 @@
             <div class="row">
                 <dt>
                     {{ "PromoCode" | localize }}
-                    <button type="button" class="btn btn-sm btn-secondary btn-icon"
+                    <button type="button" 
+                        class="btn btn-sm btn-secondary btn-icon EditPromoCodeButton"
                         *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Edit') && !editingPromoCode"
                         (click)="editingPromoCode = true"
                         [tooltip]="l('Edit')">

@@ -304,7 +304,8 @@
                                                     </th>
                                                     <th *ngIf="optionalColumns.promoCode">
                                                         <div class="kt-input-icon kt-input-icon--right">
-                                                            <input #promoCodeFilter class="form-control kt-input"
+                                                            <input #promoCodeFilter 
+                                                                class="form-control kt-input PromoCodeFilter"
                                                                 type="text"
                                                                 (input)="registrantsGrid.filter($event.target.value, 'promoCode', 'startsWith')">
                                                             <span *ngIf="promoCodeFilter.value"
