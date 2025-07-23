@@ -1,7 +1,11 @@
 /* Light mode (default) */
 :host ::ng-deep .ngx-charts {
     .tick text,
-    .axis-label {
+    .axis-label,
+    .value-label,
+    .data-label,
+    .bar-label,
+    text {
       fill: #000000;
     }
   }
@@ -10,7 +14,11 @@
   [data-theme="dark"] :host ::ng-deep .ngx-charts,
   .dark-mode :host ::ng-deep .ngx-charts {
     .tick text,
-    .axis-label {
+    .axis-label,
+    .value-label,
+    .data-label,
+    .bar-label,
+    text {
       fill: #ffffff;
     }
   }
