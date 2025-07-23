@@ -255,6 +255,8 @@ export class FormRendererService {
                 return 'memberId';
             case 'phone-other':
                 return this.collectionBinding('otherPhoneNumbers');
+            case 'phone-mobile':
+                return this.collectionBinding('otherPhoneNumbers');
             case 'address-other':
                 return this.collectionBinding('otherAddresses');
             case 'file-upload':

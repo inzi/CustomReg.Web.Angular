@@ -78,6 +78,16 @@ export class EditRegistrantModalComponent extends AppComponentBase {
         this.relationshipToParentRegistrant = registrant.relationshipToParentRegistrant || undefined;
         this.photoBase64 = registrant.photoBase64;
 
+        // Initialize otherPhoneNumbers array with existing phone numbers
+        let otherPhoneNumbers = registrant.otherPhoneNumbers && registrant.otherPhoneNumbers.map(p => new PhoneNumberEditDto({ type: p.type, number: p.phoneNumber.e164 })) || [];
+        
+        // Ensure mobile phone field is always available for attendee portal
+        const hasMobilePhone = otherPhoneNumbers.some(p => p.type === 'Mobile Phone');
+        if (!hasMobilePhone) {
+            otherPhoneNumbers.push(new PhoneNumberEditDto({ type: 'Mobile Phone', number: '' }));
+        }
+
+
         this.registrant = new RegistrantEditDto({
             memberId: registrant.memberId,
             photoId: registrant.photoId,
@@ -101,7 +111,7 @@ export class EditRegistrantModalComponent extends AppComponentBase {
             otherEmailAddresses: registrant.otherEmailAddresses && registrant.otherEmailAddresses.map(e => new EmailAddressEditDto({ type: e.type, emailAddress: e.emailAddress })),
             companyName: registrant.companyName,
             phoneNumber: registrant.phoneNumber && registrant.phoneNumber.e164,
-            otherPhoneNumbers: registrant.otherPhoneNumbers && registrant.otherPhoneNumbers.map(p => new PhoneNumberEditDto({ type: p.type, number: p.phoneNumber.e164 })),
+            otherPhoneNumbers: otherPhoneNumbers,
             address: registrant.address,
             otherAddresses: registrant.otherAddresses,
             notes: registrant.notes,

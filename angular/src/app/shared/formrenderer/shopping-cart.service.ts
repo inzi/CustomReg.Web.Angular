@@ -109,11 +109,34 @@ export class ShoppingCartService {
             if (field.binding.indexOf('products') >= 0) { //special binding case
                 service.calculateShoppingCart();
             } else if (field.binding.indexOf('otherPhoneNumbers') >= 0) { //special binding case
-                let obj = value ? new PhoneNumberEditDto({
-                    type: field.name(),
-                    number: value
-                }) : null;
-                _.set(service.currentRegistrant.boundValues, field.binding, obj);
+                // Handle otherPhoneNumbers as an array
+                if (!service.currentRegistrant.boundValues.otherPhoneNumbers) {
+                    service.currentRegistrant.boundValues.otherPhoneNumbers = [];
+                }
+                
+                // Extract the field type from the field name (e.g., "Mobile Phone", "Work Phone", etc.)
+                let phoneType = field.name();
+                
+                // Find existing phone number of the same type
+                let existingIndex = service.currentRegistrant.boundValues.otherPhoneNumbers.findIndex(p => p.type === phoneType);
+                
+                if (value) {
+                    let phoneNumberDto = new PhoneNumberEditDto({
+                        type: phoneType,
+                        number: value
+                    });
+                    
+                    if (existingIndex >= 0) {
+                        // Update existing phone number
+                        service.currentRegistrant.boundValues.otherPhoneNumbers[existingIndex] = phoneNumberDto;
+                    } else {
+                        // Add new phone number
+                        service.currentRegistrant.boundValues.otherPhoneNumbers.push(phoneNumberDto);
+                    }
+                } else if (existingIndex >= 0) {
+                    // Remove phone number if value is empty/null
+                    service.currentRegistrant.boundValues.otherPhoneNumbers.splice(existingIndex, 1);
+                }
             } else if (field.binding.indexOf('otherAddresses') >= 0) { //special binding case
                 let obj = value ? new AddressEditDto({
                     type: field.name(),
