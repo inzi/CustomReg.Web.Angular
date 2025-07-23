@@ -319,26 +319,37 @@
                                         <div class="form-group row mt-6" *ngSwitchCase="'text-field'">
                                             <label class="col-lg-3 col-form-label">{{ field.key }}</label>
                                             <div class="col-lg-6">
-                                                <input type="text" class="form-control" name="otherField-{{ i }}" [(ngModel)]="field.value" maxlength="1200" />
+                                                <input type="text" class="form-control" 
+                                                    name="otherField-{{ i }}" 
+                                                    [(ngModel)]="field.value" 
+                                                    maxlength="1200" />
                                             </div>
                                         </div>
                                         <div class="form-group row mt-6" *ngSwitchCase="'text-area'">
                                             <label class="col-lg-3 col-form-label">{{ field.key }}</label>
                                             <div class="col-lg-6">
-                                                <textarea class="form-control" name="otherField-{{ i }}" [(ngModel)]="field.value" maxlength="8192"></textarea>
+                                                <textarea class="form-control" name="otherField-{{ i }}" 
+                                                [(ngModel)]="field.value" 
+                                                maxlength="8192">
+                                                </textarea>
                                             </div>
                                         </div>
                                         <div class="form-group row mt-6" *ngSwitchCase="'hidden-field'">
                                             <label class="col-lg-3 col-form-label">{{ field.key }}</label>
                                             <div class="col-lg-6">
-                                                <input type="text" class="form-control" name="otherField-{{ i }}" [(ngModel)]="field.value" maxlength="1200" />
+                                                <input type="text" class="form-control" 
+                                                    name="otherField-{{ i }}" 
+                                                    [(ngModel)]="field.value" 
+                                                    maxlength="1200" />
                                             </div>
                                         </div>
                                         <div class="form-group row mt-6" *ngSwitchCase="'checkbox'">
                                             <label class="col-lg-3 col-form-label">{{ field.key }}</label>
                                             <div class="col-lg-6">
                                                 <label class="mt-checkbox mt-checkbox-outline">
-                                                    <input type="checkbox" name="otherField-{{ i }}" [(ngModel)]="field.value" />
+                                                    <input type="checkbox" name="otherField-{{ i }}" 
+                                                           [checked]="getCheckboxValue(field)" 
+                                                           (change)="setCheckboxValue(field, $event.target.checked)" />
                                                     <span></span>
                                                 </label>
                                             </div>

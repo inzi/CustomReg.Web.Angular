@@ -181,10 +181,10 @@ export class EditRegistrantModalComponent extends AppComponentBase {
         ];
 
         // Filter for fields that are specifically designed to be "other fields"
-        // These are text-field or text-area types that are NOT standard fields
+        // These are text-field, text-area, checkbox, or hidden-field types that are NOT standard fields
         // They will fall through to the default case in nameToBinding and get 'otherFields' binding
         const otherFields = allFormFields.filter(field => 
-            (field.type === 'text-field' || field.type === 'text-area') &&
+            (field.type === 'text-field' || field.type === 'text-area' || field.type === 'checkbox' || field.type === 'hidden-field') &&
             !standardFieldNames.includes(field.name)
         );
 
@@ -197,28 +197,35 @@ export class EditRegistrantModalComponent extends AppComponentBase {
         }
 
         // Create the complete list of other fields
-        const textOtherFields = otherFields.map(field => {
+        const formOtherFields = otherFields.map(field => {
             const existingField = existingFieldsMap.get(field.label || field.text || field.name);
             if (existingField) {
                 return existingField;
             } else {
-                // Create a new field with empty value
+                // Create a new field with appropriate default value based on type
+                let defaultValue = '';
+                if (field.type === 'checkbox') {
+                    defaultValue = 'false'; // Default checkbox to false as string
+                }
+               
                 return new RegistrantOtherFieldDto({
                     key: field.label || field.text || field.name,
-                    value: '',
+                    value: defaultValue,
                     type: field.type
                 });
             }
         });
 
-        // Get existing non-text fields (like checkboxes, hidden fields, etc.)
-        const existingNonTextFields = this.registrant.otherFields ? 
-            this.registrant.otherFields.filter(field => 
-                field.type !== 'text-field' && field.type !== 'text-area'
+        // Get existing fields that are not in the form definition (preserve any custom fields)
+        const existingFieldsNotInForm = this.registrant.otherFields ? 
+            this.registrant.otherFields.filter(existingField => 
+                !otherFields.some(formField => 
+                    (formField.label || formField.text || formField.name) === existingField.key
+                )
             ) : [];
 
-        // Combine text fields with existing non-text fields
-        this.allOtherFields = [...textOtherFields, ...existingNonTextFields];
+        // Combine form fields with existing fields not in form
+        this.allOtherFields = [...formOtherFields, ...existingFieldsNotInForm];
 
         // Update the registrant's otherFields to include all fields
         this.registrant.otherFields = this.allOtherFields;
@@ -269,5 +276,19 @@ export class EditRegistrantModalComponent extends AppComponentBase {
         this.exhibitingCompanyId = undefined;
         this.exhibitingCompanyCompanyName = undefined;
         this.editExhibitingCompanyEnabled = false;
+    }
+
+    // Helper method to get boolean value for checkbox fields
+    getCheckboxValue(field: RegistrantOtherFieldDto): boolean {
+        if (field.type === 'checkbox') {
+            return field.value === 'true';
+        }
+        return false;
+    }
+    // Helper method to set boolean value for checkbox fields
+    setCheckboxValue(field: RegistrantOtherFieldDto, value: boolean): void {
+        if (field.type === 'checkbox') {
+            field.value = value.toString();
+        }
     }
 }
