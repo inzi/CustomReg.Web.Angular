@@ -1,14 +1,16 @@
 <div [@routerTransition]>
     <sub-header [title]="'Show Analysis Report' | localize">
         <div role="actions">
-            <button type="button" class="btn btn-secondary btn-icon" *ngIf="selectedDefinition" (click)="deleteDefinition(selectedDefinition)">
-                <i class="la la-trash"></i>
-            </button>
 
             <div class="d-flex align-items-center">
+                <!-- Delete Definition Button -->
+                <button type="button" class="btn btn-secondary btn-icon" *ngIf="selectedDefinition" (click)="deleteDefinition(selectedDefinition)">
+                    <i class="la la-trash"></i>
+                </button>
+
                 <!-- Saving/Loading Stuff-->
                 <div class="btn-group" dropdown>
-                    <button id="button-basic" dropdownToggle type="button" class="btn btn-secondary dropdown-toggle" aria-controls="dropdown-basic">
+                    <button id="button-basic" dropdownToggle type="button" class="btn btn-secondary dropdown-toggle ms-2" aria-controls="dropdown-basic">
                         {{ selectedDefinition || 'Load' | localize }}
                         <span class="caret"></span>
                     </button>
