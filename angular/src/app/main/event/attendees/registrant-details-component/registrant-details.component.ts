@@ -169,7 +169,7 @@ export class RegistrantDetailsComponent extends AppComponentBase implements OnIn
                 if (isConfirmed) {
                     this._registrantService.deleteRegistrant(this.registrantDetails.id, undefined)
                         .subscribe(() => {
-                            this.notify.success('DeletedSuccessfully');
+                            this.notify.success(this.l('DeletedSuccessfully'));
                             this.registrantDetails = null;
                             this.onDeleted.emit();
                         });
