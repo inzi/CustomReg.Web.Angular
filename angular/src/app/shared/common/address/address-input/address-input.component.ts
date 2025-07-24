@@ -19,9 +19,11 @@ import { Subscription } from 'rxjs';
 //country list overrides
 countries.find(c => c.iso === 'TW').name = 'Taiwan';
 
-//prepend USA and Canada
+//prepend USA, Canada, and Australia
+countries.unshift(countries.find(c => c.iso === 'AU'));
 countries.unshift(countries.find(c => c.iso === 'CA'));
 countries.unshift(countries.find(c => c.iso === 'US')); 
+
 
 
 
