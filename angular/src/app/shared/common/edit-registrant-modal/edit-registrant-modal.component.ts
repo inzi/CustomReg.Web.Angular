@@ -254,11 +254,23 @@ export class EditRegistrantModalComponent extends AppComponentBase {
             (this.registrant.credentials ? ', ' + this.registrant.credentials : '');
     }
 
+    // Helper method to filter out empty phone numbers
+    private filterEmptyPhoneNumbers(): void {
+        if (this.registrant.otherPhoneNumbers && this.registrant.otherPhoneNumbers.length > 0) {
+            this.registrant.otherPhoneNumbers = this.registrant.otherPhoneNumbers.filter(
+                phone => phone.number && phone.number.trim() !== ''
+            );
+        }
+    }
+
     save(): void {
         // Ensure otherFields is synchronized with allOtherFields
         if (this.allOtherFields && this.allOtherFields.length > 0) {
             this.registrant.otherFields = this.allOtherFields;
         }
+
+        // Filter out empty phone numbers to prevent backend validation errors
+        this.filterEmptyPhoneNumbers();
         
         this.saving = true;
         //this._registrantService.putRegistrant(this.eventId, this.registrantId, this.registrant, this.exhibitingCompanyId, this.parentRegistrantId, this.relationshipToParentRegistrant)
