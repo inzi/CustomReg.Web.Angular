@@ -121,9 +121,13 @@
                                             styleClass="table table-hover" 
                                             [sortField]="'creationTime'"
                                             [sortOrder]="-1"
-                                            [lazy]="true" (onLazyLoad)="getRegistrantsLazy($event)" [paginator]="true"
-                                            [responsive]="true" [filterDelay]="600"
-                                            (onFilter)="selectedRegistrant = null" [rows]="rows"
+                                            [lazy]="true" 
+                                            (onLazyLoad)="getRegistrantsLazy($event, undefined)" 
+                                            [paginator]="true"
+                                            [responsive]="true" 
+                                            [filterDelay]="600"
+                                            (onFilter)="selectedRegistrant = null" 
+                                            [rows]="rows"
                                             [totalRecords]="totalRecords"
                                             [loading]="(loading$ | async) || loadingRegistrant">
                                             <ng-template pTemplate="header">

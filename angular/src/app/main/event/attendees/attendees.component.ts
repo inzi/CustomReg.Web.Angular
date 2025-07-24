@@ -140,11 +140,13 @@ export class AttendeesComponent extends AppComponentBase implements OnInit, OnDe
 
     refresh() {
         if (this.lazyRefreshEvent) {
-            this.getRegistrantsLazy(this.lazyRefreshEvent);
+            // Store the currently selected registrant ID before refreshing
+            const selectedRegistrantId = this.selectedRegistrant && this.selectedRegistrant.id;
+            this.getRegistrantsLazy(this.lazyRefreshEvent, selectedRegistrantId);
         }
     }
 
-    getRegistrantsLazy(event: LazyLoadEvent) {
+    getRegistrantsLazy(event: LazyLoadEvent, previouslySelectedRegistrantId?: string) {
         this.lazyRefreshEvent = event;
         this.loading.next(true);
 
@@ -173,7 +175,19 @@ export class AttendeesComponent extends AppComponentBase implements OnInit, OnDe
             .subscribe(result => {
                 this.registrants = result.items;
                 this.totalRecords = result.totalCount;
-                if (this.registrants.length === 1) {
+                
+                // If we had a previously selected registrant, check if it still exists in the results
+                if (previouslySelectedRegistrantId) {
+                    const stillExists = this.registrants.some(r => r.id === previouslySelectedRegistrantId);
+                    if (!stillExists) {
+                        // The selected registrant was deleted, clear the selection
+                        this.selectedRegistrant = null;
+                        // Clear the URL for deep linking
+                        const url = this.router.createUrlTree(['attendees'], { relativeTo: this.route.parent }).toString();
+                        this.location.go(url);
+                    }
+                } else if (this.registrants.length === 1) {
+                    // Only auto-select if there's exactly one registrant and no previous selection
                     this.selectedRegistrant = this.registrants[0];
                 }
             });
