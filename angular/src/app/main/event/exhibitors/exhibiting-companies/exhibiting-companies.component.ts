@@ -39,12 +39,18 @@ export class ExhibitingCompaniesComponent extends AppComponentBase implements Af
         this.editExhibitingCompanyModal.show();
     }
 
-    getExhibitingCompanies(): void {
+    getExhibitingCompanies(preserveSelection?: ExhibitingCompanyListDto): void {
         this.loading.next(true);
 
         this._exhibitingCompanyService.getExhibitingCompanies(this.event.id, undefined, '', 5000, 0)
             .subscribe((result) => {
                 this.exhibitingCompanies = result.items;
+
+                // Preserve selection if provided
+                if (preserveSelection) {
+                    this.selectedCompany = this.exhibitingCompanies.find(x => x.id === preserveSelection.id);
+                }
+                
                 this.loading.next(false);
             });
     }

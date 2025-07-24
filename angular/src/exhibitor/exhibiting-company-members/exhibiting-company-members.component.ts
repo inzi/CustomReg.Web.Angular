@@ -14,7 +14,7 @@ export class ExhibitingCompanyMembersComponent extends AppComponentBase implemen
 
     loading = false;
 
-    //pass in one of these
+    // pass in one of these
     @Input() exhibitingCompany: ExhibitingCompanyListDto;
     @Input() exhibitingCompanyDetails: ExhibitingCompanyDetailsDto;
 
@@ -74,6 +74,7 @@ export class ExhibitingCompanyMembersComponent extends AppComponentBase implemen
                         .subscribe(() => {
                             this.notify.success('DeletedSuccessfully');
                             this.getExhibitingCompanyDetails();
+                            this.onModified.emit(this.exhibitingCompany);
                         });
                 }
             }
@@ -82,7 +83,7 @@ export class ExhibitingCompanyMembersComponent extends AppComponentBase implemen
 
     canPrint(): boolean {
         return this.permission.isGranted('Pages.Tenant.Event.Attendees.CanAlwaysPrint') ||
-                this.permission.isGranted('Pages.Tenant.Event.Exhibitors'); //exhibitor portal wont have this permission;
+                this.permission.isGranted('Pages.Tenant.Event.Exhibitors'); // exhibitor portal wont have this permission;
     }
 
     constructor(
@@ -95,7 +96,7 @@ export class ExhibitingCompanyMembersComponent extends AppComponentBase implemen
 
     boothStaffAdded() {
         this.getExhibitingCompanyDetails();
-        this.onModified.emit(null);
+        this.onModified.emit(this.exhibitingCompany);
     }
 
     get showCompanyName() {
@@ -104,7 +105,7 @@ export class ExhibitingCompanyMembersComponent extends AppComponentBase implemen
         this.exhibitingCompanyDetails.allotmentsWithRegistrants
             .some(a => a.registrants
                 .some(r => r.companyName &&
-                        r.companyName.localeCompare(this.exhibitingCompanyDetails.companyName) < 0)); //if any registrant has a different company name
+                    r.companyName.localeCompare(this.exhibitingCompanyDetails.companyName) < 0)); // if any registrant has a different company name
     }
 
 }

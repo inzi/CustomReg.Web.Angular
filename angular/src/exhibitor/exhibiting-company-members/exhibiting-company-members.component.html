@@ -8,10 +8,14 @@
             <h3>
                 <span *ngIf="showCompanyNameInHeader; else simpleHeader">
                     {{l("StaffMembersFor")}}
-                    <span>{{exhibitingCompany?.companyName}}</span>
+                    <span>
+                        {{exhibitingCompany?.companyName}}
+                    </span>
                 </span>
                 <ng-template #simpleHeader>
-                    <span>{{l("StaffMembers")}}</span>
+                    <span>
+                        {{l("StaffMembers")}}
+                    </span>
                 </ng-template>
             </h3>
             &nbsp;
@@ -43,20 +47,18 @@
             </div>
 
             <div *ngFor="let allotmentWithRegistrants of exhibitingCompanyDetails.allotmentsWithRegistrants">
-                <h3>{{allotmentWithRegistrants.exhibitingCompanyAllotment.name}}</h3>
+                <h3>
+                    {{allotmentWithRegistrants.exhibitingCompanyAllotment.name}}
+                </h3>
                 <div *ngIf="allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.freeItems > 0">
                     <progressbar *ngIf="allotmentWithRegistrants.freeRegistrantsCount; else noFreeProgress"
                         class="progress progress-striped" [value]="allotmentWithRegistrants.freeRegistrantsCount"
                         [max]="allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.freeItems" [type]="'info'">
-                        {{allotmentWithRegistrants.freeRegistrantsCount}} /
-                        {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.freeItems}}
-                        Free
+                        {{allotmentWithRegistrants.freeRegistrantsCount}} / {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.freeItems}} Free
                     </progressbar>
                     <ng-template #noFreeProgress>
                         <div class="badge badge-secondary">
-                            {{allotmentWithRegistrants.freeRegistrantsCount}} /
-                            {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.freeItems}}
-                            Free
+                            {{allotmentWithRegistrants.freeRegistrantsCount}} / {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.freeItems}} Free
                         </div>
                     </ng-template>
                 </div>
@@ -65,31 +67,37 @@
                         class="progress progress-striped" [value]="allotmentWithRegistrants.paidRegistrantsCount"
                         [max]="allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum"
                         [type]="'success'">
-                        {{allotmentWithRegistrants.paidRegistrantsCount}} /
-                        {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum}}
-                        Purchased
+                        {{allotmentWithRegistrants.paidRegistrantsCount}} / {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum}} Purchased
                     </progressbar>
                     <ng-template #noPaidProgress>
                         <div class="badge badge-secondary">
-                            {{allotmentWithRegistrants.paidRegistrantsCount}} /
-                            {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum}}
-                            Purchased
+                            {{allotmentWithRegistrants.paidRegistrantsCount}} / {{allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum}} Purchased
                         </div>
                     </ng-template>
                 </div>
                 <div class="badge"
                     *ngIf="allotmentWithRegistrants.exhibitingCompanyAllotment.allotment.purchaseMaximum === null"
                     [class.badge-success]="allotmentWithRegistrants.paidRegistrantsCount"
-                    [class.badge-secondary]="!allotmentWithRegistrants.paidRegistrantsCount">
+                    [class.badge-secondary]="!allotmentWithRegistrants.paidRegistrantsCount"
+                    style="height: 30px;
+                      line-height: 20px;
+                      text-shadow: 1px 1px 2px rgba(0,0,0,1); 
+                      color: white;">
                     <!-- unlimited purchase case -->
-                    {{allotmentWithRegistrants.paidRegistrantsCount}}
-                    Purchased
+                    {{allotmentWithRegistrants.paidRegistrantsCount}} Purchased
                 </div>
 
 
-                <div *ngIf="allotmentWithRegistrants.registrants.length === 0" class="alert alert-secondary">
-                    <h4 class="block">{{l("NoStaff")}}</h4>
-                    <p> {{l("NoStaffInstructions")}} </p>
+                <div *ngIf="allotmentWithRegistrants.registrants.length === 0" class="alert alert-secondary" 
+                  style="display: flex; 
+                   flex-direction: column; 
+                   align-items: center;">
+                    <div class="mb-3" style="font-size: 1.5rem; font-weight: 500;">
+                        {{l("NoStaff")}}
+                    </div>
+                    <div>
+                        {{l("NoStaffInstructions")}}
+                    </div>
                 </div>
 
                 <div *ngIf="allotmentWithRegistrants.registrants.length > 0">
@@ -224,6 +232,8 @@
 </div>
 
 <add-exhibitor-modal #addExhibitorModal [eventId]="exhibitingCompanyDetails?.eventId"
-    [exhibitingCompany]="exhibitingCompanyDetails" (modalSave)="boothStaffAdded()"></add-exhibitor-modal>
+    [exhibitingCompany]="exhibitingCompanyDetails" (modalSave)="boothStaffAdded()">
+</add-exhibitor-modal>
 <app-edit-registrant-modal #editRegistrantModal [eventId]="exhibitingCompanyDetails?.eventId"
-    (modalSave)="getExhibitingCompanyDetails()" [title]="l('EditStaffMember')"></app-edit-registrant-modal>
+    (modalSave)="getExhibitingCompanyDetails()" [title]="l('EditStaffMember')">
+</app-edit-registrant-modal>
