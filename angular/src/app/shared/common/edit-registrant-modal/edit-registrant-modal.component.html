@@ -227,7 +227,7 @@
                                                 class="btn btn-secondary w-100">
                                                 <i class="la la-upload"></i> Upload Photo</button>
                                             <edit-registrant-photo-modal #editPhotoModal name="photo"
-                                                [(ngModel)]="registrant.photoId" (ngModelChange)="save()">
+                                                [(ngModel)]="registrant.photoId" (ngModelChange)="onPhotoChange($event)">
                                             </edit-registrant-photo-modal>
                                         </div>
                                     </div>

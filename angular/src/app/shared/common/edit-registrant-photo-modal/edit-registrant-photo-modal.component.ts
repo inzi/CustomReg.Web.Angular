@@ -125,7 +125,7 @@ export class EditRegistrantPhotoModalComponent extends AppComponentBase implemen
             const resp = <IAjaxResponse>JSON.parse(response);
             if (resp.success) {
                 let binaryObjectId = resp.result;
-                this.onChange(binaryObjectId);
+                this.onChange(binaryObjectId.toString());
                 this.close();
             } else {
                 this.message.error(resp.error.message);

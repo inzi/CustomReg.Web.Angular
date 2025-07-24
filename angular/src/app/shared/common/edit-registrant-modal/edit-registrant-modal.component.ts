@@ -283,6 +283,25 @@ export class EditRegistrantModalComponent extends AppComponentBase {
             });
     }
 
+    onPhotoChange(photoId: string): void {
+        this.registrant.photoId = photoId ? photoId.toString() : null;
+        this._registrantService.putRegistrant(this.eventId, this.registrantId, this.exhibitingCompanyId, this.parentRegistrantId, this.relationshipToParentRegistrant, this.registrant)
+            .pipe(finalize(() => this.saving = false))
+            .subscribe(result => {
+                this.notify.info(this.l('SavedSuccessfully'));
+                this.refreshRegistrantData();
+                this.modalSave.emit(result);
+            });
+    }
+
+    private refreshRegistrantData(): void {
+        this._registrantService.getRegistrant(this.registrantId)
+            .subscribe(result => {
+                this.photoBase64 = result.photoBase64;
+            });
+    }
+
+
     close(): void {
         this.modal.hide();
         this.active = false;
