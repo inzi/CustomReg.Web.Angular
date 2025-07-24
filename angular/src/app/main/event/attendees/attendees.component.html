@@ -5,7 +5,8 @@
             <div class="btn-group" dropdown *ngIf="isGranted('Pages.Tenant.Event.Attendees.BulkImport')">
                 <button dropdownToggle type="button" class="btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle me-1"
                     data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
+                    <i class="far fa-file-excel"></i> 
+                    {{"ExcelOperations" | localize}}
                 </button>
                 <div class="dropdown-menu dropdown-menu-right dropdown-excel-operations" *dropdownMenu>
                     <!-- <a class="dropdown-item" id="ExportRegistrantsToExcelButton" (click)="exportToExcel()"
@@ -115,7 +116,8 @@
                                     </div>
                                     <div class="row">
 
-                                        <p-table #registrantsGrid [value]="registrants" selectionMode="single"
+                                        <p-table #registrantsGrid [value]="registrants" 
+                                            selectionMode="single"
                                             [selection]="selectedRegistrant"
                                             (selectionChange)="selectedRegistrantChange($event)"
                                             styleClass="table table-hover" 
@@ -388,7 +390,9 @@
                                                 <tr *ngIf="!(loading$ | async)">
                                                     <td colspan="4">
                                                         <div class="alert alert-info">
-                                                            <h4>{{l("No Attendees Found")}}</h4>
+                                                            <h4>
+                                                                {{l("No Attendees Found")}}
+                                                            </h4>
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -408,9 +412,12 @@
                                         <i class="la la-user-plus"></i>
                                     </span>
                                     <h3 class="kt-portlet__head-title">
-                                        {{selectedRegistrant.relationshipToParentRegistrant}} of <a
+                                        {{selectedRegistrant.relationshipToParentRegistrant}} of 
+                                        <a
                                             [routerLink]="['/app/main/event/', event.id, 'attendees', selectedRegistrant.parentRegistrantId]"
-                                            class="kt-link ml-2">{{selectedRegistrant?.parentRegistrantFullName}}</a>
+                                            class="kt-link ml-2">
+                                            {{selectedRegistrant?.parentRegistrantFullName}}
+                                        </a>
                                     </h3>
                                 </div>
                             </div>
@@ -424,7 +431,9 @@
                                         </span>
                                         <h3 class="kt-portlet__head-title">
                                             {{selectedRegistrant.guests.length > 1 ? l("Guests") : l("Guest")}}
-                                            <small>({{selectedRegistrant?.guests?.length}})</small>
+                                            <small>
+                                                ({{selectedRegistrant?.guests?.length}})
+                                            </small>
                                         </h3>
                                     </span>
                                 </div>
@@ -438,14 +447,18 @@
                                             {{guest.firstName}}
                                             {{guest.lastName}}
                                             <span
-                                                class="badge badge-secondary ml-2">{{guest.relationshipToParentRegistrant}}</span>
+                                                class="badge badge-secondary ml-2">
+                                                {{guest.relationshipToParentRegistrant}}
+                                            </span>
                                         </a>
                                     </li>
                                     <li class="list-group-item">
                                         <button class="btn btn-sm btn-default btn-rounded"
                                             *ngIf="isGranted('Pages.Tenant.Event.Attendees.Create')"
                                             (click)="registrantDetails.addGuest()">
-                                            <i class="la la-user-plus"></i>{{l("AddGuest")}}</button>
+                                            <i class="la la-user-plus"></i>
+                                            {{l("AddGuest")}}
+                                        </button>
                                     </li>
                                 </ul>
                             </div>
@@ -460,9 +473,8 @@
                                         <h3 class="kt-portlet__head-title">
                                             {{l("Exhibitor")}}
                                             <a [routerLink]="['/app/main/event/', event.id, 'exhibitors', selectedRegistrant.exhibitingCompanyId]"
-                                                class="kt-link ml-2">{{selectedRegistrant.exhibitingCompanyCompanyName
-                                                ||
-                                                'Company'}} 
+                                                class="kt-link ml-2">
+                                                {{selectedRegistrant.exhibitingCompanyCompanyName || 'Company'}} 
                                             </a>
                                         </h3>
                                     </span>
@@ -473,9 +485,12 @@
                             *ngIf="selectedRegistrant?.groupRegistrationId"
                             (modified)="registrantDetails.getRegistrant()">
                         </app-group-details>
-                        <registrant-details #registrantDetails [hidden]="!selectedRegistrant"
-                            [registrant]="selectedRegistrant" (onModified)="modified($event)"
-                            (onDeleted)="refresh()"></registrant-details>
+                        <registrant-details #registrantDetails 
+                            [hidden]="!selectedRegistrant"
+                            [registrant]="selectedRegistrant" 
+                            (onModified)="modified($event)"
+                            (onDeleted)="refresh()">
+                        </registrant-details>
                     </div>
                 </div>
             </div>
