@@ -18,6 +18,40 @@ import { Subscription } from 'rxjs';
 
 //country list overrides
 countries.find(c => c.iso === 'TW').name = 'Taiwan';
+countries.find((c) => c.iso === 'AU').states = [
+    {
+        iso: 'ACT',
+        name: 'Australian Capital Territory',
+    },
+    {
+        iso: 'NSW',
+        name: 'New South Wales',
+    },
+    {
+        iso: 'NT',
+        name: 'Northern Territory',
+    },
+    {
+        iso: 'QLD',
+        name: 'Queensland',
+    },
+    {
+        iso: 'SA',
+        name: 'South Australia',
+    },
+    {
+        iso: 'TAS',
+        name: 'Tasmania',
+    },
+    {
+        iso: 'VIC',
+        name: 'Victoria',
+    },
+    {
+        iso: 'WA',
+        name: 'Western Australia',
+    },
+];
 
 //prepend USA, Canada, and Australia
 countries.unshift(countries.find(c => c.iso === 'AU'));
