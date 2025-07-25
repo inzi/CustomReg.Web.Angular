@@ -11,18 +11,18 @@ import { map, tap } from 'rxjs/operators';
 @Component({
     selector: 'add-exhibitor-modal',
     templateUrl: './add-exhibitor-modal.component.html',
-    styleUrls: ['./add-exhibitor-modal.component.css']
+    styleUrls: ['./add-exhibitor-modal.component.css'],
 })
 export class AddExhibitorModalComponent extends AppComponentBase implements OnChanges {
 
     @Input() eventId: number;
     @Input() exhibitingCompany: ExhibitingCompanyDetailsDto;
 
-    @ViewChild('addModal') modal: ModalDirective;
+    @ViewChild('addModal', { static: false }) modal: ModalDirective;
 
     formId: string = null;
 
-    @ViewChild('addExhibitorForm') addExhibitorForm: RenderFormComponent;
+    @ViewChild('addExhibitorForm', { static: false }) addExhibitorForm: RenderFormComponent;
 
     @Output() modalSave: EventEmitter<any> = new EventEmitter<any>();
 
@@ -30,24 +30,20 @@ export class AddExhibitorModalComponent extends AppComponentBase implements OnCh
     loading = false;
     saving = false;
 
-    constructor(
-        injector: Injector,
-        private _eventService: EventServiceProxy
-    ) {
+    constructor(injector: Injector, private _eventService: EventServiceProxy) {
         super(injector);
     }
 
     ngOnChanges() {
         if (this.eventId) {
-            this.tryToGetCreateExhibitorForm(this.eventId).subscribe(_ => _); //prefetch this
+            this.tryToGetCreateExhibitorForm(this.eventId).subscribe((_) => _); //prefetch this
         }
     }
 
     tryToGetCreateExhibitorForm(eventId: number): Observable<string> {
-        return this._eventService.getFormByType(eventId, FormType.CreateExhibitor)
-            .pipe(
-                map(form => form.id),
-                tap(formId => this.formId = formId)
+        return this._eventService.getFormByType(eventId, FormType.CreateExhibitor).pipe(
+            map((form) => form.id),
+            tap((formId) => (this.formId = formId))
             );
     }
 
@@ -56,7 +52,7 @@ export class AddExhibitorModalComponent extends AppComponentBase implements OnCh
             this.active = true;
             this.modal.show();
         } else {
-            this.tryToGetCreateExhibitorForm(this.eventId).subscribe(formId => {
+            this.tryToGetCreateExhibitorForm(this.eventId).subscribe((formId) => {
                 if (formId) {
                     this.active = true;
                     this.modal.show();
@@ -71,13 +67,11 @@ export class AddExhibitorModalComponent extends AppComponentBase implements OnCh
         if (this.addExhibitorForm && this.addExhibitorForm.completed) {
             this.addExhibitorForm.reset();
         } else {
-            this.message.confirm('You will lose all data on this form.','',
-                isConfirmed => {
-                    if (isConfirmed) {
-                        this.addExhibitorForm.reset();
-                    }
+            this.message.confirm('You will lose all data on this form.','', isConfirmed => {
+                if (isConfirmed) {
+                    this.addExhibitorForm.reset();
                 }
-            );
+            });
         }
     }
 
@@ -86,17 +80,16 @@ export class AddExhibitorModalComponent extends AppComponentBase implements OnCh
             this.addExhibitorForm.reset();
             this.active = false;
             this.modal.hide();
+            this.modalSave.emit();
         } else {
-            this.message.confirm('You will lose all data on this form.','',
-                isConfirmed => {
-                    this.addExhibitorForm.reset();
-                    if (isConfirmed) {
-                        this.active = false;
-                        this.modal.hide();
-                    }
+            this.message.confirm('You will lose all data on this form.','', isConfirmed => {
+                this.addExhibitorForm.reset();
+                if (isConfirmed) {
+                    this.active = false;
+                    this.modal.hide();
+                    this.modalSave.emit();
                 }
-            );
+            });
         }
     }
-
 }

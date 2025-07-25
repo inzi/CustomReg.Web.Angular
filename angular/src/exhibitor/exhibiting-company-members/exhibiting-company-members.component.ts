@@ -103,7 +103,7 @@ export class ExhibitingCompanyMembersComponent extends AppComponentBase implemen
         setTimeout(() => {
             this.getExhibitingCompanyDetails();
             this.onModified.emit(this.exhibitingCompany);
-        }, 1000);
+        }, 50);
     }
 
     get showCompanyName() {

@@ -123,6 +123,12 @@ export class ExhibitingCompanyService {
     }
 
     calculateAllotmentsUsed() {
+        // we should only do this if if the shopping cart is being commited
+
+        // console.log(
+        //     'calculateAllotmentsUsed - update the allotments used count for each allotment based on the shopping cart sales'
+        // );
+
         this.allotments.forEach(allotment => {
             allotment.allotmentsUsed = allotment.originalAllotmentsUsed +
                 this.shoppingCart.allSales
