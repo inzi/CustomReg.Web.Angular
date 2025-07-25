@@ -9,3 +9,27 @@ th {
 .table {
     border: 1px solid var(--kt-border-color);
 }
+
+/* Custom totals row styling */
+.totals-row {
+    background-color: #ccecfd;
+    color: #000000;
+    border-color: #b8d4e4;
+}
+
+.totals-row:hover {
+    background-color: #bddaea;
+    color: #000000;
+}
+
+/* Dark theme overrides for totals rows */
+[data-theme=dark] .totals-row {
+    background-color: #2b2b40 !important;
+    color: #ffffff !important;
+    border-color: #323248 !important;
+}
+
+[data-theme=dark] .totals-row:hover {
+    background-color: #323248 !important;
+    color: #ffffff !important;
+}
