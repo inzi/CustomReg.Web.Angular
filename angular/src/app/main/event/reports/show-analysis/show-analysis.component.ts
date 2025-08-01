@@ -93,7 +93,13 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
     private defaultHideEmptyColumns = false;
 
     // Cache for expensive calculations
-    private _displayItemsCache: { name: string; pricePoint?: number; isTotalRow?: boolean; isSelection?: boolean }[] = [];
+    private _displayItemsCache: { name: string; 
+        pricePoint?: number; 
+        isTotalRow?: boolean; 
+        isSelection?: boolean; 
+        isPackagesTotal?: boolean;
+        isSelectionsTotal?: boolean 
+      }[] = [];
     private _filteredWeeklyDataCache: TimeData[] = [];
     private _lastFilterState = '';
 
@@ -462,8 +468,8 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
             });
         });
 
-        // Combine both sets while maintaining original order
-        return Array.from(new Set([...allPackages, ...Array.from(packagesWithData)]));
+        // Combine both sets and sort alphabetically
+        return Array.from(new Set([...allPackages, ...Array.from(packagesWithData)])).sort();
     }
 
     onColumnVisibilityChange() {
@@ -546,7 +552,7 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
 
                 const row = [`"${item.isTotalRow ? item.name + ' Total' : item.name}"`];
                 if (this.pricePointsExpanded) {
-                    row.push(`"${item.isTotalRow ? '' : formatter.format(item.pricePoint)}"`);
+                    row.push(`"${item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal ? '' : formatter.format(item.pricePoint)}"`);
                 }
 
                 // Add data for each time period
@@ -733,7 +739,7 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
 
                     const row = [`"${item.isTotalRow ? item.name + ' Total' : item.name}"`];
                     if (this.pricePointsExpanded) {
-                        row.push(`"${item.isTotalRow ? '' : formatter.format(item.pricePoint)}"`);
+                        row.push(`"${item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal ? '' : formatter.format(item.pricePoint)}"`);
                     }
 
                     // Add data for each time period
@@ -846,8 +852,8 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
 
         if (week && week.packages) {
             this.getDisplayItems().forEach(item => {
-                // Skip total rows when calculating totals
-                if (!item.isTotalRow) {
+                // Skip total rows, packages total row, and selections total row when calculating totals
+                if (!item.isTotalRow && !item.isPackagesTotal && !item.isSelectionsTotal) {
                     count += this.getDataPoint(week, item, 'count');
                     revenue += this.getDataPoint(week, item, 'revenue');
                     discounts += this.getDataPoint(week, item, 'discounts');
@@ -1106,13 +1112,13 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
         return this._filteredWeeklyDataCache;
     }
 
-    getDisplayItems(): { name: string; pricePoint?: number; isTotalRow?: boolean; isSelection?: boolean }[] {
+    getDisplayItems(): { name: string; pricePoint?: number; isTotalRow?: boolean; isSelection?: boolean; isPackagesTotal?: boolean; isSelectionsTotal?: boolean }[] {
         const currentState = this.getFilterState();
         if (currentState === this._lastFilterState && this._displayItemsCache.length > 0) {
             return this._displayItemsCache;
         }
 
-        const displayItems: { name: string; pricePoint?: number; isTotalRow?: boolean; isSelection?: boolean }[] = [];
+        const displayItems: { name: string; pricePoint?: number; isTotalRow?: boolean; isSelection?: boolean; isPackagesTotal?: boolean; isSelectionsTotal?: boolean }[] = [];
         const uniquePackages = this.getUniquePackages();
 
         uniquePackages.forEach((pkgName) => {
@@ -1152,6 +1158,17 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
                 displayItems.push({ name: pkgName });
             }
         });
+
+        // Add Packages Total row after all packages but before selections
+        if (uniquePackages.length > 0) {
+            displayItems.push({
+                name: 'Packages Totals',
+                pricePoint: null,
+                isTotalRow: false,
+                isSelection: false,
+                isPackagesTotal: true
+            });
+        }
 
         // Get all selections from the event, even if they have no sales.
         const allSelections = this.allSelections || [];
@@ -1212,13 +1229,127 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
             }
         });
 
+        // Add Selections Total row after all selections
+        if (uniqueSelections.length > 0) {
+            displayItems.push({
+                name: 'Selections Totals',
+                pricePoint: null,
+                isTotalRow: false,
+                isSelection: false,
+                isPackagesTotal: false,
+                isSelectionsTotal: true
+            });
+        }
+
         this._displayItemsCache = displayItems;
         return displayItems;
     }
 
-    getDataPoint(week: TimeData, item: { name: string; pricePoint?: number; isTotalRow?: boolean; isSelection?: boolean }, dataType: 'count' | 'revenue' | 'discounts'): number {
+    // New method to calculate totals for all packages
+    getPackagesTotal(week: TimeData, dataType: 'count' | 'revenue' | 'discounts'): number {
+        if (!week || !week.packages) {
+            return 0;
+        }
+
+        let total = 0;
+        Object.values(week.packages).forEach((pkgData) => {
+            if (this.pricePointsExpanded) {
+                // When drill down is active, sum up all price points for all packages
+                if (pkgData.pricePoints && typeof pkgData.pricePoints === 'object') {
+                    Object.values(pkgData.pricePoints).forEach((pricePointData) => {
+                        if (typeof pricePointData === 'object' && pricePointData !== null) {
+                            switch (dataType) {
+                                case 'count':
+                                    total += typeof pricePointData.count === 'number' ? pricePointData.count : 0;
+                                    break;
+                                case 'revenue':
+                                    total += typeof pricePointData.totalRevenue === 'number' ? pricePointData.totalRevenue : 0;
+                                    break;
+                                case 'discounts':
+                                    total += typeof pricePointData.totalDiscounts === 'number' ? pricePointData.totalDiscounts : 0;
+                                    break;
+                            }
+                        }
+                    });
+                }
+            } else {
+                // When drill down is not active, use the package totals
+                switch (dataType) {
+                    case 'count':
+                        total += typeof pkgData.count === 'number' ? pkgData.count : 0;
+                        break;
+                    case 'revenue':
+                        total += typeof pkgData.totalRevenue === 'number' ? pkgData.totalRevenue : 0;
+                        break;
+                    case 'discounts':
+                        total += typeof pkgData.totalDiscounts === 'number' ? pkgData.totalDiscounts : 0;
+                        break;
+                }
+            }
+        });
+
+        return total;
+    }
+
+    // New method to calculate totals for all selections
+    getSelectionsTotal(week: TimeData, dataType: 'count' | 'revenue' | 'discounts'): number {
+        if (!week || !week.selections) {
+            return 0;
+        }
+
+        let total = 0;
+        Object.values(week.selections).forEach((selectionData) => {
+            if (this.pricePointsExpanded) {
+                // When drill down is active, sum up all price points for all selections
+                if (selectionData.pricePoints && typeof selectionData.pricePoints === 'object') {
+                    Object.values(selectionData.pricePoints).forEach((pricePointData) => {
+                        if (typeof pricePointData === 'object' && pricePointData !== null) {
+                            switch (dataType) {
+                                case 'count':
+                                    total += typeof pricePointData.count === 'number' ? pricePointData.count : 0;
+                                    break;
+                                case 'revenue':
+                                    total += typeof pricePointData.totalRevenue === 'number' ? pricePointData.totalRevenue : 0;
+                                    break;
+                                case 'discounts':
+                                    total += typeof pricePointData.totalDiscounts === 'number' ? pricePointData.totalDiscounts : 0;
+                                    break;
+                            }
+                        }
+                    });
+                }
+            } else {
+                // When drill down is not active, use the selection totals
+                switch (dataType) {
+                    case 'count':
+                        total += typeof selectionData.count === 'number' ? selectionData.count : 0;
+                        break;
+                    case 'revenue':
+                        total += typeof selectionData.totalRevenue === 'number' ? selectionData.totalRevenue : 0;
+                        break;
+                    case 'discounts':
+                        total += typeof selectionData.totalDiscounts === 'number' ? selectionData.totalDiscounts : 0;
+                        break;
+                }
+            }
+        });
+
+        return total;
+    }
+
+    getDataPoint(week: TimeData, item: { name: string; pricePoint?: number; isTotalRow?: boolean; isSelection?: boolean; isPackagesTotal?: boolean; isSelectionsTotal?: boolean }, dataType: 'count' | 'revenue' | 'discounts'): number {
         if (!week || !item) {
             return 0;
+        }
+
+        // Handle Packages Total row
+        if (item.isPackagesTotal) {
+            return this.getPackagesTotal(week, dataType);
+        }
+
+        // Handle Selections Total row
+        if (item.isSelectionsTotal) {
+            return this.getSelectionsTotal(week, dataType);
         }
 
         const isSelection = item.isSelection;
@@ -1378,8 +1509,8 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
         return week.timeStart.toISOString();
     }
 
-    trackByItem(index: number, item: { name: string; pricePoint?: number; isTotalRow?: boolean; isSelection?: boolean }): string {
-        return `${item.name}-${item.pricePoint}-${item.isTotalRow}-${item.isSelection}`;
+    trackByItem(index: number, item: { name: string; pricePoint?: number; isTotalRow?: boolean; isSelection?: boolean; isPackagesTotal?: boolean; isSelectionsTotal?: boolean }): string {
+        return `${item.name}-${item.pricePoint}-${item.isTotalRow}-${item.isSelection}-${item.isPackagesTotal}-${item.isSelectionsTotal}`;
     }
 
     trackByTableType(index: number, type: 'count' | 'revenue' | 'discounts'): string {

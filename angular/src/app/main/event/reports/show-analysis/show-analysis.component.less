@@ -1,9 +1,9 @@
-/* Change cursor to pointer for status filter dropdown options */
+// Change cursor to pointer for status filter dropdown options
 report-filter-status .dropdown-menu a {
     cursor: pointer;
 }
 
-/* Table cell styling */
+// Table cell styling
 .fixed-left-column {
     width: 200px;
     min-width: 200px;
@@ -49,24 +49,24 @@ report-filter-status .dropdown-menu a {
     padding: 0.75rem !important;
 }
 
-/* Ensure totals row cells with inline styles get borders */
+// Ensure totals row cells with inline styles get borders
 table.table-bordered td[style*="width: 250px"] {
     border-right: 2px solid var(--kt-border-color) !important;
     box-shadow: inset -2px 0 0 var(--kt-border-color);
     padding: 0.75rem !important;
 }
 
-/* Add top border to the first row (header) */
+// Add top border to the first row (header)
 table.table-bordered thead tr th {
     border-top: 2px solid var(--kt-border-color) !important;
 }
 
-/* Add bottom border to the last row (totals row) */
+// Add bottom border to the last row (totals row)
 table.table-bordered tbody tr:last-child td {
     border-bottom: 2px solid var(--kt-border-color) !important;
 }
 
-/* Row background colors */
+// Row background colors
 .table-header {
     background-color: var(--kt-gray-100) !important;
 }
@@ -83,7 +83,97 @@ table.table-bordered tbody tr:last-child td {
     background-color: var(--kt-body-bg) !important;
 }
 
-/* Loading spinner overlay */
+// Data cell content alignment
+.data-cell-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+// This one specifically is used for the small text in the first row of the All In One table
+.data-cell-content small {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+// Center the time window text in the header
+.scrollable-column.table-header > div:first-child {
+    text-align: center;
+}
+
+// Center the "Product Totals" text in the final column header
+.scrollable-column.table-header:last-child {
+    text-align: center;
+}
+
+// Center everything in the Product column
+.fixed-left-column {
+    text-align: center;
+}
+
+// Center everything in the Price Point column
+.fixed-price-point-column {
+    text-align: center;
+}
+
+// Center data elements in split tables
+.scrollable-column div {
+    text-align: center;
+}
+
+// Center data elements in the totals row of split tables
+td[style*="width: 250px"] div {
+    text-align: center;
+}
+.data-value {
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.count-value {
+    text-align: center;
+    justify-content: center;
+}
+.revenue-value {
+    text-align: center;
+    justify-content: center;
+}
+.discount-value {
+    text-align: center;
+    justify-content: center;
+}
+.separator {
+    flex-shrink: 0;
+    color: #6c757d;
+    font-weight: normal;
+}
+
+// Packages Total row styling 
+.packages-total-row {
+    background-color: #e8f4fd !important;
+    font-weight: bold;
+}
+.packages-total-row td {
+    background-color: #e8f4fd !important;
+}
+
+// Selections Total row styling
+.selections-total-row {
+    background-color: #f0f8e8 !important;
+    font-weight: bold;
+}
+.selections-total-row td {
+    background-color: #f0f8e8 !important;
+}
+
+// Loading spinner overlay
 .loading-overlay {
     position: absolute;
     top: 60px;
