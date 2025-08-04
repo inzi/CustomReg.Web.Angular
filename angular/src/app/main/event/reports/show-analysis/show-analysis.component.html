@@ -227,7 +227,7 @@
                                         <h4 class="mb-3" *ngIf="!splitTableExpanded">
                                             All In One Table
                                         </h4>
-                                        <div class="table-responsive" style="overflow-x: auto;" *ngIf="!splitTableExpanded">
+                                        <div class="table-responsive" [ngClass]="pricePointsExpanded ? 'drill-down-mode' : 'drill-up-mode'" style="overflow-x: auto;" *ngIf="!splitTableExpanded">
                                             <div style="display: flex;">
                                                 <!-- Single table with fixed and scrollable sections -->
                                                 <div style="position: relative; width: 100%;">
@@ -300,7 +300,7 @@
                                                                 [class.selections-total-row]="item.isSelectionsTotal">
                                                                 <!-- Fixed Package/Selections Column -->
                                                                 <td class="fixed-left-column" 
-                                                                [class.font-weight-bold]="!pricePointsExpanded || item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal" 
+                                                                [class.font-weight-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal" 
                                                                 [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 !== 0) : (i % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 === 0) : (i % 2 === 0), 'packages-total-row': item.isPackagesTotal, 'selections-total-row': item.isSelectionsTotal}">
                                                                     {{ item.isTotalRow ? (item.name + ' Total') : item.name }}
                                                                 </td>
@@ -322,7 +322,7 @@
                                                                     </div>
                                                                 </td>
                                                                 <td style="width: 250px; min-width: 250px; vertical-align: middle;" 
-                                                                [class.font-weight-bold]="!pricePointsExpanded || item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
+                                                                [class.font-weight-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
                                                                 [ngClass]="{'packages-total-row': item.isPackagesTotal, 'selections-total-row': item.isSelectionsTotal}">
                                                                     <div class="data-cell-content" style="white-space: nowrap;">
                                                                         <span *ngIf="showCount" class="data-value count-value">{{ getColumnTotalsForItem(item).count }}</span>
@@ -376,7 +376,7 @@
                                                 <h4 class="mb-3">
                                                     {{ getTableTitle(tableType) }}
                                                 </h4>
-                                                <div class="table-responsive" style="overflow-x: auto;">
+                                                <div class="table-responsive" [ngClass]="pricePointsExpanded ? 'drill-down-mode' : 'drill-up-mode'" style="overflow-x: auto;">
                                                     <div style="display: flex;">
                                                         <!-- Single table with fixed and scrollable sections -->
                                                         <div style="position: relative; width: 100%;">
@@ -440,7 +440,7 @@
                                                                         [class.selections-total-row]="item.isSelectionsTotal">
                                                                         <!-- Fixed Package/Selections Column -->
                                                                         <td class="fixed-left-column" 
-                                                                        [class.font-weight-bold]="!pricePointsExpanded || item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal" 
+                                                                        [class.font-weight-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal" 
                                                                         [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 !== 0) : (i % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 === 0) : (i % 2 === 0), 'packages-total-row': item.isPackagesTotal, 'selections-total-row': item.isSelectionsTotal}">
                                                                             {{ item.isTotalRow ? (item.name + ' Total') : item.name }}
                                                                         </td>
@@ -466,7 +466,7 @@
                                                                             </div>
                                                                         </td>
                                                                         <td style="width: 250px; min-width: 250px; vertical-align: middle;" 
-                                                                            [class.font-weight-bold]="!pricePointsExpanded || item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
+                                                                            [class.font-weight-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
                                                                             [ngClass]="{'packages-total-row': item.isPackagesTotal, 'selections-total-row': item.isSelectionsTotal}">
                                                                             <div style="white-space: nowrap;">
                                                                                 <span *ngIf="tableType === 'count'">

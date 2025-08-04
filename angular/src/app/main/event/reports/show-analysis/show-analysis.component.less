@@ -3,6 +3,24 @@ report-filter-status .dropdown-menu a {
     cursor: pointer;
 }
 
+// Drill Up and Drill Down styling for first column
+// Drill Up: All cells in first column are bold
+.drill-up-mode .fixed-left-column {
+    font-weight: bold;
+}
+
+// Drill Down: Only total cells in first column are bold
+.drill-down-mode .fixed-left-column {
+    font-weight: normal;
+}
+
+// Total rows should always be bold regardless of if it is set to Drill Up or Drill Down
+.drill-down-mode .fixed-left-column.font-weight-bold,
+.drill-up-mode .fixed-left-column.font-weight-bold {
+    font-weight: bold !important;
+}
+// End of Drill Up and Drill Down styling for first column
+
 // Table cell styling
 .fixed-left-column {
     width: 200px;
