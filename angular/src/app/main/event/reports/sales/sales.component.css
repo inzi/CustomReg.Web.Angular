@@ -1,3 +1,4 @@
+/* Set font weight to 600 for all table headers */
 th {
     font-weight: 600;
 }
@@ -6,8 +7,21 @@ th {
     font-weight: 800 !important;
 }
 
+/* Add borders to tables */
 .table {
     border: 1px solid var(--kt-border-color);
+}
+
+/* Add borders to table rows for better separation */
+.table tbody tr {
+    border-top: 1px solid #e4e6ea;
+    border-bottom: 1px solid #e4e6ea;
+}
+
+/* Dark theme overrides for row borders */
+:host-context([data-theme=dark]) .table tbody tr {
+    border-top: 1px solid #323248;
+    border-bottom: 1px solid #323248;
 }
 
 /* Custom totals row styling */
@@ -22,14 +36,14 @@ th {
     color: #000000;
 }
 
-/* Dark theme overrides for totals rows */
-[data-theme=dark] .totals-row {
-    background-color: #2b2b40 !important;
+/* Dark theme overrides for totals rows - use Angular component context selector */
+:host-context([data-theme=dark]) .totals-row {
+    background-color: #212e48 !important; /* Dark theme - primary-light blue */
     color: #ffffff !important;
     border-color: #323248 !important;
 }
 
-[data-theme=dark] .totals-row:hover {
-    background-color: #323248 !important;
+:host-context([data-theme=dark]) .totals-row:hover {
+    background-color: #212e48 !important; /* Dark theme - success-light green for hover */
     color: #ffffff !important;
 }

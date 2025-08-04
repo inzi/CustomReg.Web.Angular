@@ -90,9 +90,9 @@
                             </div>
                             <div class="card-body">
 
-                                <div class="table-responsive"
+                                <div class="table-responsive drill-down-mode"
                                     *ngIf="packagesPricePointsExpanded; else noPackagePricePoints">
-                                    <table class="table table-hover table-striped">
+                                    <table class="table table-hover">
                                         <thead>
                                             <tr>
                                                 <th class="ps-3"> {{l("PackageName")}} </th>
@@ -137,7 +137,8 @@
                                 </div>
 
                                 <ng-template #noPackagePricePoints>
-                                    <table class="table table-hover table-striped">
+                                    <div class="table-responsive drill-up-mode">
+                                        <table class="table table-hover">
                                         <thead>
                                             <tr>
                                                 <th class="ps-3"> {{l("PackageName")}} </th>
@@ -162,6 +163,7 @@
                                             </tr>
                                         </tbody>
                                     </table>
+                                    </div>
                                 </ng-template>
 
                             </div>
@@ -199,9 +201,9 @@
                             </div>
                             <div class="card-body">
 
-                                <div class="table-responsive"
+                                <div class="table-responsive drill-down-mode"
                                     *ngIf="selectionsPricePointsExpanded; else noSelectionPricePoints">
-                                    <table class="table table-hover table-striped">
+                                    <table class="table table-hover">
                                         <thead>
                                             <tr>
                                                 <th class="ps-3"> {{l("SelectionName")}} </th>
@@ -247,7 +249,8 @@
                                 </div>
 
                                 <ng-template #noSelectionPricePoints>
-                                    <table class="table table-hover table-striped">
+                                    <div class="table-responsive drill-up-mode">
+                                        <table class="table table-hover">
                                         <thead>
                                             <tr>
                                                 <th class="ps-3"> {{l("SelectionName")}} </th>
@@ -272,6 +275,7 @@
                                             </tr>
                                         </tbody>
                                     </table>
+                                    </div>
                                 </ng-template>
 
                             </div>
@@ -304,7 +308,7 @@
                             <div class="card-body">
 
                                 <div class="table-responsive">
-                                    <table class="table table-hover table-striped">
+                                    <table class="table table-hover">
                                         <thead>
                                             <tr>
                                                 <th class="ps-3"> {{l("Ticket")}} </th>
