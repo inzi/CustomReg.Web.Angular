@@ -235,7 +235,7 @@
                                                         <thead>
                                                             <tr style="height: 60px; background-color: #f7f8fa;">
                                                                 <!-- Fixed Package/Selections Column -->
-                                                                <th class="fixed-left-column table-header font-weight-bold">
+                                                                <th class="fixed-left-column table-header fw-bold">
                                                                     {{l("Product")}} | 
                                                                     <span *ngIf="timeWindow === 'hourly'">{{l("Hour")}}</span>
                                                                     <span *ngIf="timeWindow === 'daily'">{{l("Day")}}</span>
@@ -244,11 +244,11 @@
                                                                     <span *ngIf="timeWindow === 'yearly'">{{l("Year")}}</span>
                                                                 </th>
                                                                 <!-- Fixed price point column -->
-                                                                <th *ngIf="pricePointsExpanded" class="fixed-price-point-column table-header font-weight-bold">
+                                                                <th *ngIf="pricePointsExpanded" class="fixed-price-point-column table-header fw-bold">
                                                                     {{l("PricePoint")}}
                                                                 </th>
                                                                 <!-- Scrollable columns -->
-                                                                <th *ngFor="let week of getFilteredWeeklyData(); trackBy: trackByWeek" class="scrollable-column table-header font-weight-bold">
+                                                                <th *ngFor="let week of getFilteredWeeklyData(); trackBy: trackByWeek" class="scrollable-column table-header fw-bold">
                                                                     <div>
                                                                         <span *ngIf="timeWindow === 'hourly'">
                                                                             {{ week.timeStart | date:'MMM d, y h:mm a' }} - {{ week.timeEnd | date:'h:mm a' }}
@@ -276,7 +276,7 @@
                                                                         </small>
                                                                     </div>
                                                                 </th>
-                                                                <th class="scrollable-column table-header font-weight-bold">
+                                                                <th class="scrollable-column table-header fw-bold">
                                                                     {{l("ProductTotals")}}
                                                                     <br>
                                                                     <div class="data-cell-content">
@@ -295,12 +295,12 @@
                                                             <tr *ngFor="let item of getDisplayItems(); trackBy: trackByItem; let i = index" 
                                                                 class="table-row"
                                                                 [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 !== 0) : (i % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 === 0) : (i % 2 === 0)}" 
-                                                                [class.font-weight-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
+                                                                [class.fw-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
                                                                 [class.packages-total-row]="item.isPackagesTotal"
                                                                 [class.selections-total-row]="item.isSelectionsTotal">
                                                                 <!-- Fixed Package/Selections Column -->
                                                                 <td class="fixed-left-column" 
-                                                                [class.font-weight-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal" 
+                                                                [class.fw-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal" 
                                                                 [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 !== 0) : (i % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 === 0) : (i % 2 === 0), 'packages-total-row': item.isPackagesTotal, 'selections-total-row': item.isSelectionsTotal}">
                                                                     {{ item.isTotalRow ? (item.name + ' Total') : item.name }}
                                                                 </td>
@@ -322,7 +322,7 @@
                                                                     </div>
                                                                 </td>
                                                                 <td style="width: 250px; min-width: 250px; vertical-align: middle;" 
-                                                                [class.font-weight-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
+                                                                [class.fw-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
                                                                 [ngClass]="{'packages-total-row': item.isPackagesTotal, 'selections-total-row': item.isSelectionsTotal}">
                                                                     <div class="data-cell-content" style="white-space: nowrap;">
                                                                         <span *ngIf="showCount" class="data-value count-value">{{ getColumnTotalsForItem(item).count }}</span>
@@ -334,7 +334,7 @@
                                                                 </td>
                                                             </tr>
                                                             <!-- Totals row -->
-                                                            <tr class="table-row font-weight-bold"
+                                                            <tr class="table-row fw-bold"
                                                                 [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 === 0) : (getDisplayItems().length % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 !== 0) : (getDisplayItems().length % 2 === 0)}">
                                                                 <td class="fixed-left-column" 
                                                                     [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 === 0) : (getDisplayItems().length % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 !== 0) : (getDisplayItems().length % 2 === 0)}">
@@ -384,7 +384,7 @@
                                                                 <thead>
                                                                     <tr style="height: 60px; background-color: #f7f8fa;">
                                                                         <!-- Fixed Package/Selections Column -->
-                                                                        <th class="fixed-left-column table-header font-weight-bold">
+                                                                        <th class="fixed-left-column table-header fw-bold">
                                                                             {{l("Product")}} | 
                                                                             <span *ngIf="timeWindow === 'hourly'">
                                                                                 {{l("Hour")}}
@@ -403,11 +403,11 @@
                                                                             </span>
                                                                         </th>
                                                                         <!-- Fixed price point column -->
-                                                                        <th *ngIf="pricePointsExpanded" class="fixed-price-point-column table-header font-weight-bold">
+                                                                        <th *ngIf="pricePointsExpanded" class="fixed-price-point-column table-header fw-bold">
                                                                             {{l("PricePoint")}}
                                                                         </th>
                                                                         <!-- Scrollable columns -->
-                                                                        <th *ngFor="let week of getFilteredWeeklyData(); trackBy: trackByWeek" class="scrollable-column table-header font-weight-bold">
+                                                                        <th *ngFor="let week of getFilteredWeeklyData(); trackBy: trackByWeek" class="scrollable-column table-header fw-bold">
                                                                             <div>
                                                                                 <span *ngIf="timeWindow === 'hourly'">
                                                                                     {{ week.timeStart | date:'MMM d, y h:mm a' }} - {{ week.timeEnd | date:'h:mm a' }}
@@ -426,7 +426,7 @@
                                                                                 </span>
                                                                             </div>
                                                                         </th>
-                                                                        <th class="scrollable-column table-header font-weight-bold">
+                                                                        <th class="scrollable-column table-header fw-bold">
                                                                             {{l("ProductTotals")}}
                                                                         </th>
                                                                     </tr>
@@ -435,12 +435,12 @@
                                                                     <tr *ngFor="let item of getDisplayItems(); trackBy: trackByItem; let i = index" 
                                                                         class="table-row"
                                                                         [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 !== 0) : (i % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 === 0) : (i % 2 === 0)}" 
-                                                                        [class.font-weight-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
+                                                                        [class.fw-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
                                                                         [class.packages-total-row]="item.isPackagesTotal"
                                                                         [class.selections-total-row]="item.isSelectionsTotal">
                                                                         <!-- Fixed Package/Selections Column -->
                                                                         <td class="fixed-left-column" 
-                                                                        [class.font-weight-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal" 
+                                                                        [class.fw-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal" 
                                                                         [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 !== 0) : (i % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(item) % 2 === 0) : (i % 2 === 0), 'packages-total-row': item.isPackagesTotal, 'selections-total-row': item.isSelectionsTotal}">
                                                                             {{ item.isTotalRow ? (item.name + ' Total') : item.name }}
                                                                         </td>
@@ -466,7 +466,7 @@
                                                                             </div>
                                                                         </td>
                                                                         <td style="width: 250px; min-width: 250px; vertical-align: middle;" 
-                                                                            [class.font-weight-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
+                                                                            [class.fw-bold]="item.isTotalRow || item.isPackagesTotal || item.isSelectionsTotal"
                                                                             [ngClass]="{'packages-total-row': item.isPackagesTotal, 'selections-total-row': item.isSelectionsTotal}">
                                                                             <div style="white-space: nowrap;">
                                                                                 <span *ngIf="tableType === 'count'">
@@ -482,7 +482,7 @@
                                                                         </td>
                                                                     </tr>
                                                                     <!-- Totals row -->
-                                                                    <tr class="table-row font-weight-bold"
+                                                                    <tr class="table-row fw-bold"
                                                                         [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 === 0) : (getDisplayItems().length % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 !== 0) : (getDisplayItems().length % 2 === 0)}">
                                                                         <td class="fixed-left-column" 
                                                                             [ngClass]="{'alternate-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 === 0) : (getDisplayItems().length % 2 !== 0), 'white-row': pricePointsExpanded ? (getPackageGroupIndex(getDisplayItems()[getDisplayItems().length - 1]) % 2 !== 0) : (getDisplayItems().length % 2 === 0)}">
