@@ -24,6 +24,21 @@ th {
     border-bottom: 1px solid #323248;
 }
 
+/* Position question mark icon absolutely so it doesn't affect text layout */
+.question-icon {
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #6c757d;
+    font-size: 15px;
+}
+
+.question-icon:hover {
+    color: #495057;
+}
+
 /* Custom totals row styling */
 .totals-row {
     background-color: #ccecfd;

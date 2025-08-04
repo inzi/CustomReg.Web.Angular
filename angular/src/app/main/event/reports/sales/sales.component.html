@@ -98,9 +98,11 @@
                                                 <th class="ps-3"> {{l("PackageName")}} </th>
                                                 <th> {{l("Price")}} </th>
                                                 <th> {{l("Quantity")}} </th>
-                                                <th> {{l("TotalSales")}}
-                                                    <i class="la la-question-circle d-print-none"
-                                                        [tooltip]="l('TotalSalesTooltip')" container="body"></i>
+                                                <th class="position-relative"> 
+                                                    <i class="la la-question-circle d-print-none question-icon"
+                                                        [tooltip]="l('TotalSalesTooltip')" container="body" placement="left">
+                                                    </i>
+                                                    {{l("TotalSales")}}
                                                 </th>
                                             </tr>
                                         </thead>
@@ -143,9 +145,11 @@
                                             <tr>
                                                 <th class="ps-3"> {{l("PackageName")}} </th>
                                                 <th> {{l("Quantity")}} </th>
-                                                <th> {{l("TotalSales")}}
-                                                    <i class="la la-question-circle d-print-none"
-                                                        [tooltip]="l('TotalSalesTooltip')" container="body"></i>
+                                                <th class="position-relative"> 
+                                                    <i class="la la-question-circle d-print-none question-icon"
+                                                        [tooltip]="l('TotalSalesTooltip')" container="body" placement="left">
+                                                    </i>
+                                                    {{l("TotalSales")}}
                                                 </th>
                                             </tr>
                                         </thead>
@@ -209,9 +213,11 @@
                                                 <th class="ps-3"> {{l("SelectionName")}} </th>
                                                 <th> {{l("Price")}} </th>
                                                 <th> {{l("Quantity")}} </th>
-                                                <th> {{l("TotalSales")}}
-                                                    <i class="la la-question-circle d-print-none"
-                                                        [tooltip]="l('TotalSalesTooltip')" container="body"></i>
+                                                <th class="position-relative"> 
+                                                    <i class="la la-question-circle d-print-none question-icon"
+                                                        [tooltip]="l('TotalSalesTooltip')" container="body" placement="left">
+                                                    </i>
+                                                    {{l("TotalSales")}}
                                                 </th>
                                             </tr>
                                         </thead>
@@ -223,25 +229,39 @@
                                                         <td *ngIf="i === 0" class="ps-3"
                                                             [attr.rowspan]="(selection.pricePoints | keys).length">
                                                             {{selection.name}} </td>
-                                                        <td>{{ pricing.pricePoint | currency:
-                                                            event.settings.currencyCode}}</td>
-                                                        <td> {{pricing.quantity}} </td>
-                                                        <td> {{pricing.totalPrice | currency:
-                                                            event.settings.currencyCode}} </td>
+                                                        <td>
+                                                            {{ pricing.pricePoint | currency: event.settings.currencyCode}}
+                                                        </td>
+                                                        <td>
+                                                            {{pricing.quantity}} 
+                                                        </td>
+                                                        <td> 
+                                                            {{pricing.totalPrice | currency: event.settings.currencyCode}} 
+                                                        </td>
                                                     </tr>
                                                 </ng-container>
                                                 <tr class="fw-bold text-uppercase">
                                                     <td></td>
-                                                    <td> {{l("Total")}} </td>
-                                                    <td> {{selection.quantity}} </td>
-                                                    <td> {{selection.totalPrice | currency:
-                                                        event.settings.currencyCode}} </td>
+                                                    <td> 
+                                                        {{l("Total")}} 
+                                                    </td>
+                                                    <td> 
+                                                        {{selection.quantity}} 
+                                                    </td>
+                                                    <td> 
+                                                        {{selection.totalPrice | currency: event.settings.currencyCode}} 
+                                                    </td>
                                                 </tr>
                                             </ng-container>
                                             <tr class="fw-bold text-uppercase totals-row">
-                                                <td colspan="2" class="ps-3"> {{l("Total")}} </td>
-                                                <td> {{selectionsTotalQuantity}} </td>
-                                                <td> {{selectionsTotalPrice | currency: event.settings.currencyCode}}
+                                                <td colspan="2" class="ps-3"> 
+                                                    {{l("Total")}} 
+                                                </td>
+                                                <td> 
+                                                    {{selectionsTotalQuantity}} 
+                                                </td>
+                                                <td> 
+                                                    {{selectionsTotalPrice | currency: event.settings.currencyCode}}
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -255,9 +275,10 @@
                                             <tr>
                                                 <th class="ps-3"> {{l("SelectionName")}} </th>
                                                 <th> {{l("Quantity")}} </th>
-                                                <th> {{l("TotalSales")}}
-                                                    <i class="la la-question-circle d-print-none"
-                                                        [tooltip]="l('TotalSalesTooltip')" container="body"></i>
+                                                <th class="position-relative"> 
+                                                    <i class="la la-question-circle d-print-none question-icon"
+                                                        [tooltip]="l('TotalSalesTooltip')" container="body" placement="left"></i>
+                                                    {{l("TotalSales")}}
                                                 </th>
                                             </tr>
                                         </thead>
