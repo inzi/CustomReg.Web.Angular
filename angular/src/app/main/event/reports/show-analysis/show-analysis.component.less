@@ -160,8 +160,14 @@ td[style*="width: 250px"] div {
     background-color: #e8f4fd !important;
     font-weight: bold;
 }
+
 .packages-total-row td {
-    background-color: #e8f4fd !important;
+    background-color: #e8f4fd !important; // Light theme - uses a light blue 
+}
+
+// Dark theme - use Angular component context selector 
+:host-context([data-theme=dark]) .packages-total-row td {
+    background-color: #212e48 !important; // Dark theme - uses a dark blue 
 }
 
 // Selections Total row styling
@@ -170,7 +176,12 @@ td[style*="width: 250px"] div {
     font-weight: bold;
 }
 .selections-total-row td {
-    background-color: #f0f8e8 !important;
+    background-color: #f0f8e8 !important; // Light theme - uses a light green
+}
+
+// Dark theme - use Angular component context selector 
+:host-context([data-theme=dark]) .selections-total-row td {
+    background-color: #1c3238 !important; // Dark theme - success-light green
 }
 
 // Loading spinner overlay
