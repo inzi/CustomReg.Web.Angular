@@ -19,6 +19,13 @@ report-filter-status .dropdown-menu a {
 .drill-up-mode .fixed-left-column.font-weight-bold {
     font-weight: bold !important;
 }
+
+// Grand total row (final row) should always be bold
+tr.font-weight-bold td {
+    font-weight: bold !important;
+}
+
+
 // End of Drill Up and Drill Down styling for first column
 
 // Table cell styling
@@ -82,6 +89,19 @@ table.table-bordered thead tr th {
 // Add bottom border to the last row (totals row)
 table.table-bordered tbody tr:last-child td {
     border-bottom: 2px solid var(--kt-border-color) !important;
+}
+
+// Ensure the grand total row (last row) is always bold
+table.table-bordered tbody tr:last-child {
+    font-weight: bold !important;
+}
+
+table.table-bordered tbody tr:last-child td,
+table.table-bordered tbody tr:last-child .fixed-left-column,
+table.table-bordered tbody tr:last-child .fixed-price-point-column,
+table.table-bordered tbody tr:last-child .scrollable-column,
+table.table-bordered tbody tr:last-child td[style*="width: 250px"] {
+    font-weight: bold !important;
 }
 
 // Row background colors
