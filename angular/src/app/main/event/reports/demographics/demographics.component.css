@@ -29,3 +29,8 @@ tr {
 .la-chevron-down {
     font-weight: 900 !important;
 }
+
+/* Add pointer cursor for radio buttons on hover */
+.form-check-input[type="radio"]:hover {
+    cursor: pointer;
+}

@@ -32,3 +32,8 @@
 .connected-button-group .dropdown-menu {
     z-index: 1050;
 }
+
+/* Add pointer cursor for checkboxes on hover */
+.form-check-input[type="checkbox"]:hover {
+    cursor: pointer;
+}

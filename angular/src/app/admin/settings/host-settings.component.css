@@ -1,3 +1,8 @@
 :host ::ng-deep #externalLoginSettings .tab-content{
     width: 100% !important;
 }
+
+/* Add pointer cursor for checkboxes on hover */
+.form-check-input[type="checkbox"]:hover {
+    cursor: pointer;
+}

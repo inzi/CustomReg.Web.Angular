@@ -239,3 +239,13 @@ bs-days-calendar-view {
     transform: translate3d(400px, 140px, 0px) !important;
     top: 200px !important;
 }
+
+/* Add pointer cursor for checkboxes on hover */
+.form-check-input[type="checkbox"]:hover {
+    cursor: pointer;
+}
+
+/* Add pointer cursor for radio buttons on hover */
+.form-check-input[type="radio"]:hover {
+    cursor: pointer;
+}
