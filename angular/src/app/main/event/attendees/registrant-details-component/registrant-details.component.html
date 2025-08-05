@@ -38,7 +38,7 @@
                 <div class="me-auto mb-2" *ngIf="registrantDetails && !loading" [@fadeInOut]>
                     <div class="btn-group w-100">
                         <registrant-status-label [registrant]="registrantDetails" (onModified)="updateStatus($event)">
-                        </registrant-status-label>
+                        </registrant-status-label> 
                     </div>
                 </div>
                 <div class="mb-2" *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')">

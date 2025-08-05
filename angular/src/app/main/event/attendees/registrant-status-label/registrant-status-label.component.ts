@@ -62,43 +62,43 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
             }
             case RegistrantStatus.Registered: {
                 this.name = this.l('StatusRegistered');
-                this.class = 'btn-default';
+                this.class = 'btn-primary';
                 this.icon = 'la la-check';
                 break;
             }
             case RegistrantStatus.Pending: {
                 this.name = this.l('StatusPending');
-                this.class = 'btn-warning';
+                this.class = 'btn-info';
                 this.icon = 'la la-hourglass-o';
                 break;
             }
             case RegistrantStatus.Qualified: {
                 this.name = this.l('StatusQualified');
-                this.class = 'btn-default';
+                this.class = 'btn-primary';
                 this.icon = 'la la-check';
                 break;
             }
             case RegistrantStatus.Unqualified: {
                 this.name = this.l('StatusUnqualified');
-                this.class = 'btn-danger';
+                this.class = 'btn-warning';
                 this.icon = 'la la-close';
                 break;
             }
             case RegistrantStatus.InformationRequested: {
                 this.name = this.l('StatusInformationRequested');
-                this.class = 'btn-warning';
+                this.class = 'btn-info';
                 this.icon = 'la la-hourglass-start';
                 break;
             }
             case RegistrantStatus.InformationProvided: {
                 this.name = this.l('StatusInformationProvided');
-                this.class = 'btn-warning';
+                this.class = 'btn-info';
                 this.icon = 'la la-hourglass-end';
                 break;
             }
             case RegistrantStatus.Verified: {
                 this.name = this.l('StatusVerified');
-                this.class = 'btn-brand';
+                this.class = 'btn-success';
                 this.icon = 'la la-certificate';
                 if (this.registrant.verifiedTime) {
                     this.tooltip = this.registrant.verifiedTime.toFormat('MMMM dd, yyyy hh:mm a');
@@ -107,7 +107,7 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
             }
             default: {
                 this.name = this.l('StatusUnknown');
-                this.class = 'btn-default';
+                this.class = 'btn-secondary';
                 this.icon = 'la la-question';
                 break;
             }

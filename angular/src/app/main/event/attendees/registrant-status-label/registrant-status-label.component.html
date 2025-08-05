@@ -1,6 +1,6 @@
 <div *ngIf="registrant">
     <div class="btn-group" dropdown container="body" [isDisabled]="!permission.isGranted('Pages.Tenant.Event.Attendees.Qualify')">
-        <button dropdownToggle type="button" class="btn btn-light dropdown-toggle" 
+        <button dropdownToggle type="button" [class]="'btn dropdown-toggle ' + class" 
             *ngIf="name" 
             [tooltip]="tooltip" 
             container="body">
