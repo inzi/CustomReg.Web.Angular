@@ -27,15 +27,22 @@ export class RegistrantTypesComponent implements OnInit, AfterViewInit {
   constructor() { }
 
   ngOnInit() {
-    this.updateChartSize();
+    // Initialize with default values
+    this.containerWidth = 700;
+    this.containerHeight = 300;
   }
 
   ngAfterViewInit() {
-    this.updateChartSize();
+    // Update with actual container size after view is initialized
+    setTimeout(() => {
+      this.updateChartSize();
+    }, 0);
   }
 
   onResize() {
-    this.updateChartSize();
+    setTimeout(() => {
+      this.updateChartSize();
+    }, 0);
   }
 
   private updateChartSize() {
