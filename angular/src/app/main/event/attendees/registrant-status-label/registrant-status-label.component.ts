@@ -127,9 +127,13 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
         };
 
         if (status === RegistrantStatus.Blocked ||
+            status === RegistrantStatus.Canceled ||
+            status === RegistrantStatus.Verified ||
+            status === RegistrantStatus.Registered ||
             this.registrant.status === RegistrantStatus.Blocked ||
             this.registrant.status === RegistrantStatus.Canceled ||
-            this.registrant.status === RegistrantStatus.Verified) {
+            this.registrant.status === RegistrantStatus.Verified ||
+            this.registrant.status === RegistrantStatus.Registered) {
             this.message.confirm(
                 'Change Status?','',
                 isConfirmed => {
