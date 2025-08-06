@@ -13,7 +13,7 @@ export class BasicDetailsComponent extends AppComponentBase implements OnChanges
 
   @Input() id: string;
 
-  registrant: AttendeePortalRegistrantDto;
+  registrant: AttendeePortalRegistrantDto | undefined;
 
   constructor(
     injector: Injector,
@@ -37,6 +37,9 @@ export class BasicDetailsComponent extends AppComponentBase implements OnChanges
         .pipe(finalize(() => this.loading = false))
         .subscribe((result) => {
           this.registrant = result;
+        }, (error) => {
+          console.error('Error loading registrant:', error);
+          this.notify.error('Failed to load registrant information');
         });
     }
   }

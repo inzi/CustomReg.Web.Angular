@@ -14,8 +14,8 @@
                 </div>
             </div>
             <div class="kt-portlet__body" *ngIf="registrant?.photoRequiredForCheckin || registrant?.photoId">
-                <img class="card-img-top" [src]="'data:image/jpeg;base64,' + registrant.photoBase64" *ngIf="registrant?.photoId"
-                    [alt]="registrant.name">
+                <img class="card-img-top" [src]="'data:image/jpeg;base64,' + registrant?.photoBase64" *ngIf="registrant?.photoId"
+                    [alt]="registrant?.name">
 
                 <button type="button" class="btn btn-primary btn-wide" [buttonBusy]="saving"
                     [busyText]="l('SavingWithThreeDot')" (click)="editPhotoModal.show()">
@@ -23,37 +23,46 @@
                     {{registrant?.photoId ? 'Change Photo' : 'Upload Photo'}}
                 </button>
 
-                <edit-registrant-photo-modal #editPhotoModal name="photo" [ngModel]="registrant.photoId"
+                <edit-registrant-photo-modal #editPhotoModal name="photo" [ngModel]="registrant?.photoId"
                     (ngModelChange)="savePhoto($event)">
                 </edit-registrant-photo-modal>
 
             </div>
         </div>
     </div>
-    <div class="col-xl-4 col-md-6 guest" *ngFor="let guest of registrant.guests">
-        <div class="card kt-portlet">
-            <div class="card-body">
-                <h5 class="card-title">
-                    <i class="la la-user"></i> {{guest.firstLastName}}
-                </h5>
-                <h6 class="card-subtitle mb-2 text-muted">{{guest.relationshipToParentRegistrant}}</h6>
+    <ng-container *ngIf="registrant?.guests?.length > 0">
+        <div class="col-xl-4 col-md-6 guest" *ngFor="let guest of registrant.guests">
+            <div class="card kt-portlet">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="la la-user"></i> 
+                        {{guest.firstLastName}}
+                    </h5>
+                    <h6 class="card-subtitle mb-2 text-muted">
+                        {{guest.relationshipToParentRegistrant}}
+                    </h6>
+                </div>
             </div>
         </div>
-    </div>
+    </ng-container>
     <div class="col-md-6" *ngIf="registrant?.groupInviteUrl">
         <div class="card kt-portlet">
             <div class="card-body">
                 <h5 class="card-title">
-                    <i class="la la-user-plus"></i> {{l("GroupInviteUrl")}}
+                    <i class="la la-user-plus"></i> 
+                    {{l("GroupInviteUrl")}}
                 </h5>
-                <h6 class="card-subtitle mb-2 text-muted">{{l("GroupInviteUrlDescription")}}</h6>
+                <h6 class="card-subtitle mb-2 text-muted">
+                    {{l("GroupInviteUrlDescription")}}
+                </h6>
                 <h6 class="card-body mb-2">
                     <div class="input-group">
-                        <input type="text" class="form-control" [value]="registrant.groupInviteUrl" #groupInviteUrlInput readonly />
+                        <input type="text" class="form-control" [value]="registrant?.groupInviteUrl" #groupInviteUrlInput readonly />
                         <span class="input-group-btn">
                             <button class="btn btn-secondary" [class.btn-success]="copiedUrl" type="button"
                                 [ngxClipboard]="groupInviteUrlInput" (cbOnSuccess)="copyUrl()">
-                                <i class="la" [ngClass]="copiedUrl ? 'la-check' : 'la-note'"></i> {{l("CopyURL")}}
+                                <i class="la" [ngClass]="copiedUrl ? 'la-check' : 'la-note'"></i> 
+                                {{l("CopyURL")}}
                             </button>
                         </span>
                     </div>
