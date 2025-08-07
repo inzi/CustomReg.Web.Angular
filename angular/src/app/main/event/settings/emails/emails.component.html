@@ -5,7 +5,9 @@
                 <button class="btn btn-secondary" [routerLink]="['../product-summary']">
                     <span>
                         <i class="la la-list"></i>
-                        <span>Product Summary Grid Settings</span>
+                        <span>
+                            Product Summary Grid Settings
+                        </span>
                     </span>
                 </button>
             </div>
@@ -27,72 +29,96 @@
                                     </div>
                                 </div>
                                 <div class="card-body">
-                                    <select class="form-control" name="selectedEmail" [(ngModel)]="activeTab">
-                                        <option [value]="null" *ngIf="activeTab === null">-- Choose an Email Template --
-                                        </option>
-                                        <option [value]="0" *ngIf="event.settings.isQualificationEnabled">
-                                            {{l('RegistrantPendingQualificationEmail')}}</option>
-                                        <option [value]="1">{{l('ConfirmationEmail')}}</option>
-                                        <option [value]="2"
-                                            *ngIf="event?.settings?.multiRegEnabled && event?.settings?.isQualificationEnabled">
-                                            {{l('GroupRegistrationPendingQualificationEmail')}}</option>
-                                        <option [value]="3" *ngIf="event?.settings?.multiRegEnabled">
-                                            {{l('GroupRegistrationEmail')}}
-                                        </option>
-                                        <option [value]="4" *ngIf="isGranted('Pages.Tenant.Event.Exhibitors')">
-                                            {{l('ExhibitorWelcomeEmail')}}</option>
-                                        <option [value]="5"
-                                            *ngIf="isGranted('Pages.Tenant.Event.Exhibitors') && event?.settings?.multiRegEnabled">
-                                            {{l('ExhibitorGroupEmail')}}</option>
-                                        <option [value]="6" *ngIf="event?.settings?.checkinEmailEnabled">
-                                            {{l('CheckinEmail')}}
-                                        </option>
-                                    </select>
+                                    <div class="position-relative">
+                                        <select class="form-control" name="selectedEmail" [(ngModel)]="activeTab">
+                                            <option [value]="null" *ngIf="activeTab === null">-- Choose an Email Template --
+                                            </option>
+                                            <option [value]="0" *ngIf="event.settings.isQualificationEnabled">
+                                                {{l('RegistrantPendingQualificationEmail')}}</option>
+                                            <option [value]="1">{{l('ConfirmationEmail')}}</option>
+                                            <option [value]="2"
+                                                *ngIf="event?.settings?.multiRegEnabled && event?.settings?.isQualificationEnabled">
+                                                {{l('GroupRegistrationPendingQualificationEmail')}}</option>
+                                            <option [value]="3" *ngIf="event?.settings?.multiRegEnabled">
+                                                {{l('GroupRegistrationEmail')}}
+                                            </option>
+                                            <option [value]="4" *ngIf="isGranted('Pages.Tenant.Event.Exhibitors')">
+                                                {{l('ExhibitorWelcomeEmail')}}</option>
+                                            <option [value]="5"
+                                                *ngIf="isGranted('Pages.Tenant.Event.Exhibitors') && event?.settings?.multiRegEnabled">
+                                                {{l('ExhibitorGroupEmail')}}</option>
+                                            <option [value]="6" *ngIf="event?.settings?.checkinEmailEnabled">
+                                                {{l('CheckinEmail')}}
+                                            </option>
+                                        </select>
+                                        <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                            <i class="la la-angle-down"></i>
+                                        </div>
+                                    </div>
                                     <div class="card m-3 p-3 shadow-sm" *ngIf="email">
                                         <div [ngSwitch]="activeTab" class="card-body">
                                             <div *ngSwitchCase="0" class="mb-3">
-                                                {{l("PendingQualificationEmailsDescription")}}</div>
+                                                {{l("PendingQualificationEmailsDescription")}}
+                                            </div>
                                             <div *ngSwitchCase="1">
 
-                                                <div class="">{{l("ConfirmationEmailsDescription")}}</div>
+                                                <div class="">
+                                                    {{l("ConfirmationEmailsDescription")}}
+                                                </div>
                                                 <div class="form">
                                                     <div class="form-group">
-                                                        <select class="form-control" [(ngModel)]="selectedPackage"
-                                                            (change)="getConfirmationEmailForPackage()">
-                                                            <option [ngValue]="null">{{l("DefaultConfirmationEmail")}}
-                                                            </option>
-                                                            <option *ngFor="let package of packages"
-                                                                [ngValue]="package">
-                                                                {{l("Package")}}: {{package.name}}
-                                                            </option>
-                                                        </select>
+                                                        <div class="position-relative">
+                                                            <select class="form-control" [(ngModel)]="selectedPackage"
+                                                                (change)="getConfirmationEmailForPackage()">
+                                                                <option [ngValue]="null">
+                                                                    {{l("DefaultConfirmationEmail")}}
+                                                                </option>
+                                                                <option *ngFor="let package of packages"
+                                                                    [ngValue]="package">
+                                                                    {{l("Package")}}: {{package.name}}
+                                                                </option>
+                                                            </select>
+                                                            <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                                                <i class="la la-angle-down"></i>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
 
                                             </div>
                                             <div *ngSwitchCase="2" class="">
-                                                {{l("GroupRegistrationPendingQualificationEmailDescription")}}</div>
-                                            <div *ngSwitchCase="3" class="">{{l("GroupRegistrationEmailDescription")}}
+                                                {{l("GroupRegistrationPendingQualificationEmailDescription")}}
                                             </div>
-                                            <div *ngSwitchCase="4" class="">{{l("ExhibitorWelcomeEmailDescription")}}
+                                            <div *ngSwitchCase="3" class="">
+                                                {{l("GroupRegistrationEmailDescription")}}
                                             </div>
-                                            <div *ngSwitchCase="5" class="">{{l("ExhibitorGroupEmail")}}</div>
+                                            <div *ngSwitchCase="4" class="">
+                                                {{l("ExhibitorWelcomeEmailDescription")}}
+                                            </div>
+                                            <div *ngSwitchCase="5" class="">
+                                                {{l("ExhibitorGroupEmail")}}</div>
                                             <div *ngSwitchCase="6">
 
-                                                <div class="">Attendee will be sent this email upon check-in. Can be
-                                                    used as a
-                                                    digital badge, to relay information, or for sponsorship material.
+                                                <div class="">
+                                                    Attendee will be sent this email upon check-in. Can be used as a digital badge, to relay information, or for sponsorship material.
                                                 </div>
                                                 <div class="form">
                                                     <div class="form-group">
-                                                        <select class="form-control" [(ngModel)]="selectedPackage"
-                                                            (change)="getCheckinEmailForPackage()">
-                                                            <option [ngValue]="null">Default Check-In Email</option>
-                                                            <option *ngFor="let package of packages"
-                                                                [ngValue]="package">
-                                                                {{l("Package")}}: {{package.name}}
-                                                            </option>
-                                                        </select>
+                                                        <div class="position-relative">
+                                                            <select class="form-control" [(ngModel)]="selectedPackage"
+                                                                (change)="getCheckinEmailForPackage()">
+                                                                <option [ngValue]="null">
+                                                                    Default Check-In Email
+                                                                </option>
+                                                                <option *ngFor="let package of packages"
+                                                                    [ngValue]="package">
+                                                                    {{l("Package")}}: {{package.name}}
+                                                                </option>
+                                                            </select>
+                                                            <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                                                <i class="la la-angle-down"></i>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                 </div>
 
@@ -120,7 +146,9 @@
                                             <button class="btn btn-primary" (click)="save()" *ngIf="!readonly">
                                                 <span>
                                                     <i class="la la-save"></i>
-                                                    <span>{{l("Save")}}</span>
+                                                    <span>
+                                                        {{l("Save")}}
+                                                    </span>
                                                 </span>
                                             </button>
                                     </div>
@@ -128,12 +156,16 @@
                                 <div class="card-body" *ngIf="email">
 
                                     <div class="form-group mb-5">
-                                        <h5>{{l("EmailSubject")}}</h5>
+                                        <h5>
+                                            {{l("EmailSubject")}}
+                                        </h5>
                                         <input class="form-control" type="text" name="subject"
                                             [(ngModel)]="email.subject" maxlength="128" [disabled]="readonly">
                                     </div>
                                     <div class="form-group mb-5">
-                                        <h5>{{l("EmailBody")}}</h5>
+                                        <h5>
+                                            {{l("EmailBody")}}
+                                        </h5>
                                         <app-wysiwyg *ngIf="!readonly; else readonlyBody" name="emailBody"
                                             [isEmail]="true" [(ngModel)]="email.body"></app-wysiwyg>
                                         <ng-template #readonlyBody>
@@ -141,11 +173,14 @@
                                         </ng-template>
                                     </div>
                                     <div class="form-group">
-                                        <h5>{{l("Bcc")}}</h5>
+                                        <h5>
+                                            {{l("Bcc")}}
+                                        </h5>
                                         <input class="form-control" type="text" name="subject" [(ngModel)]="email.bcc"
                                             maxlength="500" [disabled]="readonly">
-                                        <div class="form-text text-muted">Use a comma to seperate multiple email
-                                            addresses</div>
+                                        <div class="form-text text-muted">
+                                            Use a comma to seperate multiple email addresses
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -285,7 +320,9 @@
                                     </dl>
 
                                     <dl *ngSwitchDefault>
-                                        <dt>No Placeholders</dt>
+                                        <dt>
+                                            No Placeholders
+                                        </dt>
                                     </dl>
                                 </div>
                             </div>

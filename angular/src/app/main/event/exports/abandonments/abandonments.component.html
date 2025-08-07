@@ -4,7 +4,8 @@
             <button class="btn btn-secondary" *ngIf="this.flexGrid?.selectedItems[0]"
                 (click)="delete(this.flexGrid.selectedItems[0].emailAddress)" [buttonBusy]="exporting"
                 [busyText]="l('SavingWithThreeDot')">
-                <i class="la la-trash"></i> {{l("Delete")}}
+                <i class="la la-trash"></i> 
+                {{l("Delete")}}
             </button>
             <button class="btn btn-outline btn-outline-success btn-active-light-success" 
             [disabled]="!selectedFormId || !this.flexGrid?.itemsSource.length || !data?.length" 
@@ -35,15 +36,22 @@
                                 </div>
                             </div>
                             <div class="card-body">
-                                <div class="alert alert-info" *ngIf="!loading && !forms.length">No Forms Yet</div>
+                                <div class="alert alert-info" *ngIf="!loading && !forms.length">
+                                    No Forms Yet
+                                </div>
 
                                 <div class="form-group">
-                                    <select class="form-control" (change)="getAbandonments($event.target.value)">
-                                        <option value="">-- Select a Form --</option>
-                                        <option *ngFor="let form of forms" [value]="form.id">
-                                            {{form.name}}
-                                        </option>
-                                    </select>
+                                    <div class="position-relative">
+                                        <select class="form-control" (change)="getAbandonments($event.target.value)">
+                                            <option value="">-- Select a Form --</option>
+                                            <option *ngFor="let form of forms" [value]="form.id">
+                                                {{form.name}}
+                                            </option>
+                                        </select>
+                                        <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                            <i class="la la-angle-down"></i>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

@@ -13,12 +13,10 @@
                                         {{ 'Refresh' | localize }}
                                     </span>
                                 </button>
-
                                 <button
                                     type="button"
                                     class="btn btn-success float-end me-1"
-                                    (click)="exportToExcelAuditLogs()"
-                                >
+                                    (click)="exportToExcelAuditLogs()">
                                     <i class="far fa-file-excel btn-md-icon"></i>
                                     <span class="d-none d-md-inline-block">
                                         {{ 'ExportToExcel' | localize }}
@@ -108,7 +106,9 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="mb-5">
-                                            <label class="form-label" for="MethodName">{{ 'Action' | localize }}</label>
+                                            <label class="form-label" for="MethodName">
+                                                {{ 'Action' | localize }}
+                                            </label>
                                             <input
                                                 id="MethodName"
                                                 type="text"
@@ -123,16 +123,21 @@
                                             <label class="form-label" for="HasException">
                                                 {{ 'ErrorState' | localize }}
                                             </label>
-                                            <select
-                                                id="HasException"
-                                                name="HasException"
-                                                class="form-control"
-                                                [(ngModel)]="hasException"
-                                            >
-                                                <option value="">{{ 'All' | localize }}</option>
-                                                <option value="false">{{ 'Success' | localize }}</option>
-                                                <option value="true">{{ 'HasError' | localize }}</option>
-                                            </select>
+                                            <div class="position-relative">
+                                                <select
+                                                    id="HasException"
+                                                    name="HasException"
+                                                    class="form-control"
+                                                    [(ngModel)]="hasException"
+                                                >
+                                                    <option value="">{{ 'All' | localize }}</option>
+                                                    <option value="false">{{ 'Success' | localize }}</option>
+                                                    <option value="true">{{ 'HasError' | localize }}</option>
+                                                </select>
+                                                <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                                    <i class="la la-angle-down"></i>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -230,9 +235,7 @@
                                             <td style="width: 75px">
                                                 <div class="text-center">
                                                     <button
-                                                        class="
-                                                            btn btn-icon btn-bg-light btn-active-color-primary btn-sm
-                                                        "
+                                                        class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"
                                                         (click)="showAuditLogDetails(record)"
                                                     >
                                                         <i class="la la-search" [attr.aria-label]="l('Search')"></i>
@@ -299,10 +302,7 @@
                                         [totalRecords]="primengTableHelperAuditLogs.totalRecordsCount"
                                         [rowsPerPageOptions]="primengTableHelperAuditLogs.predefinedRecordsCountPerPage"
                                         [showCurrentPageReport]="true"
-                                        [currentPageReportTemplate]="
-                                            'TotalRecordsCount'
-                                                | localize: primengTableHelperAuditLogs.totalRecordsCount
-                                        "
+                                        [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelperAuditLogs.totalRecordsCount"
                                     ></p-paginator>
                                 </div>
                             </div>
@@ -370,22 +370,27 @@
                                             <label class="form-label" for="EntityTypeFullName">
                                                 {{ 'Object' | localize }}
                                             </label>
-                                            <select
-                                                id="EntityTypeFullName"
-                                                name="EntityTypeFullName"
-                                                class="form-control"
-                                                [(ngModel)]="entityTypeFullName"
-                                            >
-                                                <option value="undefined" selected="selected">
-                                                    {{ 'All' | localize }}
-                                                </option>
-                                                <option
-                                                    *ngFor="let objectType of objectTypes"
-                                                    [value]="objectType.value"
+                                            <div class="position-relative">
+                                                <select
+                                                    id="EntityTypeFullName"
+                                                    name="EntityTypeFullName"
+                                                    class="form-control"
+                                                    [(ngModel)]="entityTypeFullName"
                                                 >
-                                                    {{ objectType.name }}
-                                                </option>
-                                            </select>
+                                                    <option value="undefined" selected="selected">
+                                                        {{ 'All' | localize }}
+                                                    </option>
+                                                    <option
+                                                        *ngFor="let objectType of objectTypes"
+                                                        [value]="objectType.value"
+                                                    >
+                                                        {{ objectType.name }}
+                                                    </option>
+                                                </select>
+                                                <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                                    <i class="la la-angle-down"></i>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -435,9 +440,7 @@
                                             <td style="width: 40px">
                                                 <div class="text-center">
                                                     <button
-                                                        class="
-                                                            btn btn-icon btn-bg-light btn-active-color-primary btn-sm
-                                                        "
+                                                        class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm"
                                                         (click)="showEntityChangeDetails(record)"
                                                     >
                                                         <i class="la la-search" [attr.aria-label]="l('Search')"></i>
@@ -477,15 +480,10 @@
                                         #paginatorEntityChanges
                                         (onPageChange)="getEntityChanges($event)"
                                         [totalRecords]="primengTableHelperEntityChanges.totalRecordsCount"
-                                        [rowsPerPageOptions]="
-                                            primengTableHelperEntityChanges.predefinedRecordsCountPerPage
-                                        "
+                                        [rowsPerPageOptions]="primengTableHelperEntityChanges.predefinedRecordsCountPerPage"
                                         [showCurrentPageReport]="true"
-                                        [currentPageReportTemplate]="
-                                            'TotalRecordsCount'
-                                                | localize: primengTableHelperEntityChanges.totalRecordsCount
-                                        "
-                                    ></p-paginator>
+                                        [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelperEntityChanges.totalRecordsCount">
+                                    </p-paginator>
                                 </div>
                             </div>
                             <!--<Primeng-TurboTable-End>-->
