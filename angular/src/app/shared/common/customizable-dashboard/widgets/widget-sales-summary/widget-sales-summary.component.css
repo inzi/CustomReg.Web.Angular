@@ -1,6 +1,32 @@
 input[type="radio"] {
     display: none;
 }
+
+/* Light mode */
+:host ::ng-deep .ngx-charts {
+  .tick text,
+  .axis-label,
+  .value-label,
+  .data-label,
+  .bar-label,
+  text {
+    fill: #000000;
+  }
+}
+
+/* Dark mode */
+[data-theme="dark"] :host ::ng-deep .ngx-charts,
+.dark-mode :host ::ng-deep .ngx-charts {
+  .tick text,
+  .axis-label,
+  .value-label,
+  .data-label,
+  .bar-label,
+  text {
+    fill: #ffffff;
+  }
+}
+
 :host ::ng-deep .sales-summary-chart svg.ngx-charts {
         margin-left: -35px;
         margin-top: 35px;
