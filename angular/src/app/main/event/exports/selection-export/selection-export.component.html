@@ -31,13 +31,20 @@
                                     {{l("NoSelectionsForThisEvent")}}</div>
 
                                 <div class="form-group">
-                                    <select class="form-control" [(ngModel)]="selectedSelection"
-                                        (change)="getSelectionExport(selectedSelection)">
-                                        <option [ngValue]="null"></option>
-                                        <option *ngFor="let selection of selections" [ngValue]="selection">
-                                            {{selection.name}}
-                                        </option>
-                                    </select>
+                                    <div class="position-relative">
+                                        <select class="form-control" [(ngModel)]="selectedSelection"
+                                            (change)="getSelectionExport(selectedSelection)">
+                                            <option [ngValue]="null">
+                                                Choose a Selection
+                                            </option>
+                                            <option *ngFor="let selection of selections" [ngValue]="selection">
+                                                {{selection.name}}
+                                            </option>
+                                        </select>
+                                        <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                            <i class="la la-angle-down"></i>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -59,12 +66,18 @@
                                 <div class="card-toolbar">
                                     <div class="kt-portlet__head-group">
                                         <button class="btn btn-sm btn-secondary" (click)="selectAll()"
-                                            [tooltip]="'Select All Columns'" container="body">All</button>
+                                            [tooltip]="'Select All Columns'" container="body">
+                                            All
+                                        </button>
                                         <button class="btn btn-sm btn-secondary" (click)="selectNone()"
-                                            [tooltip]="'Select No Columns'" container="body">None</button>
+                                            [tooltip]="'Select No Columns'" container="body">
+                                            None
+                                        </button>
                                         <button class="btn btn-sm btn-primary" (click)="saveColumns()"
                                             [tooltip]="'Save Selected Columns for next time'" container="body">
-                                            <i class="la la-save"></i> Save</button>
+                                            <i class="la la-save"></i> 
+                                            Save
+                                        </button>
                                     </div>
                                 </div>
                             </div>

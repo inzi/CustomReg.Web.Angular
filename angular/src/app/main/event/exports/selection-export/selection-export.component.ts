@@ -28,7 +28,7 @@ export class SelectionExportComponent extends ExportComponentBase {
 
     loading = false;
 
-    selectedSelection: ProductListDto;
+    selectedSelection: ProductListDto = null;
 
     getSelectionExport(selection: ProductListDto) {
         if (selection) {
