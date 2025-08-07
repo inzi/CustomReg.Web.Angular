@@ -4,7 +4,8 @@
             <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()"
             [disabled]="!enabledColumns?.length" [buttonBusy]="exporting"
                 [busyText]="l('SavingWithThreeDot')">
-                <i class="la la-file-excel-o"></i> {{l("ExportToExcel")}}
+                <i class="la la-file-excel-o"></i> 
+                {{l("ExportToExcel")}}
             </button>
         </div>
     </sub-header>
@@ -28,7 +29,8 @@
                             </div>
                             <div class="card-body">
                                 <div class="alert alert-info" *ngIf="!loading && !selections?.length">
-                                    {{l("NoSelectionsForThisEvent")}}</div>
+                                    {{l("NoSelectionsForThisEvent")}}
+                                </div>
 
                                 <div class="form-group">
                                     <div class="position-relative">
@@ -99,7 +101,7 @@
                                                 <div class="card-title">
                                                     <!-- <span class="fs-1">
                                                     <i class="flaticon-list"></i>
-                                                </span> -->
+                                                    </span> -->
                                                     <h3 class="fs-6 fw-bold">
                                                         {{l("Selections")}}
                                                     </h3>
@@ -125,7 +127,9 @@
                         <div class="alert alert-warning"
                             *ngIf="flexGrid?.collectionView?.items?.length * enabledColumns?.length > 500000">
                             <!-- This number is from loading testing in Chrome.  When chrome tabe consumes 1.2 to 1.3 GB Memory, this export fails. https://github.com/Stuk/jszip/issues/492 -->
-                            <h4 class="block">Large File Warning</h4>
+                            <h4 class="block">
+                                Large File Warning
+                            </h4>
                             <p>Your browser may have a hard time exporting this much data.</p>
                             <p>{{flexGrid?.collectionView?.items?.length}} rows, {{enabledColumns?.length}} columns</p>
                         </div>

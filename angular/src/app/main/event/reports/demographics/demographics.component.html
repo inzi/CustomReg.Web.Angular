@@ -36,12 +36,17 @@
                                 <div class="form-group row my-7">
                                     <label class="col-md-3 control-label">{{l("Type")}}</label>
                                     <div class="col-md-9" *ngIf="!loading">
-                                        <select [(ngModel)]="registrantType" (ngModelChange)="filter()"
-                                            class="form-control">
-                                            <option [value]="''">Any {{l("Type")}}</option>
-                                            <option [value]="type" *ngFor="let type of registrantTypes">{{type}}
-                                            </option>
-                                        </select>
+                                        <div class="position-relative">
+                                            <select [(ngModel)]="registrantType" (ngModelChange)="filter()"
+                                                class="form-control">
+                                                <option [value]="''">Any {{l("Type")}}</option>
+                                                <option [value]="type" *ngFor="let type of registrantTypes">{{type}}
+                                                </option>
+                                            </select>
+                                            <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                                <i class="la la-angle-down"></i>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="form-group row my-7">
