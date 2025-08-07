@@ -13,10 +13,10 @@ report-filter-status .dropdown-menu a {
     cursor: pointer;
 }
 
-// Drill Up and Drill Down styling for first column
-// Drill Up: All cells in first column are bold
+// Start of Drill Up and Drill Down styling for first column
+// Drill Up: Only total cells in first column are bold (package/selection names are not bold)
 .drill-up-mode .fixed-left-column {
-    font-weight: bold;
+    font-weight: normal;
 }
 
 // Drill Down: Only total cells in first column are bold
@@ -25,22 +25,40 @@ report-filter-status .dropdown-menu a {
 }
 
 // Total rows should always be bold regardless of if it is set to Drill Up or Drill Down
-.drill-down-mode .fixed-left-column.font-weight-bold,
+.drill-down-mode .fixed-left-column.font-weight-bold {
+    font-weight: bold !important;
+}
+
 .drill-up-mode .fixed-left-column.font-weight-bold {
     font-weight: bold !important;
 }
 
-// Grand total row (final row) should always be bold
+// Grand total row (the final row of all tables) should always be bold
 tr.font-weight-bold td {
     font-weight: bold !important;
 }
 
-// Product Totals column should always be bold
-.scrollable-column:last-child,
-td[style*="width: 250px"]:last-child {
+// Grand total row first column should always be bold
+tr.fw-bold .fixed-left-column {
     font-weight: bold !important;
 }
 
+// Grand total row final column should always be bold
+tr.fw-bold td:last-child {
+    font-weight: bold !important;
+}
+
+// Product Totals column - only bold for total rows
+.scrollable-column:last-child,
+td:last-child {
+    font-weight: normal;
+}
+
+// Product Totals column - bold only for total rows
+.scrollable-column:last-child.font-weight-bold,
+td:last-child.font-weight-bold {
+    font-weight: bold !important;
+}
 // End of Drill Up and Drill Down styling for first column
 
 // Table cell styling
@@ -131,7 +149,7 @@ table.table-bordered tbody tr:last-child td {
     gap: 8px;
 }
 
-// This one specifically is used for the small text in the first row of the All In One table
+// This one is specifically used for the small text in the first row of the All In One table
 .data-cell-content small {
     display: flex;
     justify-content: space-between;
@@ -202,12 +220,14 @@ td[style*="width: 250px"] div {
 }
 
 .packages-total-row td {
-    background-color: #e8f4fd !important; // Light theme - uses a light blue 
+    // Light theme - uses a light blue 
+    background-color: #e8f4fd !important; 
 }
 
 // Dark theme - use Angular component context selector 
 :host-context([data-theme=dark]) .packages-total-row td {
-    background-color: #212e48 !important; // Dark theme - uses a dark blue 
+    // Dark theme - uses a dark blue 
+    background-color: #212e48 !important; 
 }
 
 // Selections Total row styling
@@ -216,12 +236,14 @@ td[style*="width: 250px"] div {
     font-weight: bold;
 }
 .selections-total-row td {
-    background-color: #f0f8e8 !important; // Light theme - uses a light green
+    // Light theme - uses a light green
+    background-color: #f0f8e8 !important; 
 }
 
 // Dark theme - use Angular component context selector 
 :host-context([data-theme=dark]) .selections-total-row td {
-    background-color: #1c3238 !important; // Dark theme - success-light green
+    // Dark theme - success-light green
+    background-color: #1c3238 !important; 
 }
 
 // Loading spinner overlay
