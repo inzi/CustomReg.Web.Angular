@@ -31,7 +31,7 @@
                 <i class="la la-history"></i>
             </button>
             <button class="btn btn-sm btn-secondary btn-icon" [tooltip]="l('Edit')" container="body"
-                *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails')"
+                *ngIf="permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails') && exhibitingCompany"
                 (click)="editExhibitingCompanyModal.title = null; editExhibitingCompanyModal.show(exhibitingCompanyDetails)">
                 <i class="la la-edit"></i>
             </button>

@@ -22,7 +22,7 @@
 
         </div>
         <div class="card-toolbar">
-            <button class="btn btn-primary" (click)="addExhibitorModal.show()">
+            <button class="btn btn-primary" *ngIf="exhibitingCompany" (click)="addExhibitorModal.show()">
                 <i class="la la-plus">
                 </i> 
                 {{l("AddStaffMember")}}
