@@ -100,7 +100,24 @@ export class EditExhibitingCompanyModalComponent extends AppComponentBase implem
             this.title = exhibitingCompany.id ? this.l('EditExhibitingCompany') : this.l('AddExhibitingCompany');
         }
 
-        if (!this.exhibitingCompany.allotments.length) {
+        // Ensure packages are loaded before proceeding
+        if (!this.packages && this.event) {
+            this._exhibitingCompanyService.getPackages(this.event.id).subscribe(result => {
+                this.packages = result;
+                this.initializeAllotments();
+                this.modal.show();
+            });
+        } else if (this.packages) {
+            this.initializeAllotments();
+            this.modal.show();
+        } else {
+            // If no event is available, show modal without packages
+            this.modal.show();
+        }
+    }
+
+    private initializeAllotments(): void {
+        if (!this.exhibitingCompany.allotments.length && this.packages && this.packages.length > 0) {
             this.exhibitingCompany.allotments = this.packages.map(p => new ExhibitingCompanyAllotmentEditDto({
                 name: p.name,
                 description: undefined,
