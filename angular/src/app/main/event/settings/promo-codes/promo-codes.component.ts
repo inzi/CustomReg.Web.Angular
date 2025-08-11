@@ -38,6 +38,10 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
 
     discountTypeDataMap: DataMap = this.getDataMapFromAppEnum(ProductDiscountType, 'ProductDiscountType');
 
+    get isDarkMode(): boolean {
+        return this.appSession.theme.baseSettings.layout.darkMode;
+    }
+
     getDataMapFromAppEnum(enumClass: Object, prefix: string = ''): DataMap {
         let pairs = [];
         Object.keys(enumClass).forEach((key, index) => {

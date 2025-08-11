@@ -34,12 +34,15 @@
             <div class="alert alert-warning mt-3">
               <strong>
                 Important:
-              </strong>Do Not Close this Modal until the entire print job is done
+              </strong>
+              Do Not Close this Modal until the entire print job is done
             </div>
             <button type="button" class="btn btn-warning" (click)="pause()">Pause</button>
           </div>
           <div *ngIf="!printing">
-            <span class="badge badge-primary">{{bulkPrintingBatches}}</span> batches ready to Print <br /><br />
+            <span class="badge badge-primary">{{bulkPrintingBatches}}</span> 
+            batches ready to Print 
+            <br /><br />
             <button type="button" class="btn btn-secondary" (click)="getNextPrintJob()">
               Next Batch
             </button>

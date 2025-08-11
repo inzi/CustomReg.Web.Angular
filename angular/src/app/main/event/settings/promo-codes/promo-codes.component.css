@@ -19,3 +19,8 @@
   min-width: 100%;
   width: 100%;
 }
+
+/* Dark theme support for wj-flex-grid */
+.dark-mode {
+    filter: invert(88%) hue-rotate(180deg);
+}
