@@ -47,6 +47,14 @@ export class BarcodeSettingsComponent extends AppComponentBase implements OnInit
   }
 
   saveDemographics() {
+    // Check for blank demographic rows before saving
+    const blankRows = this.demos.filter(demo => !demo.id || demo.id.trim() === '');
+    
+    if (blankRows.length > 0) {
+      this.message.error('Please fill in or remove any blank demographic rows before saving.');
+      return;
+    }
+
     this.savingDemographics = true;
     this._eventService.putDemogrpahicsEmbeddedInBarcode(this.event.id, this.demos.map(d => d.id))
       .pipe(finalize(() => this.savingDemographics = false))
