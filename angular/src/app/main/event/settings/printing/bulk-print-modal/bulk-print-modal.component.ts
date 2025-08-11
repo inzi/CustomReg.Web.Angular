@@ -34,6 +34,10 @@ export class BulkPrintModalComponent extends AppComponentBase implements OnDestr
 
     get selectedPrinterName() { return this.selectedPrinter && this._selectedPrinterService.displayName(this.selectedPrinter); }
 
+    get isDarkMode(): boolean {
+        return this.appSession.theme.baseSettings.layout.darkMode;
+    }
+
     data = [];
 
     markAsVerified = false;

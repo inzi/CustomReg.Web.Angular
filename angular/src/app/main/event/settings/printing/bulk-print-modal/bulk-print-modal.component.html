@@ -29,10 +29,13 @@
         </div>
         <div *ngIf="!loadingBatches && bulkPrintingBatches">
           <div *ngIf="printing">
-            <span class="badge badge-primary">{{bulkPrintingBatches}}</span> batches Printing...
-            <div class="alert alert-warning mt-3"><strong>Important:</strong>Do Not Close this Modal until the entire
-              print
-              job is done</div>
+            <span class="badge badge-primary">{{bulkPrintingBatches}}</span> 
+            batches Printing...
+            <div class="alert alert-warning mt-3">
+              <strong>
+                Important:
+              </strong>Do Not Close this Modal until the entire print job is done
+            </div>
             <button type="button" class="btn btn-warning" (click)="pause()">Pause</button>
           </div>
           <div *ngIf="!printing">
@@ -51,9 +54,10 @@
         <h4 class="mt-5">Confirmation Numbers</h4>
         <div>
           <wj-flex-grid #flexGrid [itemsSource]="data" class="bordered" style="max-height: 60vh" [allowAddNew]="true"
-            [allowDelete]="true" [allowSorting]="false" [isReadOnly]="printing">
+            [allowDelete]="true" [allowSorting]="false" [isReadOnly]="printing" [ngClass]="{'dark-mode': isDarkMode}">
             <wj-flex-grid-column [binding]="'confirmationNumber'" [header]="l('ConfirmationNumber')"
-              [dataType]="'Number'" [format]="'D6'"></wj-flex-grid-column>
+              [dataType]="'Number'" [format]="'D6'">
+            </wj-flex-grid-column>
           </wj-flex-grid>
         </div>
 
