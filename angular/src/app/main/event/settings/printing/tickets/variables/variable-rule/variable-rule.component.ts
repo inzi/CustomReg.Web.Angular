@@ -44,36 +44,36 @@ export class VariableRuleComponent extends AppComponentBase implements OnInit {
 
   addPackage() {
     this.condition.packages.push(new PrintingVariablePackageCondition({
-      text: 'TextToDisplay',
+      text: 'Text To Display',
       packageId: undefined
     }));
   }
   deletePackage(rule: PrintingVariablePackageCondition) {
     _.remove(this.condition.packages, rule);
-    this.notify.success(this.l('DeletedSuccessfully'));
+    this.notify.success(this.l('Deleted Successfully'));
   }
 
   addSelection() {
     this.condition.selections.push(new PrintingVariableSelectionCondition({
-      text: 'TextToDisplay',
+      text: 'Text To Display',
       selectionId: undefined
     }));
   }
   deleteSelection(rule: PrintingVariableSelectionCondition) {
     _.remove(this.condition.selections, rule);
-    this.notify.success(this.l('DeletedSuccessfully'));
+    this.notify.success(this.l('Deleted Successfully'));
   }
 
   addDemographic() {
     this.condition.demographics.push(new PrintingVariableDemographicCondition({
-      text: 'TextToDisplay',
+      text: 'Text To Display',
       demographicItemId: undefined,
-      value: 'AnswerValue'
+      value: 'Answer Value'
     }));
   }
   deleteDemographic(rule: PrintingVariableDemographicCondition) {
     _.remove(this.condition.demographics, rule);
-    this.notify.success(this.l('DeletedSuccessfully'));
+    this.notify.success(this.l('Deleted Successfully'));
   }
 
 }
