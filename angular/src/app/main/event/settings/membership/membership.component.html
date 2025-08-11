@@ -12,14 +12,16 @@
                         <div *ngIf="!bulkEditEnabled" class="d-flex align-items-center flex-nowrap">
                             <button class="btn btn-outline btn-outline-primary btn-active-light-primary me-2" (click)="editMemberModal.show()"
                                 [disabled]="loadingItems">
-                                <i class="la la-plus"></i> Add or Edit Single Member
+                                <i class="la la-plus"></i> 
+                                Add or Edit Single Member
                             </button>
 
                             <div class="btn-group me-2" dropdown>
                                 <button type="button" 
                                         class="btn btn-outline btn-outline-success btn-active-light-success dropdown-toggle"
                                         dropdownToggle>
-                                    <i class="far fa-file-excel"></i> {{"ExcelOperations" | localize}}
+                                    <i class="far fa-file-excel"></i> 
+                                    {{"ExcelOperations" | localize}}
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-right dropdown-excel-operations" *dropdownMenu>
                                     <li>
@@ -53,14 +55,17 @@
                             </div>
 
                             <button class="btn btn-secondary"
-                                (click)="bulkEditEnabled = true; getMembers()">Bulk Edit</button>
+                                (click)="bulkEditEnabled = true; getMembers()">
+                                Bulk Edit
+                            </button>
                         </div>
 
                         <div *ngIf="bulkEditEnabled">
                             <wj-flex-grid #flexGrid [itemsSource]="data" [frozenColumns]="1"
                                 [isReadOnly]="!isGranted('Pages.Tenant.Event.Settings.Membership.Edit')"
                                 (rowEditStarted)="editing = true" class="bordered" style="max-height: 60vh"
-                                [allowAddNew]="true" [allowDelete]="true" (deletedRow)="editing = true">
+                                [allowAddNew]="true" [allowDelete]="true" (deletedRow)="editing = true"
+                                [ngClass]="{'dark-mode': isDarkMode}">
                                 <wj-flex-grid-filter #filter></wj-flex-grid-filter>
                                 <wj-flex-grid-column *ngFor="let col of columns" [binding]="col.binding"
                                     [header]="col.header" [dataType]="col.dataType"
@@ -70,13 +75,17 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <button class="btn btn-lg btn-success" (click)="saveFromEdit()"
-                                        *ngIf="!validationErrors?.length">{{l("Save")}}</button>
-                                    <button class="btn btn-secondary" (click)="cancelEdit();">{{l("Cancel")}}
+                                        *ngIf="!validationErrors?.length">
+                                        {{l("Save")}}
+                                    </button>
+                                    <button class="btn btn-secondary" (click)="cancelEdit();">
+                                        {{l("Cancel")}}
                                         <i class="la la-close"></i>
                                     </button>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="alert alert-danger" *ngFor="let error of validationErrors">{{error}}
+                                    <div class="alert alert-danger" *ngFor="let error of validationErrors">
+                                        {{error}}
                                     </div>
                                 </div>
                             </div>

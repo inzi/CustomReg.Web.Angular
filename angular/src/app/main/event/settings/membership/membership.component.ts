@@ -65,6 +65,10 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
 
     fileNameExcelFile: string;
 
+    get isDarkMode(): boolean {
+        return this.appSession.theme.baseSettings.layout.darkMode;
+    }
+
     constructor(
         private _membershipService: MembershipServiceProxy,
         private _httpClient: HttpClient,

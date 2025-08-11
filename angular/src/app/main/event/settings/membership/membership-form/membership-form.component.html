@@ -25,10 +25,15 @@
     </ng-template>
     <form #settingsForm="ngForm" *ngIf="editing; else readOnlyTemplate">
       <div class="form-group">
-        <select [(ngModel)]="membershipForm" name="membershipForm" class="form-control">
-          <option [ngValue]="null"> -- Choose One --</option>
-          <option *ngFor="let form of forms" [ngValue]="form">{{form.name}}</option>
-        </select>
+        <div class="position-relative">
+          <select [(ngModel)]="membershipForm" name="membershipForm" class="form-control">
+            <option [ngValue]="null"> -- Choose One --</option>
+            <option *ngFor="let form of forms" [ngValue]="form">{{form.name}}</option>
+          </select>
+          <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+            <i class="la la-angle-down"></i>
+          </div>
+        </div>
       </div>
     </form>
   </div>
