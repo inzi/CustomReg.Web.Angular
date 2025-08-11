@@ -43,16 +43,23 @@
           </div>
           <div class="col-md-1 mt-2">IF</div>
           <div class="col-md-4">
-            <select [(ngModel)]="rule.packageId" class="form-control">
-              <option [value]="undefined">-- Package --</option>
-              <option [value]="package.id" *ngFor="let package of packages">{{package.name}}</option>
-            </select>
+            <div class="position-relative">
+              <select [(ngModel)]="rule.packageId" class="form-control">
+                <option [value]="undefined">-- Package --</option>
+                <option [value]="package.id" *ngFor="let package of packages">{{package.name}}</option>
+              </select>
+              <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                <i class="la la-angle-down"></i>
+              </div>
+            </div>
           </div>
           <div class="col-md-1"><button type="button" class="btn btn-secondary" (click)="deletePackage(rule)"><i class="la la-trash" [tooltip]="l('Delete')"></i></button></div>
         </div>
         <div class="row">
           <div class="col-md-5">
-            <button type="button" class="btn btn-primary" (click)="addPackage()"><i class="la la-plus"></i> Add Package Rule</button>
+            <button type="button" class="btn btn-primary" (click)="addPackage()"><i class="la la-plus"></i> 
+              Add Package Rule
+            </button>
           </div>
         </div>
       </div>
@@ -63,16 +70,23 @@
               </div>
               <div class="col-md-1 mt-2">IF</div>
               <div class="col-md-4">
-                <select [(ngModel)]="rule.selectionId" class="form-control">
-                  <option [value]="undefined">-- Selection --</option>
-                  <option [value]="selection.id" *ngFor="let selection of selections">{{selection.name}}</option>
-                </select>
+                <div class="position-relative">
+                  <select [(ngModel)]="rule.selectionId" class="form-control">
+                    <option [value]="undefined">-- Selection --</option>
+                    <option [value]="selection.id" *ngFor="let selection of selections">{{selection.name}}</option>
+                  </select>
+                  <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                    <i class="la la-angle-down"></i>
+                  </div>
+                </div>
               </div>
               <div class="col-md-1"><button type="button" class="btn btn-secondary" (click)="deleteSelection(rule)"><i class="la la-trash" [tooltip]="l('Delete')"></i></button></div>
             </div>
             <div class="row">
               <div class="col-md-5">
-                <button type="button" class="btn btn-primary" (click)="addSelection()"><i class="la la-plus"></i> Add Selection Rule</button>
+                <button type="button" class="btn btn-primary" (click)="addSelection()"><i class="la la-plus"></i> 
+                  Add Selection Rule
+                </button>
               </div>
             </div>    
       </div>
@@ -83,10 +97,15 @@
             </div>
             <div class="col-md-1 mt-2">IF</div>
               <div class="col-md-3">
-                <select [(ngModel)]="rule.demographicItemId" class="form-control">
-                  <option [value]="undefined">-- Demographic --</option>
-                  <option [value]="demographic.id" *ngFor="let demographic of demographics">{{demographic.prompt}}</option>
-                </select>
+                <div class="position-relative">
+                  <select [(ngModel)]="rule.demographicItemId" class="form-control">
+                    <option [value]="undefined">-- Demographic --</option>
+                    <option [value]="demographic.id" *ngFor="let demographic of demographics">{{demographic.prompt}}</option>
+                  </select>
+                  <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                    <i class="la la-angle-down"></i>
+                  </div>
+                </div>
               </div>
               <div class="col-md-1 mt-2">
                 Has Answer
@@ -98,7 +117,9 @@
             </div>
             <div class="row">
               <div class="col-md-5">
-                <button type="button" class="btn btn-primary" (click)="addDemographic()"><i class="la la-plus"></i> Add Demographic Rule</button>
+                <button type="button" class="btn btn-primary" (click)="addDemographic()"><i class="la la-plus"></i> 
+                  Add Demographic Rule
+                </button>
               </div>
             </div>    
       </div>
