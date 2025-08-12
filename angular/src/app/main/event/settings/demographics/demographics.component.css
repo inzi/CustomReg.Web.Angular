@@ -13,3 +13,42 @@ tbody tr:last-child {
 thead tr {
   border-bottom: 1px solid var(--kt-border-color);
 }
+
+/* Fix for black background on answer options */
+.list-group-item {
+  background-color: transparent !important;
+  border-color: var(--kt-border-color);
+}
+
+/* Hover effects only when NOT editing (read-only mode) */
+.list-group-item:hover:not(.editing) {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Ensure input fields have proper background - let theme handle colors */
+.list-group-item .form-control {
+  border-color: var(--kt-border-color);
+}
+
+.list-group-item .form-control:focus {
+  border-color: var(--kt-primary);
+  box-shadow: 0 0 0 0.2rem rgba(var(--kt-primary-rgb), 0.25);
+}
+
+/* Dark theme support */
+[data-bs-theme="dark"] .list-group-item {
+  background-color: transparent !important;
+  border-color: var(--kt-border-color);
+}
+
+[data-bs-theme="dark"] .list-group-item:hover:not(.editing) {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-bs-theme="dark"] .list-group-item .form-control {
+  border-color: var(--kt-border-color);
+}
+
+[data-bs-theme="dark"] .list-group-item .form-control:focus {
+  border-color: var(--kt-primary);
+}
