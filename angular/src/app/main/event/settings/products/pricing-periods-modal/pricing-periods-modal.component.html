@@ -18,7 +18,7 @@
               <tr *ngFor="let period of pricingPeriods">
                 <td>
                   <ng-container *ngIf="!period.endTimeFixedToEventMilestone">
-                    <button type="button" (click)="delete(period)" class="btn btn-secondary btn-icon mb-4"
+                    <button type="button" (click)="delete(period)" class="btn btn-secondary btn-icon"
                       [tooltip]="'Delete' | localize">
                       <i class="la la-trash"></i>
                     </button>
@@ -27,7 +27,6 @@
                 <td>
                   <input type="text" class="form-control" name="description-{{period.id}}"
                     [(ngModel)]="period.description" required />
-                    <span class="form-text text-muted">&nbsp;</span>
                 </td>
                 <td> <span class="mx-3">until</span> </td>
                 <td *ngIf="!period.endTimeFixedToEventMilestone">
