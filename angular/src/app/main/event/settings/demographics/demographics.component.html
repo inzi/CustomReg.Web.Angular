@@ -63,6 +63,12 @@
                                         </td>
                                         <td>{{option.value}}</td>
                                     </tr>
+                                    <!-- Add spacing row between questions (excluding the last question) -->
+                                    <tr class="question-separator" *ngIf="i < demographicQuestions.length - 1">
+                                        <td colspan="2" class="separator-cell">
+                                            &nbsp;
+                                        </td>
+                                    </tr>
                                 </ng-container>
                             </tbody>
                         </table>
