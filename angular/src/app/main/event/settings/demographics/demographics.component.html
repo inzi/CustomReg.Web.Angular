@@ -11,7 +11,8 @@
                 </button>
                 <button type="button" class="btn btn-primary" (click)="addDemographicItem()"
                     *ngIf="!demographicQuestions?.length">
-                    <i class="la la-plus"></i> {{l("AddADemographicQuestion")}}
+                    <i class="la la-plus"></i> 
+                    {{l("AddADemographicQuestion")}}
                 </button>
             </ng-template>
             <ng-container *ngIf="editEnabled; else notEditingActions">
@@ -22,7 +23,8 @@
                     </span>
                 </button>
                 <button type="button" class="btn btn-primary" (click)="addDemographicItem()">
-                    <i class="la la-plus"></i> {{l("AddADemographicQuestion")}}
+                    <i class="la la-plus"></i> 
+                    {{l("AddADemographicQuestion")}}
                 </button>
                 <button role="button" class="btn btn-success" [disabled]="demographicsForm.invalid"
                     [buttonBusy]="loadingDemographics" (click)="saveChanges()">
@@ -82,12 +84,14 @@
                                         <div class="btn-group">
                                             <label class="btn btn-secondary" name="type-{{i}}"
                                                 [(ngModel)]="demographicQuestion.type"
-                                                btnRadio="demographics-dropdown">{{l("Dropdown")}}
+                                                btnRadio="demographics-dropdown">
+                                                {{l("Dropdown")}}
                                                 <i class="la la-caret-square-o-down"></i>
                                             </label>
                                             <label class="btn btn-secondary" name="type-{{i}}"
                                                 [(ngModel)]="demographicQuestion.type"
-                                                btnRadio="demographics-radio">{{l("RadioList")}}
+                                                btnRadio="demographics-radio">
+                                                {{l("RadioList")}}
                                                 <i class="la la-dot-circle-o"></i>
                                             </label>
                                         </div>
@@ -99,7 +103,8 @@
                                         <div class="btn-group">
                                             <label class="btn btn-secondary" name="type-{{i}}"
                                                 [(ngModel)]="demographicQuestion.type"
-                                                btnRadio="demographics-checkbox">{{l("CheckboxList")}}
+                                                btnRadio="demographics-checkbox">
+                                                {{l("CheckboxList")}}
                                                 <i class="la la-check-square-o"></i>
                                             </label>
                                         </div>
@@ -111,15 +116,17 @@
                                         <div class="row">
                                             <div class="col-lg-6">
                                                 <div class="input-group" *ngIf="option.isOther; else regularInput">
-                                                    <input type="text" class="form-control" name="option-{{i}}-{{j}}"
+                                                    <input type="text" class="form-control" name="option-{{i}}-{{option.uniqueId}}"
                                                         [(ngModel)]="option.value" required
                                                         placeholder="{{l('DemographicAnswer')}}">
                                                     <span class="input-group-addon d-flex align-items-center mx-3"
                                                         [tooltip]="l('OtherOptionDescription')"
-                                                        container="body">{{l('IsOtherOption')}}</span>
+                                                        container="body">
+                                                        {{l('IsOtherOption')}}
+                                                    </span>
                                                 </div>
                                                 <ng-template #regularInput>
-                                                    <input type="text" class="form-control" name="option-{{i}}-{{j}}"
+                                                    <input type="text" class="form-control" name="option-{{i}}-{{option.uniqueId}}"
                                                         [(ngModel)]="option.value" required
                                                         placeholder="{{l('DemographicAnswer')}}" />
                                                 </ng-template>
@@ -128,15 +135,20 @@
                                                 <button class="btn btn-secondary btn-sm"
                                                     (click)="moveUp(demographicQuestion, option)"
                                                     [disabled]="demographicQuestion.options.indexOf(option) === 0">
-                                                    <i class="la la-arrow-up"></i> {{l("MoveUp")}}</button>
+                                                    <i class="la la-arrow-up"></i> 
+                                                    {{l("MoveUp")}}
+                                                </button>
                                                 <button class="btn btn-secondary btn-sm"
                                                     (click)="moveDown(demographicQuestion, option)"
                                                     [disabled]="demographicQuestion.options.indexOf(option) === demographicQuestion.options.length - 1">
                                                     <i class="la la-arrow-down"></i>
-                                                    {{l("MoveDown")}}</button>
+                                                    {{l("MoveDown")}}
+                                                </button>
                                                 <button class="btn btn-secondary btn-sm"
                                                     (click)="deleteOption(demographicQuestion, option)">
-                                                    <i class="la la-trash"></i> {{l("Delete")}}</button>
+                                                    <i class="la la-trash"></i> 
+                                                    {{l("Delete")}}
+                                                </button>
                                             </div>
                                         </div>
                                     </li>
@@ -144,11 +156,14 @@
                             </div>
                             <div class="card-footer">
                                 <button class="btn btn-secondary" (click)="addOption(demographicQuestion)">
-                                    <i class="la la-plus"></i> {{l("AddDemographicAnswer")}}</button>
+                                    <i class="la la-plus"></i> 
+                                    {{l("AddDemographicAnswer")}}
+                                </button>
                                 <button class="btn btn-secondary" *ngIf="!hasOtherOption(demographicQuestion)"
                                     (click)="addOtherOption(demographicQuestion)">
                                     <i class="la la-plus"></i>
-                                    {{l("AddDemographicOtherAnswer")}}</button>
+                                    {{l("AddDemographicOtherAnswer")}}
+                                </button>
                                 <button class="btn btn-secondary" tooltip="{{l('SortAToZAscending')}}"
                                     (click)="sortAToZ(demographicQuestion)"
                                     (dblclick)="message.confirm('Keith Mode Activated')">

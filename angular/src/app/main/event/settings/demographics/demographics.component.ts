@@ -42,6 +42,14 @@ export class DemographicsComponent extends AppComponentBase implements AfterView
             .pipe(finalize(() => this.loadingDemographics = false))
             .subscribe((result) => {
                 this.demographicQuestions = result.items;
+                // Add unique IDs to existing options for form tracking
+                this.demographicQuestions.forEach(question => {
+                    question.options.forEach(option => {
+                        if (!(option as any).uniqueId) {
+                            (option as any).uniqueId = this.generateUniqueId();
+                        }
+                    });
+                });
             });
 
         //reset ui
@@ -124,6 +132,10 @@ export class DemographicsComponent extends AppComponentBase implements AfterView
             value: this.l('Other'),
             isOther: true
         }));
+    }
+
+    private generateUniqueId(): string {
+        return 'opt_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
     }
 
     deleteOption(demographicQuestion, option): void {
