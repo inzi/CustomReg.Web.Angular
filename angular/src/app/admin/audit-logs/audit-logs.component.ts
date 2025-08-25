@@ -39,7 +39,7 @@ export class AuditLogsComponent extends AppComponentBase implements AfterViewIni
     public serviceName: string;
     public methodName: string;
     public browserInfo: string;
-    public hasException: boolean = undefined;
+    public hasExceptionFilter: string = "";
     public minExecutionDuration: number;
     public maxExecutionDuration: number;
     public entityTypeFullName: string;
@@ -82,6 +82,9 @@ export class AuditLogsComponent extends AppComponentBase implements AfterViewIni
 
         this.primengTableHelperAuditLogs.showLoadingIndicator();
 
+        // Convert string filter to boolean for API
+        const hasExceptionValue = this.hasExceptionFilter === "" ? undefined : this.hasExceptionFilter === "true";
+
         this._auditLogService
             .getAuditLogs(
                 this._dateTimeService.getStartOfDayForDate(this.dateRange[0]),
@@ -90,7 +93,7 @@ export class AuditLogsComponent extends AppComponentBase implements AfterViewIni
                 this.serviceName,
                 this.methodName,
                 this.browserInfo,
-                this.hasException,
+                hasExceptionValue,
                 this.minExecutionDuration,
                 this.maxExecutionDuration,
                 this.primengTableHelperAuditLogs.getSorting(this.dataTableAuditLogs),
@@ -138,6 +141,10 @@ export class AuditLogsComponent extends AppComponentBase implements AfterViewIni
 
     exportToExcelAuditLogs(): void {
         const self = this;
+        
+        // Convert string filter to boolean for API
+        const hasExceptionValue = self.hasExceptionFilter === "" ? undefined : self.hasExceptionFilter === "true";
+        
         self._auditLogService
             .getAuditLogsToExcel(
                 this._dateTimeService.getStartOfDayForDate(self.dateRange[0]),
@@ -146,7 +153,7 @@ export class AuditLogsComponent extends AppComponentBase implements AfterViewIni
                 self.serviceName,
                 self.methodName,
                 self.browserInfo,
-                self.hasException,
+                hasExceptionValue,
                 self.minExecutionDuration,
                 self.maxExecutionDuration,
                 undefined,

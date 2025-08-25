@@ -128,11 +128,17 @@
                                                     id="HasException"
                                                     name="HasException"
                                                     class="form-control"
-                                                    [(ngModel)]="hasException"
+                                                    [(ngModel)]="hasExceptionFilter"
                                                 >
-                                                    <option value="">{{ 'All' | localize }}</option>
-                                                    <option value="false">{{ 'Success' | localize }}</option>
-                                                    <option value="true">{{ 'HasError' | localize }}</option>
+                                                    <option value="">
+                                                        {{ 'All' | localize }}
+                                                    </option>
+                                                    <option value="false">
+                                                        {{ 'Success' | localize }}
+                                                    </option>
+                                                    <option value="true">
+                                                        {{ 'HasError' | localize }}
+                                                    </option>
                                                 </select>
                                                 <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
                                                     <i class="la la-angle-down"></i>
