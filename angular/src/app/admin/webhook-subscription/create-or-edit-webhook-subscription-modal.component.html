@@ -41,7 +41,9 @@
                             <validation-messages [formCtrl]="endPointUrl"></validation-messages>
                         </div>
                         <div class="mb-5">
-                            <label class="form-label" for="Name">{{ 'WebhookEvents' | localize }} *</label>
+                            <label class="form-label" for="Name">
+                                {{ 'WebhookEvents' | localize }} *
+                            </label>
                             <p-autoComplete
                                 [(ngModel)]="webhooks"
                                 [suggestions]="filteredWebhooks"
@@ -83,7 +85,9 @@
                         [buttonBusy]="saving"
                         [busyText]="l('SavingWithThreeDot')">
                         <i class="fa fa-save"></i>
-                        <span>{{ 'Save' | localize }}</span>
+                        <span>
+                            {{ 'Save' | localize }}
+                        </span>
                     </button>
                 </div>
             </div>

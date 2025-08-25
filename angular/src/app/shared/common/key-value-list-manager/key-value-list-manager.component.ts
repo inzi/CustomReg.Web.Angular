@@ -17,6 +17,8 @@ export class KeyValueListManagerComponent extends AppComponentBase {
     addOrEditValue = '';
 
     isEdit = false;
+    // Track the original key being edited
+    originalEditKey = ''; 
 
     constructor(injector: Injector) {
         super(injector);
@@ -34,22 +36,37 @@ export class KeyValueListManagerComponent extends AppComponentBase {
     }
 
     onKeyChange() {
-        let itemIndex = _findIndex(this.items, (item) => item.key === this.addOrEditKey);
-        this.isEdit = itemIndex !== -1;
-        if (this.isEdit) {
-            this.addOrEditValue = this.items[itemIndex].value;
+        // Only auto-detect edit mode if we're not already in an edit session
+        if (!this.isEdit) {
+            let itemIndex = _findIndex(this.items, (item) => item.key === this.addOrEditKey);
+            this.isEdit = itemIndex !== -1;
+            if (this.isEdit) {
+                this.originalEditKey = this.addOrEditKey;
+                this.addOrEditValue = this.items[itemIndex].value;
+            }
         }
     }
 
     openItemEdit(keyValueItem: { key: string; value: string }) {
         this.addOrEditKey = keyValueItem.key;
         this.addOrEditValue = keyValueItem.value;
+        // Store the original key
+        this.originalEditKey = keyValueItem.key; 
 
         this.isEdit = true;
     }
 
     removeItem(keyValueItem: { key: string; value: string }) {
         _remove(this.items, (item) => item.key === keyValueItem.key);
+        
+        // If we're removing the item we're currently editing, reset the edit state
+        if (this.isEdit && this.originalEditKey === keyValueItem.key) {
+            this.addOrEditKey = '';
+            this.addOrEditValue = '';
+            this.isEdit = false;
+            this.originalEditKey = '';
+        }
+        
         this.onKeyChange();
     }
 
@@ -63,16 +80,38 @@ export class KeyValueListManagerComponent extends AppComponentBase {
             value: this.addOrEditValue,
         };
 
-        let indexOfItemInArray = _findIndex(this.items, (item) => item.key === newItem.key);
-        if (indexOfItemInArray !== -1) {
-            //edit
-            this.items.splice(indexOfItemInArray, 1, newItem);
+        if (this.isEdit && this.originalEditKey) {
+            // Find the item using the original key for editing
+            let indexOfItemInArray = _findIndex(this.items, (item) => item.key === this.originalEditKey);
+            if (indexOfItemInArray !== -1) {
+                // Replace the item at the found index
+                this.items.splice(indexOfItemInArray, 1, newItem);
+            }
         } else {
-            this.items.push(newItem);
+            // Check if the key already exists for adding new items
+            let indexOfItemInArray = _findIndex(this.items, (item) => item.key === newItem.key);
+            if (indexOfItemInArray !== -1) {
+                // Edit existing item
+                this.items.splice(indexOfItemInArray, 1, newItem);
+            } else {
+                // Add new item
+                this.items.push(newItem);
+            }
         }
 
+        // Reset the form
         this.addOrEditKey = '';
         this.addOrEditValue = '';
+        this.isEdit = false;
+        this.originalEditKey = '';
+    }
+
+    cancelEdit() {
+        // Reset the form and edit state
+        this.addOrEditKey = '';
+        this.addOrEditValue = '';
+        this.isEdit = false;
+        this.originalEditKey = '';
     }
 
     getItems(): { key: string; value: string }[] {

@@ -9,3 +9,83 @@
 #additional-header-list .alert-text {
     overflow: auto;
 }
+
+/* Fix alignment - override global p-autoComplete padding */
+:host ::ng-deep p-autoComplete {
+    padding: 0 !important;
+}
+
+/* Dark theme support for p-autoComplete input */
+[data-theme="dark"] :host ::ng-deep .p-inputtext {
+    background-color: #1e1e2d !important;
+    border: 1px solid #2b2b40 !important;
+    color: #fff !important;
+}
+
+/* Dark theme support for p-autoComplete multiple container */
+[data-theme="dark"] :host ::ng-deep .p-autocomplete-multiple-container {
+    background-color: #1e1e2d !important;
+    border: 1px solid #2b2b40 !important;
+    color: #fff !important;
+}
+
+/* Dark theme support for p-autoComplete input token */
+[data-theme="dark"] :host ::ng-deep .p-autocomplete-input-token input {
+    background-color: transparent !important;
+    color: #fff !important;
+}
+
+/* Dark theme support for p-autoComplete tokens */
+[data-theme="dark"] :host ::ng-deep .p-autocomplete-token {
+    background-color: #2b2b40 !important;
+    color: #fff !important;
+    border: 1px solid #444560 !important;
+}
+
+/* Dark theme support for p-autoComplete dropdown panel */
+[data-theme="dark"] :host ::ng-deep .p-autocomplete-panel {
+    background-color: #1e1e2d !important;
+    border: 1px solid #2b2b40 !important;
+    color: #9899ac !important;
+}
+
+/* Dark theme support for p-autoComplete dropdown items */
+[data-theme="dark"] :host ::ng-deep .p-autocomplete-panel .p-autocomplete-items li {
+    color: #9899ac !important;
+}
+
+[data-theme="dark"] :host ::ng-deep .p-autocomplete-panel .p-autocomplete-items li:hover {
+    color: #fff !important;
+    background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Dark theme support for additional header list */
+[data-theme="dark"] #additional-header-list {
+    background-color: #1e1e2d;
+    border-color: #2b2b40;
+}
+
+/* Dark theme support for key-value-list-manager expandable area */
+[data-theme="dark"] :host ::ng-deep .key-value-items-list {
+    background-color: #151521 !important;
+    border: 1px solid #2b2b40;
+}
+
+/* Dark theme support for key-value-list-manager alert items for item font color, background color, and border color */
+[data-theme="dark"] :host ::ng-deep .key-value-items-list .alert {
+    color: #fff !important;
+    background-color: #2b2b40 !important;
+    border-color: #444560 !important;
+}
+
+[data-theme="dark"] :host ::ng-deep .key-value-items-list .alert.alert-warning {
+    color: #fff !important;
+    background-color: #3a2d00 !important;
+    border-color: #665000 !important;
+}
+
+[data-theme="dark"] :host ::ng-deep .key-value-items-list .alert.alert-secondary {
+    color: #fff !important;
+    background-color: #2b2b40 !important;
+    border-color: #444560 !important;
+}
