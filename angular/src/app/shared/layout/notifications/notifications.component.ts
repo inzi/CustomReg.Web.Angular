@@ -1,4 +1,4 @@
-import { Component, Injector, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, Injector, ViewChild, ViewEncapsulation, ChangeDetectorRef } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import {
@@ -23,6 +23,7 @@ import { DateTimeService } from '@app/shared/common/timing/date-time.service';
 export class NotificationsComponent extends AppComponentBase {
     @ViewChild('dataTable', { static: true }) dataTable: Table;
     @ViewChild('paginator', { static: true }) paginator: Paginator;
+    @ViewChild('drp', { static: false }) dateRangePicker: any;
 
     readStateFilter = 'ALL';
     dateRange: DateTime[] = null;
@@ -32,7 +33,8 @@ export class NotificationsComponent extends AppComponentBase {
         injector: Injector,
         private _notificationService: NotificationServiceProxy,
         private _userNotificationHelper: UserNotificationHelper,
-        private _dateTimeService: DateTimeService
+        private _dateTimeService: DateTimeService,
+        private _cdr: ChangeDetectorRef
     ) {
         super(injector);
     }
@@ -108,6 +110,21 @@ export class NotificationsComponent extends AppComponentBase {
         this._userNotificationHelper.setAllAsRead(() => {
             this.getNotifications();
         });
+    }
+
+    resetFilters(): void {
+        this.dateRange = null;
+        this.readStateFilter = 'ALL';
+        
+        // Use setTimeout to ensure the DOM updates properly
+        setTimeout(() => {
+            if (this.dateRangePicker && this.dateRangePicker._elementRef) {
+                this.dateRangePicker._elementRef.nativeElement.value = '';
+            }
+            this._cdr.detectChanges();
+        }, 0);
+        
+        this.getNotifications();
     }
 
     openNotificationSettingsModal(): void {

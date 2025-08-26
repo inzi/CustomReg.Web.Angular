@@ -55,6 +55,10 @@
                     <div class="row">
                         <div class="col-xl-12 text-end">
                             <div class="mb-5">
+                                <button class="btn btn-secondary me-2" (click)="resetFilters()">
+                                    <i class="la la-undo"></i>
+                                    {{ 'Reset' | localize }}
+                                </button>
                                 <button class="btn btn-danger" (click)="deleteNotifications()">
                                     <i class="la la-times"></i>
                                     {{ 'DeleteListedNotifications' | localize }}
@@ -70,15 +74,13 @@
                 <div class="row align-items-center">
                     <!--<Primeng-TurboTable-Start>-->
                     <div class="col primeng-datatable-container" [busyIf]="primengTableHelper.isLoading">
-                        <p-table
-                            #dataTable
+                        <p-table #dataTable
                             (onLazyLoad)="getNotifications($event)"
                             [value]="primengTableHelper.records"
                             rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
                             [paginator]="false"
                             [lazy]="true"
-                            [responsive]="primengTableHelper.isResponsive"
-                        >
+                            [responsive]="primengTableHelper.isResponsive">
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th style="width: 100px; text-align: center">
@@ -96,63 +98,47 @@
                             <ng-template pTemplate="body" let-record="$implicit">
                                 <tr>
                                     <td style="width: 130px; justify-content: start;">
-                                        <button
-                                            class="btn btn-sm btn-icon btn-primary"
+                                        <button class="btn btn-sm btn-icon btn-primary"
                                             [attr.title]="!isRead(record) ? l('SetAsRead') : ''"
                                             (click)="setAsRead(record)"
-                                            [disabled]="isRead(record)"
-                                        >
-                                            <i
-                                                class="fa fa-check"
+                                            [disabled]="isRead(record)">
+                                            <i class="fa fa-check"
                                                 *ngIf="isRead(record)"
-                                                [attr.aria-label]="l('Read')"
-                                            ></i>
-                                            <i
-                                                class="fa fa-circle-notch"
+                                                [attr.aria-label]="l('Read')">
+                                            </i>
+                                            <i class="fa fa-circle-notch"
                                                 *ngIf="!isRead(record)"
-                                                [attr.aria-label]="l('Unread')"
-                                            ></i>
+                                                [attr.aria-label]="l('Unread')">
+                                            </i>
                                         </button>
                                         <button
                                             class="btn btn-sm btn-icon btn-danger"
                                             [attr.title]="l('Delete')"
-                                            (click)="deleteNotification(record)"
-                                        >
+                                            (click)="deleteNotification(record)">
                                             <i class="la la-times" [attr.aria-label]="l('Delete')"></i>
                                         </button>
                                     </td>
                                     <td style="text-align: center">
-                                        <i
-                                            class="{{ record.formattedNotification.icon }} {{
-                                                record.formattedNotification.iconFontClass
-                                            }} fa-2x"
-                                            tooltip="{{
-                                                getNotificationTextBySeverity(record.formattedNotification.severity)
-                                            }}"
-                                        ></i>
+                                        <i class="{{ record.formattedNotification.icon }} {{record.formattedNotification.iconFontClass}} fa-2x"
+                                            tooltip="{{getNotificationTextBySeverity(record.formattedNotification.severity)}}">
+                                        </i>
                                     </td>
                                     <td>
                                         <span class="p-column-title">{{ 'Notification' | localize }}</span>
-                                        <a
-                                            *ngIf="record.formattedNotification.url"
+                                        <a *ngIf="record.formattedNotification.url"
                                             href="{{ record.formattedNotification.url }}"
-                                            class="{{ getRowClass(record) }}"
-                                        >
+                                            class="{{ getRowClass(record) }}">
                                             {{ truncateString(record.formattedNotification.text, 120) }}
                                         </a>
-                                        <span
-                                            *ngIf="!record.formattedNotification.url"
+                                        <span *ngIf="!record.formattedNotification.url"
                                             title="{{ record.formattedNotification.text }}"
-                                            class="{{ getRowClass(record) }}"
-                                        >
+                                            class="{{ getRowClass(record) }}">
                                             {{ truncateString(record.formattedNotification.text, 120) }}
                                         </span>
                                     </td>
                                     <td style="text-align: center">
-                                        <span
-                                            title="{{ record.notification.creationTime | luxonFormat: 'DDDD t' }}"
-                                            class="{{ getRowClass(record) }}"
-                                        >
+                                        <span title="{{ record.notification.creationTime | luxonFormat: 'DDDD t' }}"
+                                            class="{{ getRowClass(record) }}">
                                             {{ fromNow(record.notification.creationTime) }}
                                         </span>
                                     </td>
@@ -170,10 +156,8 @@
                                 [totalRecords]="primengTableHelper.totalRecordsCount"
                                 [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
                                 [showCurrentPageReport]="true"
-                                [currentPageReportTemplate]="
-                                    'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount
-                                "
-                            ></p-paginator>
+                                [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount">
+                            </p-paginator>
                         </div>
                     </div>
                     <!--<Primeng-TurboTable-End>-->
