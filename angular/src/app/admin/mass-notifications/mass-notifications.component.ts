@@ -1,4 +1,4 @@
-import { Component, Injector, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, Injector, ViewEncapsulation, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { NotificationServiceProxy, NotificationSeverity, TokenAuthServiceProxy } from '@shared/service-proxies/service-proxies';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
@@ -23,8 +23,9 @@ export class MassNotificationsComponent extends AppComponentBase {
   @ViewChild('messageDetailModal', { static: true }) messageDetailModal: ModalDirective;
   @ViewChild('dataTable', { static: true }) dataTable: Table;
   @ViewChild('paginator', { static: true }) paginator: Paginator;
+  @ViewChild('drp', { static: false }) dateRangePicker: any;
 
-  dateRange: DateTime[] = [this._dateTimeService.getStartOfDayMinusDays(7), this._dateTimeService.getEndOfDay()];
+  dateRange: DateTime[] = null;
   severityFilter = 'ALL';
 
   notificationSeverity = NotificationSeverity;
@@ -35,8 +36,8 @@ export class MassNotificationsComponent extends AppComponentBase {
   constructor(
     injector: Injector,
     private _notificationServiceProxy: NotificationServiceProxy,
-    private _dateTimeService: DateTimeService
-
+    private _dateTimeService: DateTimeService,
+    private _cdr: ChangeDetectorRef
   ) {
     super(injector);
   }
@@ -53,8 +54,8 @@ export class MassNotificationsComponent extends AppComponentBase {
 
     this._notificationServiceProxy
       .getNotificationsPublishedByUser(
-        this._dateTimeService.getStartOfDayForDate(this.dateRange[0]),
-        this._dateTimeService.getEndOfDayForDate(this.dateRange[1]),
+        this.dateRange ? this._dateTimeService.getStartOfDayForDate(this.dateRange[0]) : undefined,
+        this.dateRange ? this._dateTimeService.getEndOfDayForDate(this.dateRange[1]) : undefined,
       )
       .subscribe((result) => {
         const filteredNotifications = this.applySeverityFilter(result.items);
@@ -73,6 +74,21 @@ export class MassNotificationsComponent extends AppComponentBase {
   }
 
   onSeverityFilterChange(): void {
+    this.getPublishedNotifications();
+  }
+
+  resetFilters(): void {
+    this.dateRange = null;
+    this.severityFilter = 'ALL';
+    
+    // Use setTimeout to ensure the DOM updates properly
+    setTimeout(() => {
+      if (this.dateRangePicker && this.dateRangePicker._elementRef) {
+        this.dateRangePicker._elementRef.nativeElement.value = '';
+      }
+      this._cdr.detectChanges();
+    }, 0);
+    
     this.getPublishedNotifications();
   }
 
