@@ -25,7 +25,7 @@ export class NotificationsComponent extends AppComponentBase {
     @ViewChild('paginator', { static: true }) paginator: Paginator;
 
     readStateFilter = 'ALL';
-    dateRange: DateTime[] = [this._dateTimeService.getStartOfDay(), this._dateTimeService.getEndOfDay()];
+    dateRange: DateTime[] = null;
     loading = false;
 
     constructor(
@@ -91,8 +91,8 @@ export class NotificationsComponent extends AppComponentBase {
         this._notificationService
             .getUserNotifications(
                 this.readStateFilter === 'ALL' ? undefined : UserNotificationState.Unread,
-                this._dateTimeService.getStartOfDayForDate(this.dateRange[0]),
-                this._dateTimeService.getEndOfDayForDate(this.dateRange[1]),
+                this.dateRange ? this._dateTimeService.getStartOfDayForDate(this.dateRange[0]) : undefined,
+                this.dateRange ? this._dateTimeService.getEndOfDayForDate(this.dateRange[1]) : undefined,
                 this.primengTableHelper.getMaxResultCount(this.paginator, event),
                 this.primengTableHelper.getSkipCount(this.paginator, event)
             )
@@ -139,8 +139,8 @@ export class NotificationsComponent extends AppComponentBase {
                 this._notificationService
                     .deleteAllUserNotifications(
                         this.readStateFilter === 'ALL' ? undefined : UserNotificationState.Unread,
-                        this._dateTimeService.getStartOfDayForDate(this.dateRange[0]),
-                        this._dateTimeService.getEndOfDayForDate(this.dateRange[1]).endOf('day')
+                        this.dateRange ? this._dateTimeService.getStartOfDayForDate(this.dateRange[0]) : undefined,
+                        this.dateRange ? this._dateTimeService.getEndOfDayForDate(this.dateRange[1]).endOf('day') : undefined
                     )
                     .subscribe(() => {
                         this.reloadPage();
