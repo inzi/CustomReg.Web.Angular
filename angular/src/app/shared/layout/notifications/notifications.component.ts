@@ -127,6 +127,14 @@ export class NotificationsComponent extends AppComponentBase {
         this.getNotifications();
     }
 
+    onDateRangeChange(): void {
+        this.getNotifications();
+    }
+
+    onReadStateFilterChange(): void {
+        this.getNotifications();
+    }
+
     openNotificationSettingsModal(): void {
         this._userNotificationHelper.openSettingsModal();
     }
