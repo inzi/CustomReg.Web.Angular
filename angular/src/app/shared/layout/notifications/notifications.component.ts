@@ -92,7 +92,7 @@ export class NotificationsComponent extends AppComponentBase {
 
         this._notificationService
             .getUserNotifications(
-                this.readStateFilter === 'ALL' ? undefined : UserNotificationState.Unread,
+                this.getNotificationStateFilter(),
                 this.dateRange ? this._dateTimeService.getStartOfDayForDate(this.dateRange[0]) : undefined,
                 this.dateRange ? this._dateTimeService.getEndOfDayForDate(this.dateRange[1]) : undefined,
                 this.primengTableHelper.getMaxResultCount(this.paginator, event),
@@ -135,6 +135,19 @@ export class NotificationsComponent extends AppComponentBase {
         this.getNotifications();
     }
 
+    // This is a helper function to get the notification filter state.
+    private getNotificationStateFilter(): UserNotificationState | undefined {
+        switch (this.readStateFilter) {
+            case 'UNREAD':
+                return UserNotificationState.Unread;
+            case 'READ':
+                return UserNotificationState.Read;
+            case 'ALL':
+            default:
+                return undefined;
+        }
+    }
+
     openNotificationSettingsModal(): void {
         this._userNotificationHelper.openSettingsModal();
     }
@@ -163,7 +176,7 @@ export class NotificationsComponent extends AppComponentBase {
             if (isConfirmed) {
                 this._notificationService
                     .deleteAllUserNotifications(
-                        this.readStateFilter === 'ALL' ? undefined : UserNotificationState.Unread,
+                        this.getNotificationStateFilter(),
                         this.dateRange ? this._dateTimeService.getStartOfDayForDate(this.dateRange[0]) : undefined,
                         this.dateRange ? this._dateTimeService.getEndOfDayForDate(this.dateRange[1]).endOf('day') : undefined
                     )
