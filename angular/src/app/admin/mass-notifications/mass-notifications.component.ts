@@ -25,6 +25,7 @@ export class MassNotificationsComponent extends AppComponentBase {
   @ViewChild('paginator', { static: true }) paginator: Paginator;
 
   dateRange: DateTime[] = [this._dateTimeService.getStartOfDayMinusDays(7), this._dateTimeService.getEndOfDay()];
+  severityFilter = 'ALL';
 
   notificationSeverity = NotificationSeverity;
 
@@ -56,14 +57,47 @@ export class MassNotificationsComponent extends AppComponentBase {
         this._dateTimeService.getEndOfDayForDate(this.dateRange[1]),
       )
       .subscribe((result) => {
-        this.primengTableHelper.totalRecordsCount = result.totalCount;
-        this.primengTableHelper.records = result.items;
+        const filteredNotifications = this.applySeverityFilter(result.items);
+        this.primengTableHelper.totalRecordsCount = filteredNotifications.length;
+        this.primengTableHelper.records = filteredNotifications;
         this.primengTableHelper.hideLoadingIndicator();
       });
   }
 
   reloadPage(): void {
     this.paginator.changePage(this.paginator.getPage());
+  }
+
+  onDateRangeChange(): void {
+    this.getPublishedNotifications();
+  }
+
+  onSeverityFilterChange(): void {
+    this.getPublishedNotifications();
+  }
+
+  private applySeverityFilter(notifications: any[]): any[] {
+    if (this.severityFilter === 'ALL') {
+      return notifications;
+    }
+
+    return notifications.filter(notification => {
+      const severity = notification.severity;
+      switch (this.severityFilter) {
+        case 'INFO':
+          return severity === NotificationSeverity.Info;
+        case 'SUCCESS':
+          return severity === NotificationSeverity.Success;
+        case 'WARN':
+          return severity === NotificationSeverity.Warn;
+        case 'ERROR':
+          return severity === NotificationSeverity.Error;
+        case 'FATAL':
+          return severity === NotificationSeverity.Fatal;
+        default:
+          return true;
+      }
+    });
   }
 
   createMassNotification(): void {
