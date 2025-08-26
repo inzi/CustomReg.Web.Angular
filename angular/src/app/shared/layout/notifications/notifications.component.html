@@ -20,7 +20,8 @@
             <div class="card-body">
                 <div class="form">
                     <div class="row mb-4">
-                        <div class="col-xl-6">
+                        <div class="col-xl-4">
+                            <label class="form-label">{{ 'DateRange' | localize }}</label>
                             <input
                                 class="form-control"
                                 id="StartEndRange"
@@ -33,7 +34,8 @@
                                 (dateChange)="onDateRangeChange()"
                                 placeholder="{{ 'AllTime' | localize }}"/>
                         </div>
-                        <div class="col-xl-6">
+                        <div class="col-xl-4">
+                            <label class="form-label">{{ 'ReadStatus' | localize }}</label>
                             <div class="mb-5">
                                 <div class="position-relative">
                                     <select
@@ -43,9 +45,55 @@
                                         (ngModelChange)="onReadStateFilterChange()"
                                         name="readStateFilter">
 
-                                        <option value="ALL">{{ 'All' | localize }}</option>
-                                        <option value="UNREAD">{{ 'Unread' | localize }}</option>
-                                        <option value="READ">{{ 'Read' | localize }}</option>
+                                        <option value="ALL">
+                                            {{ 'All' | localize }}
+                                        </option>
+                                        <option value="UNREAD">
+                                            {{ 'Unread' | localize }}
+                                        </option>
+                                        <option value="READ">
+                                            {{ 'Read' | localize }}
+                                        </option>
+
+                                    </select>
+                                    <div class="position-absolute" 
+                                        style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                        <i class="la la-angle-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4">
+                            <label class="form-label">
+                                {{ 'Severity' | localize }}
+                            </label>
+                            <div class="mb-5">
+                                <div class="position-relative">
+                                    <select
+                                        class="form-control"
+                                        [(ngModel)]="severityFilter"
+                                        (ngModelChange)="onSeverityFilterChange()"
+                                        name="severityFilter">
+
+                                        <option value="ALL">
+                                            {{ 'AllSeverities' | localize }}
+                                        </option>
+                                        <option value="INFO">
+                                            {{ 'Info' | localize }}
+                                        </option>
+                                        <option value="SUCCESS">
+                                            {{ 'Success' | localize }}
+                                        </option>
+                                        <option value="WARN">
+                                            {{ 'Warning' | localize }}
+                                        </option>
+                                        <option value="ERROR">
+                                            {{ 'Error' | localize }}
+                                        </option>
+                                        <option value="FATAL">
+                                            {{ 'Fatal' | localize }}
+                                        </option>
+
                                     </select>
                                     <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
                                         <i class="la la-angle-down"></i>

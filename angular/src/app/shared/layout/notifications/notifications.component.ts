@@ -26,6 +26,7 @@ export class NotificationsComponent extends AppComponentBase {
     @ViewChild('drp', { static: false }) dateRangePicker: any;
 
     readStateFilter = 'ALL';
+    severityFilter = 'ALL';
     dateRange: DateTime[] = null;
     loading = false;
 
@@ -100,8 +101,11 @@ export class NotificationsComponent extends AppComponentBase {
             )
             .pipe(finalize(() => this.primengTableHelper.hideLoadingIndicator()))
             .subscribe((result) => {
-                this.primengTableHelper.totalRecordsCount = result.totalCount;
-                this.primengTableHelper.records = this.formatNotifications(result.items);
+                const formattedNotifications = this.formatNotifications(result.items);
+                const filteredNotifications = this.applySeverityFilter(formattedNotifications);
+                
+                this.primengTableHelper.totalRecordsCount = filteredNotifications.length;
+                this.primengTableHelper.records = filteredNotifications;
                 this.primengTableHelper.hideLoadingIndicator();
             });
     }
@@ -115,6 +119,7 @@ export class NotificationsComponent extends AppComponentBase {
     resetFilters(): void {
         this.dateRange = null;
         this.readStateFilter = 'ALL';
+        this.severityFilter = 'ALL';
         
         // Use setTimeout to ensure the DOM updates properly
         setTimeout(() => {
@@ -135,6 +140,10 @@ export class NotificationsComponent extends AppComponentBase {
         this.getNotifications();
     }
 
+    onSeverityFilterChange(): void {
+        this.getNotifications();
+    }
+
     // This is a helper function to get the notification filter state.
     private getNotificationStateFilter(): UserNotificationState | undefined {
         switch (this.readStateFilter) {
@@ -146,6 +155,30 @@ export class NotificationsComponent extends AppComponentBase {
             default:
                 return undefined;
         }
+    }
+
+    private applySeverityFilter(notifications: any[]): any[] {
+        if (this.severityFilter === 'ALL') {
+            return notifications;
+        }
+
+        return notifications.filter(notification => {
+            const severity = notification.formattedNotification.severity;
+            switch (this.severityFilter) {
+                case 'INFO':
+                    return severity === abp.notifications.severity.INFO;
+                case 'SUCCESS':
+                    return severity === abp.notifications.severity.SUCCESS;
+                case 'WARN':
+                    return severity === abp.notifications.severity.WARN;
+                case 'ERROR':
+                    return severity === abp.notifications.severity.ERROR;
+                case 'FATAL':
+                    return severity === abp.notifications.severity.FATAL;
+                default:
+                    return true;
+            }
+        });
     }
 
     openNotificationSettingsModal(): void {
