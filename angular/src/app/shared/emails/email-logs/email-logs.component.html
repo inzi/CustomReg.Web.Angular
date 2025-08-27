@@ -4,22 +4,36 @@
             <button class="accordion-button" type="button" data-bs-toggle="collapse"
                 data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true"
                 aria-controls="panelsStayOpen-collapseOne" (click)="isCollapsed = !isCollapsed">
-                <i class="la la-envelope"></i><span>&nbsp;{{l("EmailLogs")}}&nbsp;</span><span class="badge badge-secondary" *ngIf="logs.length">{{logs.length}}</span>
+                <i class="la la-envelope"></i>
+                <span>
+                    &nbsp;{{l("EmailLogs")}}&nbsp;
+                </span>
+                <span class="badge badge-secondary" *ngIf="logs.length">
+                    {{logs.length}}
+                </span>
+                <i class="la la-angle-down ms-auto" *ngIf="isCollapsed"></i>
+                <i class="la la-angle-up ms-auto" *ngIf="!isCollapsed"></i>
             </button>
         </h2>
         <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show"
             aria-labelledby="panelsStayOpen-headingOne">
             <div class="accordion-body" [collapse]="isCollapsed">
                 <ul class="list-group list-group-flush transparent-bg">
-                    <li class="row list-group-item transparent-bg" *ngIf="!logs?.length">{{l("NoEmailsSent")}}</li>
+                    <li class="row list-group-item transparent-bg" *ngIf="!logs?.length">
+                        {{l("NoEmailsSent")}}
+                    </li>
                     <li class="row list-group-item transparent-bg" *ngFor="let email of logs" [tooltip]="email.dateSent | luxonFormat: 'MMMM d, yyyy h:mm a'"
                         container="body">
                         <a (click)="emailViewer.show(email)" class="kt-link">
                             {{ emailTypeString(email) }}
                             <span class="badge badge-secondary"
-                                *ngIf="logs.length && logs.indexOf(email) == 0">{{l("EmailLogsFirst")}}</span>
+                                *ngIf="logs.length && logs.indexOf(email) == 0">
+                                {{l("EmailLogsFirst")}}
+                            </span>
                             <span class="badge badge-primary"
-                                *ngIf="logs.length > 1 && logs.length === logs.indexOf(email)+1">{{l("EmailLogsLatest")}}</span>
+                                *ngIf="logs.length > 1 && logs.length === logs.indexOf(email)+1">
+                                {{l("EmailLogsLatest")}}
+                            </span>
                         </a>
                     </li>
                 </ul>

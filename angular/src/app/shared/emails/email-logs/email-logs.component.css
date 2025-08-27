@@ -17,3 +17,22 @@
 [data-bs-theme="light"] .list-group-item.row {
     border-color: rgba(0, 0, 0, 0.125) !important;
 }
+
+/* Hide the default Bootstrap accordion arrow */
+.accordion-button::after {
+    display: none !important;
+}
+
+/* Style the custom arrow icons to match the blue color of the accordion button text */
+.accordion-button i.la-angle-down {
+    color: var(--bs-primary) !important;
+}
+
+.accordion-button i.la-angle-up {
+    color: var(--bs-primary) !important;
+}
+
+/* Make the envelope icon bigger */
+.accordion-button i.la-envelope {
+    font-size: 1.8em !important;
+}
