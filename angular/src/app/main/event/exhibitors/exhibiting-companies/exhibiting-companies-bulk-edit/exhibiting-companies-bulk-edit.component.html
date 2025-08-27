@@ -1,5 +1,5 @@
 <div [busyIf]="loading">
-    <wj-flex-grid #flexGrid [itemsSource]="exhibitingCompanies" [allowAddNew]="true" [allowDelete]="true">
+    <wj-flex-grid #flexGrid [itemsSource]="exhibitingCompanies" [allowAddNew]="true" [allowDelete]="true" [ngClass]="{'dark-mode': isDarkMode}">
       <wj-flex-grid-column [header]="l('Id')" [binding]="'clientId'" [width]="80" [dataType]="'String'"></wj-flex-grid-column>
       <wj-flex-grid-column [header]="l('BoothNumber')" [binding]="'boothNumber'" [width]="80" [dataType]="'String'"></wj-flex-grid-column>
       <wj-flex-grid-column [header]="l('Name')" [binding]="'companyName'" [width]="200" [dataType]="'String'"></wj-flex-grid-column>

@@ -28,6 +28,10 @@ export class ExhibitingCompaniesBulkEditComponent extends AppComponentBase imple
 
   exhibitingCompanies = new Array<BulkEditExhibitingCompanyDto>();
 
+  get isDarkMode(): boolean {
+    return this.appSession.theme.baseSettings.layout.darkMode;
+  }
+
   allotmentColumns = this.event.exhibitorPackages
                             .map(p => ({ name: p.name }));
 
