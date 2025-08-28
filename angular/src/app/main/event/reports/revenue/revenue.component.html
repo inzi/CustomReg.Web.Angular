@@ -53,8 +53,9 @@
                                     </h3>
                                 </div>
                                 <div class="card-toolbar d-print-none">
-                                    <!-- Holding off on functionality until the table itself is actually working -->
-                                    <button type="button" class="btn btn-outline btn-outline-success btn-active-light-success">
+                                    <button type="button" 
+                                        class="btn btn-outline btn-outline-success btn-active-light-success"
+                                        (click)="exportRevenueToCSV()">
                                         <i class="la la-file-excel"></i> 
                                         {{l("ExportToExcel")}}
                                     </button>
@@ -158,8 +159,9 @@
                                     </h3>
                                 </div>
                                 <div class="card-toolbar d-print-none">
-                                    <!-- Holding off on functionality until the table itself is actually working -->
-                                    <button type="button" class="btn btn-outline btn-outline-success btn-active-light-success">
+                                    <button type="button" 
+                                        class="btn btn-outline btn-outline-success btn-active-light-success"
+                                        (click)="exportCreditCardBreakdownToCSV()">
                                         <i class="la la-file-excel"></i> 
                                         {{l("ExportToExcel")}}
                                     </button>
