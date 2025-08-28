@@ -94,6 +94,34 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
     }));
   }
 
+  // Format currency values for display
+  formatCurrency(value: number): string {
+    if (value == null || isNaN(value)) {
+      return '0';
+    }
+
+    const currencyCode = this.event?.settings?.currencyCode || 'USD';
+    
+    // Only USD should show decimal places (.00), all others should be whole numbers
+    const useDecimals = currencyCode === 'USD';
+    
+    try {
+      const formatter = new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: currencyCode,
+        minimumFractionDigits: useDecimals ? 2 : 0,
+        maximumFractionDigits: useDecimals ? 2 : 0,
+        currencyDisplay: 'symbol',
+      });
+      
+      return formatter.format(value);
+    } catch (error) {
+      // Fallback if currency code is invalid
+      const decimals = useDecimals ? 2 : 0;
+      return `${currencyCode} ${value.toFixed(decimals)}`;
+    }
+  }
+
   // Export the data as a CSV file
   export() {
     if (!this.dataFiltered || this.dataFiltered.length === 0) {
@@ -112,16 +140,8 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
       
       // Add data rows with formatted currency
       this.dataFiltered.forEach(row => {
-        // Safe currency formatting with fallback
-        const currencyCode = this.event?.settings?.currencyCode || 'USD';
-        const formatter = new Intl.NumberFormat('en-US', {
-          style: 'currency',
-          currency: currencyCode,
-          minimumFractionDigits: currencyCode === 'USD' ? 2 : 0,
-          maximumFractionDigits: currencyCode === 'USD' ? 2 : 0,
-          currencyDisplay: 'symbol',
-        });
-        const formattedSales = formatter.format(row.sales || 0);
+        // Use the same formatting method as display
+        const formattedSales = this.formatCurrency(row.sales);
         
         const rowData = [
           `"${row.code || ''}"`,

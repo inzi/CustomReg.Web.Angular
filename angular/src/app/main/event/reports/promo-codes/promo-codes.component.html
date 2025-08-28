@@ -24,13 +24,17 @@
                                     <div class="kt-portlet__head-group">
                                         <button type="button" class="btn btn-circle btn-secondary"
                                             (click)="resetFilters()">
-                                            <i class="la la-undo"></i> {{l("Reset")}}</button>
+                                            <i class="la la-undo"></i>
+                                            {{l("Reset")}}
+                                        </button>
                                     </div>
                                 </div>
                             </div>
                             <div class="card-body">
                                 <div class="form-group row align-items-center">
-                                    <label class="col-md-3 control-label mb-0 fs-5">{{l("DateRange")}}</label>
+                                    <label class="col-md-3 control-label mb-0 fs-5">
+                                        {{l("DateRange")}}
+                                    </label>
                                     <div class="col-md-9">
                                         <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
                                             (ngModelChange)="applyFilters()" [placeholder]="'AllTime' | localize">
@@ -71,7 +75,8 @@
                                     stateKey="promoCodes-local" [exportFilename]="promoCodeExportFileName">
                                     <ng-template pTemplate="header" let-columns>
                                         <tr>
-                                            <th *ngFor="let col of columns" [pSortableColumn]="col.field">{{col.header}}
+                                            <th *ngFor="let col of columns" [pSortableColumn]="col.field">
+                                                {{col.header}}
                                                 <p-sortIcon [field]="col.field"></p-sortIcon>
                                             </th>
                                         </tr>
@@ -79,7 +84,12 @@
                                     <ng-template pTemplate="body" let-rowData let-columns="columns">
                                         <tr>
                                             <td *ngFor="let col of columns">
-                                                {{rowData[col.field]}}
+                                                <span *ngIf="col.field === 'sales'; else normalField">
+                                                    {{formatCurrency(rowData[col.field])}}
+                                                </span>
+                                                <ng-template #normalField>
+                                                    {{rowData[col.field]}}
+                                                </ng-template>
                                             </td>
                                         </tr>
                                     </ng-template>
