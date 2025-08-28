@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild, Injector } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ReportsServiceProxy, SalesReportDto, TicketSalesReportDto, RegistrantStatus } from '@shared/service-proxies/service-proxies';
@@ -91,6 +92,7 @@ export class SalesComponent extends AppComponentBase implements OnInit {
     constructor(
         injector: Injector,
         private reportsService: ReportsServiceProxy,
+        private currencyPipe: CurrencyPipe
     ) {
         super(injector);
     }
@@ -191,21 +193,52 @@ export class SalesComponent extends AppComponentBase implements OnInit {
         this.ticketsFiltered = _.map(ticketsByNameGrouping, (value, key) => new TicketRow(key, _.sumBy(value, t => t.quantity))).sort((a, b) => a.name.localeCompare(b.name));
     }
 
+    private formatCurrencyForExport(value: number): string {
+        if (value == null || isNaN(value)) {
+            return '0';
+        }
+
+        const currencyCode = this.event?.settings?.currencyCode || 'USD';
+        
+        // Only USD should show decimal places (.00), all others should be whole numbers
+        const useDecimals = currencyCode === 'USD';
+        
+        try {
+            const formatter = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: currencyCode,
+                minimumFractionDigits: useDecimals ? 2 : 0,
+                maximumFractionDigits: useDecimals ? 2 : 0,
+                currencyDisplay: 'symbol',
+            });
+            
+            return formatter.format(value);
+        } catch (error) {
+            // Fallback if currency code is invalid
+            const decimals = useDecimals ? 2 : 0;
+            return `${currencyCode === 'USD' ? '$' : currencyCode + ' '}${value.toFixed(decimals)}`;
+        }
+    }
+
     exportPackagesToCSV() {
         const csvData = [];
-        const headers = ['Package Name', 'Price', 'Quantity', 'Total Sales'];
+        
+        // Different headers based on drill mode
+        const headers = this.packagesPricePointsExpanded 
+            ? ['Package Name', 'Price', 'Quantity', 'Total Sales']
+            : ['Package Name', 'Quantity', 'Total Sales'];
         csvData.push(headers);
 
         // Add data rows
         this.packages.forEach(package_ => {
             if (this.packagesPricePointsExpanded) {
-                // Add individual price points
+                // Add individual price points (drill-down mode)
                 package_.pricePoints.forEach(pricing => {
                     csvData.push([
                         package_.name,
-                        pricing.pricePoint,
+                        this.formatCurrencyForExport(pricing.pricePoint),
                         pricing.quantity,
-                        pricing.totalPrice
+                        this.formatCurrencyForExport(pricing.totalPrice)
                     ]);
                 });
                 // Add subtotal for this package
@@ -213,26 +246,33 @@ export class SalesComponent extends AppComponentBase implements OnInit {
                     package_.name + ' Total',
                     '',
                     package_.quantity,
-                    package_.totalPrice
+                    this.formatCurrencyForExport(package_.totalPrice)
                 ]);
             } else {
-                // Add summary row only
+                // Add summary row only (drill-up mode - no price column)
                 csvData.push([
                     package_.name,
-                    '',
                     package_.quantity,
-                    package_.totalPrice
+                    this.formatCurrencyForExport(package_.totalPrice)
                 ]);
             }
         });
 
         // Add grand total
-        csvData.push([
-            'Total',
-            '',
-            this.packagesTotalQuantity,
-            this.packagesTotalPrice
-        ]);
+        if (this.packagesPricePointsExpanded) {
+            csvData.push([
+                'Total',
+                '',
+                this.packagesTotalQuantity,
+                this.formatCurrencyForExport(this.packagesTotalPrice)
+            ]);
+        } else {
+            csvData.push([
+                'Total',
+                this.packagesTotalQuantity,
+                this.formatCurrencyForExport(this.packagesTotalPrice)
+            ]);
+        }
 
         // Convert to CSV string
         const csvString = csvData.map(row => row.join(',')).join('\n');
@@ -253,19 +293,23 @@ export class SalesComponent extends AppComponentBase implements OnInit {
 
     exportSelectionsToCSV() {
         const csvData = [];
-        const headers = ['Selection Name', 'Price', 'Quantity', 'Total Sales'];
+        
+        // Different headers based on drill mode
+        const headers = this.selectionsPricePointsExpanded 
+            ? ['Selection Name', 'Price', 'Quantity', 'Total Sales']
+            : ['Selection Name', 'Quantity', 'Total Sales'];
         csvData.push(headers);
 
         // Add data rows
         this.selections.forEach(selection => {
             if (this.selectionsPricePointsExpanded) {
-                // Add individual price points
+                // Add individual price points (drill-down mode)
                 selection.pricePoints.forEach(pricing => {
                     csvData.push([
                         selection.name,
-                        pricing.pricePoint,
+                        this.formatCurrencyForExport(pricing.pricePoint),
                         pricing.quantity,
-                        pricing.totalPrice
+                        this.formatCurrencyForExport(pricing.totalPrice)
                     ]);
                 });
                 // Add subtotal for this selection
@@ -273,26 +317,33 @@ export class SalesComponent extends AppComponentBase implements OnInit {
                     selection.name + ' Total',
                     '',
                     selection.quantity,
-                    selection.totalPrice
+                    this.formatCurrencyForExport(selection.totalPrice)
                 ]);
             } else {
-                // Add summary row only
+                // Add summary row only (drill-up mode - no price column)
                 csvData.push([
                     selection.name,
-                    '',
                     selection.quantity,
-                    selection.totalPrice
+                    this.formatCurrencyForExport(selection.totalPrice)
                 ]);
             }
         });
 
         // Add grand total
-        csvData.push([
-            'Total',
-            '',
-            this.selectionsTotalQuantity,
-            this.selectionsTotalPrice
-        ]);
+        if (this.selectionsPricePointsExpanded) {
+            csvData.push([
+                'Total',
+                '',
+                this.selectionsTotalQuantity,
+                this.formatCurrencyForExport(this.selectionsTotalPrice)
+            ]);
+        } else {
+            csvData.push([
+                'Total',
+                this.selectionsTotalQuantity,
+                this.formatCurrencyForExport(this.selectionsTotalPrice)
+            ]);
+        }
 
         // Convert to CSV string
         const csvString = csvData.map(row => row.join(',')).join('\n');
