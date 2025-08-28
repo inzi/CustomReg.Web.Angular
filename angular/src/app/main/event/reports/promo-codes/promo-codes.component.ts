@@ -41,7 +41,16 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
     { field: 'quantity', header: this.l('Quantity') },
     { field: 'sales', header: this.l('TotalSales') }
   ];
-  promoCodeExportFileName = this.event.name + '-PromoCodesReport-' + DateTime.now().toFormat('M-D-Y');
+
+  // Export file name
+
+  promoCodeExportFileName = "promo_codes";
+  
+  // Version of file name export that includes event name and date
+  /*get promoCodeExportFileName() {
+    const eventName = this.event?.name || 'Event';
+    return eventName + '-PromoCodesReport-' + DateTime.now().toFormat('M-D');
+  }*/
 
 
   // Filters
@@ -87,47 +96,69 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
 
   // Export the data as a CSV file
   export() {
-    this.exporting = true;
-    // Add BOM for UTF-8 encoding
-    let csvContent = '\uFEFF';
-    // Add headers
-    const headers = this.promoCodeCols.map(col => col.header);
-    csvContent += headers.join(',') + '\n';
-    // Add data rows with formatted currency
-    this.dataFiltered.forEach(row => {
-      const formatter = new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: this.event.settings.currencyCode,
-        minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-        maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-        currencyDisplay: 'symbol',
-      });
-      const formattedSales = formatter.format(row.sales);
-      
-      const rowData = [
-        `"${row.code}"`,
-        `"${row.type}"`,
-        `"${row.description}"`,
-        `"${row.quantity}"`,
-        `"${formattedSales}"`
-      ];
-      
-      csvContent += rowData.join(',') + '\n';
-    });
-    // Create and download the file
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    
-    if (link.download !== undefined) {
-      const url = URL.createObjectURL(blob);
-      link.setAttribute('href', url);
-      link.setAttribute('download', this.promoCodeExportFileName + '.csv');
-      link.style.visibility = 'hidden';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+    if (!this.dataFiltered || this.dataFiltered.length === 0) {
+      this.message.warn(this.l('NoDataToExport'));
+      return;
     }
-    this.exporting = false;
+
+    this.exporting = true;
+    
+    try {
+      // Add BOM for UTF-8 encoding
+      let csvContent = '\uFEFF';
+      // Add headers
+      const headers = this.promoCodeCols.map(col => col.header);
+      csvContent += headers.join(',') + '\n';
+      
+      // Add data rows with formatted currency
+      this.dataFiltered.forEach(row => {
+        // Safe currency formatting with fallback
+        const currencyCode = this.event?.settings?.currencyCode || 'USD';
+        const formatter = new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: currencyCode,
+          minimumFractionDigits: currencyCode === 'USD' ? 2 : 0,
+          maximumFractionDigits: currencyCode === 'USD' ? 2 : 0,
+          currencyDisplay: 'symbol',
+        });
+        const formattedSales = formatter.format(row.sales || 0);
+        
+        const rowData = [
+          `"${row.code || ''}"`,
+          `"${row.type || ''}"`,
+          `"${row.description || ''}"`,
+          `"${row.quantity || 0}"`,
+          `"${formattedSales}"`
+        ];
+        
+        csvContent += rowData.join(',') + '\n';
+      });
+      
+      // Create and download the file
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      
+      if (link.download !== undefined) {
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', this.promoCodeExportFileName + '.csv');
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        // Clean up memory
+        URL.revokeObjectURL(url); 
+        
+        this.notify.success(this.l('ExportedSuccessfully'));
+      } else {
+        throw new Error('Download not supported');
+      }
+    } catch (error) {
+      console.error('Export error:', error);
+      this.message.error(this.l('ExportFailed'));
+    } finally {
+      this.exporting = false;
+    }
   }
 
 }

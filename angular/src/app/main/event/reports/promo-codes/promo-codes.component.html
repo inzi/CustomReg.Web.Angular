@@ -56,9 +56,10 @@
                                 <div class="card-toolbar d-print-none">
                                     <button class="btn btn-outline btn-outline-success btn-active-light-success" 
                                         (click)="export()"
-                                        [disabled]="!dataFiltered || dataFiltered.length === 0">
-                                        <i class="la la-file-excel-o"></i> 
-                                        {{l('ExportToExcel')}}
+                                        [disabled]="!dataFiltered || dataFiltered.length === 0 || exporting">
+                                        <span *ngIf="exporting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                        <i class="la la-file-excel-o" *ngIf="!exporting"></i> 
+                                        {{exporting ? l('Exporting') : l('ExportToExcel')}}
                                     </button>
                                 </div>
                             </div>
