@@ -27,20 +27,27 @@
                             </div>
                             <div class="card-body">
                                 <div class="form-group row my-7">
-                                    <label class="col-md-3 control-label">{{l("DateRange")}}</label>
+                                    <label class="col-md-3 control-label">
+                                        {{l("DateRange")}}
+                                    </label>
                                     <div class="col-md-9">
                                         <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
                                             (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
                                     </div>
                                 </div>
                                 <div class="form-group row my-7">
-                                    <label class="col-md-3 control-label">{{l("Type")}}</label>
+                                    <label class="col-md-3 control-label">
+                                        {{l("Type")}}
+                                    </label>
                                     <div class="col-md-9" *ngIf="!loading">
                                         <div class="position-relative">
                                             <select [(ngModel)]="registrantType" (ngModelChange)="filter()"
                                                 class="form-control">
-                                                <option [value]="''">Any {{l("Type")}}</option>
-                                                <option [value]="type" *ngFor="let type of registrantTypes">{{type}}
+                                                <option [value]="''">
+                                                    Any {{l("Type")}}
+                                                </option>
+                                                <option [value]="type" *ngFor="let type of registrantTypes">
+                                                    {{type}}
                                                 </option>
                                             </select>
                                             <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
@@ -50,7 +57,9 @@
                                     </div>
                                 </div>
                                 <div class="form-group row">
-                                    <label class="col-md-3 control-label">{{l("Status")}}</label>
+                                    <label class="col-md-3 control-label">
+                                        {{l("Status")}}
+                                    </label>
                                     <div class="col-md-9" *ngIf="!loading">
                                         <report-filter-status [(status)]="status" (statusChange)="filter()">
                                         </report-filter-status>
@@ -69,14 +78,18 @@
                                         <i class="la la-globe"></i>
                                     </span>
                                     <h3 class="">
-                                        Countries <span *ngIf="!loading"
-                                            class="badge badge-secondary ml-2">{{countries.length}}</span>
+                                        Countries 
+                                        <span *ngIf="!loading"
+                                            class="badge badge-secondary ml-2">
+                                            {{countries.length}}
+                                        </span>
                                     </h3>
                                 </div>
                                 <div class="card-toolbar d-print-none">
                                     <button type="button" class="btn btn-outline btn-outline-success btn-active-light-success" style="float:left"
                                         (click)="countriesDT.exportCSV()">
-                                        <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}
+                                        <i class="la la-file-excel-o"></i> 
+                                        {{l('ExportToExcel')}}
                                     </button>
                                 </div>
                             </div>
@@ -87,7 +100,8 @@
                                     [exportFilename]="countryExportFileName">
                                     <ng-template pTemplate="header" let-columns>
                                         <tr>
-                                            <th *ngFor="let col of columns" [pSortableColumn]="col.field">{{col.header}}
+                                            <th *ngFor="let col of columns" [pSortableColumn]="col.field">
+                                                {{col.header}}
                                                 <p-sortIcon [field]="col.field"></p-sortIcon>
                                             </th>
                                         </tr>
@@ -118,14 +132,18 @@
                                         <i class="la la-flag-usa"></i>
                                     </span>
                                     <h3 class="">
-                                        US States <span *ngIf="!loading"
-                                            class="badge badge-secondary ml-2">{{usStates.length}}</span>
+                                        US States 
+                                        <span *ngIf="!loading"
+                                            class="badge badge-secondary ml-2">
+                                            {{usStates.length}}
+                                        </span>
                                     </h3>
                                 </div>
                                 <div class="card-toolbar d-print-none">
                                     <button type="button" class="btn btn-outline btn-outline-success btn-active-light-success" style="float:left"
                                         (click)="usStatesDT.exportCSV()">
-                                        <i class="la la-file-excel-o"></i> {{l('ExportToExcel')}}
+                                        <i class="la la-file-excel-o"></i> 
+                                        {{l('ExportToExcel')}}
                                     </button>
                                 </div>
                             </div>
@@ -136,7 +154,8 @@
                                     [exportFilename]="usStatesExportFileName">
                                     <ng-template pTemplate="header" let-columns>
                                         <tr>
-                                            <th *ngFor="let col of columns" [pSortableColumn]="col.field">{{col.header}}
+                                            <th *ngFor="let col of columns" [pSortableColumn]="col.field">
+                                                {{col.header}}
                                                 <p-sortIcon [field]="col.field"></p-sortIcon>
                                             </th>
                                         </tr>

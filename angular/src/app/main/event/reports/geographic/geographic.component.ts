@@ -30,18 +30,21 @@ export class GeographicComponent extends AppComponentBase implements OnInit, Aft
     usStates: { name: string; count: number }[] = [];
 
     //cols
-
     countryCols = [
         { field: 'name', header: 'Country' },
         { field: 'count', header: 'Registrants' }
     ];
-    countryExportFileName = this.event.name + '-GeographicReport-Countries-' + DateTime.now().toFormat('M-D-Y');
+    countryExportFileName = "geographic_countries";
+    // Version of file name export that includes event name and date
+    // countryExportFileName = this.event.name + '-GeographicReport-Countries-' + DateTime.now().toFormat('M-D');
 
     usStatesCols = [
         { field: 'name', header: 'State' },
         { field: 'count', header: 'Registrants' }
     ];
-    usStatesExportFileName = this.event.name + '-GeographicReport-States-' + DateTime.now().toFormat('M-D-Y');
+    usStatesExportFileName = "geographic_us_states";
+    // Version of file name export that includes event name and date
+    // usStatesExportFileName = this.event.name + '-GeographicReport-States-' + DateTime.now().toFormat('M-D');
 
     // Filters
     selectedDateRange: Date[] = undefined;
