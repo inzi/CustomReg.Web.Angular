@@ -493,13 +493,34 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
         }
     }
 
+    private getCurrencyCode(): string {
+        return this.event?.settings?.currencyCode || 'USD';
+    }
+
+    private createCurrencyFormatter(): Intl.NumberFormat {
+        const currencyCode = this.getCurrencyCode();
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: currencyCode,
+            minimumFractionDigits: currencyCode === 'USD' ? 2 : 0,
+            maximumFractionDigits: currencyCode === 'USD' ? 2 : 0,
+            currencyDisplay: 'symbol',
+        });
+    }
+
     export() {
         this.exporting = true;
 
-        // Add BOM for UTF-8 encoding (This allows different currency symbols to export properly)
-        let csvContent = '\uFEFF';
+        try {
+            // console.log('Export started - checking basic state');
+            // console.log('Event currency code:', this.getCurrencyCode());
+            // console.log('Weekly data length:', this.weeklyData?.length);
+            
+            // Add BOM for UTF-8 encoding (This allows different currency symbols to export properly)
+            let csvContent = '\uFEFF';
 
         if (!this.splitTableExpanded) {
+            // console.log('Exporting in default (non-split) mode');
             // Original export logic for default view
             // First row will be the time periods
             let timeUnit = this.getTimeWindowLabel();
@@ -512,7 +533,12 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
             const columnHeaderString = columnHeaders.join(' | ');
 
             const timePeriods = [`Product | ${timeUnit}${this.pricePointsExpanded ? ',Price Point' : ''}`];
-            this.getFilteredWeeklyData().forEach((week) => {
+            
+            // console.log('Getting filtered weekly data...');
+            const filteredData = this.getFilteredWeeklyData();
+            // console.log('Filtered weekly data length:', filteredData?.length);
+            
+            filteredData.forEach((week) => {
                 let timePeriod = '';
                 switch (this.timeWindow) {
                     case 'hourly':
@@ -538,17 +564,16 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
             csvContent += timePeriods.join(',') + '\n';
 
             // Get all display items (including price points and total rows)
+            // console.log('Getting display items...');
             const displayItems = this.getDisplayItems();
+            // console.log('Display items length:', displayItems?.length);
 
             // For each display item, create a row with its data
             displayItems.forEach((item) => {
-                const formatter = new Intl.NumberFormat('en-US', {
-                    style: 'currency',
-                    currency: this.event.settings.currencyCode,
-                    minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                    maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                    currencyDisplay: 'symbol',
-                });
+                // console.log('Processing item:', item.name);
+                
+                // console.log('Using currency code:', this.getCurrencyCode());
+                const formatter = this.createCurrencyFormatter();
 
                 const row = [`"${item.isTotalRow ? item.name + ' Total' : item.name}"`];
                 if (this.pricePointsExpanded) {
@@ -565,24 +590,12 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
                     if (this.showCount) cellContent += value;
                     if (this.showCount && (this.showRevenue || this.showDiscounts)) cellContent += ' | ';
                     if (this.showRevenue) {
-                        const formatter = new Intl.NumberFormat('en-US', {
-                            style: 'currency',
-                            currency: this.event.settings.currencyCode,
-                            minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                            maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                            currencyDisplay: 'symbol',
-                        });
+                        const formatter = this.createCurrencyFormatter();
                         cellContent += formatter.format(revenue);
                     }
                     if (this.showRevenue && this.showDiscounts) cellContent += ' | ';
                     if (this.showDiscounts) {
-                        const formatter = new Intl.NumberFormat('en-US', {
-                            style: 'currency',
-                            currency: this.event.settings.currencyCode,
-                            minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                            maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                            currencyDisplay: 'symbol',
-                        });
+                        const formatter = this.createCurrencyFormatter();
                         cellContent += formatter.format(discounts);
                     }
 
@@ -595,24 +608,12 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
                 if (this.showCount) totalsContent += columnTotals.count;
                 if (this.showCount && (this.showRevenue || this.showDiscounts)) totalsContent += ' | ';
                 if (this.showRevenue) {
-                    const formatter = new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: this.event.settings.currencyCode,
-                        minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        currencyDisplay: 'symbol',
-                    });
+                    const formatter = this.createCurrencyFormatter();
                     totalsContent += formatter.format(columnTotals.revenue);
                 }
                 if (this.showRevenue && this.showDiscounts) totalsContent += ' | ';
                 if (this.showDiscounts) {
-                    const formatter = new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: this.event.settings.currencyCode,
-                        minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        currencyDisplay: 'symbol',
-                    });
+                    const formatter = this.createCurrencyFormatter();
                     totalsContent += formatter.format(columnTotals.discounts);
                 }
                 row.push(`"${totalsContent}"`);
@@ -632,24 +633,12 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
                 if (this.showCount) cellContent += rowTotals.count;
                 if (this.showCount && (this.showRevenue || this.showDiscounts)) cellContent += ' | ';
                 if (this.showRevenue) {
-                    const formatter = new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: this.event.settings.currencyCode,
-                        minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        currencyDisplay: 'symbol',
-                    });
+                    const formatter = this.createCurrencyFormatter();
                     cellContent += formatter.format(rowTotals.revenue);
                 }
                 if (this.showRevenue && this.showDiscounts) cellContent += ' | ';
                 if (this.showDiscounts) {
-                    const formatter = new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: this.event.settings.currencyCode,
-                        minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        currencyDisplay: 'symbol',
-                    });
+                    const formatter = this.createCurrencyFormatter();
                     cellContent += formatter.format(rowTotals.discounts);
                 }
                 timeWindowTotalsRow.push(`"${cellContent}"`);
@@ -661,32 +650,22 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
             if (this.showCount) grandTotalsContent += grandTotals.count;
             if (this.showCount && (this.showRevenue || this.showDiscounts)) grandTotalsContent += ' | ';
             if (this.showRevenue) {
-                const formatter = new Intl.NumberFormat('en-US', {
-                    style: 'currency',
-                    currency: this.event.settings.currencyCode,
-                    minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                    maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                    currencyDisplay: 'symbol',
-                });
+                const formatter = this.createCurrencyFormatter();
                 grandTotalsContent += formatter.format(grandTotals.revenue);
             }
             if (this.showRevenue && this.showDiscounts) grandTotalsContent += ' | ';
             if (this.showDiscounts) {
-                const formatter = new Intl.NumberFormat('en-US', {
-                    style: 'currency',
-                    currency: this.event.settings.currencyCode,
-                    minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                    maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                    currencyDisplay: 'symbol',
-                });
+                const formatter = this.createCurrencyFormatter();
                 grandTotalsContent += formatter.format(grandTotals.discounts);
             }
             timeWindowTotalsRow.push(`"${grandTotalsContent}"`);
 
             csvContent += timeWindowTotalsRow.join(',') + '\n';
         } else {
+            // console.log('Exporting in split table mode');
             // Export logic for split table view
             const visibleTables = this.getVisibleTables();
+            // console.log('Visible tables:', visibleTables);
 
             visibleTables.forEach((tableType, index) => {
                 // Add table title
@@ -729,13 +708,7 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
 
                 // Add package data
                 displayItems.forEach((item) => {
-                    const formatter = new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: this.event.settings.currencyCode,
-                        minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        currencyDisplay: 'symbol',
-                    });
+                    const formatter = this.createCurrencyFormatter();
 
                     const row = [`"${item.isTotalRow ? item.name + ' Total' : item.name}"`];
                     if (this.pricePointsExpanded) {
@@ -773,13 +746,7 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
                     if (tableType === 'count') {
                         totalsRow.push(`"${total}"`);
                     } else {
-                        const formatter = new Intl.NumberFormat('en-US', {
-                            style: 'currency',
-                            currency: this.event.settings.currencyCode,
-                            minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                            maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                            currencyDisplay: 'symbol',
-                        });
+                        const formatter = this.createCurrencyFormatter();
                         totalsRow.push(`"${formatter.format(total)}"`);
                     }
                 });
@@ -789,13 +756,7 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
                 if (tableType === 'count') {
                     totalsRow.push(`"${grandTotal}"`);
                 } else {
-                    const formatter = new Intl.NumberFormat('en-US', {
-                        style: 'currency',
-                        currency: this.event.settings.currencyCode,
-                        minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
-                        currencyDisplay: 'symbol',
-                    });
+                    const formatter = this.createCurrencyFormatter();
                     totalsRow.push(`"${formatter.format(grandTotal)}"`);
                 }
 
@@ -808,17 +769,31 @@ export class ShowAnalysisComponent extends ExportComponentBase implements OnInit
             });
         }
 
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const link = document.createElement('a');
-        const url = URL.createObjectURL(blob);
-        link.setAttribute('href', url);
-        link.setAttribute('download', this.fileName);
-        link.style.visibility = 'hidden';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-
-        this.exporting = false;
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', this.fileName);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        } catch (error) {
+            console.error('Export error details:', error);
+            console.error('Error stack:', error.stack);
+            console.error('Export state - splitTableExpanded:', this.splitTableExpanded);
+            console.error('Export state - weeklyData length:', this.weeklyData?.length);
+            console.error('Export state - displayItems length:', this.getDisplayItems()?.length);
+            
+            let errorMessage = 'An error occurred while exporting the data. Please try again.';
+            if (error instanceof Error) {
+                errorMessage += ` Details: ${error.message}`;
+            }
+            
+            this.notify.error(errorMessage);
+        } finally {
+            this.exporting = false;
+        }
     }
 
     applyFilter() {
