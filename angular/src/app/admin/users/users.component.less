@@ -12,6 +12,7 @@
     font-weight: 400 !important;
     margin-left: 0px;
     margin-right: 0px !important;
+    border-radius: 5px;
 }
 
 .dropdown-excel-operations .p-fileupload-choose.p-button.p-state-hover,
@@ -95,4 +96,24 @@
 
 #ExportUsersToExcelButton{
     padding-left: 12px !important;
+}
+
+[data-theme="dark"] {
+  .dropdown-excel-operations .p-button {
+    background-color: #1e1e2d;
+    color: #fff !important;
+    border-radius: 5px;
+  }
+
+  .dropdown-excel-operations .p-fileupload-choose:not(.p-state-disabled):hover {
+    background-color: #2b2b40 !important;
+    border-radius: 5px;
+  }
+
+  .dropdown-excel-operations .p-fileupload-choose:not(.p-state-disabled):focus,
+  .dropdown-excel-operations .p-fileupload-choose:not(.p-state-disabled):active {
+    background-color: #1e1e2d !important;
+    color: #ddd;
+    border-radius: 5px;
+  }
 }

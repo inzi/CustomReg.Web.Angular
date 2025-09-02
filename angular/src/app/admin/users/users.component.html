@@ -10,8 +10,8 @@
                     data-toggle="dropdown"
                     aria-haspopup="true"
                     aria-expanded="false"
-                    aria-controls="dropdownMenuExcelOperations"
-                >
+                    aria-controls="dropdownMenuExcelOperations">
+
                     <i class="far fa-file-excel btn-md-icon"></i>
                     <span class="d-none d-md-inline-block">
                         {{ 'ExcelOperations' | localize }}
@@ -22,15 +22,15 @@
                     class="dropdown-menu dropdown-menu-right dropdown-excel-operations"
                     role="menu"
                     *dropdownMenu
-                    aria-labelledby="dropdownButtonExcelOperations"
-                >
+                    aria-labelledby="dropdownButtonExcelOperations">
+
                     <li role="menuitem">
                         <a
                             class="dropdown-item text-dark"
                             id="ExportUsersToExcelButton"
                             (click)="exportToExcel()"
-                            href="javascript:;"
-                        >
+                            href="javascript:;">
+
                             <i class="fa fa-download me-2 mt-1 text-dark" style="font-size: 1rem"></i>
                             {{ 'ExportToExcel' | localize }}
                         </a>
@@ -47,24 +47,17 @@
                                     accept=".csv,.xls,.xlsx"
                                     (uploadHandler)="uploadExcel($event)"
                                     (onError)="onUploadExcelError()"
-                                    chooseLabel="{{ 'ImportFromExcel' | localize }}"
-                                ></p-fileUpload>
+                                    chooseLabel="{{ 'ImportFromExcel' | localize }}">
+                                </p-fileUpload>
                             </span>
                         </a>
                     </li>
                     <li *ngIf="'Pages.Administration.Users.Create' | permission" class="divider dropdown-divider"></li>
                     <li *ngIf="'Pages.Administration.Users.Create' | permission" role="menuitem">
                         <span class="dropdown-item-text text-muted pl-3" href="#">
-                            <small
-                                [innerHTML]="
-                                    l(
-                                        'ImportToExcelSampleFileDownloadInfo',
-                                        '<a href=/assets/sampleFiles/ImportUsersSampleFile.xlsx>' +
-                                            l('ClickHere') +
-                                            '</a>'
-                                    )
-                                "
-                            ></small>
+                            <small 
+                                [innerHTML]="l('ImportToExcelSampleFileDownloadInfo', '<a href=/assets/sampleFiles/ImportUsersSampleFile.xlsx>' + l('ClickHere') + '</a>')">
+                            </small>
                         </span>
                     </li>
                 </ul>
@@ -73,8 +66,8 @@
             <button
                 (click)="createUser()"
                 *ngIf="'Pages.Administration.Users.Create' | permission"
-                class="btn btn-primary"
-            >
+                class="btn btn-primary">
+
                 <i class="fa fa-plus btn-md-icon"></i>
                 <span class="d-none d-md-inline-block">
                     {{ 'CreateNewUser' | localize }}
@@ -108,18 +101,13 @@
                         </div>
 
                         <div class="row mb-4" [hidden]="!advancedFiltersAreShown">
-                            <div
-                                [ngClass]="{
-                                    'col-md-6': ('Pages.Administration.Roles' | permission),
-                                    'col-md-12': !('Pages.Administration.Roles' | permission)
-                                }"
-                            >
+                            <div [ngClass]="{'col-md-6': ('Pages.Administration.Roles' | permission), 'col-md-12': !('Pages.Administration.Roles' | permission)}">
                                 <div class="mb-5">
                                     <permission-tree-modal
                                         #permissionFilterTreeModal
                                         (onModalclose)="getUsers()"
-                                        [disableCascade]="true"
-                                    ></permission-tree-modal>
+                                        [disableCascade]="true">
+                                    </permission-tree-modal>
                                 </div>
                             </div>
                             <div class="col-md-6" *ngIf="'Pages.Administration.Roles' | permission">
@@ -158,16 +146,16 @@
                                 <span
                                     class="clickable-item text-muted"
                                     *ngIf="!advancedFiltersAreShown"
-                                    (click)="advancedFiltersAreShown = !advancedFiltersAreShown"
-                                >
+                                    (click)="advancedFiltersAreShown = !advancedFiltersAreShown">
+
                                     <i class="fa fa-angle-down"></i>
                                     {{ 'ShowAdvancedFilters' | localize }}
                                 </span>
                                 <span
                                     class="clickable-item text-muted"
                                     *ngIf="advancedFiltersAreShown"
-                                    (click)="advancedFiltersAreShown = !advancedFiltersAreShown"
-                                >
+                                    (click)="advancedFiltersAreShown = !advancedFiltersAreShown">
+
                                     <i class="fa fa-angle-up"></i>
                                     {{ 'HideAdvancedFilters' | localize }}
                                 </span>
@@ -191,8 +179,8 @@
                             ScrollWidth="100%"
                             scrollDirection="horizontal"
                             [responsive]="primengTableHelper.isResponsive"
-                            [resizableColumns]="primengTableHelper.resizableColumns"
-                        >
+                            [resizableColumns]="primengTableHelper.resizableColumns">
+
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th
@@ -275,15 +263,12 @@
                                                 class="dropdown-menu"
                                                 role="menu"
                                                 *dropdownMenu
-                                                aria-labelledby="dropdownButton"
-                                            >
+                                                aria-labelledby="dropdownButton">
+
                                                 <li
-                                                    *ngIf="
-                                                        ('Pages.Administration.Users.Impersonation' | permission) &&
-                                                        record.id !== appSession.userId
-                                                    "
-                                                    role="menuitem"
-                                                >
+                                                    *ngIf="('Pages.Administration.Users.Impersonation' | permission) && record.id !== appSession.userId"
+                                                    role="menuitem">
+
                                                     <a
                                                         href="javascript:;"
                                                         class="dropdown-item"
@@ -316,18 +301,13 @@
                                                     <a
                                                         href="javascript:;"
                                                         class="dropdown-item"
-                                                        (click)="
-                                                            editUserPermissionsModal.show(record.id, record.userName)
-                                                        "
+                                                        (click)="editUserPermissionsModal.show(record.id, record.userName)"
                                                     >
                                                         {{ 'Permissions' | localize }}
                                                     </a>
                                                 </li>
                                                 <li
-                                                    *ngIf="
-                                                        record.lockoutEndDateUtc && 'Pages.Administration.Users.Unlock'
-                                                            | permission
-                                                    "
+                                                    *ngIf="record.lockoutEndDateUtc && 'Pages.Administration.Users.Unlock' | permission"
                                                     role="menuitem"
                                                 >
                                                     <a
@@ -339,11 +319,7 @@
                                                     </a>
                                                 </li>
                                                 <li
-                                                    *ngIf="
-                                                        dynamicEntityPropertyManager.canShow(
-                                                            'CustomReg.Authorization.Users.User'
-                                                        )
-                                                    "
+                                                    *ngIf="dynamicEntityPropertyManager.canShow('CustomReg.Authorization.Users.User')"
                                                     role="menuitem"
                                                 >
                                                     <a
@@ -370,7 +346,9 @@
                                         </div>
                                     </td>
                                     <td style="min-width: 150px">
-                                        <span class="p-column-title">{{ 'UserName' | localize }}</span>
+                                        <span class="p-column-title">
+                                            {{ 'UserName' | localize }}
+                                        </span>
                                         <span class="w-100">
                                             <a [href]="record.profilePictureUrl" target="_blank" class="float-left">
                                                 <img class="img-circle" [src]="record.profilePictureUrl" />
@@ -382,23 +360,33 @@
                                         </span>
                                     </td>
                                     <td style="min-width: 150px">
-                                        <span class="p-column-title">{{ 'FirstName' | localize }}</span>
+                                        <span class="p-column-title">
+                                            {{ 'FirstName' | localize }}
+                                        </span>
                                         {{ record.name }}
                                     </td>
                                     <td style="min-width: 150px">
-                                        <span class="p-column-title">{{ 'Surname' | localize }}</span>
+                                        <span class="p-column-title">
+                                            {{ 'Surname' | localize }}
+                                        </span>
                                         {{ record.surname }}
                                     </td>
                                     <td style="min-width: 150px">
-                                        <span class="p-column-title">{{ 'Roles' | localize }}</span>
+                                        <span class="p-column-title">
+                                            {{ 'Roles' | localize }}
+                                        </span>
                                         {{ getRolesAsString(record.roles) }}
                                     </td>
                                     <td style="min-width: 250px">
-                                        <span class="p-column-title">{{ 'EmailAddress' | localize }}</span>
+                                        <span class="p-column-title">
+                                            {{ 'EmailAddress' | localize }}
+                                        </span>
                                         {{ record.emailAddress }}
                                     </td>
                                     <td style="min-width: 200px">
-                                        <span class="p-column-title">{{ 'EmailConfirm' | localize }}</span>
+                                        <span class="p-column-title">
+                                            {{ 'EmailConfirm' | localize }}
+                                        </span>
                                         <span class="badge badge-success" *ngIf="record.isEmailConfirmed">
                                             {{ 'Yes' | localize }}
                                         </span>
@@ -407,7 +395,9 @@
                                         </span>
                                     </td>
                                     <td style="min-width: 100px">
-                                        <span class="p-column-title">{{ 'Active' | localize }}</span>
+                                        <span class="p-column-title">
+                                            {{ 'Active' | localize }}
+                                        </span>
                                         <span class="badge badge-success" *ngIf="record.isActive">
                                             {{ 'Yes' | localize }}
                                         </span>
@@ -416,7 +406,9 @@
                                         </span>
                                     </td>
                                     <td style="min-width: 200px">
-                                        <span class="p-column-title">{{ 'CreationTime' | localize }}</span>
+                                        <span class="p-column-title">
+                                            {{ 'CreationTime' | localize }}
+                                        </span>
                                         {{ record.creationTime | luxonFormat: 'F' }}
                                     </td>
                                 </tr>
@@ -433,10 +425,8 @@
                                 [totalRecords]="primengTableHelper.totalRecordsCount"
                                 [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
                                 [showCurrentPageReport]="true"
-                                [currentPageReportTemplate]="
-                                    'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount
-                                "
-                            ></p-paginator>
+                                [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount">
+                            </p-paginator>
                         </div>
                     </div>
                     <!--<Primeng-TurboTable-End>-->
