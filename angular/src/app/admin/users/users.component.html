@@ -112,7 +112,7 @@
                             </div>
                             <div class="col-md-6" *ngIf="'Pages.Administration.Roles' | permission">
                                 <div class="mb-5">
-                                    <role-combo name="roleFilter" [(ngModel)]="role"></role-combo>
+                                    <role-combo name="roleFilter" [(ngModel)]="role" (ngModelChange)="getUsers()"></role-combo>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -122,6 +122,7 @@
                                         type="checkbox"
                                         name="OnlyLockedUsers"
                                         [(ngModel)]="onlyLockedUsers"
+                                        (ngModelChange)="onOnlyLockedUsersChange($event)"
                                         class="form-check-input"
                                     />
                                     <span class="form-check-label">
@@ -133,12 +134,12 @@
 
                         <div class="row mb-4" *ngIf="advancedFiltersAreShown">
                             <div class="col-sm-12 text-end">
-                                <button class="btn btn-primary float-end" (click)="getUsers()">
+                                <!--<button class="btn btn-primary float-end" (click)="getUsers()">
                                     <i class="fa fa-sync btn-md-icon"></i>
                                     <span class="d-none d-md-inline-block">
                                         {{ 'Refresh' | localize }}
                                     </span>
-                                </button>
+                                </button> -->
                             </div>
                         </div>
                         <div class="row mb-4">

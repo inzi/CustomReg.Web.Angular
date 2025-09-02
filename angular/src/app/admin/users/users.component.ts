@@ -67,6 +67,12 @@ export class UsersComponent extends AppComponentBase implements AfterViewInit {
         this.primengTableHelper.adjustScroll(this.dataTable);
     }
 
+    onOnlyLockedUsersChange(value: boolean): void {
+        // console.log('onOnlyLockedUsersChange called with:', value);
+        this.onlyLockedUsers = value;
+        this.getUsers();
+    }
+
     getUsers(event?: LazyLoadEvent) {
         if (this.primengTableHelper.shouldResetPaging(event)) {
             this.paginator.changePage(0);
@@ -78,22 +84,46 @@ export class UsersComponent extends AppComponentBase implements AfterViewInit {
 
         this.primengTableHelper.showLoadingIndicator();
 
+        // For locked users filter, fetch all users and filter client-side
+        // since the backend filtering seems to not work as expected
+        const input = new GetUsersInput({
+            filter: this.filterText,
+            permissions: this.permissionFilterTreeModal.getSelectedPermissions(),
+            role: this.role !== '' ? parseInt(this.role) : undefined,
+            // Always fetch all users so it can be filtered client-side
+            onlyLockedUsers: false, 
+            sorting: this.primengTableHelper.getSorting(this.dataTable),
+            maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator, event),
+            skipCount: this.primengTableHelper.getSkipCount(this.paginator, event),
+        });
+
+        // console.log('getUsers called with onlyLockedUsers:', this.onlyLockedUsers);
+        // console.log('GetUsersInput (always fetching all users):', input);
+
         this._userServiceProxy
-            .getUsers(
-                new GetUsersInput({
-                    filter: this.filterText,
-                    permissions: this.permissionFilterTreeModal.getSelectedPermissions(),
-                    role: this.role !== '' ? parseInt(this.role) : undefined,
-                    onlyLockedUsers: this.onlyLockedUsers,
-                    sorting: this.primengTableHelper.getSorting(this.dataTable),
-                    maxResultCount: this.primengTableHelper.getMaxResultCount(this.paginator, event),
-                    skipCount: this.primengTableHelper.getSkipCount(this.paginator, event),
-                })
-            )
+            .getUsers(input)
             .pipe(finalize(() => this.primengTableHelper.hideLoadingIndicator()))
             .subscribe((result) => {
-                this.primengTableHelper.totalRecordsCount = result.totalCount;
-                this.primengTableHelper.records = result.items;
+                // console.log('getUsers result:', result);
+                // console.log('Total users returned:', result.items.length);
+                
+                // Log all users and their lockout status
+                result.items.forEach((user, index) => {
+                    // console.log(`User ${index + 1}: ${user.userName}, lockoutEndDateUtc:`, user.lockoutEndDateUtc);
+                });
+                
+                // Apply client-side filtering
+                let filteredItems = result.items;
+                if (this.onlyLockedUsers) {
+                    filteredItems = result.items.filter(user => user.lockoutEndDateUtc);
+                    // console.log('After client-side filtering for locked users:', filteredItems.length);
+                    filteredItems.forEach((user, index) => {
+                        // console.log(`Locked User ${index + 1}: ${user.userName}, lockoutEndDateUtc:`, user.lockoutEndDateUtc);
+                    });
+                }
+                
+                this.primengTableHelper.totalRecordsCount = this.onlyLockedUsers ? filteredItems.length : result.totalCount;
+                this.primengTableHelper.records = filteredItems;
                 this.setUsersProfilePictureUrl(this.primengTableHelper.records);
                 this.primengTableHelper.hideLoadingIndicator();
             });
