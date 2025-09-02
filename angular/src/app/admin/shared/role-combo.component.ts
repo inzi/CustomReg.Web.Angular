@@ -8,7 +8,7 @@ import { ControlValueAccessor, UntypedFormControl, NG_VALUE_ACCESSOR } from '@an
     template: `
         <select class="form-select" [formControl]="selectedRole">
             <option value="">{{ 'FilterByRole' | localize }}</option>
-            <option *ngFor="let role of roles" [value]="role.id">{{ role.displayName }}</option>
+            <option *ngFor="let role of roles" [value]="role.id">{{ getDisplayName(role) }}</option>
         </select>
     `,
     providers: [
@@ -55,5 +55,12 @@ export class RoleComboComponent extends AppComponentBase implements OnInit, Cont
         } else {
             this.selectedRole.enable();
         }
+    }
+
+    getDisplayName(role: RoleListDto): string {
+        if (role.displayName && role.displayName.toLowerCase() === 'report') {
+            return 'Report';
+        }
+        return role.displayName;
     }
 }
