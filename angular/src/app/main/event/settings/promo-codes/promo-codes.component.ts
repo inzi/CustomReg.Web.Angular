@@ -35,6 +35,8 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
     usedCodes: string[] = [];
 
     fileNameExcelFile: string;
+    
+    selectedProductFilter: string | null = null;
 
     discountTypeDataMap: DataMap = this.getDataMapFromAppEnum(ProductDiscountType, 'ProductDiscountType');
 
@@ -94,8 +96,29 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
     }
 
     get visibleColumns() { return this.columns.filter(c => c.visible); }
+    
+    get selectedProductFilterText(): string {
+        if (!this.selectedProductFilter) {
+            return 'Show All Products';
+        }
+        
+        // Find the package or selection name by ID
+        const packageItem = this.event.packages.find(p => p.id === this.selectedProductFilter);
+        if (packageItem) {
+            return packageItem.name;
+        }
+        
+        const selectionItem = this.event.selections.find(s => s.id === this.selectedProductFilter);
+        if (selectionItem) {
+            return selectionItem.name;
+        }
+        
+        return 'Product Columns';
+    }
 
     filterProductColumn(id: string) {
+        this.selectedProductFilter = id;
+        
         let productColumns = this.columns
             .filter(c => c.binding.indexOf('-amount') >= 0 || c.binding.indexOf('-type') >= 0);
 

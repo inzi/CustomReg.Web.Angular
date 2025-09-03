@@ -13,11 +13,44 @@
 
 .dropdown-item {
   cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .same-width-dropdown {
   min-width: 100%;
   width: 100%;
+}
+
+/* Ensure dropdown button maintains consistent width */
+#products {
+  width: 300px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  /* Make room for the arrow */
+  padding-right: 25px; 
+}
+
+/* Create a text container that can be truncated */
+#products > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  flex: 1;
+}
+
+/* Style the dropdown arrow to stay on the right */
+#products::after {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 /* Dark theme support for wj-flex-grid */
