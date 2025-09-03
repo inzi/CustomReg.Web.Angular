@@ -14,7 +14,8 @@
                 <ng-container *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Copy')">
                     <button class="btn btn-lg btn-primary me-2" *ngIf="swapEnabled && swappingForm1 === editingDetailsFor"
                         (click)="cancelSwap()">
-                        <i class="la la-close"></i> {{l("CancelSwap")}}
+                        <i class="la la-close"></i> 
+                        {{l("CancelSwap")}}
                     </button>
                     <div class="btn-group me-2" dropdown>
                         <button type="button" dropdownToggle class="btn btn-secondary dropdown-toggle">
@@ -34,7 +35,7 @@
                     </div>
                 </ng-container>
                 <button class="btn btn-success" (click)="save()">{{l("Save")}}</button>
-                <button class="btn btn-secondary" (click)="editingDetailsFor = null">{{l("Cancel")}}</button>
+                <button class="btn btn-secondary" (click)="cancel()">{{l("Cancel")}}</button>
             </ng-container>
         </div>
     </sub-header>
@@ -57,14 +58,17 @@
 
                                             <div>
                                                 <span class="badge badge-secondary me-3"
-                                                    *ngIf="form.type">{{getFormTypeName(form.type)}}</span>
+                                                    *ngIf="form.type">
+                                                    {{getFormTypeName(form.type)}}
+                                                </span>
                                             </div>
                                         </div>
                                         
                                         <button class="btn btn-lg btn-primary d-flex align-items-center justify-content-center" 
                                             *ngIf="swapEnabled && swappingForm1 != form"
                                             (click)="saveSwap(form)">
-                                            <i class="icon-shuffle"></i> {{l("Swap")}}
+                                            <i class="icon-shuffle"></i> 
+                                            {{l("Swap")}}
                                         </button>
                                     </div>
                                     <button type="button" class="btn btn-sm btn-secondary ms-3"
@@ -78,16 +82,16 @@
                                     <div *ngIf="form.isActive; else inactive">
                                         <span class="badge badge-roundless text-success">{{l("Active")}}</span>
                                         <span class="" *ngIf="form?.activeUntil?.isValid()">
-                                            <i class="la la-calendar"></i> {{l("ActiveUntil")}}:
-                                            {{form.activeUntil | luxonFormat: 'L'}}
+                                            <i class="la la-calendar"></i> 
+                                            {{l("ActiveUntil")}}: {{form.activeUntil | luxonFormat: 'L'}}
                                         </span>
                                     </div>
                                     <ng-template #inactive>
                                         <div>
                                             <span class="badge badge-roundless text-warning">{{l("Inactive")}}</span>
                                             <span class="" *ngIf="form?.activeUntil?.isValid()">
-                                                <i class="la la-calendar"></i> {{l("InactiveSince")}}:
-                                                {{form.activeUntil | luxonFormat: 'L'}}
+                                                <i class="la la-calendar"></i> 
+                                                {{l("InactiveSince")}}: {{form.activeUntil | luxonFormat: 'L'}}
                                             </span>
                                         </div>
                                     </ng-template>
@@ -102,20 +106,27 @@
                                             <button class="btn btn-secondary rounded-start-0" [class.btn-success]="form.copiedUrl"
                                                 type="button" [ngxClipboard]="formUrl"
                                                 (cbOnSuccess)="form.copiedUrl = true">
-                                                <i class="icon-note"></i> {{l("CopyURL")}}
+                                                <i class="icon-note"></i> 
+                                                {{l("CopyURL")}}
                                             </button>
                                         </span>
                                     </div>
                                 </div>
                                 <a class="card-link"
                                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Build')"
-                                    [routerLink]="['../build', form.id]">{{l("RegistrationFormBuild")}}</a>
+                                    [routerLink]="['../build', form.id]">
+                                    {{l("RegistrationFormBuild")}}
+                                </a>
                                 <a class="card-link"
                                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Design')"
-                                    [routerLink]="['../design', form.id]">{{l("RegistrationFormDesign")}}</a>
+                                    [routerLink]="['../design', form.id]">
+                                    {{l("RegistrationFormDesign")}}
+                                </a>
                                 <a class="card-link"
                                     *ngIf="permission.isGranted('Pages.Tenant.Event.Settings.FormManagement.Preview')"
-                                    [routerLink]="['../preview', form.id]">{{l("RegistrationFormPreview")}}</a>
+                                    [routerLink]="['../preview', form.id]">
+                                    {{l("RegistrationFormPreview")}}
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -154,10 +165,13 @@
                                                 </button>
                                                 <ul *dropdownMenu class="dropdown-menu">
                                                     <li>
-                                                        <a (click)="modelToSave.isActive = true" class="dropdown-item cursor-pointer"> {{l("Active")}} </a>
+                                                        <a (click)="modelToSave.isActive = true" class="dropdown-item cursor-pointer"> 
+                                                            {{l("Active")}} 
+                                                        </a>
                                                     </li>
                                                     <li>
-                                                        <a (click)="modelToSave.isActive = false" class="dropdown-item cursor-pointer"> {{l("Inactive")}}
+                                                        <a (click)="modelToSave.isActive = false" class="dropdown-item cursor-pointer"> 
+                                                            {{l("Inactive")}}
                                                         </a>
                                                     </li>
                                                 </ul>
@@ -172,7 +186,9 @@
                                         </div>
                                     </div>
                                     <div class="col-md-12" *ngIf="!modelToSave.isActive || modelToSave.activeUntil">
-                                        <h5>Inactive Form HTML Content</h5>
+                                        <h5>
+                                            Inactive Form HTML Content
+                                        </h5>
                                         <p-editor name="inactiveHtmlContent" 
                                             [(ngModel)]="modelToSave.inactiveHtmlContent" 
                                             [style]="{ height: '300px' }"

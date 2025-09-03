@@ -113,6 +113,8 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
             .subscribe(() => {
                 Object.assign(this.editingDetailsFor, this.modelToSave);
                 this.editingDetailsFor = null;
+                // Clear swap state when saving
+                this.cancelSwap(); 
                 this.eventDataService.refresh();
                 this.notify.success(this.l('SavedSuccessfully'));
                 this.getForms();
@@ -137,6 +139,8 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
             .subscribe(() => {
                 this.getForms();
                 this.editingDetailsFor = null;
+                // Clear swap state when copying
+                this.cancelSwap(); 
                 this.notify.success(this.l('CopiedSuccessfully'));
             });
     }
@@ -164,6 +168,12 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
         this.swappingForm1 = null;
     }
 
+    cancel(): void {
+        this.editingDetailsFor = null;
+        // Clear swap state when canceling
+        this.cancelSwap(); 
+    }
+
     delete(): void {
         this.message.confirm(
             '','',
@@ -175,6 +185,8 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
                         .subscribe(() => {
                             this.getForms();
                             this.editingDetailsFor = null;
+                            // Clear swap state when deleting
+                            this.cancelSwap(); 
                             this.notify.success(this.l('DeletedSuccessfully'));
                         });
                 }
