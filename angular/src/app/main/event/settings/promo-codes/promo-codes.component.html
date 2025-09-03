@@ -5,7 +5,7 @@
                 (click)="saveFromEdit()" 
                 [buttonBusy]="saving"
                 [busyText]="l('ProcessingWithThreeDot')" 
-                *ngIf="!validationErrors?.length">
+                *ngIf="editing && !validationErrors?.length">
                 <i class="la la-save"></i>
                 {{l("Save")}}
             </button>
@@ -94,5 +94,7 @@
         </div>
     </div>
 </div>
+
 <app-edit-promo-code-modal #editPromoCodeModal (modalSave)="reset()"
-    [promoCodes]="promoCodes"></app-edit-promo-code-modal>
+    [promoCodes]="promoCodes">
+</app-edit-promo-code-modal>
