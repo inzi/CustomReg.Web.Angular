@@ -187,7 +187,7 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
                             this.editingDetailsFor = null;
                             // Clear swap state when deleting
                             this.cancelSwap(); 
-                            this.notify.success(this.l('DeletedSuccessfully'));
+                            this.notify.success(this.l('SuccessfullyDeleted'));
                         });
                 }
             }

@@ -34,8 +34,14 @@
                         </ul>
                     </div>
                 </ng-container>
-                <button class="btn btn-success" (click)="save()">{{l("Save")}}</button>
-                <button class="btn btn-secondary" (click)="cancel()">{{l("Cancel")}}</button>
+                <button class="btn btn-success" (click)="save()">
+                    <i class="la la-save"></i>
+                    {{l("Save")}}
+                </button>
+                <button class="btn btn-secondary" (click)="cancel()">
+                    <i class="la la-undo"></i>
+                    {{l("Cancel")}}
+                </button>
             </ng-container>
         </div>
     </sub-header>
