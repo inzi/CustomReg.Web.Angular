@@ -1,0 +1,18 @@
+/* Make the modal window slightly wider */
+:host ::ng-deep .modal-dialog {
+    max-width: 505px;
+}
+
+/* Position question mark icon inline after text */
+.question-icon {
+    position: relative;
+    left: 5px;
+    cursor: pointer;
+    color: #6c757d;
+    font-size: 15px;
+    display: inline-block;
+}
+
+.question-icon:hover {
+    color: #495057;
+}
