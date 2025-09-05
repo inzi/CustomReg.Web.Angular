@@ -15,8 +15,12 @@
             <ul class="list-group list-group-flush mb-5">
                 <li class="list-group-item" *ngFor="let registrant of groupDetails.registrants">
                     <button class="btn btn-icon btn-sm" [tooltip]="'Remove from Group'"
-                        (click)="removeAttendee(registrant)"><i class="fa fa-times"></i></button>
-                    <a [routerLink]="['/app/main/event/', event.id, 'attendees', registrant.id]" class="kt-link">
+                        (click)="removeAttendee(registrant)">
+                        <i class="fa fa-times"></i>
+                    </button>
+                    <a [routerLink]="['/app/main/event/', event.id, 'attendees', registrant.id]" 
+                       class="kt-link" 
+                       [class.font-weight-bold]="isAttendeeEmailMatchingGroupEmail(registrant)">
                         <i class="la la-user"></i>
                         {{registrant.firstName || '' + " " + registrant.lastName || ''}}
                     </a>
@@ -58,7 +62,8 @@
                     <input type="text" email maxlength="128" class="form-control" #emailAddress="ngModel"
                         name="emailAddress" [(ngModel)]="groupDetails.emailAddress">
                     <span class="form-control-feedback"
-                        *ngIf="emailAddress.touched && emailAddress.hasError('email')">{{l("InvalidEmailAddress")}}</span>
+                        *ngIf="emailAddress.touched && emailAddress.hasError('email')">{{l("InvalidEmailAddress")}}
+                    </span>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="notes">{{l('Notes')}}</label>
@@ -89,7 +94,7 @@
                         [href]="groupDetails.groupInviteUrl">
                         {{l("GroupInviteUrl")}}
                         <i class="la la-external-link"></i></a>
-                    <i class="la la-question" [tooltip]="l('GroupInviteUrlDescription')"></i>
+                    <i class="la la-question-circle" [tooltip]="l('GroupInviteUrlDescription')"></i>
                 </dt>
             </dl>
 
@@ -97,7 +102,8 @@
                 email [onAdd]="addPayment(groupDetails)" [onEdit]="editPayment(groupDetails)"
                 [onDelete]="deletePayment(groupDetails)" [onVoid]="voidPayment(groupDetails)"
                 [onRefund]="refundPayment(groupDetails)" [onRefundPartial]="refundPartialPayment(groupDetails)"
-                [onCaptureAuthorization]="capturePaymentAuthorization(groupDetails)"></app-manage-payments>
+                [onCaptureAuthorization]="capturePaymentAuthorization(groupDetails)">
+            </app-manage-payments>
 
             <div class="sales-ledger-summary-section clearfix mr-3 mb-5"
                 *ngIf="groupDetails.balanceDue; else paidInFull">

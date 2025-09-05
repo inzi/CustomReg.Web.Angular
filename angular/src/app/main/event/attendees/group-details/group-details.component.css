@@ -1,0 +1,49 @@
+/* Dark theme styling for attendee list items - multiple approaches */
+
+::ng-deep [data-theme="dark"] .card-body .list-group .list-group-item {
+    background-color: #1e1e2d !important;
+}
+
+/* Make icons bigger in attendee list */
+/* "X" icon */
+::ng-deep .list-group-item .btn .fa-times {
+    font-size: 1.2rem !important;
+    vertical-align: middle !important;
+    position: relative !important;
+    top: -1px !important;
+}
+
+/* "User" icon */
+::ng-deep .list-group-item .kt-link .la-user {
+    font-size: 1.3rem !important;
+    vertical-align: middle !important;
+    position: relative !important;
+    top: -1px !important;
+}
+
+/* Make everything in the dl larger */
+::ng-deep dl {
+    font-size: 1.1rem !important;
+}
+
+::ng-deep dl dt {
+    font-size: 1.1rem !important;
+}
+
+::ng-deep dl .kt-link {
+    font-size: 1.1rem !important;
+}
+
+::ng-deep dl .la-external-link {
+    font-size: 1.2rem !important;
+}
+
+::ng-deep dl .la-question-circle {
+    font-size: 1.2rem !important;
+}
+
+/* Bold styling for attendees whose email matches group email */
+::ng-deep .list-group-item .kt-link.font-weight-bold {
+    font-weight: bold !important;
+}
+

@@ -273,4 +273,12 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
     }
   }
 
+  // Check if attendee email matches group email for bolding
+  isAttendeeEmailMatchingGroupEmail(registrant: RegistrantListDto): boolean {
+    if (!this.groupDetails || !this.groupDetails.emailAddress || !registrant.emailAddress) {
+      return false;
+    }
+    return this.groupDetails.emailAddress.toLowerCase() === registrant.emailAddress.toLowerCase();
+  }
+
 }
