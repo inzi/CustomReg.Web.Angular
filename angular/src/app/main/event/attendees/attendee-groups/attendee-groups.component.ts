@@ -74,6 +74,9 @@ export class AttendeeGroupsComponent extends AppComponentBase implements OnInit,
               let groupId = params['groupId'];
               if (groupId) {
                   this.selectGroupById(groupId);
+              } else {
+                  // No groupId in URL, ensure no group is selected
+                  this.clearSelection();
               }
           })
       );
@@ -108,8 +111,13 @@ export class AttendeeGroupsComponent extends AppComponentBase implements OnInit,
           .subscribe(result => {
               this.groups = result.items;
               this.totalRecords = result.totalCount;
-              if (this.groups.length === 1) {
+              
+              // Only auto-select if there's exactly one group AND it has been saved (has creationTime)
+              if (this.groups.length === 1 && this.groups[0].creationTime) {
                   this.selectedGroup = this.groups[0];
+              } else {
+                  // Clear selection for all other cases (no groups, multiple groups, or unsaved group)
+                  this.clearSelection();
               }
           });
   }
@@ -131,13 +139,33 @@ export class AttendeeGroupsComponent extends AppComponentBase implements OnInit,
       if (value && value.id) {
           this.selectedGroup = value;
 
-          //update URL for deep linking
-          const url = this
-              .router
-              .createUrlTree(['attendee-groups', this.selectedGroup.id], { relativeTo: this.route.parent })
-              .toString();
+          // Only update URL for saved groups (groups with creationTime)
+          if (value.creationTime) {
+              //update URL for deep linking
+              const url = this
+                  .router
+                  .createUrlTree(['attendee-groups', this.selectedGroup.id], { relativeTo: this.route.parent })
+                  .toString();
 
-          this.location.go(url);
+              this.location.go(url);
+          }
+      }
+  }
+
+  clearUrl() {
+      // Clear the URL by navigating to the base attendee-groups route
+      const url = this
+          .router
+          .createUrlTree(['attendee-groups'], { relativeTo: this.route.parent })
+          .toString();
+
+      this.location.go(url);
+  }
+
+  clearSelection() {
+      this.selectedGroup = null;
+      if (this.groupsGrid) {
+          this.groupsGrid.selection = null;
       }
   }
 
@@ -150,17 +178,33 @@ export class AttendeeGroupsComponent extends AppComponentBase implements OnInit,
           .subscribe(() => {
               let registrantLoaded = this.groups && this.groups.find(x => x.id === groupId);
               if (registrantLoaded) {
-                  //registrant is already in grid
-                  this.selectedGroup = registrantLoaded;
+                  // Only select if the group has been saved (has creationTime)
+                  if (registrantLoaded.creationTime) {
+                      this.selectedGroup = registrantLoaded;
+                  } else {
+                      // If it's an unsaved group, clear selection and URL
+                      this.clearSelection();
+                      this.clearUrl();
+                  }
               } else {
                   //go get him
                   this.loadingRegistrant = true;
                   this._groupservice.getGroupRegistration(this.event.id, groupId)
                       .pipe(finalize(() => this.loadingRegistrant = false))
                       .subscribe(result => {
-                          let rowItem = GroupRegistrationListDto.fromJS(result);
-                          this.groups.unshift(rowItem); //put at beginning of grid
-                          this.selectedGroup = rowItem;
+                          if (result) {
+                              let rowItem = GroupRegistrationListDto.fromJS(result);
+                              this.groups.unshift(rowItem); //put at beginning of grid
+                              this.selectedGroup = rowItem;
+                          } else {
+                              // Group doesn't exist, clear selection and URL
+                              this.clearSelection();
+                              this.clearUrl();
+                          }
+                      }, error => {
+                          // Error fetching group, clear selection and URL
+                          this.clearSelection();
+                          this.clearUrl();
                       });
               }
           });

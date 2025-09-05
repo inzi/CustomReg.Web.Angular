@@ -141,7 +141,8 @@
             </div>
             <div class="col-lg-4">
                 <app-group-details #groupDetails *ngIf="selectedGroup?.id" [groupRegistrationId]="selectedGroup?.id"
-                    [expanded]="true" (onModified)="modified($event)"></app-group-details>
+                    [expanded]="true" (onModified)="modified($event)">
+                </app-group-details>
             </div>
         </div>
     </div>
