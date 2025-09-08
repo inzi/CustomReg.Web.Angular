@@ -163,8 +163,25 @@ import { NavigationEnd, Router, RouterModule } from '@angular/router';
                         loadChildren: () => import('./mass-notifications/mass-notifications.module').then((m) => m.MassNotificationsModule),
                         data: { permission: 'Pages.Administration.MassNotification' },
                     },
-                    { path: '', redirectTo: 'hostDashboard', pathMatch: 'full' },
-                    { path: '**', redirectTo: 'hostDashboard' },
+                    {
+                        path: 'events',
+                        children: [
+                            {
+                                path: 'copy-event',
+                                loadChildren: () => import('./events/copy-event/copy-event.module').then((m) => m.CopyEventModule),
+                                data: { permission: 'Pages.Events.CopyEventsAcrossTenants' },
+                            },
+                        ],
+                    },
+                    { 
+                        path: '', 
+                        redirectTo: 'hostDashboard', 
+                        pathMatch: 'full' 
+                    },
+                    { 
+                        path: '**', 
+                        redirectTo: 'hostDashboard' 
+                    },
                 ],
             },
         ]),
