@@ -5,8 +5,8 @@
     tabindex="-1"
     role="dialog"
     aria-hidden="true"
-    [config]="{ backdrop: 'static' }"
->
+    [config]="{ backdrop: 'static' }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form #addWidgetModalForm="ngForm" (ngSubmit)="save()">
@@ -20,17 +20,22 @@
                 </div>
                 <div class="modal-body">
                     <div class="mb-5" *ngIf="widgets && widgets.length > 0">
-                        <select
-                            autoFocus
-                            size="1"
-                            class="form-control"
-                            name="selectedWidget"
-                            [(ngModel)]="selectedWidgetId"
-                        >
-                            <option *ngFor="let widget of widgets" [value]="widget.id">
-                                {{ widget.name | localize }}
-                            </option>
-                        </select>
+                        <div class="position-relative">
+                            <select
+                                autoFocus
+                                size="1"
+                                class="form-control"
+                                name="selectedWidget"
+                                [(ngModel)]="selectedWidgetId">
+
+                                <option *ngFor="let widget of widgets" [value]="widget.id">
+                                    {{ widget.name | localize }}
+                                </option>
+                            </select>
+                            <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                <i class="la la-angle-down"></i>
+                            </div>
+                        </div>
                     </div>
                     <div class="mb-5" *ngIf="!widgets || widgets.length == 0">
                         {{ 'NoWidgetAvailableMessage' | localize }}
@@ -42,11 +47,14 @@
                         class="btn btn-secondary"
                         (click)="close()"
                         [disabled]="saving">
+                        
                         {{ 'Cancel' | localize }}
                     </button>
                     <button type="submit" class="btn btn-primary fw-bold" [disabled]="saving">
                         <i class="fa fa-save"></i>
-                        <span>{{ 'Save' | localize }}</span>
+                        <span>
+                            {{ 'Save' | localize }}
+                        </span>
                     </button>
                 </div>
             </form>
