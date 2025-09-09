@@ -121,9 +121,18 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
   }
 
   addAttendee(item: NameValueDto): void {
-    this.loading = true;
     let registrantId = item.value;
 
+    // Check if attendee is already in the group
+    if (this.groupDetails && this.groupDetails.registrants) {
+      const isAlreadyInGroup = this.groupDetails.registrants.some(registrant => registrant.id === registrantId);
+      if (isAlreadyInGroup) {
+        this.notify.error('This attendee is already in the group.');
+        return;
+      }
+    }
+
+    this.loading = true;
     this._groupRegistrationService.addRegistrant(this.groupRegistrationId, registrantId)
       .pipe(finalize(() => this.loading = false))
       .subscribe(() => {
