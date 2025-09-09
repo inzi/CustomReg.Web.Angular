@@ -103,4 +103,8 @@ export class EventsComponent extends AppComponentBase {
         );
     }
 
+    get yearDisplayText(): string {
+        return this.year ? this.year.toString() : this.l('Year');
+    }
+
 }
