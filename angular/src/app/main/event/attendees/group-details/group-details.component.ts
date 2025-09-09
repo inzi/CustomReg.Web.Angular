@@ -22,6 +22,7 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
   @Input() expanded = false;
 
   @Output() onModified = new EventEmitter<GroupRegistrationEditDto>();
+  @Output() onAttendeeChanged = new EventEmitter<void>();
 
   groupDetails: GroupRegistrationDto = null;
 
@@ -128,6 +129,7 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
       .subscribe(() => {
         this.notify.success('Attendee Added to Group');
         this.getGroupDetails();
+        this.onAttendeeChanged.emit();
       });
   }
 
@@ -142,6 +144,7 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
             .subscribe(() => {
               this.notify.success('Attendee Removed from Group');
               this.getGroupDetails();
+              this.onAttendeeChanged.emit();
             });
         }
       }

@@ -242,6 +242,31 @@ export class AttendeeGroupsComponent extends AppComponentBase implements OnInit,
       }
   }
 
+  onAttendeeChanged() {
+      // Update only the selected group's registrants count without deselecting
+      if (this.selectedGroup && this.selectedGroup.id) {
+          this._groupservice.getGroupRegistration(this.event.id, this.selectedGroup.id)
+              .subscribe(result => {
+                  if (result) {
+                      // Update the registrants count for the selected group in the groups array
+                      const groupIndex = this.groups.findIndex(g => g.id === this.selectedGroup.id);
+                      if (groupIndex !== -1) {
+                          // Create a new object with updated registrantsCount since it's readonly
+                          this.groups[groupIndex] = new GroupRegistrationListDto({
+                              ...this.groups[groupIndex],
+                              registrantsCount: result.registrantsCount
+                          });
+                      }
+                      // Also update the selectedGroup object
+                      this.selectedGroup = new GroupRegistrationListDto({
+                          ...this.selectedGroup,
+                          registrantsCount: result.registrantsCount
+                      });
+                  }
+              });
+      }
+  }
+
    reset() {
 //       this.firstNameFilter.nativeElement.value = '';
 //       this.lastNameFilter.nativeElement.value = '';
