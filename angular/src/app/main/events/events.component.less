@@ -30,3 +30,18 @@
 .cri-table {
     background-color: #999999;
 }
+
+/* Darker background for header rows in light theme only */
+::ng-deep [data-theme="light"] .cri-table .p-datatable-thead tr {
+    background-color: #f8f9fa !important;
+}
+
+::ng-deep [data-theme="light"] .cri-table .p-datatable-thead th {
+    background-color: #f8f9fa !important;
+}
+
+/* Hover effect for header cells in light theme */
+::ng-deep [data-theme="light"] .cri-table .p-datatable-thead tr:first-child th:hover {
+    background-color: #e9ecef !important;
+    cursor: pointer;
+}
