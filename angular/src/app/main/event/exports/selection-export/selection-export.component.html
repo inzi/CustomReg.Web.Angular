@@ -2,7 +2,7 @@
     <sub-header [title]="'Export By Selection' | localize" [description]=flexGrid?.collectionView?.items?.length>
         <div role="actions">
             <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()"
-            [disabled]="!enabledColumns?.length" [buttonBusy]="exporting"
+            [disabled]="!enabledColumns?.length || !data?.length" [buttonBusy]="exporting"
                 [busyText]="l('SavingWithThreeDot')">
                 <i class="la la-file-excel-o"></i> 
                 {{l("ExportToExcel")}}
