@@ -63,7 +63,7 @@
                                 <p-table #eventsGrid [value]="events" class="cri-table"
                                     [selectionMode]="canEditEvents ? 'single' : 'none'" [(selection)]="selectedEvent"
                                     dataKey="id" styleClass="p-datatable-gridlines p-datatable-striped"
-                                    sortField="startDay" sortOrder="-1" [lazy]="true"
+                                    [sortField]="'startDay'" [sortOrder]="-1" [lazy]="true"
                                     (onLazyLoad)="getEventsLazy($event)" [responsive]="true" [filterDelay]="600"
                                     [scrollable]="true" [rows]="rows" [paginator]="true"  [totalRecords]="totalRecords"
                                     [loading]="loading" [rowsPerPageOptions]="[5, 10, 20]" [showCurrentPageReport]="true">
