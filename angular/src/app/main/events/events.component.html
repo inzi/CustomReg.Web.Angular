@@ -81,16 +81,14 @@
                                             <th colspan="2" [style]="{'flex-grow':'100'}">
                                                 <div class="container-fluid">
                                                     <div class="row align-items-center">
-                                                        <div>
-                                                            <input #nameFilter class="form-control form-control-sm"
+                                                        <div class="search-container">
+                                                            <input #nameFilter class="form-control form-control-sm search-input"
                                                                 type="text" [style]="{'flex-grow':'100'}"
                                                                 (input)="eventsGrid.filter($event.target.value, 'name', 'contains')">
-                                                        </div>
-                                                        <div class="col-sm-1">
-                                                            <span *ngIf="nameFilter.value"  (click)="nameFilter.value = null; eventsGrid.filter(null, 'name', 'contains')">
-                                                                <span class="btn btn-primary">
-                                                                    <i class="flaticon-close"></i>
-                                                                </span>
+                                                            <span *ngIf="nameFilter.value" 
+                                                                class="search-clear-icon" 
+                                                                (click)="nameFilter.value = null; eventsGrid.filter(null, 'name', 'contains')"
+                                                                title="Clear search">×
                                                             </span>
                                                         </div>
                                                     </div>
