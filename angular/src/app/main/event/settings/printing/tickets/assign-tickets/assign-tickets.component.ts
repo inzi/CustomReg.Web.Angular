@@ -134,19 +134,32 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
 
     savePackages(): void {
         this.loadingPackages = true;
-        // Remove editEnabled property before sending to API
+        // Create new DTO instances without editEnabled property
         const packagesToSave = this.packages.map((pkg: any) => {
-            const { editEnabled, ...pkgWithoutEditEnabled } = pkg;
-            return pkgWithoutEditEnabled;
+            return new ProductTicketsListDto({
+                productId: pkg.productId,
+                productName: pkg.productName,
+                tickets: pkg.tickets
+            });
         });
+        
+        // console.log('Saving packages:', packagesToSave);
+        // console.log('Event ID:', this.event.id);
         
         this._eventService.putPackagesTickets(new EventInputListDtoOfProductTicketsListDto({
             eventId: this.event.id,
             items: packagesToSave
         }))
-            .subscribe((result) => {
-                this.notify.success(this.l('SuccessfullySaved'));
-                this.getPackages();
+            .pipe(finalize(() => this.loadingPackages = false))
+            .subscribe({
+                next: (result) => {
+                    this.notify.success(this.l('SuccessfullySaved'));
+                    this.getPackages();
+                },
+                error: (error) => {
+                    console.error('Error saving packages:', error);
+                    this.notify.error(this.l('SaveFailed') || 'Failed to save packages');
+                }
             });
     }
 
@@ -164,19 +177,32 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
 
     saveSelections(): void {
         this.loadingSelections = true;
-        // Remove editEnabled property before sending to API
+        // Create new DTO instances without editEnabled property
         const selectionsToSave = this.selections.map((selection: any) => {
-            const { editEnabled, ...selectionWithoutEditEnabled } = selection;
-            return selectionWithoutEditEnabled;
+            return new ProductTicketsListDto({
+                productId: selection.productId,
+                productName: selection.productName,
+                tickets: selection.tickets
+            });
         });
+        
+        // console.log('Saving selections:', selectionsToSave);
+        // console.log('Event ID:', this.event.id);
         
         this._eventService.putSelectionsTickets(new EventInputListDtoOfProductTicketsListDto({
             eventId: this.event.id,
             items: selectionsToSave
         }))
-            .subscribe((result) => {
-                this.notify.success(this.l('SuccessfullySaved'));
-                this.getSelections();
+            .pipe(finalize(() => this.loadingSelections = false))
+            .subscribe({
+                next: (result) => {
+                    this.notify.success(this.l('SuccessfullySaved'));
+                    this.getSelections();
+                },
+                error: (error) => {
+                    console.error('Error saving selections:', error);
+                    this.notify.error(this.l('SaveFailed') || 'Failed to save selections');
+                }
             });
     }
 
