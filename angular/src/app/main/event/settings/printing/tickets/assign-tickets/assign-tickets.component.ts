@@ -84,6 +84,21 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
         selection.tickets.splice(index, 1);
     }
 
+    // Check if any package is being edited
+    isAnyPackageBeingEdited(): boolean {
+        return this.packages && this.packages.some((pkg: any) => pkg.editEnabled);
+    }
+
+    // Check if any selection is being edited
+    isAnySelectionBeingEdited(): boolean {
+        return this.selections && this.selections.some((selection: any) => selection.editEnabled);
+    }
+
+    // Check if guest tickets are being edited
+    isGuestTicketsBeingEdited(): boolean {
+        return this.guestTickets && (this.guestTickets as any).editEnabled;
+    }
+
     // managing tickets
 
     addTicket(ticketName: string) {
@@ -113,15 +128,21 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
         this._eventService.getPackagesTickets(this.event.id)
             .pipe(finalize(() => this.loadingPackages = false))
             .subscribe((result) => {
-                this.packages = result.items;
+                this.packages = result.items.map(pkg => ({ ...pkg, editEnabled: false })) as any;
             });
     }
 
     savePackages(): void {
         this.loadingPackages = true;
+        // Remove editEnabled property before sending to API
+        const packagesToSave = this.packages.map((pkg: any) => {
+            const { editEnabled, ...pkgWithoutEditEnabled } = pkg;
+            return pkgWithoutEditEnabled;
+        });
+        
         this._eventService.putPackagesTickets(new EventInputListDtoOfProductTicketsListDto({
             eventId: this.event.id,
-            items: this.packages
+            items: packagesToSave
         }))
             .subscribe((result) => {
                 this.notify.success(this.l('SuccessfullySaved'));
@@ -137,15 +158,21 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
         this._eventService.getSelectionsTickets(this.event.id)
             .pipe(finalize(() => this.loadingSelections = false))
             .subscribe((result) => {
-                this.selections = result.items;
+                this.selections = result.items.map(selection => ({ ...selection, editEnabled: false })) as any;
             });
     }
 
     saveSelections(): void {
         this.loadingSelections = true;
+        // Remove editEnabled property before sending to API
+        const selectionsToSave = this.selections.map((selection: any) => {
+            const { editEnabled, ...selectionWithoutEditEnabled } = selection;
+            return selectionWithoutEditEnabled;
+        });
+        
         this._eventService.putSelectionsTickets(new EventInputListDtoOfProductTicketsListDto({
             eventId: this.event.id,
-            items: this.selections
+            items: selectionsToSave
         }))
             .subscribe((result) => {
                 this.notify.success(this.l('SuccessfullySaved'));
@@ -160,13 +187,16 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
         this._eventService.getGuestTickets(this.event.id)
             .pipe(finalize(() => this.loadingGuestTickets = false))
             .subscribe((result) => {
-                this.guestTickets = result;
+                this.guestTickets = { ...result, editEnabled: false } as any;
             });
     }
 
     saveGuestTickets(): void {
         this.loadingGuestTickets = true;
-        this._eventService.putGuestTickets(this.event.id, this.guestTickets)
+        // Remove editEnabled property before sending to API
+        const { editEnabled, ...guestTicketsToSave } = this.guestTickets as any;
+        
+        this._eventService.putGuestTickets(this.event.id, guestTicketsToSave)
             .subscribe((result) => {
                 this.notify.success(this.l('SuccessfullySaved'));
                 this.getGuestTickets();

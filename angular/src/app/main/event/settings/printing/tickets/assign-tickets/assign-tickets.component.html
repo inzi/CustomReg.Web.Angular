@@ -78,7 +78,7 @@
             <div class="card-footer text-right"
                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
                 <span *ngIf="packagesForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
-                <button role="button" class="btn btn-success" *ngIf="packagesForm.touched"
+                <button role="button" class="btn btn-success" *ngIf="isAnyPackageBeingEdited()"
                     [disabled]="packagesForm.invalid" [buttonBusy]="loadingPackages" (click)="savePackages()">
                     <span>
                         <i class="la la-save"></i>
@@ -164,7 +164,7 @@
             <div class="card-footer text-right"
                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
                 <span *ngIf="guestTicketsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
-                <button role="button" class="btn btn-success" *ngIf="guestTicketsForm.touched"
+                <button role="button" class="btn btn-success" *ngIf="isGuestTicketsBeingEdited()"
                     [disabled]="guestTicketsForm.invalid" [buttonBusy]="loadingGuestTickets"
                     (click)="saveGuestTickets()">
                     <span>
@@ -256,7 +256,7 @@
                 <span *ngIf="selectionsForm.invalid">
                     {{l("OneOrMoreFieldsIncomplete")}}
                 </span>
-                <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched"
+                <button role="button" class="btn btn-success" *ngIf="isAnySelectionBeingEdited()"
                     [disabled]="selectionsForm.invalid" [buttonBusy]="loadingSelections" (click)="saveSelections()">
                     <span>
                         <i class="la la-save"></i>
