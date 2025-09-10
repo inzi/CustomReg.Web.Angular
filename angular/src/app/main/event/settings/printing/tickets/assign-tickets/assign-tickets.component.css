@@ -13,3 +13,43 @@ tbody tr:last-child {
 thead tr {
   border-bottom: 1px solid var(--kt-border-color);
 }
+
+/* Global approach - target all autocomplete components in this component */
+:host ::ng-deep .p-autocomplete .p-inputtext {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+:host ::ng-deep .p-autocomplete .p-autocomplete-dropdown {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+/* Even more specific - target the actual input element */
+:host ::ng-deep .p-autocomplete input {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+:host ::ng-deep .p-autocomplete button {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+/* Style the dropdown button to match primary button color - #009ef7 */
+:host ::ng-deep .p-autocomplete .p-autocomplete-dropdown {
+  background-color: #009ef7 !important;
+  border-color: #009ef7 !important;
+  color: white !important;
+}
+
+:host ::ng-deep .p-autocomplete .p-autocomplete-dropdown:hover {
+  background-color: #0084d1 !important;
+  border-color: #0084d1 !important;
+}
+
+:host ::ng-deep .p-autocomplete .p-autocomplete-dropdown:focus {
+  background-color: #0084d1 !important;
+  border-color: #0084d1 !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 158, 247, 0.25) !important;
+}

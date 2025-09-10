@@ -48,6 +48,7 @@
                                                         [minLength]="0"
                                                         placeholder="{{l('Tickets')}}"
                                                         (onSelect)="addTicketToPackage($event, package)"
+                                                        appendTo="body"
                                                         styleClass="w-100">
                                                     </p-autoComplete>
                                                 </div>
@@ -132,6 +133,7 @@
                                                         placeholder="{{l('Tickets')}}"
                                                         (onSelect)="addTicketToGuestTickets($event)"
                                                         [disabled]="!isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
+                                                        appendTo="body"
                                                         styleClass="w-100">
                                                     </p-autoComplete>
                                                 </div>
@@ -219,6 +221,7 @@
                                                         [minLength]="0"
                                                         placeholder="{{l('Tickets')}}"
                                                         (onSelect)="addTicketToSelection($event, selection)"
+                                                        appendTo="body"
                                                         styleClass="w-100">
                                                     </p-autoComplete>
                                                 </div>
