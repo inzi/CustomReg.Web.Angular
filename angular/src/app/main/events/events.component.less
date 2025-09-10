@@ -63,7 +63,7 @@
     transform: translateY(-50%);
     cursor: pointer;
     color: #6c757d;
-    font-size: 14px;
+    font-size: 22px;
     z-index: 10;
     padding: 2px;
     border-radius: 2px;
@@ -72,10 +72,21 @@
 
 .search-clear-icon:hover {
     color: #495057;
-    background-color: #f8f9fa;
 }
 
 .search-clear-icon:active {
     color: #212529;
-    background-color: #e9ecef;
+}
+
+/* Dark theme styles for search clear icon */
+::ng-deep [data-theme="dark"] .search-clear-icon {
+    color: #adb5bd;
+}
+
+::ng-deep [data-theme="dark"] .search-clear-icon:hover {
+    color: #f8f9fa;
+}
+
+::ng-deep [data-theme="dark"] .search-clear-icon:active {
+    color: #ffffff;
 }
