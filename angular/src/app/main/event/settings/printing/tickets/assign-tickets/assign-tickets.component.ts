@@ -17,6 +17,7 @@ import { finalize } from 'rxjs/operators';
 export class AssignTicketsComponent extends AppComponentBase implements OnInit {
 
     tickets: string[];
+    filteredTickets: string[] = [];
 
     loadingPackages = true;
     packages: ProductTicketsListDto[];
@@ -43,6 +44,44 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
         this.getSelections();
         this.getGuestTickets();
         this.tickets = this.event.tickets.map(t => t.name);
+        this.filteredTickets = [...this.tickets];
+    }
+
+    filterTickets(event: any) {
+        const query = event.query.toLowerCase();
+        this.filteredTickets = this.tickets.filter(ticket => 
+            ticket.toLowerCase().includes(query)
+        );
+    }
+
+    addTicketToPackage(selectedTicket: any, packageItem: any) {
+        if (selectedTicket && !packageItem.tickets.includes(selectedTicket)) {
+            packageItem.tickets.push(selectedTicket);
+        }
+    }
+
+    removeTicketFromPackage(packageItem: any, index: number) {
+        packageItem.tickets.splice(index, 1);
+    }
+
+    addTicketToGuestTickets(selectedTicket: any) {
+        if (selectedTicket && !this.guestTickets.tickets.includes(selectedTicket)) {
+            this.guestTickets.tickets.push(selectedTicket);
+        }
+    }
+
+    removeTicketFromGuestTickets(index: number) {
+        this.guestTickets.tickets.splice(index, 1);
+    }
+
+    addTicketToSelection(selectedTicket: any, selection: any) {
+        if (selectedTicket && !selection.tickets.includes(selectedTicket)) {
+            selection.tickets.push(selectedTicket);
+        }
+    }
+
+    removeTicketFromSelection(selection: any, index: number) {
+        selection.tickets.splice(index, 1);
     }
 
     // managing tickets
@@ -54,6 +93,7 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
             .subscribe(result => {
                 this.event.tickets.push(result);
                 this.tickets = this.event.tickets.map(t => t.name);
+                this.filteredTickets = [...this.tickets];
                 this.createTicketName = null;
                 this.notify.success('SuccessfullyAdded');
             });
@@ -63,6 +103,7 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
             .subscribe(() => {
                 _.pull(this.event.tickets, ticket);
                 _.pull(this.tickets, ticket.name);
+                this.filteredTickets = [...this.tickets];
                 this.notify.success('SuccessfullyRemoved');
             });
     }

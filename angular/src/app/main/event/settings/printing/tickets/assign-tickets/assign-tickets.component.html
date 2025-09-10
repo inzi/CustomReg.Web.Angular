@@ -35,18 +35,31 @@
                                             </td>
                                             <td *ngIf="!package.editEnabled; else editingPackage">
                                                 <span class="badge badge-primary me-1"
-                                                    *ngFor="let ticket of package.tickets">{{ticket}}</span>
+                                                    *ngFor="let ticket of package.tickets">
+                                                    {{ticket}}
+                                                </span>
                                             </td>
                                             <ng-template #editingPackage>
-                                                <!-- <tag-input [name]="'packageTickets-' + package.productId"
-                                                    [(ngModel)]='package.tickets' [modelAsStrings]="true"
-                                                    [allowDupes]="true" [secondaryPlaceholder]="l('Tickets')"
-                                                    placeholder="+ {{l()}}" [separatorKeyCodes]="[9,13]"
-                                                    [onlyFromAutocomplete]="true">
-                                                    <tag-input-dropdown [showDropdownIfEmpty]="true"
-                                                        [autocompleteItems]="tickets">
-                                                    </tag-input-dropdown>
-                                                </tag-input> -->
+                                                <div class="p-inputgroup">
+                                                    <p-autoComplete 
+                                                        [suggestions]="filteredTickets"
+                                                        (completeMethod)="filterTickets($event)"
+                                                        [dropdown]="true"
+                                                        [minLength]="0"
+                                                        placeholder="{{l('Tickets')}}"
+                                                        (onSelect)="addTicketToPackage($event, package)"
+                                                        styleClass="w-100">
+                                                    </p-autoComplete>
+                                                </div>
+                                                <div class="mt-2">
+                                                    <span class="badge badge-primary me-1" 
+                                                        *ngFor="let ticket of package.tickets; let i = index">
+                                                        {{ticket}}
+                                                        <button type="button" class="btn-close btn-close-white ms-1" 
+                                                            (click)="removeTicketFromPackage(package, i)" 
+                                                            aria-label="Remove"></button>
+                                                    </span>
+                                                </div>
                                             </ng-template>
                                             <td>
                                                 <button class="btn btn-secondary d-print-none"
@@ -110,15 +123,27 @@
                                                     *ngFor="let ticket of guestTickets.tickets">{{ticket}}</span>
                                             </td>
                                             <ng-template #editingGuestTickets>
-                                                <!-- <tag-input [name]="'guestTickets'" [(ngModel)]='guestTickets.tickets'
-                                                    [modelAsStrings]="true" [allowDupes]="true"
-                                                    [disable]="!isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
-                                                    [secondaryPlaceholder]="l('Tickets')" placeholder="+ {{l()}}"
-                                                    [separatorKeyCodes]="[9,13]" [onlyFromAutocomplete]="true">
-                                                    <tag-input-dropdown [showDropdownIfEmpty]="true"
-                                                        [autocompleteItems]="tickets">
-                                                    </tag-input-dropdown>
-                                                </tag-input> -->
+                                                <div class="p-inputgroup">
+                                                    <p-autoComplete 
+                                                        [suggestions]="filteredTickets"
+                                                        (completeMethod)="filterTickets($event)"
+                                                        [dropdown]="true"
+                                                        [minLength]="0"
+                                                        placeholder="{{l('Tickets')}}"
+                                                        (onSelect)="addTicketToGuestTickets($event)"
+                                                        [disabled]="!isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
+                                                        styleClass="w-100">
+                                                    </p-autoComplete>
+                                                </div>
+                                                <div class="mt-2">
+                                                    <span class="badge badge-primary me-1" 
+                                                        *ngFor="let ticket of guestTickets.tickets; let i = index">
+                                                        {{ticket}}
+                                                        <button type="button" class="btn-close btn-close-white ms-1" 
+                                                            (click)="removeTicketFromGuestTickets(i)" 
+                                                            aria-label="Remove"></button>
+                                                    </span>
+                                                </div>
                                             </ng-template>
                                             <td>
                                                 <button class="btn btn-secondary d-print-none"
@@ -186,21 +211,34 @@
                                                     *ngFor="let ticket of selection.tickets">{{ticket}}</span>
                                             </td>
                                             <ng-template #editingSelection>
-                                                <!-- <tag-input [name]="'selectionTickets-' + selection.productId"
-                                                    [(ngModel)]='selection.tickets' [modelAsStrings]="true"
-                                                    [allowDupes]="true" [secondaryPlaceholder]="l('Tickets')"
-                                                    placeholder="+ {{l()}}" [separatorKeyCodes]="[9,13]"
-                                                    [onlyFromAutocomplete]="true">
-                                                    <tag-input-dropdown [showDropdownIfEmpty]="true"
-                                                        [autocompleteItems]="tickets">
-                                                    </tag-input-dropdown>
-                                                </tag-input> -->
+                                                <div class="p-inputgroup">
+                                                    <p-autoComplete 
+                                                        [suggestions]="filteredTickets"
+                                                        (completeMethod)="filterTickets($event)"
+                                                        [dropdown]="true"
+                                                        [minLength]="0"
+                                                        placeholder="{{l('Tickets')}}"
+                                                        (onSelect)="addTicketToSelection($event, selection)"
+                                                        styleClass="w-100">
+                                                    </p-autoComplete>
+                                                </div>
+                                                <div class="mt-2">
+                                                    <span class="badge badge-primary me-1" 
+                                                        *ngFor="let ticket of selection.tickets; let i = index">
+                                                        {{ticket}}
+                                                        <button type="button" class="btn-close btn-close-white ms-1" 
+                                                            (click)="removeTicketFromSelection(selection, i)" 
+                                                            aria-label="Remove">
+                                                        </button>
+                                                    </span>
+                                                </div>
                                             </ng-template>
                                             <td>
                                                 <button class="btn btn-secondary d-print-none"
                                                     *ngIf="!selection.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
-                                                    (click)="selection.editEnabled = true">{{"Edit" |
-                                                    localize}}</button>
+                                                    (click)="selection.editEnabled = true">
+                                                    {{"Edit" | localize}}
+                                                </button>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -212,12 +250,16 @@
             </div>
             <div class="card-footer text-right"
                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
-                <span *ngIf="selectionsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
+                <span *ngIf="selectionsForm.invalid">
+                    {{l("OneOrMoreFieldsIncomplete")}}
+                </span>
                 <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched"
                     [disabled]="selectionsForm.invalid" [buttonBusy]="loadingSelections" (click)="saveSelections()">
                     <span>
                         <i class="la la-save"></i>
-                        <span>{{l("Save")}}</span>
+                        <span>
+                            {{l("Save")}}
+                        </span>
                     </span>
                 </button>
             </div>

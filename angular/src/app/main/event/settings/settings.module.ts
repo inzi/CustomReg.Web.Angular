@@ -53,6 +53,8 @@ import { ProductSummaryComponent } from './emails/product-summary/product-summar
 import { IntegrationSettingsComponent } from '@app/main/event/settings/integration/integration.component';
 import { FileUploadModule } from 'primeng/fileupload';
 import { EditorModule } from 'primeng/editor';
+import { ChipsModule } from 'primeng/chips';
+import { AutoCompleteModule } from 'primeng/autocomplete';
 
 @NgModule({
     imports: [
@@ -77,7 +79,9 @@ import { EditorModule } from 'primeng/editor';
         FileUploadModule,
         SettingsRoutingModule,
         EditorModule,
-        AngJsoneditorModule
+        AngJsoneditorModule,
+        ChipsModule,
+        AutoCompleteModule
     ],
     declarations: [
         GeneralSettingsComponent,
