@@ -58,14 +58,20 @@
                                                         {{ticket}}
                                                         <button type="button" class="btn-close btn-close-white ms-1" 
                                                             (click)="removeTicketFromPackage(package, i)" 
-                                                            aria-label="Remove"></button>
+                                                            aria-label="Remove">
+                                                        </button>
                                                     </span>
                                                 </div>
                                             </ng-template>
                                             <td>
                                                 <button class="btn btn-secondary d-print-none"
                                                     *ngIf="!package.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
-                                                    (click)="package.editEnabled = true">{{"Edit" | localize}}</button>
+                                                    (click)="package.editEnabled = true">{{"Edit" | localize}}
+                                                </button>
+                                                <button class="btn btn-secondary d-print-none"
+                                                    *ngIf="package.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
+                                                    (click)="cancelPackageEdit(package)">{{"Cancel" | localize}}
+                                                </button>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -77,12 +83,16 @@
             </div>
             <div class="card-footer text-right"
                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
-                <span *ngIf="packagesForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
+                <span *ngIf="packagesForm.invalid">
+                    {{l("OneOrMoreFieldsIncomplete")}}
+                </span>
                 <button role="button" class="btn btn-success" *ngIf="isAnyPackageBeingEdited()"
                     [disabled]="packagesForm.invalid" [buttonBusy]="loadingPackages" (click)="savePackages()">
                     <span>
                         <i class="la la-save"></i>
-                        <span>{{l("Save")}}</span>
+                        <span>
+                            {{l("Save")}}
+                        </span>
                     </span>
                 </button>
             </div>
@@ -150,8 +160,14 @@
                                             <td>
                                                 <button class="btn btn-secondary d-print-none"
                                                     *ngIf="!guestTickets.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
-                                                    (click)="guestTickets.editEnabled = true">{{"Edit" |
-                                                    localize}}</button>
+                                                    (click)="guestTickets.editEnabled = true">
+                                                    {{"Edit" | localize}}
+                                                </button>
+                                                <button class="btn btn-secondary d-print-none"
+                                                    *ngIf="guestTickets.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
+                                                    (click)="cancelGuestTicketsEdit()">
+                                                    {{"Cancel" | localize}}
+                                                </button>
                                             </td>
                                         </tr>
                                     </tbody>
@@ -163,13 +179,17 @@
             </div>
             <div class="card-footer text-right"
                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')">
-                <span *ngIf="guestTicketsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
+                <span *ngIf="guestTicketsForm.invalid">
+                    {{l("OneOrMoreFieldsIncomplete")}}
+                </span>
                 <button role="button" class="btn btn-success" *ngIf="isGuestTicketsBeingEdited()"
                     [disabled]="guestTicketsForm.invalid" [buttonBusy]="loadingGuestTickets"
                     (click)="saveGuestTickets()">
                     <span>
                         <i class="la la-save"></i>
-                        <span>{{l("Save")}}</span>
+                        <span>
+                            {{l("Save")}}
+                        </span>
                     </span>
                 </button>
             </div>
@@ -210,7 +230,9 @@
 
                                             <td *ngIf="!selection.editEnabled; else editingSelection">
                                                 <span class="badge badge-primary me-1"
-                                                    *ngFor="let ticket of selection.tickets">{{ticket}}</span>
+                                                    *ngFor="let ticket of selection.tickets">
+                                                    {{ticket}}
+                                                </span>
                                             </td>
                                             <ng-template #editingSelection>
                                                 <div class="p-inputgroup">
@@ -241,6 +263,11 @@
                                                     *ngIf="!selection.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
                                                     (click)="selection.editEnabled = true">
                                                     {{"Edit" | localize}}
+                                                </button>
+                                                <button class="btn btn-secondary d-print-none"
+                                                    *ngIf="selection.editEnabled && isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Assign')"
+                                                    (click)="cancelSelectionEdit(selection)">
+                                                    {{"Cancel" | localize}}
                                                 </button>
                                             </td>
                                         </tr>
@@ -295,7 +322,9 @@
                 *ngIf="isGranted('Pages.Tenant.Event.Settings.Printing.Tickets.Create')">
                 <form (ngSubmit)="addTicket(createTicketName)">
                     <div class="form-group">
-                        <label style="font-weight: 600;">{{l('CreateTicket')}}</label>
+                        <label style="font-weight: 600;">
+                            {{l('CreateTicket')}}
+                        </label>
                         <div class="input-group">
                             <input type="text" class="form-control" [placeholder]="l('Name')" name="createTicketName"
                                 [(ngModel)]="createTicketName">

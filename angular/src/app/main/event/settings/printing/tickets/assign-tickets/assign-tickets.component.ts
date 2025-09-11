@@ -19,6 +19,11 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
     tickets: string[];
     filteredTickets: string[] = [];
 
+    // Store original data for individual cancel functionality
+    originalPackages: any[] = [];
+    originalSelections: any[] = [];
+    originalGuestTickets: any = null;
+
     loadingPackages = true;
     packages: ProductTicketsListDto[];
 
@@ -99,6 +104,46 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
         return this.guestTickets && (this.guestTickets as any).editEnabled;
     }
 
+    // Cancel editing for a specific package
+    cancelPackageEdit(packageItem: any) {
+        // Find the original package data
+        const originalPackage = this.originalPackages.find(pkg => pkg.productId === packageItem.productId);
+        if (originalPackage) {
+            // Clear the current tickets array
+            packageItem.tickets.length = 0;
+            // Restore the original tickets
+            packageItem.tickets.push(...originalPackage.tickets);
+            // Exit edit mode
+            packageItem.editEnabled = false;
+        }
+    }
+
+    // Cancel editing for guest tickets
+    cancelGuestTicketsEdit() {
+        if (this.originalGuestTickets) {
+            // Clear the current tickets array
+            this.guestTickets.tickets.length = 0;
+            // Restore the original tickets
+            this.guestTickets.tickets.push(...this.originalGuestTickets.tickets);
+            // Exit edit mode
+            (this.guestTickets as any).editEnabled = false;
+        }
+    }
+
+    // Cancel editing for a specific selection
+    cancelSelectionEdit(selection: any) {
+        // Find the original selection data
+        const originalSelection = this.originalSelections.find(sel => sel.productId === selection.productId);
+        if (originalSelection) {
+            // Clear the current tickets array
+            selection.tickets.length = 0;
+            // Restore the original tickets
+            selection.tickets.push(...originalSelection.tickets);
+            // Exit edit mode
+            selection.editEnabled = false;
+        }
+    }
+
     // managing tickets
 
     addTicket(ticketName: string) {
@@ -129,6 +174,13 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
             .pipe(finalize(() => this.loadingPackages = false))
             .subscribe((result) => {
                 this.packages = result.items.map(pkg => ({ ...pkg, editEnabled: false })) as any;
+                // Store original data for cancel functionality - create deep copies
+                this.originalPackages = result.items.map(pkg => ({
+                    productId: pkg.productId,
+                    productName: pkg.productName,
+                    tickets: [...(pkg.tickets || [])], // Deep copy of tickets array
+                    editEnabled: false
+                })) as any;
             });
     }
 
@@ -154,6 +206,13 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
             .subscribe({
                 next: (result) => {
                     this.notify.success(this.l('SuccessfullySaved'));
+                    // Update original data to reflect the saved state
+                    this.originalPackages = this.packages.map(pkg => ({
+                        productId: pkg.productId,
+                        productName: pkg.productName,
+                        tickets: [...(pkg.tickets || [])], // Deep copy of tickets array
+                        editEnabled: false
+                    }));
                     this.getPackages();
                 },
                 error: (error) => {
@@ -172,6 +231,13 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
             .pipe(finalize(() => this.loadingSelections = false))
             .subscribe((result) => {
                 this.selections = result.items.map(selection => ({ ...selection, editEnabled: false })) as any;
+                // Store original data for cancel functionality - create deep copies
+                this.originalSelections = result.items.map(selection => ({
+                    productId: selection.productId,
+                    productName: selection.productName,
+                    tickets: [...(selection.tickets || [])], // Deep copy of tickets array
+                    editEnabled: false
+                })) as any;
             });
     }
 
@@ -197,6 +263,13 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
             .subscribe({
                 next: (result) => {
                     this.notify.success(this.l('SuccessfullySaved'));
+                    // Update original data to reflect the saved state
+                    this.originalSelections = this.selections.map(selection => ({
+                        productId: selection.productId,
+                        productName: selection.productName,
+                        tickets: [...(selection.tickets || [])], // Deep copy of tickets array
+                        editEnabled: false
+                    }));
                     this.getSelections();
                 },
                 error: (error) => {
@@ -214,6 +287,11 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
             .pipe(finalize(() => this.loadingGuestTickets = false))
             .subscribe((result) => {
                 this.guestTickets = { ...result, editEnabled: false } as any;
+                // Store original data for cancel functionality - create deep copy
+                this.originalGuestTickets = {
+                    tickets: [...(result.tickets || [])], // Deep copy of tickets array
+                    editEnabled: false
+                } as any;
             });
     }
 
@@ -225,6 +303,11 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
         this._eventService.putGuestTickets(this.event.id, guestTicketsToSave)
             .subscribe((result) => {
                 this.notify.success(this.l('SuccessfullySaved'));
+                // Update original data to reflect the saved state
+                this.originalGuestTickets = {
+                    tickets: [...(this.guestTickets.tickets || [])], // Deep copy of tickets array
+                    editEnabled: false
+                };
                 this.getGuestTickets();
             });
     }
