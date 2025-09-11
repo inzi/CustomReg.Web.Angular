@@ -155,7 +155,7 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
                 this.tickets = this.event.tickets.map(t => t.name);
                 this.filteredTickets = [...this.tickets];
                 this.createTicketName = null;
-                this.notify.success('SuccessfullyAdded');
+                this.notify.success(this.l('SuccessfullyAdded'));
             });
     }
     deleteTicket(ticket: TicketDto) {
@@ -164,7 +164,7 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
                 _.pull(this.event.tickets, ticket);
                 _.pull(this.tickets, ticket.name);
                 this.filteredTickets = [...this.tickets];
-                this.notify.success('SuccessfullyRemoved');
+                this.notify.success(this.l('SuccessfullyRemoved'));
             });
     }
 
