@@ -68,7 +68,7 @@
                                                 <div *ngFor="let p of inventoryItem.products">
                                                     <span
                                                         *ngIf="inventoryItem.editingSharedMax && inventoryItem.products.length > 1">
-                                                        <button class="btn btn-sm btn-secondary mb-2"
+                                                        <button class="btn btn-sm btn-secondary mb-2 mx-2"
                                                             [tooltip]="l('RemoveFromSharedMaxGroup')" container="body"
                                                             (click)="packagesUnshareMax(inventoryItem, p)">
                                                             <i class="la la-unlink"></i>
@@ -82,19 +82,23 @@
                                                         *ngIf="inventoryItem.editingSharedMax; else notEditingSharedMaxForThisItem">
                                                         <button class="btn btn-success btn-lg"
                                                             (click)="inventoryItem.editingSharedMax = false">
-                                                            <i class="la la-check"></i>{{l("Done")}}</button>
+                                                            <i class="la la-check"></i>
+                                                            {{l("Done")}}
+                                                        </button>
                                                     </div>
                                                     <ng-template #notEditingSharedMaxForThisItem>
                                                         <button class="btn btn-info margin-top-10"
                                                             (click)="packagesShareMax(packages, inventoryItem)">
-                                                            <i class="la la-plus"></i> {{l("WithThis")}} </button>
+                                                            <i class="la la-plus"></i> 
+                                                            {{l("WithThis")}} 
+                                                        </button>
                                                     </ng-template>
                                                 </div>
                                                 <ng-template #notEditingSharedMaxForAnyItem>
                                                     <button class="btn btn-secondary btn-sm margin-top-10"
                                                         (click)="inventoryItem.editingSharedMax = true">
-                                                        <i class="la la-link"></i>{{ inventoryItem.products.length > 1 ?
-                                                        l('EditSharedMax') : l('ShareMax') }}
+                                                        <i class="la la-link"></i>
+                                                        {{ inventoryItem.products.length > 1 ? l('EditSharedMax') : l('ShareMax') }}
                                                     </button>
                                                 </ng-template>
                                             </td>
@@ -129,15 +133,16 @@
                                                     </div>
                                                     <div class="col-lg-6">
                                                         <div *ngIf="inventoryItem.maximumCapacity" [@fadeInOut]>
-                                                            <p>{{ inventoryItem.products.length > 1 ?
-                                                                l("WhatToDoOnSharedMaximumCapacityReached")
-                                                                : l("WhatToDoOnMaximumCapacityReached")}}</p>
+                                                            <p>
+                                                                {{ inventoryItem.products.length > 1 ? l("WhatToDoOnSharedMaximumCapacityReached") : l("WhatToDoOnMaximumCapacityReached")}}
+                                                            </p>
                                                             <div class="kt-radio-list form-check-group">
                                                                 <label class="kt-radio form-check mb-5">
                                                                     <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
-                                                                        [value]="1"> {{l("Hide")}}
+                                                                        [value]="1"> 
+                                                                        {{l("Hide")}}
                                                                     <span></span>
                                                                 </label>
                                                                 <label class="kt-radio form-check" [tooltip]="l('DisableTooltip')"
@@ -145,7 +150,8 @@
                                                                     <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
-                                                                        [value]="2"> {{l("Disable")}}
+                                                                        [value]="2"> 
+                                                                        {{l("Disable")}}
                                                                     <span></span>
                                                                 </label>
                                                             </div>
@@ -214,8 +220,12 @@
                                             <th>
                                                 {{l("SelectionName")}}
                                             </th>
-                                            <th>{{l("InventoryUsed")}}</th>
-                                            <th>{{l("MaximumCapacity")}}</th>
+                                            <th>
+                                                {{l("InventoryUsed")}}
+                                            </th>
+                                            <th>
+                                                {{l("MaximumCapacity")}}
+                                            </th>
                                         </tr>
                                     </thead>
                                     <ng-template #selectionsReadOnly>
@@ -238,7 +248,7 @@
                                                 <div *ngFor="let p of inventoryItem.products">
                                                     <span
                                                         *ngIf="inventoryItem.editingSharedMax && inventoryItem.products.length > 1">
-                                                        <button class="btn btn-sm btn-secondary mb-2"
+                                                        <button class="btn btn-sm btn-secondary mb-2 mx-2"
                                                             [tooltip]="l('RemoveFromSharedMaxGroup')" container="body"
                                                             (click)="selectionsUnshareMax(inventoryItem, p)">
                                                             <i class="la la-unlink"></i>
@@ -252,19 +262,23 @@
                                                         *ngIf="inventoryItem.editingSharedMax; else notEditingSharedMaxForThisItem">
                                                         <button class="btn btn-success btn-lg"
                                                             (click)="inventoryItem.editingSharedMax = false">
-                                                            <i class="la la-check"></i>{{l("Done")}}</button>
+                                                            <i class="la la-check"></i>
+                                                            {{l("Done")}}
+                                                        </button>
                                                     </div>
                                                     <ng-template #notEditingSharedMaxForThisItem>
                                                         <button class="btn btn-info margin-top-10"
                                                             (click)="selectionsShareMax(selections, inventoryItem)">
-                                                            <i class="la la-plus"></i> {{l("WithThis")}} </button>
+                                                            <i class="la la-plus"></i> 
+                                                            {{l("WithThis")}} 
+                                                        </button>
                                                     </ng-template>
                                                 </div>
                                                 <ng-template #notEditingSharedMaxForAnyItem>
                                                     <button class="btn btn-secondary btn-sm margin-top-10"
                                                         (click)="inventoryItem.editingSharedMax = true">
-                                                        <i class="la la-link"></i>{{ inventoryItem.products.length > 1 ?
-                                                        l('EditSharedMax') : l('ShareMax') }}
+                                                        <i class="la la-link"></i>
+                                                        {{ inventoryItem.products.length > 1 ? l('EditSharedMax') : l('ShareMax') }}
                                                     </button>
                                                 </ng-template>
                                             </td>
@@ -299,15 +313,16 @@
                                                     </div>
                                                     <div class="col-lg-6">
                                                         <div *ngIf="inventoryItem.maximumCapacity" [@fadeInOut]>
-                                                            <p>{{ inventoryItem.products.length > 1 ?
-                                                                l("WhatToDoOnSharedMaximumCapacityReached")
-                                                                : l("WhatToDoOnMaximumCapacityReached")}}</p>
+                                                            <p>
+                                                                {{ inventoryItem.products.length > 1 ? l("WhatToDoOnSharedMaximumCapacityReached") : l("WhatToDoOnMaximumCapacityReached")}}
+                                                            </p>
                                                             <div class="kt-radio-list form-check-group">
                                                                 <label class="kt-radio form-check mb-5">
                                                                     <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
-                                                                        [value]="1"> {{l("Hide")}}
+                                                                        [value]="1"> 
+                                                                        {{l("Hide")}}
                                                                     <span></span>
                                                                 </label>
                                                                 <label class="kt-radio form-check" [tooltip]="l('DisableTooltip')"
@@ -315,7 +330,8 @@
                                                                     <input type="radio" class="form-check-input" required
                                                                         name="WhatToDoOnMaximumCapacityReached-{{i}}"
                                                                         [(ngModel)]="inventoryItem.actionOnMaximumCapacityReached"
-                                                                        [value]="2"> {{l("Disable")}}
+                                                                        [value]="2"> 
+                                                                        {{l("Disable")}}
                                                                     <span></span>
                                                                 </label>
                                                             </div>
@@ -331,7 +347,9 @@
                     </div>
                     <div class="card-footer text-end"
                         *ngIf="editSelectionsEnabled && isGranted('Pages.Tenant.Event.Settings.Products.Edit')">
-                        <span *ngIf="selectionsForm.invalid">{{l("OneOrMoreFieldsIncomplete")}}</span>
+                        <span *ngIf="selectionsForm.invalid">
+                            {{l("OneOrMoreFieldsIncomplete")}}
+                        </span>
                         <button role="button" 
                             class="btn btn-success" 
                             [@fadeInOut] 
@@ -341,7 +359,9 @@
                             [class.SelectionsEditButton]="editSelectionsEnabled">
                             <span>
                                 <i class="la la-save"></i>
-                                <span>{{l("Save")}}</span>
+                                <span>
+                                    {{l("Save")}}
+                                </span>
                             </span>
                         </button>
                     </div>
