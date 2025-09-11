@@ -53,3 +53,10 @@ thead tr {
   border-color: #0084d1 !important;
   box-shadow: 0 0 0 0.2rem rgba(0, 158, 247, 0.25) !important;
 }
+
+
+/* Move the autocomplete field to be aligned with the cancel button. */
+:host ::ng-deep .p-inputgroup .p-autocomplete {
+  transform: translateY(-9px);
+}
+
