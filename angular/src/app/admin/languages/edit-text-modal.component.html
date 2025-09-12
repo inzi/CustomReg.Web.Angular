@@ -7,29 +7,35 @@
     role="dialog"
     aria-labelledby="createOrEditModal"
     aria-hidden="true"
-    [config]="{ backdrop: 'static', keyboard: !saving }"
->
+    [config]="{ backdrop: 'static', keyboard: !saving }">
+
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <form *ngIf="active" #editForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
-                    <h4 class="modal-title">
-                        <span>{{ 'EditText' | localize }}</span>
-                    </h4>
-                    <button
-                        type="button"
-                        class="btn-close"
-                        (click)="close()"
-                        [attr.aria-label]="l('Close')"
-                        [disabled]="saving"
-                    >
+                    <h3 class="modal-title">
+                        <span>
+                            {{ 'EditText' | localize }}
+                        </span>
+                    </h3>
+                    <button 
+                        type="button" 
+                        class="btn btn-icon btn-sm text-hover-primary" 
+                        (click)="close()" 
+                        aria-label="Close"
+                        [disabled]="saving">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-5">
-                        <label class="form-label">{{ 'Key' | localize }}</label>
+                        <label class="form-label">
+                            {{ 'Key' | localize }}
+                        </label>
                         <div>
-                            <strong>{{ model.key }}</strong>
+                            <strong>
+                                {{ model.key }}
+                            </strong>
                         </div>
                     </div>
                     <div class="mb-5 form-md-line-input form-md-floating-label no-hint">
@@ -43,8 +49,8 @@
                             class="form-control edited"
                             rows="4"
                             [ngModel]="baseText"
-                            name="baseText"
-                        ></textarea>
+                            name="baseText">
+                        </textarea>
                     </div>
                     <div class="mb-5 form-md-line-input form-md-floating-label no-hint">
                         <label class="form-label" for="TargetLanguageDisplayName">
@@ -58,28 +64,28 @@
                             [ngClass]="{ edited: model.value }"
                             rows="4"
                             [(ngModel)]="model.value"
-                            name="value"
-                        ></textarea>
+                            name="value">
+                        </textarea>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button
                         [disabled]="saving"
                         type="button"
-                        class="btn btn-light-primary fw-bold"
-                        (click)="close()"
-                    >
+                        class="btn btn-secondary"
+                        (click)="close()">
                         {{ 'Cancel' | localize }}
                     </button>
                     <button
                         type="submit"
-                        class="btn btn-primary fw-bold"
+                        class="btn btn-primary"
                         [disabled]="!editForm.form.valid"
                         [buttonBusy]="saving"
-                        [busyText]="l('SavingWithThreeDot')"
-                    >
+                        [busyText]="l('SavingWithThreeDot')">
                         <i class="fa fa-save"></i>
-                        <span>{{ 'Save' | localize }}</span>
+                        <span>
+                            {{ 'Save' | localize }}
+                        </span>
                     </button>
                 </div>
             </form>
