@@ -33,11 +33,8 @@ export class CreateOrEditLanguageModalComponent extends AppComponentBase {
     }
 
     show(languageId?: number): void {
-        this.active = true;
-
         this._languageService.getLanguageForEdit(languageId).subscribe((result) => {
-            this.language = result.language;
-
+            // Set dropdown options first
             this.languageNamesSelectItems = _map(result.languageNames, function (language) {
                 return {
                     label: language.displayText,
@@ -52,11 +49,20 @@ export class CreateOrEditLanguageModalComponent extends AppComponentBase {
                 };
             });
 
+            // Then set the language object
+            this.language = result.language;
+
             if (!languageId) {
                 this.language.isEnabled = true;
             }
 
-            this.modal.show();
+            // Set active after data is loaded
+            this.active = true;
+
+            // Use setTimeout to ensure dropdowns are initialized after options are set
+            setTimeout(() => {
+                this.modal.show();
+            }, 0);
         });
     }
 
@@ -78,5 +84,10 @@ export class CreateOrEditLanguageModalComponent extends AppComponentBase {
     close(): void {
         this.active = false;
         this.modal.hide();
+        // Reset the language object to prevent stale data
+        this.language = new ApplicationLanguageEditDto();
+        // Clear dropdown options to prevent stale data
+        this.languageNamesSelectItems = [];
+        this.flagsSelectItems = [];
     }
 }
