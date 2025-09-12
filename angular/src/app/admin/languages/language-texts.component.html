@@ -12,20 +12,25 @@
                                     <label class="form-label" for="TextBaseLanguageSelectionCombobox">
                                         {{ 'BaseLanguage' | localize }}
                                     </label>
-                                    <select
-                                        #baseLanguageNameCombobox
-                                        name="baseLanguageName"
-                                        class="form-control bs-select"
-                                        [(ngModel)]="baseLanguageName"
-                                    >
-                                        <option
-                                            *ngFor="let language of languages"
-                                            [value]="language.name"
-                                            [attr.data-icon]="language.icon"
-                                        >
-                                            {{ language.displayName }}
-                                        </option>
-                                    </select>
+                                    <div class="position-relative">
+                                        <select
+                                            #baseLanguageNameCombobox
+                                            name="baseLanguageName"
+                                            class="form-control bs-select"
+                                            [(ngModel)]="baseLanguageName">
+                                            
+                                            <option
+                                                *ngFor="let language of languages"
+                                                [value]="language.name"
+                                                [attr.data-icon]="language.icon">
+
+                                                {{ language.displayName }}
+                                            </option>
+                                        </select>
+                                        <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                            <i class="la la-angle-down"></i>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
@@ -33,20 +38,25 @@
                                     <label class="form-label" for="TextTargetLanguageSelectionCombobox">
                                         {{ 'TargetLanguage' | localize }}
                                     </label>
-                                    <select
-                                        #targetLanguageNameCombobox
-                                        name="targetLanguageName"
-                                        class="form-control bs-select"
-                                        [(ngModel)]="targetLanguageName"
-                                    >
-                                        <option
-                                            *ngFor="let language of languages"
-                                            [value]="language.name"
-                                            [attr.data-icon]="language.icon"
-                                        >
-                                            {{ language.displayName }}
-                                        </option>
-                                    </select>
+                                    <div class="position-relative">
+                                        <select
+                                            #targetLanguageNameCombobox
+                                            name="targetLanguageName"
+                                            class="form-control bs-select"
+                                            [(ngModel)]="targetLanguageName">
+
+                                            <option
+                                                *ngFor="let language of languages"
+                                                [value]="language.name"
+                                                [attr.data-icon]="language.icon">
+
+                                                {{ language.displayName }}
+                                            </option>
+                                        </select>
+                                        <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                            <i class="la la-angle-down"></i>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
@@ -54,16 +64,21 @@
                                     <label class="form-label" for="TextSourceSelectionCombobox">
                                         {{ 'Source' | localize }}
                                     </label>
-                                    <select
-                                        #sourceNameCombobox
-                                        name="sourceName"
-                                        class="form-control bs-select"
-                                        [(ngModel)]="sourceName"
-                                    >
-                                        <option *ngFor="let sourceName of sourceNames" [value]="sourceName">
-                                            {{ sourceName }}
-                                        </option>
-                                    </select>
+                                    <div class="position-relative">
+                                        <select
+                                            #sourceNameCombobox
+                                            name="sourceName"
+                                            class="form-control bs-select"
+                                            [(ngModel)]="sourceName">
+
+                                            <option *ngFor="let sourceName of sourceNames" [value]="sourceName">
+                                                {{ sourceName }}
+                                            </option>
+                                        </select>
+                                        <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                            <i class="la la-angle-down"></i>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-3">
@@ -71,15 +86,20 @@
                                     <label class="form-label" for="TargetValueFilterSelectionCombobox">
                                         {{ 'TargetValue' | localize }}
                                     </label>
-                                    <select
-                                        #targetValueFilterCombobox
-                                        name="targetValueFilter"
-                                        class="form-control bs-select"
-                                        [(ngModel)]="targetValueFilter"
-                                    >
-                                        <option value="ALL">{{ 'All' | localize }}</option>
-                                        <option value="EMPTY">{{ 'EmptyOnes' | localize }}</option>
-                                    </select>
+                                    <div class="position-relative">
+                                        <select
+                                            #targetValueFilterCombobox
+                                            name="targetValueFilter"
+                                            class="form-control bs-select"
+                                            [(ngModel)]="targetValueFilter">
+
+                                            <option value="ALL">{{ 'All' | localize }}</option>
+                                            <option value="EMPTY">{{ 'EmptyOnes' | localize }}</option>
+                                        </select>
+                                        <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                            <i class="la la-angle-down"></i>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -92,8 +112,8 @@
                                         autoFocus
                                         class="form-control"
                                         placeholder="{{ 'SearchWithThreeDot' | localize }}"
-                                        type="text"
-                                    />
+                                        type="text"/>
+
                                     <button (click)="applyFilters($event)" class="btn btn-primary" type="submit">
                                         <i class="icon-refresh"></i>
                                         {{ 'Refresh' | localize }}
@@ -114,8 +134,8 @@
                             rows="{{ primengTableHelper.defaultRecordsCountPerPage }}"
                             [paginator]="false"
                             [lazy]="true"
-                            [responsive]="primengTableHelper.isResponsive"
-                        >
+                            [responsive]="primengTableHelper.isResponsive">
+
                             <ng-template pTemplate="header">
                                 <tr>
                                     <th pSortableColumn="key">
@@ -164,8 +184,8 @@
                                                     record.targetValue
                                                 )
                                             "
-                                            title="{{ 'Edit' | localize }}"
-                                        >
+                                            title="{{ 'Edit' | localize }}">
+
                                             <i class="la la-edit" [attr.aria-label]="l('Edit')"></i>
                                         </button>
                                     </td>
@@ -183,10 +203,8 @@
                                 [totalRecords]="primengTableHelper.totalRecordsCount"
                                 [rowsPerPageOptions]="primengTableHelper.predefinedRecordsCountPerPage"
                                 [showCurrentPageReport]="true"
-                                [currentPageReportTemplate]="
-                                    'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount
-                                "
-                            ></p-paginator>
+                                [currentPageReportTemplate]="'TotalRecordsCount' | localize: primengTableHelper.totalRecordsCount">
+                            </p-paginator>
                         </div>
                     </div>
                     <!--<Primeng-TurboTable-End>-->
