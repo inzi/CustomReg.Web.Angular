@@ -17,7 +17,8 @@
                 </button>
             </span>
             <span class="col" *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Add')">
-                <button class="btn btn-sm btn-icon btn-secondary btn-icon-md" (click)="addProductsModal.show(registrant)">
+                <button class="btn btn-sm btn-icon btn-secondary btn-icon-md" [tooltip]="'EditProducts' | localize" 
+                    (click)="addProductsModal.show(registrant)" >
                     <i class="la la-edit"></i>
                 </button>
             </span>
@@ -60,13 +61,15 @@
                                             <li role="menuitem">
                                                 <a class="dropdown-item cursor-pointer"
                                                     (click)="editProductModal.show(registrant.id, sale)">
-                                                    <i class="la la-pencil"></i> {{l("Edit")}}
+                                                    <i class="la la-pencil"></i> 
+                                                    {{l("Edit")}}
                                                 </a>
                                             </li>
                                             <li role="menuitem">
                                                 <a class="dropdown-item cursor-pointer"
                                                     (click)="deleteProduct(sale.package?.id, sale.selection?.id)">
-                                                    <i class="la la-trash"></i> {{l("Delete")}}
+                                                    <i class="la la-trash"></i> 
+                                                    {{l("Delete")}}
                                                 </a>
                                             </li>
                                         </ng-container>
@@ -74,7 +77,10 @@
                                 </div>
                             </th>
                             <td>
-                                {{sale.name}} <span *ngIf="sale.productName !== sale.name">({{sale.productName}})</span>
+                                {{sale.name}} 
+                                <span *ngIf="sale.productName !== sale.name">
+                                    ({{sale.productName}})
+                                </span>
                             </td>
                             <td *ngIf="hasAnyQuantities"> {{sale.quantity}} </td>
                             <ng-template #noDiscount>
@@ -97,11 +103,17 @@
                                         <i class="la la-times-circle ml-2 mr-3" [tooltip]="productSaleDetails"
                                             triggers="mouseenter:mouseleave" container="body" appendToBody="true"
                                             placement="right"></i>
-                                        {{sale.name}} <span
-                                            *ngIf="sale.productName !== sale.name">({{sale.productName}})</span>
+                                        {{sale.name}} 
+                                        <span *ngIf="sale.productName !== sale.name">
+                                            ({{sale.productName}})
+                                        </span>
                                     </del>
                                 </td>
-                                <td *ngIf="hasAnyQuantities"> <del>{{sale.quantity}}</del> </td>
+                                <td *ngIf="hasAnyQuantities"> 
+                                    <del>
+                                        {{sale.quantity}}
+                                    </del> 
+                                </td>
                                 <ng-template #noDiscount>
                                     <td class="amount text-right">
                                         <del>{{sale.totalPrice | currency: event.settings.currencyCode }}</del>

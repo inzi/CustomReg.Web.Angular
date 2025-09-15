@@ -292,7 +292,8 @@
                     [onAdd]="addPayment(registrant)" [onEdit]="editPayment(registrant)"
                     [onDelete]="deletePayment(registrant)" [onVoid]="voidPayment(registrant)"
                     [onRefund]="refundPayment(registrant)" [onRefundPartial]="refundPartialPayment(registrant)"
-                    [onCaptureAuthorization]="capturePaymentAuthorization(registrant)"></app-manage-payments>
+                    [onCaptureAuthorization]="capturePaymentAuthorization(registrant)">
+                </app-manage-payments>
             </div>
             <div class="card-footer sales-ledger-summary-section clearfix mx-4 my-3">
                 <div *ngIf="registrantDetails.salesLedger?.balanceDue === 0"
