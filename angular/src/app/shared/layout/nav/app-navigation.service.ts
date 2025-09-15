@@ -279,6 +279,12 @@ export class AppNavigationService {
                     new AppMenuItem('Abandonments', 'Pages.Tenant.Event.Exports.Abandonments', 'flaticon-file', '/app/main/event/' + event.id + '/exports/abandonments'),
                 ]),
                 new AppMenuItem('Marketing', 'Pages.Tenant.Event.Marketing', 'flaticon-rocket', '/app/main/event/' + event.id + '/marketing'),
+                new AppMenuItem('Mobile App', '', 'flaticon-app', '', [], [
+                    new AppMenuItem('Zones', '', 'flaticon-map', '/app/main/event/' + event.id + '/mobile-app/settings'),
+                    new AppMenuItem('TrafficReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/push-notifications'),
+                    new AppMenuItem('EntranceReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/analytics'),
+                    new AppMenuItem('SessionReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/content')
+                ]),
                 new AppMenuItem('EventSettings', '', 'flaticon-cogwheel', '', [], [
                     new AppMenuItem('GeneralSettings', 'Pages.Tenant.Event.Settings.General', 'flaticon-tool-1', '/app/main/event/' + event.id + '/settings/general'),
                     new AppMenuItem('PaymentSettings', 'Pages.Tenant.Event.Settings.Payment', 'la la-credit-card', '/app/main/event/' + event.id + '/settings/payment'),
