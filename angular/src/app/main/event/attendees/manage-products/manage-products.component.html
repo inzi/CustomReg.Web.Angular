@@ -26,7 +26,9 @@
     </div>
     <div class="card-body">
         <ng-template #noProducts>
-            <p>{{l("RegistrantNoProductsYet")}}</p>
+            <p>
+                {{l("RegistrantNoProductsYet")}}
+            </p>
         </ng-template>
         <div class="table-responsive">
             <table class="table table-striped" *ngIf="registrant.salesLedger?.productSales?.length; else noProducts">
@@ -50,11 +52,11 @@
                                     </a>
                                     <ul *dropdownMenu class="dropdown-menu" role="menu">
                                         <li role="menuitem">
-                                            <a class="dropdown-item" href="#">
+                                            <span class="dropdown-item">
                                                 <span class="badge badge-secondary">
                                                     {{sale.creationTime | luxonFormat:'MMMM dd, yyyy hh:mm a'}}
                                                 </span>
-                                            </a>
+                                            </span>
                                         </li>
                                         <ng-container *ngIf="isGranted('Pages.Tenant.Event.Attendees.Products.Edit')">
                                             <li class="divider dropdown-divider"></li>
@@ -82,7 +84,9 @@
                                     ({{sale.productName}})
                                 </span>
                             </td>
-                            <td *ngIf="hasAnyQuantities"> {{sale.quantity}} </td>
+                            <td *ngIf="hasAnyQuantities"> 
+                                {{sale.quantity}} 
+                            </td>
                             <ng-template #noDiscount>
                                 <td class="amount text-right">
                                     {{sale.totalPrice | currency: event.settings.currencyCode }}
@@ -148,8 +152,7 @@
     <div class="card-footer text-end">
         <div class="row justify-content-end fw-bold">
             <h4>
-                {{l("GrandTotal")}}: {{registrant?.salesLedger?.productSalesTotalPrice | currency:
-                event.settings.currencyCode}}
+                {{l("GrandTotal")}}: {{registrant?.salesLedger?.productSalesTotalPrice | currency: event.settings.currencyCode}}
             </h4>
         </div>
     </div>
