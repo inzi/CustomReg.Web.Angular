@@ -64,6 +64,7 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
     showbarcode = false;
     setupBarcodeZoneId: string = null;
     showLeadRetrieval = false;
+    leadRetrievalBarcodeUrl: string = '';
     
     constructor(
         injector: Injector,
@@ -935,7 +936,19 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
 
     getLeadRetrievalBarcodeUrl(): string {
         if (!this.event) return '';
+        
+        // Return cached URL if it exists
+        if (this.leadRetrievalBarcodeUrl) {
+            return this.leadRetrievalBarcodeUrl;
+        }
+        
+        // Generate new URL only when first requested
+        this.generateNewLeadRetrievalBarcode();
+        return this.leadRetrievalBarcodeUrl;
+    }
 
+    generateNewLeadRetrievalBarcode(): void {
+        if (!this.event) return;
 
         let mode: string;
         mode = "ZLeadRetrieval";
@@ -943,9 +956,7 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
         // get a random GUID
         randomId = uuidv4();
         const barcodeData = `${mode}~${this.appSession.tenantId}~${this.event.id}~${randomId}~`;
-        return `https://barcode.customreg.net/QR.aspx?ECL=H&X=0.2&TM=1&LM=1&Barcode={${barcodeData}}`;
-
-
+        this.leadRetrievalBarcodeUrl = `https://barcode.customreg.net/QR.aspx?ECL=H&X=0.2&TM=1&LM=1&Barcode={${barcodeData}}`;
     }
 
     toggleSetupBarcode(zoneId: string): void {
@@ -964,6 +975,9 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
         // If turning on lead retrieval, hide any zone barcodes
         if (!this.showLeadRetrieval) {
             this.setupBarcodeZoneId = null;
+        } else {
+            // If turning off lead retrieval, clear the cached QR code
+            this.leadRetrievalBarcodeUrl = '';
         }
         this.showLeadRetrieval = !this.showLeadRetrieval;
     }

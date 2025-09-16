@@ -25,11 +25,15 @@
                     </div>
                     <div class="card-body">
                         <!-- Add Lead Retrieval barcode section -->
-                        <div *ngIf="showbarcode && showLeadRetrieval" class="mb-4 text-center">
-                            <h5>Lead Retrieval Setup Barcode</h5>
-                            <img [src]="getLeadRetrievalBarcodeUrl()" alt="Lead Retrieval QR Code" class="img-fluid"
-                                style="max-width: 200px;" />
-                        </div>
+                         <div *ngIf="showbarcode && showLeadRetrieval" class="mb-4 text-center">
+                             <h5>Lead Retrieval Setup Barcode</h5>
+                             <img [src]="getLeadRetrievalBarcodeUrl()" 
+                                  alt="Lead Retrieval QR Code" 
+                                  class="img-fluid cursor-pointer" 
+                                  style="max-width: 200px;" 
+                                  (click)="generateNewLeadRetrievalBarcode()"
+                                  title="Click to generate new QR code" />
+                         </div>
 
                         <!-- Add Filter Section -->
                         <div class="row mb-3">
