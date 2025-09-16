@@ -14,6 +14,7 @@ import { appModuleAnimation } from '@shared/animations/routerTransition';
 @Component({
     selector: 'app-traffic-report',
     templateUrl: './traffic-report.component.html',
+    styleUrls: ['./traffic-report.component.css'],
     animations: [appModuleAnimation()]
 })
 export class TrafficReportComponent extends AppComponentBase implements OnInit, AfterViewInit {
@@ -28,6 +29,10 @@ export class TrafficReportComponent extends AppComponentBase implements OnInit, 
 
     // Add DataType enum
     DataType = wjCore.DataType;
+
+    get isDarkMode(): boolean {
+        return this.appSession.theme.baseSettings.layout.darkMode;
+    }
 
     constructor(
         injector: Injector,
