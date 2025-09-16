@@ -33,6 +33,11 @@ import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-gr
                     },
                     { path: 'marketing', component: MarketingComponent, data: { permission: 'Pages.Tenant.Event.Marketing' } },
                     {
+                        path: 'mobile-app/settings',
+                        loadChildren: () => import('./mobile-app/zones/zones.module').then(m => m.ZonesModule), //Lazy load
+                        data: { preload: true }
+                    },
+                    {
                         path: 'settings',
                         loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule), //Lazy load
                         data: { preload: true, permission: 'Pages.Tenant.Event.Settings' }

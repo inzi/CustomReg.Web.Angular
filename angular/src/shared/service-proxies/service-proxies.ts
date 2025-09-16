@@ -15,6 +15,8 @@ import { HttpClient, HttpHeaders, HttpResponse, HttpResponseBase } from '@angula
 
 import { DateTime, Duration } from "luxon";
 
+import * as moment from 'moment';
+
 export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL');
 
 @Injectable()
@@ -54679,4 +54681,994 @@ function blobToText(blob: any): Observable<string> {
             reader.readAsText(blob);
         }
     });
+}
+
+// These are the proxies for the zones component (Camron)
+
+@Injectable()
+export class ZoneServiceProxy {
+    private http: HttpClient;
+    private baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
+        this.http = http;
+        this.baseUrl = baseUrl ? baseUrl : "";
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @return Success
+     */
+    getEventZones(eventId: string | null | undefined): Observable<ZoneDefinitionDto> {
+        let url_ = this.baseUrl + "/api/services/app/Zone/GetEventZones?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEventZones(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEventZones(<any>response_);
+                } catch (e) {
+                    return <Observable<ZoneDefinitionDto>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<ZoneDefinitionDto>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetEventZones(response: HttpResponseBase): Observable<ZoneDefinitionDto> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? ZoneDefinitionDto.fromJS(resultData200) : new ZoneDefinitionDto();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<ZoneDefinitionDto>(<any>null);
+    }
+
+    /**
+     * @param zoneDefinition (optional) 
+     * @return Success
+     */
+    upsertZoneDataForEvent(zoneDefinition: ZoneDefinitionDto | null | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/Zone/UpsertZoneDataForEvent";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(zoneDefinition);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processUpsertZoneDataForEvent(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processUpsertZoneDataForEvent(<any>response_);
+                } catch (e) {
+                    return <Observable<void>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<void>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processUpsertZoneDataForEvent(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return _observableOf<void>(<any>null);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<void>(<any>null);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return Success
+     */
+    getTenantIdByEventId(id: number | null | undefined): Observable<string> {
+        let url_ = this.baseUrl + "/api/services/app/Zone/GetTenantIdByEventId?";
+        if (id !== undefined)
+            url_ += "id=" + encodeURIComponent("" + id) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetTenantIdByEventId(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetTenantIdByEventId(<any>response_);
+                } catch (e) {
+                    return <Observable<string>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<string>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetTenantIdByEventId(response: HttpResponseBase): Observable<string> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 !== undefined ? resultData200 : <any>null;
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<string>(<any>null);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @param start (optional) 
+     * @param end (optional) 
+     * @param zoneName (optional) 
+     * @param denies (optional) 
+     * @param grants (optional) 
+     * @param zoneId (optional) 
+     * @param id (optional) 
+     * @return Success
+     */
+    getZoneAnalyticsData(eventId: string | null | undefined, start: moment.Moment | null | undefined, end: moment.Moment | null | undefined, zoneName: string | null | undefined, denies: boolean | null | undefined, grants: boolean | null | undefined, zoneId: string | null | undefined, id: string | null | undefined): Observable<LeadRetrievalScan[]> {
+        let url_ = this.baseUrl + "/api/services/app/Zone/GetZoneAnalyticsData?";
+        if (eventId !== undefined)
+            url_ += "EventId=" + encodeURIComponent("" + eventId) + "&"; 
+        if (start !== undefined)
+            url_ += "Start=" + encodeURIComponent(start ? "" + start.toJSON() : "") + "&"; 
+        if (end !== undefined)
+            url_ += "End=" + encodeURIComponent(end ? "" + end.toJSON() : "") + "&"; 
+        if (zoneName !== undefined)
+            url_ += "ZoneName=" + encodeURIComponent("" + zoneName) + "&"; 
+        if (denies !== undefined)
+            url_ += "Denies=" + encodeURIComponent("" + denies) + "&"; 
+        if (grants !== undefined)
+            url_ += "Grants=" + encodeURIComponent("" + grants) + "&"; 
+        if (zoneId !== undefined)
+            url_ += "ZoneId=" + encodeURIComponent("" + zoneId) + "&"; 
+        if (id !== undefined)
+            url_ += "id=" + encodeURIComponent("" + id) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetZoneAnalyticsData(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetZoneAnalyticsData(<any>response_);
+                } catch (e) {
+                    return <Observable<LeadRetrievalScan[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<LeadRetrievalScan[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetZoneAnalyticsData(response: HttpResponseBase): Observable<LeadRetrievalScan[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+    
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: LeadRetrievalScan[] = [];
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                for (let item of resultData200)
+                    result200.push(LeadRetrievalScan.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<LeadRetrievalScan[]>([]);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @param start (optional) 
+     * @param end (optional) 
+     * @param zoneName (optional) 
+     * @param denies (optional) 
+     * @param grants (optional) 
+     * @param zoneId (optional) 
+     * @param id (optional) 
+     * @return Success
+     */
+    getZoneTrafficAnalyticsData(eventId: string | null | undefined, start: moment.Moment | null | undefined, end: moment.Moment | null | undefined, zoneName: string | null | undefined, denies: boolean | null | undefined, grants: boolean | null | undefined, zoneId: string | null | undefined, id: string | null | undefined): Observable<LeadRetrievalScan[]> {
+        let url_ = this.baseUrl + "/api/services/app/Zone/GetZoneTrafficAnalyticsData?";
+        if (eventId !== undefined)
+            url_ += "EventId=" + encodeURIComponent("" + eventId) + "&"; 
+        if (start !== undefined)
+            url_ += "Start=" + encodeURIComponent(start ? "" + start.toJSON() : "") + "&"; 
+        if (end !== undefined)
+            url_ += "End=" + encodeURIComponent(end ? "" + end.toJSON() : "") + "&"; 
+        if (zoneName !== undefined)
+            url_ += "ZoneName=" + encodeURIComponent("" + zoneName) + "&"; 
+        if (denies !== undefined)
+            url_ += "Denies=" + encodeURIComponent("" + denies) + "&"; 
+        if (grants !== undefined)
+            url_ += "Grants=" + encodeURIComponent("" + grants) + "&"; 
+        if (zoneId !== undefined)
+            url_ += "ZoneId=" + encodeURIComponent("" + zoneId) + "&"; 
+        if (id !== undefined)
+            url_ += "id=" + encodeURIComponent("" + id) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetZoneTrafficAnalyticsData(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetZoneTrafficAnalyticsData(<any>response_);
+                } catch (e) {
+                    return <Observable<LeadRetrievalScan[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<LeadRetrievalScan[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetZoneTrafficAnalyticsData(response: HttpResponseBase): Observable<LeadRetrievalScan[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+    
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: LeadRetrievalScan[] = [];
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                for (let item of resultData200)
+                    result200.push(LeadRetrievalScan.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<LeadRetrievalScan[]>([]);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @param start (optional) 
+     * @param end (optional) 
+     * @param zoneName (optional) 
+     * @param denies (optional) 
+     * @param grants (optional) 
+     * @param zoneId (optional) 
+     * @param id (optional) 
+     * @return Success
+     */
+    getZoneSessionAnalyticsData(eventId: string | null | undefined, start: moment.Moment | null | undefined, end: moment.Moment | null | undefined, zoneName: string | null | undefined, denies: boolean | null | undefined, grants: boolean | null | undefined, zoneId: string | null | undefined, id: string | null | undefined): Observable<LeadRetrievalScan[]> {
+        let url_ = this.baseUrl + "/api/services/app/Zone/GetZoneSessionAnalyticsData?";
+        if (eventId !== undefined)
+            url_ += "EventId=" + encodeURIComponent("" + eventId) + "&"; 
+        if (start !== undefined)
+            url_ += "Start=" + encodeURIComponent(start ? "" + start.toJSON() : "") + "&"; 
+        if (end !== undefined)
+            url_ += "End=" + encodeURIComponent(end ? "" + end.toJSON() : "") + "&"; 
+        if (zoneName !== undefined)
+            url_ += "ZoneName=" + encodeURIComponent("" + zoneName) + "&"; 
+        if (denies !== undefined)
+            url_ += "Denies=" + encodeURIComponent("" + denies) + "&"; 
+        if (grants !== undefined)
+            url_ += "Grants=" + encodeURIComponent("" + grants) + "&"; 
+        if (zoneId !== undefined)
+            url_ += "ZoneId=" + encodeURIComponent("" + zoneId) + "&"; 
+        if (id !== undefined)
+            url_ += "id=" + encodeURIComponent("" + id) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetZoneSessionAnalyticsData(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetZoneSessionAnalyticsData(<any>response_);
+                } catch (e) {
+                    return <Observable<LeadRetrievalScan[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<LeadRetrievalScan[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetZoneSessionAnalyticsData(response: HttpResponseBase): Observable<LeadRetrievalScan[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+    
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: LeadRetrievalScan[] = [];
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                for (let item of resultData200)
+                    result200.push(LeadRetrievalScan.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<LeadRetrievalScan[]>([]);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @param start (optional) 
+     * @param end (optional) 
+     * @param zoneName (optional) 
+     * @param denies (optional) 
+     * @param grants (optional) 
+     * @param zoneId (optional) 
+     * @param id (optional) 
+     * @return Success
+     */
+    getZoneEntranceAnalyticsData(eventId: string | null | undefined, start: moment.Moment | null | undefined, end: moment.Moment | null | undefined, zoneName: string | null | undefined, denies: boolean | null | undefined, grants: boolean | null | undefined, zoneId: string | null | undefined, id: string | null | undefined): Observable<LeadRetrievalScan[]> {
+        let url_ = this.baseUrl + "/api/services/app/Zone/GetZoneEntranceAnalyticsData?";
+        if (eventId !== undefined)
+            url_ += "EventId=" + encodeURIComponent("" + eventId) + "&"; 
+        if (start !== undefined)
+            url_ += "Start=" + encodeURIComponent(start ? "" + start.toJSON() : "") + "&"; 
+        if (end !== undefined)
+            url_ += "End=" + encodeURIComponent(end ? "" + end.toJSON() : "") + "&"; 
+        if (zoneName !== undefined)
+            url_ += "ZoneName=" + encodeURIComponent("" + zoneName) + "&"; 
+        if (denies !== undefined)
+            url_ += "Denies=" + encodeURIComponent("" + denies) + "&"; 
+        if (grants !== undefined)
+            url_ += "Grants=" + encodeURIComponent("" + grants) + "&"; 
+        if (zoneId !== undefined)
+            url_ += "ZoneId=" + encodeURIComponent("" + zoneId) + "&"; 
+        if (id !== undefined)
+            url_ += "id=" + encodeURIComponent("" + id) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetZoneEntranceAnalyticsData(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetZoneEntranceAnalyticsData(<any>response_);
+                } catch (e) {
+                    return <Observable<LeadRetrievalScan[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<LeadRetrievalScan[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetZoneEntranceAnalyticsData(response: HttpResponseBase): Observable<LeadRetrievalScan[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+    
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: LeadRetrievalScan[] = [];
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                for (let item of resultData200)
+                    result200.push(LeadRetrievalScan.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<LeadRetrievalScan[]>([]);
+    }
+}
+
+
+
+export class ZoneDefinitionDto implements IZoneDefinitionDto {
+    id!: string | undefined;
+    tenantId!: string | undefined;
+    eventId!: string | undefined;
+    zones!: ZoneDto[] | undefined;
+
+    constructor(data?: IZoneDefinitionDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.tenantId = data["tenantId"];
+            this.eventId = data["eventId"];
+            if (data["zones"] && data["zones"].constructor === Array) {
+                this.zones = [] as any;
+                for (let item of data["zones"])
+                    this.zones!.push(ZoneDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): ZoneDefinitionDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ZoneDefinitionDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["tenantId"] = this.tenantId;
+        data["eventId"] = this.eventId;
+        if (this.zones && this.zones.constructor === Array) {
+            data["zones"] = [];
+            for (let item of this.zones)
+                data["zones"].push(item.toJSON());
+        }
+        return data; 
+    }
+}
+
+export interface IZoneDefinitionDto {
+    id: string | undefined;
+    tenantId: string | undefined;
+    eventId: string | undefined;
+    zones: ZoneDto[] | undefined;
+}
+
+export class ZoneDto implements IZoneDto {
+    id!: string | undefined;
+    name!: string | undefined;
+    zoneType!: EnumZoneType | undefined;
+    allowOverride!: boolean | undefined;
+    singleGrant!: boolean | undefined;
+    productId!: string | undefined;
+    packageId!: string | undefined;
+    selectionId!: string | undefined;
+    alwaysDenyCodes!: string[] | undefined;
+    denies!: DenyDto[] | undefined;
+    grants!: GrantDto[] | undefined;
+    alwaysGrantConfirmationNumbers!: string[] | undefined;
+
+    constructor(data?: IZoneDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.name = data["name"];
+            this.zoneType = data["zoneType"];
+            this.allowOverride = data["allowOverride"];
+            this.singleGrant = data["singleGrant"];
+            this.productId = data["productId"];
+            this.packageId = data["packageId"];
+            this.selectionId = data["selectionId"];
+            if (data["alwaysDenyCodes"] && data["alwaysDenyCodes"].constructor === Array) {
+                this.alwaysDenyCodes = [] as any;
+                for (let item of data["alwaysDenyCodes"])
+                    this.alwaysDenyCodes!.push(item);
+            }
+            if (data["denies"] && data["denies"].constructor === Array) {
+                this.denies = [] as any;
+                for (let item of data["denies"])
+                    this.denies!.push(DenyDto.fromJS(item));
+            }
+            if (data["grants"] && data["grants"].constructor === Array) {
+                this.grants = [] as any;
+                for (let item of data["grants"])
+                    this.grants!.push(GrantDto.fromJS(item));
+            }
+            if (data["alwaysGrantConfirmationNumbers"] && data["alwaysGrantConfirmationNumbers"].constructor === Array) {
+                this.alwaysGrantConfirmationNumbers = [] as any;
+                for (let item of data["alwaysGrantConfirmationNumbers"])
+                    this.alwaysGrantConfirmationNumbers!.push(item);
+            }
+        }
+    }
+
+    static fromJS(data: any): ZoneDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ZoneDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["name"] = this.name;
+        data["zoneType"] = this.zoneType;
+        data["allowOverride"] = this.allowOverride;
+        data["singleGrant"] = this.singleGrant;
+        data["productId"] = this.productId;
+        data["packageId"] = this.packageId;
+        data["selectionId"] = this.selectionId;
+        if (this.alwaysDenyCodes && this.alwaysDenyCodes.constructor === Array) {
+            data["alwaysDenyCodes"] = [];
+            for (let item of this.alwaysDenyCodes)
+                data["alwaysDenyCodes"].push(item);
+        }
+        if (this.denies && this.denies.constructor === Array) {
+            data["denies"] = [];
+            for (let item of this.denies)
+                data["denies"].push(item.toJSON());
+        }
+        if (this.grants && this.grants.constructor === Array) {
+            data["grants"] = [];
+            for (let item of this.grants)
+                data["grants"].push(item.toJSON());
+        }
+        if (this.alwaysGrantConfirmationNumbers && this.alwaysGrantConfirmationNumbers.constructor === Array) {
+            data["alwaysGrantConfirmationNumbers"] = [];
+            for (let item of this.alwaysGrantConfirmationNumbers)
+                data["alwaysGrantConfirmationNumbers"].push(item);
+        }
+        return data; 
+    }
+}
+
+export interface IZoneDto {
+    id: string | undefined;
+    name: string | undefined;
+    zoneType: EnumZoneType | undefined;
+    allowOverride: boolean | undefined;
+    singleGrant: boolean | undefined;
+    productId: string | undefined;
+    packageId: string | undefined;
+    selectionId: string | undefined;
+    alwaysDenyCodes: string[] | undefined;
+    denies: DenyDto[] | undefined;
+    grants: GrantDto[] | undefined;
+    alwaysGrantConfirmationNumbers: string[] | undefined;
+}
+
+export enum EnumZoneType {
+    Traffic = 0, 
+    Access = 1, 
+    Session = 2, 
+    LineBuster = 3, 
+}
+
+export class DenyDto implements IDenyDto {
+    name!: string | undefined;
+    start!: moment.Moment | undefined;
+    end!: moment.Moment | undefined;
+    denyAll!: boolean | undefined;
+    codes!: string[] | undefined;
+
+    constructor(data?: IDenyDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.name = data["name"];
+            this.start = data["start"] ? moment(data["start"].toString()) : <any>undefined;
+            this.end = data["end"] ? moment(data["end"].toString()) : <any>undefined;
+            this.denyAll = data["denyAll"];
+            if (data["codes"] && data["codes"].constructor === Array) {
+                this.codes = [] as any;
+                for (let item of data["codes"])
+                    this.codes!.push(item);
+            }
+        }
+    }
+
+    static fromJS(data: any): DenyDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new DenyDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["name"] = this.name;
+        data["start"] = this.start ? this.start.toISOString() : <any>undefined;
+        data["end"] = this.end ? this.end.toISOString() : <any>undefined;
+        data["denyAll"] = this.denyAll;
+        if (this.codes && this.codes.constructor === Array) {
+            data["codes"] = [];
+            for (let item of this.codes)
+                data["codes"].push(item);
+        }
+        return data; 
+    }
+}
+
+export interface IDenyDto {
+    name: string | undefined;
+    start: moment.Moment | undefined;
+    end: moment.Moment | undefined;
+    denyAll: boolean | undefined;
+    codes: string[] | undefined;
+}
+
+export class GrantDto implements IGrantDto {
+    name!: string | undefined;
+    start!: moment.Moment | undefined;
+    end!: moment.Moment | undefined;
+    allowAll!: boolean | undefined;
+    codes!: string[] | undefined;
+
+    constructor(data?: IGrantDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.name = data["name"];
+            this.start = data["start"] ? moment(data["start"].toString()) : <any>undefined;
+            this.end = data["end"] ? moment(data["end"].toString()) : <any>undefined;
+            this.allowAll = data["allowAll"];
+            if (data["codes"] && data["codes"].constructor === Array) {
+                this.codes = [] as any;
+                for (let item of data["codes"])
+                    this.codes!.push(item);
+            }
+        }
+    }
+
+    static fromJS(data: any): GrantDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new GrantDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["name"] = this.name;
+        data["start"] = this.start ? this.start.toISOString() : <any>undefined;
+        data["end"] = this.end ? this.end.toISOString() : <any>undefined;
+        data["allowAll"] = this.allowAll;
+        if (this.codes && this.codes.constructor === Array) {
+            data["codes"] = [];
+            for (let item of this.codes)
+                data["codes"].push(item);
+        }
+        return data; 
+    }
+}
+
+export interface IGrantDto {
+    name: string | undefined;
+    start: moment.Moment | undefined;
+    end: moment.Moment | undefined;
+    allowAll: boolean | undefined;
+    codes: string[] | undefined;
+}
+
+// Lead Retrieval Scan Changes (Camron)
+
+
+export enum ScanType {
+    Badge = 0, 
+    LRActivation = 1, 
+    HandOff = 2, 
+    Traffic = 3, 
+    Session = 4, 
+    Entrance = 5, 
+    Unknown = 6, 
+}
+
+export enum EnumAppMode {
+    None = 0, 
+    LeadRetrieval = 1, 
+    Entrance = 2, 
+    Session = 3, 
+    Traffic = 4, 
+}
+
+// ========================================
+// SCAN INFO CLASS
+// ========================================
+
+export class ScanInfo implements IScanInfo {
+    scanDateTime!: moment.Moment | undefined;
+    scanType!: ScanType | undefined;
+    appMode!: EnumAppMode | undefined;
+    zone!: ZoneDto | undefined;
+    grantAccess!: boolean | undefined;
+
+    constructor(data?: IScanInfo) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.scanDateTime = data["scanDateTime"] ? moment(data["scanDateTime"].toString()) : <any>undefined;
+            this.scanType = data["scanType"];
+            this.appMode = data["AppMode"];
+            this.zone = data["zone"] ? ZoneDto.fromJS(data["zone"]) : <any>undefined;
+            this.grantAccess = data["grantAccess"];
+        }
+    }
+
+    static fromJS(data: any): ScanInfo {
+        data = typeof data === 'object' ? data : {};
+        let result = new ScanInfo();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["scanDateTime"] = this.scanDateTime ? this.scanDateTime.toISOString() : <any>undefined;
+        data["scanType"] = this.scanType;
+        data["AppMode"] = this.appMode;
+        data["zone"] = this.zone ? this.zone.toJSON() : <any>undefined;
+        data["grantAccess"] = this.grantAccess;
+        return data; 
+    }
+}
+
+export interface IScanInfo {
+    scanDateTime: moment.Moment | undefined;
+    scanType: ScanType | undefined;
+    appMode: EnumAppMode | undefined;
+    zone: ZoneDto | undefined;
+    grantAccess: boolean | undefined;
+}
+
+
+
+export class LeadRetrievalScan implements ILeadRetrievalScan {
+    id!: string | undefined;
+    tenantId!: number | undefined;
+    eventId!: number | undefined;
+    activationId!: string | undefined;
+    confirmationNumber!: number | undefined;
+    firstName!: string | undefined;
+    lastName!: string | undefined;
+    credentials!: string | undefined;
+    title!: string | undefined;
+    companyName!: string | undefined;
+    emailAddress!: string | undefined;
+    phoneNumber!: string | undefined;
+    addressLine1!: string | undefined;
+    addressLine2!: string | undefined;
+    addressCity!: string | undefined;
+    addressState!: string | undefined;
+    addressPostalCode!: string | undefined;
+    addressCountry!: string | undefined;
+    notes!: string | undefined;
+    metaData!: string | undefined;
+    products!: string[] | undefined;
+    scanInfo!: ScanInfo | undefined;
+
+    constructor(data?: ILeadRetrievalScan) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.tenantId = data["tenantId"];
+            this.eventId = data["eventId"];
+            this.activationId = data["activationId"];
+            this.confirmationNumber = data["confirmationNumber"];
+            this.firstName = data["firstName"];
+            this.lastName = data["lastName"];
+            this.credentials = data["credentials"];
+            this.title = data["title"];
+            this.companyName = data["companyName"];
+            this.emailAddress = data["emailAddress"];
+            this.phoneNumber = data["phoneNumber"];
+            this.addressLine1 = data["addressLine1"];
+            this.addressLine2 = data["addressLine2"];
+            this.addressCity = data["addressCity"];
+            this.addressState = data["addressState"];
+            this.addressPostalCode = data["addressPostalCode"];
+            this.addressCountry = data["addressCountry"];
+            this.notes = data["notes"];
+            this.metaData = data["metaData"];
+            if (data["products"] && data["products"].constructor === Array) {
+                this.products = [] as any;
+                for (let item of data["products"])
+                    this.products!.push(item);
+            }
+            this.scanInfo = data["scanInfo"] ? ScanInfo.fromJS(data["scanInfo"]) : <any>undefined;
+        }
+    }
+
+    static fromJS(data: any): LeadRetrievalScan {
+        data = typeof data === 'object' ? data : {};
+        let result = new LeadRetrievalScan();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["tenantId"] = this.tenantId;
+        data["eventId"] = this.eventId;
+        data["activationId"] = this.activationId;
+        data["confirmationNumber"] = this.confirmationNumber;
+        data["firstName"] = this.firstName;
+        data["lastName"] = this.lastName;
+        data["credentials"] = this.credentials;
+        data["title"] = this.title;
+        data["companyName"] = this.companyName;
+        data["emailAddress"] = this.emailAddress;
+        data["phoneNumber"] = this.phoneNumber;
+        data["addressLine1"] = this.addressLine1;
+        data["addressLine2"] = this.addressLine2;
+        data["addressCity"] = this.addressCity;
+        data["addressState"] = this.addressState;
+        data["addressPostalCode"] = this.addressPostalCode;
+        data["addressCountry"] = this.addressCountry;
+        data["notes"] = this.notes;
+        data["metaData"] = this.metaData;
+        if (this.products && this.products.constructor === Array) {
+            data["products"] = [];
+            for (let item of this.products)
+                data["products"].push(item);
+        }
+        data["scanInfo"] = this.scanInfo ? this.scanInfo.toJSON() : <any>undefined;
+        return data; 
+    }
+}
+
+export interface ILeadRetrievalScan {
+    id: string | undefined;
+    tenantId: number | undefined;
+    eventId: number | undefined;
+    activationId: string | undefined;
+    confirmationNumber: number | undefined;
+    firstName: string | undefined;
+    lastName: string | undefined;
+    credentials: string | undefined;
+    title: string | undefined;
+    companyName: string | undefined;
+    emailAddress: string | undefined;
+    phoneNumber: string | undefined;
+    addressLine1: string | undefined;
+    addressLine2: string | undefined;
+    addressCity: string | undefined;
+    addressState: string | undefined;
+    addressPostalCode: string | undefined;
+    addressCountry: string | undefined;
+    notes: string | undefined;
+    metaData: string | undefined;
+    products: string[] | undefined;
+    scanInfo: ScanInfo | undefined;
 }
