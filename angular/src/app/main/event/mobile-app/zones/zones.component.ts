@@ -1,6 +1,7 @@
 import { Component, Injector, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AppComponentBase } from '@shared/common/app-component-base';
+import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { ZoneDefinitionDto, ZoneDto, GrantDto, DenyDto, ZoneServiceProxy, ProductDisplayDto, ProductListDto, EnumZoneType } from '@shared/service-proxies/service-proxies';
 import * as moment from 'moment';
 import { v4 as uuidv4 } from 'uuid';
@@ -8,7 +9,8 @@ import { v4 as uuidv4 } from 'uuid';
 @Component({
     selector: 'app-zones',
     templateUrl: './zones.component.html',
-    styleUrls: ['./zones.component.css']
+    styleUrls: ['./zones.component.css'],
+    animations: [appModuleAnimation()]
 })
 export class ZonesComponent extends AppComponentBase implements OnInit {
     isLoading = false;

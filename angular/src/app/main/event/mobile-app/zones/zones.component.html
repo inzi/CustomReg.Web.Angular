@@ -1,24 +1,28 @@
-<div class="kt-content">
-    <div *ngIf="isLoading" class="text-center p-4">
-        <div class="spinner spinner-primary"></div>
-    </div>
-    <div [class.d-none]="isLoading" class="row">
+<div [@routerTransition]>
+    <sub-header [title]="'Zones' | localize"></sub-header>
+
+    <div [class]="containerClass">
+        <div *ngIf="isLoading" class="text-center p-4">
+            <div class="spinner spinner-primary"></div>
+        </div>
+        <div [class.d-none]="isLoading" class="row">
         <!-- Left Column: Zone Definitions Summary -->
         <div class="col-md-5">
-            <div class="kt-portlet">
-                <div class="kt-portlet__head">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h3>
                             Zone Definitions Summary
                         </h3>
                     </div>
-                    <div class="kt-portlet__head-toolbar" *ngIf="showbarcode">
-                        <button class="btn cri-impersonated-btn" [class.active]="showLeadRetrieval" (click)="toggleLeadRetrieval()">
-                            <i class="fa fa-qrcode"></i> Lead Retrieval
+                    <div class="card-toolbar" *ngIf="showbarcode">
+                        <button class="btn btn-secondary cri-impersonated-btn" [class.active]="showLeadRetrieval" (click)="toggleLeadRetrieval()">
+                            <i class="fa fa-qrcode"></i> 
+                            Lead Retrieval
                         </button>
                     </div>
                 </div>
-                <div class="kt-portlet__body">
+                <div class="card-body">
                     <!-- Add Lead Retrieval barcode section -->
                     <div *ngIf="showbarcode && showLeadRetrieval" class="mb-4 text-center">
                         <h5>Lead Retrieval Setup Barcode</h5>
@@ -29,25 +33,28 @@
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <div class="d-flex align-items-center">
-                                <div class="flex-grow-1 mr-3">
+                                <div class="flex-grow-1">
                                     <input type="text" 
-                                           class="form-control" 
+                                           class="form-control rounded-start rounded-end-0" 
                                            placeholder="Search zones..." 
                                            [(ngModel)]="filterText"
                                            [ngModelOptions]="{standalone: true}">
                                 </div>
-                                <div class="mr-3">
-                                    <select class="form-control" 
+                                <div>
+                                    <select class="form-select rounded-0 border-start-0" 
                                             [(ngModel)]="filterZoneType"
                                             [ngModelOptions]="{standalone: true}">
-                                        <option [ngValue]="null">All Types</option>
+                                        <option [ngValue]="null">
+                                            All Types
+                                        </option>
                                         <option *ngFor="let type of zoneTypes" [ngValue]="type.value">
                                             {{type.label}}
                                         </option>
                                     </select>
                                 </div>
-                                <button class="btn btn-secondary" (click)="clearFilters()">
-                                    <i class="fa fa-times"></i> Clear Filters
+                                <button class="btn btn-secondary rounded-start-0 rounded-end" (click)="clearFilters()">
+                                    <i class="fa fa-times"></i> 
+                                    Clear Filters
                                 </button>
                             </div>
                         </div>
@@ -71,10 +78,12 @@
                                     </h4>
                                     <div>
                                         <button class="btn btn-sm btn-primary mr-2" (click)="editZone(zone)">
-                                            <i class="fa fa-edit"></i> Edit
+                                            <i class="fa fa-edit"></i> 
+                                            Edit
                                         </button>
-                                        <button *ngIf="showbarcode" class="btn btn-sm cri-impersonated-btn" (click)="toggleSetupBarcode(zone.name)">
-                                            <i class="fa fa-qrcode"></i> Setup
+                                        <button *ngIf="showbarcode" class="btn btn-sm btn-secondary cri-impersonated-btn" (click)="toggleSetupBarcode(zone.name)">
+                                            <i class="fa fa-qrcode"></i> 
+                                            Setup
                                         </button>
                                     </div>
                                 </div>
@@ -176,26 +185,27 @@
 
         <!-- Right Column: Create/Edit Zone Form -->
         <div class="col-md-7">
-            <div class="kt-portlet">
-                <div class="kt-portlet__head">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h3>
                             {{editingZoneId ? 'Edit Zone' : 'Create New Zone'}}
                         </h3>
                     </div>
                 </div>
-                <div [formGroup]="zoneForm" class="form-horizontal">
-                    <div class="form-group">
+                <div class="card-body">
+                    <div [formGroup]="zoneForm" class="form-horizontal">
+                    <div class="form-group mb-3">
                         <label class="col-sm-2 control-label mt-4">Name</label>
                         <div class="col-sm-10">
                             <input type="text" class="form-control w-100" formControlName="name" />
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group mb-3">
                         <label class="col-sm-2 control-label">Zone Type</label>
                         <div class="col-sm-10">
-                            <select class="form-control w-100" formControlName="type">
+                            <select class="form-select w-100" formControlName="type">
                                 <option *ngFor="let type of zoneTypes" [ngValue]="type.value">{{type.label}}</option>
                             </select>
                         </div>
@@ -208,7 +218,8 @@
                             <div class="col-sm-10">
                                 <div class="checkbox">
                                     <label>
-                                        <input type="checkbox" formControlName="allowOverride"> Allow Override
+                                        <input type="checkbox" formControlName="allowOverride"> 
+                                        Allow Override
                                     </label>
                                 </div>
                             </div>
@@ -219,7 +230,8 @@
                             <div class="col-sm-10">
                                 <div class="checkbox">
                                     <label>
-                                        <input type="checkbox" formControlName="singleGrant"> Single Grant
+                                        <input type="checkbox" formControlName="singleGrant"> 
+                                        Single Grant
                                     </label>
                                 </div>
                             </div>
@@ -236,7 +248,7 @@
                         <div class="form-group">
                             <label class="col-sm-2 control-label">Package</label>
                             <div class="col-sm-10">
-                                <select class="form-control" formControlName="packageId">
+                                <select class="form-select" formControlName="packageId">
                                     <option [ngValue]="null">Select a package...</option>
                                     <option *ngFor="let package of availablePackages" [ngValue]="package.id">
                                         [{{package.accessCode}}] {{package.name}}
@@ -248,7 +260,7 @@
                         <div class="form-group">
                             <label class="col-sm-2 control-label">Selection</label>
                             <div class="col-sm-10">
-                                <select class="form-control" formControlName="selectionId">
+                                <select class="form-select" formControlName="selectionId">
                                     <option [ngValue]="null">Select a selection...</option>
                                     <option *ngFor="let selection of availableSelections" [ngValue]="selection.id">
                                         [{{selection.accessCode}}] {{selection.name}}
@@ -397,9 +409,10 @@
                     <div class="form-group">
                         <div class="col-sm-offset-2 col-sm-10">
                             <button type="button" class="btn btn-primary" (click)="save()" [disabled]="!zoneForm.valid">Save</button>
-                            <button type="button" class="btn btn-default" (click)="cancelEdit()" *ngIf="isFormDirty()">Cancel</button>
+                            <button type="button" class="btn btn-secondary" (click)="cancelEdit()" *ngIf="isFormDirty()">Cancel</button>
                         </div>
                     </div>
+                </div>
                 </div>
 
                 <!-- Grant editing modal -->
@@ -455,7 +468,7 @@
 
                                 <div class="form-group">
                                     <label>Add Package</label>
-                                    <select class="form-control" [(ngModel)]="editingGrantPackageId" 
+                                    <select class="form-select" [(ngModel)]="editingGrantPackageId" 
                                         (change)="onGrantPackageChange($event.target.value)"
                                         [disabled]="editingGrant.allowAll">
                                         <option [ngValue]="null">Select a package...</option>
@@ -467,7 +480,7 @@
 
                                 <div class="form-group">
                                     <label>Add Selection</label>
-                                    <select class="form-control" [(ngModel)]="editingGrantSelectionId" 
+                                    <select class="form-select" [(ngModel)]="editingGrantSelectionId" 
                                         (change)="onGrantSelectionChange($event.target.value)"
                                         [disabled]="editingGrant.allowAll">
                                         <option [ngValue]="null">Select a selection...</option>
@@ -560,7 +573,7 @@
 
                                 <div class="form-group">
                                     <label>Add Package</label>
-                                    <select class="form-control" [(ngModel)]="editingDenyPackageId" 
+                                    <select class="form-select" [(ngModel)]="editingDenyPackageId" 
                                         (change)="onDenyPackageChange($event.target.value)"
                                         [disabled]="editingDeny.denyAll">
                                         <option [ngValue]="null">Select a package...</option>
@@ -572,7 +585,7 @@
 
                                 <div class="form-group">
                                     <label>Add Selection</label>
-                                    <select class="form-control" [(ngModel)]="editingDenySelectionId" 
+                                    <select class="form-select" [(ngModel)]="editingDenySelectionId" 
                                         (change)="onDenySelectionChange($event.target.value)"
                                         [disabled]="editingDeny.denyAll">
                                         <option [ngValue]="null">Select a selection...</option>
@@ -616,5 +629,6 @@
                 <div *ngIf="editingGrant || editingDeny" class="modal-backdrop show"></div>
             </div>
         </div>
+    </div>
     </div>
 </div> 
