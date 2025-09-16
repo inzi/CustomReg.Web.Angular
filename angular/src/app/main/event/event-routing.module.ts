@@ -38,6 +38,11 @@ import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-gr
                         data: { preload: true }
                     },
                     {
+                        path: 'mobile-app/traffic-report',
+                        loadChildren: () => import('./mobile-app/traffic-report/traffic.module').then(m => m.TrafficModule), //Lazy load
+                        data: { preload: true }
+                    },
+                    {
                         path: 'settings',
                         loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule), //Lazy load
                         data: { preload: true, permission: 'Pages.Tenant.Event.Settings' }

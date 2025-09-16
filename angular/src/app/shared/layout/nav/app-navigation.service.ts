@@ -281,7 +281,7 @@ export class AppNavigationService {
                 new AppMenuItem('Marketing', 'Pages.Tenant.Event.Marketing', 'flaticon-rocket', '/app/main/event/' + event.id + '/marketing'),
                 new AppMenuItem('Mobile App', '', 'flaticon-app', '', [], [
                     new AppMenuItem('Zones', '', 'flaticon-map', '/app/main/event/' + event.id + '/mobile-app/settings'),
-                    new AppMenuItem('TrafficReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/push-notifications'),
+                    new AppMenuItem('TrafficReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/traffic-report'),
                     new AppMenuItem('EntranceReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/analytics'),
                     new AppMenuItem('SessionReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/content')
                 ]),
