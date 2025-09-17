@@ -33,18 +33,18 @@ import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-gr
                     },
                     { path: 'marketing', component: MarketingComponent, data: { permission: 'Pages.Tenant.Event.Marketing' } },
                     {
-                        path: 'mobile-app/settings',
+                        path: 'mobile-app/zones',
                         loadChildren: () => import('./mobile-app/zones/zones.module').then(m => m.ZonesModule), //Lazy load
                         data: { preload: true }
                     },
                     {
-                        path: 'mobile-app/traffic-report',
-                        loadChildren: () => import('./mobile-app/traffic-report/traffic.module').then(m => m.TrafficModule), //Lazy load
+                        path: 'mobile-app/traffic',
+                        loadChildren: () => import('./mobile-app/traffic/traffic.module').then(m => m.TrafficModule), //Lazy load
                         data: { preload: true }
                     },
                     {
-                        path: 'mobile-app/entrance-report',
-                        loadChildren: () => import('./mobile-app/entrance-report/entrance.module').then(m => m.EntranceModule), //Lazy load
+                        path: 'mobile-app/entrance',
+                        loadChildren: () => import('./mobile-app/entrance/entrance.module').then(m => m.EntranceModule), //Lazy load
                         data: { preload: true }
                     },
                     {
