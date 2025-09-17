@@ -282,7 +282,7 @@ export class AppNavigationService {
                 new AppMenuItem('Mobile App', '', 'flaticon-app', '', [], [
                     new AppMenuItem('Zones', '', 'flaticon-map', '/app/main/event/' + event.id + '/mobile-app/settings'),
                     new AppMenuItem('TrafficReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/traffic-report'),
-                    new AppMenuItem('EntranceReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/analytics'),
+                    new AppMenuItem('EntranceReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/entrance-report'),
                     new AppMenuItem('SessionReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/content')
                 ]),
                 new AppMenuItem('EventSettings', '', 'flaticon-cogwheel', '', [], [
