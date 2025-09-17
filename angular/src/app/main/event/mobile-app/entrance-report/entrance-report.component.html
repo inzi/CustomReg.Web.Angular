@@ -1,64 +1,65 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>Entrance Report</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <div>
-                <span class="kt-subheader__desc">
-                    {{ data?.length || 0 }} records
-                </span>
+    <sub-header [title]="'Entrance Report' | localize" [description]="(data?.length || 0) + ' records'">
+        <div role="actions">
+            <div class="kt-subheader__wrapper d-flex align-items-center gap-2">
+                <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()"
+                    [disabled]="!data?.length">
+                    <i class="la la-file-excel-o"></i> 
+                    Export to Excel
+                </button>
             </div>
         </div>
-        <div class="kt-subheader__toolbar">
-            <button class="btn btn-outline-success" (click)="export()" [disabled]="!data?.length">
-                <i class="la la-file-excel-o"></i>
-                {{ l('ExportToExcel') }}
-            </button>
-        </div>
-    </div>
+    </sub-header>
 
-    <div class="kt-content">
+    <div [class]="containerClass">
         <div class="row">
             <div class="col-md-4">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <h3 class="kt-portlet__head-title">
-                                Filters
-                            </h3>
-                        </div>
+                <div class="card">
+                    <div class="card-header text-center">
+                        <h4 class="card-title mb-0">
+                            Filters
+                        </h4>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <form [formGroup]="form" (ngSubmit)="refresh()">
-                            <div class="form-group">
+                            <div class="form-group mb-8">
                                 <label>Start Date</label>
                                 <input type="datetime-local" class="form-control w-100" formControlName="start">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group mb-8">
                                 <label>End Date</label>
                                 <input type="datetime-local" class="form-control w-100" formControlName="end">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group mb-8">
                                 <label>Zone</label>
-                                <select class="form-control w-100" formControlName="zoneName">
-                                    <option value="">All Zones</option>
-                                    <option *ngFor="let zone of zones" [value]="zone.name">{{ zone.name }}</option>
-                                </select>
+                                <div class="position-relative">
+                                    <select class="form-control w-100" formControlName="zoneName">
+                                        <option value="">All Zones</option>
+                                        <option *ngFor="let zone of zones" [value]="zone.name">{{ zone.name }}</option>
+                                    </select>
+                                    <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                        <i class="la la-angle-down"></i>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="form-group">
-                                <div class="kt-checkbox-list">
-                                    <label class="kt-checkbox">
-                                        <input type="checkbox" formControlName="denies">
-                                        Include Denies
-                                        <span></span>
-                                    </label>
-                                    <label class="kt-checkbox">
-                                        <input type="checkbox" formControlName="grants">
-                                        Include Grants
-                                        <span></span>
-                                    </label>
+                            <div class="form-group mb-8">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" formControlName="denies" id="denies">
+                                            <label class="form-check-label" for="denies">
+                                                Include Denies
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" formControlName="grants" id="grants">
+                                            <label class="form-check-label" for="grants">
+                                                Include Grants
+                                            </label>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             <button type="submit" class="btn btn-primary" [disabled]="loading">
@@ -70,9 +71,9 @@
                 </div>
             </div>
             <div class="col-md-8">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__body">
-                        <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="height: 70vh">
+                <div class="card">
+                    <div class="card-body">
+                        <wj-flex-grid #flexGrid [itemsSource]="data" [isReadOnly]="true" style="height: 70vh" [ngClass]="{'dark-mode': isDarkMode}">
                             <wj-flex-grid-filter #filter></wj-flex-grid-filter>
                             <wj-flex-grid-column [binding]="'scanInfo.scanDateTime'" [header]="'Scan Time'" [format]="'MM/dd/yyyy HH:mm:ss'" [dataType]="DataType.Date"></wj-flex-grid-column>
                             <wj-flex-grid-column [binding]="'confirmationNumber'" [header]="'Confirmation #'" [dataType]="DataType.String"></wj-flex-grid-column>

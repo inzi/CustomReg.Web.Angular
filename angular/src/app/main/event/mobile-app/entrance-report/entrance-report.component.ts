@@ -7,13 +7,13 @@ import { WjFlexGrid } from '@grapecity/wijmo.angular2.grid';
 import { WjFlexGridFilter } from '@grapecity/wijmo.angular2.grid.filter';
 import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 import * as wjCore from '@grapecity/wijmo';
-import { CellType } from '@grapecity/wijmo.grid';
 import * as moment from 'moment';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 
 @Component({
     selector: 'app-entrance-report',
     templateUrl: './entrance-report.component.html',
+    styleUrls: ['./entrance-report.component.css'],
     animations: [appModuleAnimation()]
 })
 export class EntranceReportComponent extends AppComponentBase implements OnInit, AfterViewInit {
@@ -28,6 +28,10 @@ export class EntranceReportComponent extends AppComponentBase implements OnInit,
 
     // Add DataType enum
     DataType = wjCore.DataType;
+
+    get isDarkMode(): boolean {
+        return this.appSession.theme.baseSettings.layout.darkMode;
+    }
 
     constructor(
         injector: Injector,
