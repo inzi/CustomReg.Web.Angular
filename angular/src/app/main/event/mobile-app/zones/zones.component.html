@@ -116,7 +116,8 @@
                                                     <p><strong>Always Deny Codes:</strong></p>
                                                     <ul class="list-unstyled">
                                                         <li *ngFor="let code of zone.alwaysDenyCodes">
-                                                            {{getProductNameForAccessCode(code) || code}}</li>
+                                                            {{getProductNameForAccessCode(code) || code}}
+                                                        </li>
                                                     </ul>
                                                 </div>
                                                 <div
@@ -124,7 +125,8 @@
                                                     <p><strong>Always Grant Confirmation Numbers:</strong></p>
                                                     <ul class="list-unstyled">
                                                         <li *ngFor="let number of zone.alwaysGrantConfirmationNumbers">
-                                                            {{number}}</li>
+                                                            {{number}}
+                                                        </li>
                                                     </ul>
                                                 </div>
                                             </div>
@@ -152,8 +154,8 @@
                                                                 <td>
                                                                     <ul class="list-unstyled mb-0">
                                                                         <li *ngFor="let code of grant.codes">
-                                                                            {{getProductNameForAccessCode(code) ||
-                                                                            code}}</li>
+                                                                            {{getProductNameForAccessCode(code) || code}}
+                                                                        </li>
                                                                     </ul>
                                                                 </td>
                                                             </tr>
@@ -183,8 +185,8 @@
                                                                 <td>
                                                                     <ul class="list-unstyled mb-0">
                                                                         <li *ngFor="let code of deny.codes">
-                                                                            {{getProductNameForAccessCode(code) ||
-                                                                            code}}</li>
+                                                                            {{getProductNameForAccessCode(code) || code}}
+                                                                        </li>
                                                                     </ul>
                                                                 </td>
                                                             </tr>
@@ -213,14 +215,14 @@
                     </div>
                     <div class="card-body">
                         <div [formGroup]="zoneForm" class="form-horizontal">
-                            <div class="form-group mb-3">
+                            <div class="form-group mb-8">
                                 <label class="col-sm-2 control-label">Name</label>
                                 <div class="col-sm-10">
                                     <input type="text" class="form-control w-100" formControlName="name" />
                                 </div>
                             </div>
 
-                            <div class="form-group mb-3">
+                            <div class="form-group mb-8">
                                 <label class="col-sm-2 control-label">Zone Type</label>
                                 <div class="col-sm-10">
                                     <select class="form-select w-100" formControlName="type">
@@ -236,9 +238,9 @@
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">Allow Override</label>
                                     <div class="col-sm-10">
-                                        <div class="checkbox">
-                                            <label>
-                                                <input type="checkbox" formControlName="allowOverride">
+                                        <div class="form-check mb-8">
+                                            <input class="form-check-input" type="checkbox" formControlName="allowOverride" id="allowOverride">
+                                            <label class="form-check-label" for="allowOverride">
                                                 Allow Override
                                             </label>
                                         </div>
@@ -248,9 +250,9 @@
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label">Single Grant</label>
                                     <div class="col-sm-10">
-                                        <div class="checkbox">
-                                            <label>
-                                                <input type="checkbox" formControlName="singleGrant">
+                                        <div class="form-check mb-8">
+                                            <input class="form-check-input" type="checkbox" formControlName="singleGrant" id="singleGrant">
+                                            <label class="form-check-label" for="singleGrant">
                                                 Single Grant
                                             </label>
                                         </div>
@@ -258,18 +260,20 @@
                                 </div>
 
                                 <!-- Rest of your existing form content -->
-                                <div class="form-group">
+                                <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Selected Product</label>
                                     <div class="col-sm-10">
                                         <input type="text" class="form-control" formControlName="productId" readonly />
                                     </div>
                                 </div>
 
-                                <div class="form-group">
+                                <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Package</label>
                                     <div class="col-sm-10">
                                         <select class="form-select" formControlName="packageId">
-                                            <option [ngValue]="null">Select a package...</option>
+                                            <option [ngValue]="null">
+                                                Select a package...
+                                            </option>
                                             <option *ngFor="let package of availablePackages" [ngValue]="package.id">
                                                 [{{package.accessCode}}] {{package.name}}
                                             </option>
@@ -277,7 +281,7 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group">
+                                <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Selection</label>
                                     <div class="col-sm-10">
                                         <select class="form-select" formControlName="selectionId">
@@ -291,7 +295,7 @@
                                 </div>
 
                                 <!-- Buttons for adding to deny/grant lists -->
-                                <div class="form-group"
+                                <div class="form-group mb-8"
                                     *ngIf="zoneForm.get('packageId').value || zoneForm.get('selectionId').value">
                                     <div class="col-sm-offset-2 col-sm-10">
                                         <button type="button" class="btn btn-danger" (click)="addToAlwaysDeny()">
@@ -308,7 +312,7 @@
                                 </div>
 
                                 <!-- Always Deny Codes -->
-                                <div class="form-group">
+                                <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Always Deny Codes</label>
                                     <div class="col-sm-10">
                                         <div class="input-group mb-2">
@@ -316,16 +320,16 @@
                                                 [ngModelOptions]="{standalone: true}" placeholder="Enter code"
                                                 (keyup.enter)="addDenyCode()">
                                             <div class="input-group-append">
-                                                <button class="btn btn-primary" type="button" (click)="addDenyCode()">
+                                                <button class="btn btn-primary rounded-start-0" type="button" (click)="addDenyCode()">
                                                     <i class="fa fa-plus"></i>
                                                 </button>
                                             </div>
                                         </div>
-                                        <div class="mt-2">
+                                        <div class="mt-2 d-flex flex-wrap gap-2">
                                             <span *ngFor="let code of zoneForm.get('alwaysDenyCodes').value"
-                                                class="badge badge-info mr-2 mb-2">
-                                                {{getProductNameForAccessCode(code) || code}}
-                                                <i class="fa fa-times ml-1 cursor-pointer"
+                                                class="badge badge-info">
+                                                {{getProductNameForAccessCode(code) || code}}&nbsp;&nbsp;&nbsp;
+                                                <i class="fa fa-times cursor-pointer"
                                                     (click)="removeDenyCode(code)"></i>
                                             </span>
                                         </div>
@@ -333,7 +337,7 @@
                                 </div>
 
                                 <!-- Always Grant Confirmation Numbers -->
-                                <div class="form-group">
+                                <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">
                                         Always Grant Confirmation Numbers
                                     </label>
@@ -344,18 +348,18 @@
                                                 placeholder="Enter confirmation number"
                                                 (keyup.enter)="addGrantNumber()">
                                             <div class="input-group-append">
-                                                <button class="btn btn-primary" type="button"
+                                                <button class="btn btn-primary rounded-start-0" type="button"
                                                     (click)="addGrantNumber()">
                                                     <i class="fa fa-plus"></i>
                                                 </button>
                                             </div>
                                         </div>
-                                        <div class="mt-2">
+                                        <div class="mt-2 d-flex flex-wrap gap-2">
                                             <span
                                                 *ngFor="let number of zoneForm.get('alwaysGrantConfirmationNumbers').value"
-                                                class="badge badge-info mr-2 mb-2">
-                                                {{number}}
-                                                <i class="fa fa-times ml-1 cursor-pointer"
+                                                class="badge badge-info">
+                                                {{number}}&nbsp;&nbsp;&nbsp;
+                                                <i class="fa fa-times cursor-pointer"
                                                     (click)="removeGrantNumber(number)"></i>
                                             </span>
                                         </div>
@@ -363,7 +367,7 @@
                                 </div>
 
                                 <!-- Grants -->
-                                <div class="form-group">
+                                <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Grants</label>
                                     <div class="col-sm-10">
                                         <button type="button" class="btn btn-primary" (click)="addGrant()">
@@ -405,7 +409,7 @@
                                 </div>
 
                                 <!-- Denies -->
-                                <div class="form-group">
+                                <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Denies</label>
                                     <div class="col-sm-10">
                                         <button type="button" class="btn btn-primary" (click)="addDeny()">
@@ -446,7 +450,7 @@
                             </ng-container>
 
                             <!-- Form buttons -->
-                            <div class="form-group">
+                            <div class="form-group mb-8">
                                 <div class="col-sm-offset-2 col-sm-10">
                                     <button type="button" class="btn btn-primary" (click)="save()"
                                         [disabled]="!zoneForm.valid">Save</button>
@@ -475,20 +479,22 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="custom-control-input" id="grantAllowAll"
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="grantAllowAll"
                                                 [(ngModel)]="editingGrant.allowAll"
                                                 (change)="onGrantAllowAllChange($event.target.checked)">
-                                            <label class="custom-control-label" for="grantAllowAll">Allow All</label>
+                                            <label class="form-check-label" for="grantAllowAll">
+                                                Allow All
+                                            </label>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
-                                        <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="custom-control-input" id="grantDateEnabled"
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="grantDateEnabled"
                                                 [(ngModel)]="grantDateEnabled"
                                                 (change)="toggleGrantDates($event.target.checked)">
-                                            <label class="custom-control-label" for="grantDateEnabled">
+                                            <label class="form-check-label" for="grantDateEnabled">
                                                 Enable Time Range
                                             </label>
                                         </div>
@@ -518,7 +524,9 @@
                                         <select class="form-select" [(ngModel)]="editingGrantPackageId"
                                             (change)="onGrantPackageChange($event.target.value)"
                                             [disabled]="editingGrant.allowAll">
-                                            <option [ngValue]="null">Select a package...</option>
+                                            <option [ngValue]="null">
+                                                Select a package...
+                                            </option>
                                             <option *ngFor="let package of availableGrantPackages" [value]="package.id">
                                                 {{package.name}}
                                             </option>
@@ -530,7 +538,9 @@
                                         <select class="form-select" [(ngModel)]="editingGrantSelectionId"
                                             (change)="onGrantSelectionChange($event.target.value)"
                                             [disabled]="editingGrant.allowAll">
-                                            <option [ngValue]="null">Select a selection...</option>
+                                            <option [ngValue]="null">
+                                                Select a selection...
+                                            </option>
                                             <option *ngFor="let selection of availableGrantSelections"
                                                 [value]="selection.id">
                                                 {{selection.name}}
@@ -545,17 +555,17 @@
                                                 placeholder="Enter code" (keyup.enter)="addGrantCode()"
                                                 [disabled]="editingGrant.allowAll">
                                             <div class="input-group-append">
-                                                <button class="btn btn-primary" type="button" (click)="addGrantCode()"
+                                                <button class="btn btn-primary rounded-start-0" type="button" (click)="addGrantCode()"
                                                     [disabled]="editingGrant.allowAll">
                                                     <i class="fa fa-plus"></i>
                                                 </button>
                                             </div>
                                         </div>
-                                        <div class="mt-2">
+                                        <div class="mt-2 d-flex flex-wrap gap-2">
                                             <span *ngFor="let code of editingGrant.codes"
-                                                class="badge badge-info mr-2 mb-2">
-                                                {{getProductNameForAccessCode(code) || code}}
-                                                <i class="fa fa-times ml-1 cursor-pointer"
+                                                class="badge badge-info">
+                                                {{getProductNameForAccessCode(code) || code}}&nbsp;&nbsp;&nbsp;
+                                                <i class="fa fa-times cursor-pointer"
                                                     (click)="removeGrantCode(code)"
                                                     [style.visibility]="editingGrant.allowAll ? 'hidden' : 'visible'"></i>
                                             </span>
@@ -564,9 +574,13 @@
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary"
-                                        (click)="closeGrantModal()">Cancel</button>
+                                        (click)="closeGrantModal()">
+                                        Cancel
+                                    </button>
                                     <button type="button" class="btn btn-primary"
-                                        (click)="saveGrant(editingGrant)">Save</button>
+                                        (click)="saveGrant(editingGrant)">
+                                        Save
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -577,33 +591,42 @@
                         <div class="modal-dialog" role="document">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h5 class="modal-title">{{editingDeny.name ? 'Edit' : 'Add'}} Deny</h5>
+                                    <h5 class="modal-title">
+                                        {{editingDeny.name ? 'Edit' : 'Add'}} Deny
+                                    </h5>
                                     <button type="button" class="close" (click)="editingDeny = null">
                                         <span>&times;</span>
                                     </button>
                                 </div>
                                 <div class="modal-body">
                                     <div class="form-group">
-                                        <label>Name <span class="text-danger">*</span></label>
+                                        <label>
+                                            Name 
+                                            <span class="text-danger">
+                                                *
+                                            </span>
+                                        </label>
                                         <input type="text" class="form-control" [(ngModel)]="editingDeny.name"
                                             placeholder="Enter name">
                                     </div>
 
                                     <div class="form-group">
-                                        <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="custom-control-input" id="denyAll"
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="denyAll"
                                                 [(ngModel)]="editingDeny.denyAll"
                                                 (change)="onDenyAllChange($event.target.checked)">
-                                            <label class="custom-control-label" for="denyAll">Deny All</label>
+                                            <label class="form-check-label" for="denyAll">
+                                                Deny All
+                                            </label>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
-                                        <div class="custom-control custom-checkbox">
-                                            <input type="checkbox" class="custom-control-input" id="denyDateEnabled"
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="denyDateEnabled"
                                                 [(ngModel)]="denyDateEnabled"
                                                 (change)="toggleDenyDates($event.target.checked)">
-                                            <label class="custom-control-label" for="denyDateEnabled">
+                                            <label class="form-check-label" for="denyDateEnabled">
                                                 Enable Date Range
                                             </label>
                                         </div>
@@ -633,7 +656,9 @@
                                         <select class="form-select" [(ngModel)]="editingDenyPackageId"
                                             (change)="onDenyPackageChange($event.target.value)"
                                             [disabled]="editingDeny.denyAll">
-                                            <option [ngValue]="null">Select a package...</option>
+                                            <option [ngValue]="null">
+                                                Select a package...
+                                            </option>
                                             <option *ngFor="let package of availableDenyPackages" [value]="package.id">
                                                 {{package.name}}
                                             </option>
@@ -645,7 +670,9 @@
                                         <select class="form-select" [(ngModel)]="editingDenySelectionId"
                                             (change)="onDenySelectionChange($event.target.value)"
                                             [disabled]="editingDeny.denyAll">
-                                            <option [ngValue]="null">Select a selection...</option>
+                                            <option [ngValue]="null">
+                                                Select a selection...
+                                            </option>
                                             <option *ngFor="let selection of availableDenySelections"
                                                 [value]="selection.id">
                                                 {{selection.name}}
@@ -660,17 +687,17 @@
                                                 placeholder="Enter code" (keyup.enter)="addDenyCode()"
                                                 [disabled]="editingDeny.denyAll">
                                             <div class="input-group-append">
-                                                <button class="btn btn-primary" type="button" (click)="addDenyCode()"
+                                                <button class="btn btn-primary rounded-start-0" type="button" (click)="addDenyCode()"
                                                     [disabled]="editingDeny.denyAll">
                                                     <i class="fa fa-plus"></i>
                                                 </button>
                                             </div>
                                         </div>
-                                        <div class="mt-2">
+                                        <div class="mt-2 d-flex flex-wrap gap-2">
                                             <span *ngFor="let code of editingDeny.codes"
-                                                class="badge badge-info mr-2 mb-2">
-                                                {{getProductNameForAccessCode(code) || code}}
-                                                <i class="fa fa-times ml-1 cursor-pointer"
+                                                class="badge badge-info">
+                                                {{getProductNameForAccessCode(code) || code}}&nbsp;&nbsp;&nbsp;
+                                                <i class="fa fa-times cursor-pointer"
                                                     (click)="removeDenyCode(code)"
                                                     [style.visibility]="editingDeny.denyAll ? 'hidden' : 'visible'"></i>
                                             </span>
@@ -679,9 +706,13 @@
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-secondary"
-                                        (click)="closeDenyModal()">Cancel</button>
+                                        (click)="closeDenyModal()">
+                                        Cancel
+                                    </button>
                                     <button type="button" class="btn btn-primary"
-                                        (click)="saveDeny(editingDeny)">Save</button>
+                                        (click)="saveDeny(editingDeny)">
+                                        Save
+                                    </button>
                                 </div>
                             </div>
                         </div>
