@@ -394,11 +394,13 @@
                                                         <td>{{grant.allowAll ? 'Yes' : 'No'}}</td>
                                                         <td>
                                                             <button type="button" class="btn btn-sm btn-primary mr-1"
-                                                                (click)="editGrant(grant)">
+                                                                (click)="editGrant(grant)"
+                                                                [tooltip]="'Edit Grant' | localize">
                                                                 <i class="fa fa-edit"></i>
                                                             </button>
                                                             <button type="button" class="btn btn-sm btn-danger"
-                                                                (click)="removeGrant(grant)">
+                                                                (click)="removeGrant(grant)"
+                                                                [tooltip]="'Remove Grant' | localize">
                                                                 <i class="fa fa-trash"></i>
                                                             </button>
                                                         </td>
@@ -434,11 +436,13 @@
                                                         <td>{{deny.end | date:'h:mm a'}}</td>
                                                         <td>
                                                             <button type="button" class="btn btn-sm btn-primary mr-1"
-                                                                (click)="editDeny(deny)">
+                                                                (click)="editDeny(deny)"
+                                                                [tooltip]="'Edit Deny' | localize">
                                                                 <i class="fa fa-edit"></i>
                                                             </button>
                                                             <button type="button" class="btn btn-sm btn-danger"
-                                                                (click)="removeDeny(deny)">
+                                                                (click)="removeDeny(deny)"
+                                                                [tooltip]="'Remove Deny' | localize">
                                                                 <i class="fa fa-trash"></i>
                                                             </button>
                                                         </td>
