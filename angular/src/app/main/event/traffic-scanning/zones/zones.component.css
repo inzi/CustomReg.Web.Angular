@@ -1,3 +1,14 @@
 .cursor-pointer {
     cursor: pointer;
 }
+
+.themed-table {
+    border: 1px solid var(--bs-border-color, #dee2e6) !important;
+}
+
+.themed-table th,
+.themed-table td {
+    border: 1px solid var(--bs-border-color, #dee2e6) !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}

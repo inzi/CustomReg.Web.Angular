@@ -135,7 +135,7 @@
                                             <div class="col-12">
                                                 <h5>Grants</h5>
                                                 <div class="table-responsive">
-                                                    <table class="table table-bordered">
+                                                    <table class="table table-bordered table-striped themed-table mt-4">
                                                         <thead>
                                                             <tr>
                                                                 <th>Name</th>
@@ -168,7 +168,7 @@
                                             <div class="col-12">
                                                 <h5>Denies</h5>
                                                 <div class="table-responsive">
-                                                    <table class="table table-bordered">
+                                                    <table class="table table-bordered table-striped themed-table mt-4">
                                                         <thead>
                                                             <tr>
                                                                 <th>Name</th>
@@ -236,7 +236,7 @@
                             <!-- Only show the rest of the form if not Traffic type -->
                             <ng-container *ngIf="!isTrafficType">
                                 <div class="form-group">
-                                    <label class="col-sm-2 control-label">Allow Override</label>
+                                    <label class="col-sm-2 control-label mb-3">Allow Override</label>
                                     <div class="col-sm-10">
                                         <div class="form-check mb-8">
                                             <input class="form-check-input" type="checkbox" formControlName="allowOverride" id="allowOverride">
@@ -248,7 +248,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="col-sm-2 control-label">Single Grant</label>
+                                    <label class="col-sm-2 control-label mb-3">Single Grant</label>
                                     <div class="col-sm-10">
                                         <div class="form-check mb-8">
                                             <input class="form-check-input" type="checkbox" formControlName="singleGrant" id="singleGrant">
@@ -371,12 +371,11 @@
                                 <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Grants</label>
                                     <div class="col-sm-10">
-                                        <button type="button" class="btn btn-primary" (click)="addGrant()">
+                                        <button type="button" class="btn btn-primary mt-4" (click)="addGrant()">
                                             Add Grant
                                         </button>
-                                        <div class="table-responsive mb-2">
-                                            <table class="table table-bordered"
-                                                *ngIf="zoneForm.get('grants').value?.length > 0">
+                                        <div class="table-responsive mb-8">
+                                            <table class="table table-bordered table-striped themed-table mt-8">
                                                 <thead>
                                                     <tr>
                                                         <th>Name</th>
@@ -415,11 +414,11 @@
                                 <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Denies</label>
                                     <div class="col-sm-10">
-                                        <button type="button" class="btn btn-primary" (click)="addDeny()">
+                                        <button type="button" class="btn btn-primary mt-4" (click)="addDeny()">
                                             Add Deny
                                         </button>
                                         <div class="table-responsive mb-2">
-                                            <table class="table table-bordered"
+                                            <table class="table table-bordered table-striped themed-table mt-8"
                                                 *ngIf="zoneForm.get('denies').value?.length > 0">
                                                 <thead>
                                                     <tr>
