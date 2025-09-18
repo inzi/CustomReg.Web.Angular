@@ -33,23 +33,23 @@ import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-gr
                     },
                     { path: 'marketing', component: MarketingComponent, data: { permission: 'Pages.Tenant.Event.Marketing' } },
                     {
-                        path: 'mobile-app/zones',
-                        loadChildren: () => import('./mobile-app/zones/zones.module').then(m => m.ZonesModule), //Lazy load
+                        path: 'traffic-scanning/zones',
+                        loadChildren: () => import('./traffic-scanning/zones/zones.module').then(m => m.ZonesModule), //Lazy load
                         data: { preload: true }
                     },
                     {
-                        path: 'mobile-app/traffic',
-                        loadChildren: () => import('./mobile-app/traffic/traffic.module').then(m => m.TrafficModule), //Lazy load
+                        path: 'traffic-scanning/traffic',
+                        loadChildren: () => import('./traffic-scanning/traffic/traffic.module').then(m => m.TrafficModule), //Lazy load
                         data: { preload: true }
                     },
                     {
-                        path: 'mobile-app/entrance',
-                        loadChildren: () => import('./mobile-app/entrance/entrance.module').then(m => m.EntranceModule), //Lazy load
+                        path: 'traffic-scanning/entrance',
+                        loadChildren: () => import('./traffic-scanning/entrance/entrance.module').then(m => m.EntranceModule), //Lazy load
                         data: { preload: true }
                     },
                     {
-                        path: 'mobile-app/content',
-                        loadChildren: () => import('./mobile-app/session/session.module').then(m => m.SessionModule), //Lazy load
+                        path: 'traffic-scanning/content',
+                        loadChildren: () => import('./traffic-scanning/session/session.module').then(m => m.SessionModule), //Lazy load
                         data: { preload: true }
                     },
                     {

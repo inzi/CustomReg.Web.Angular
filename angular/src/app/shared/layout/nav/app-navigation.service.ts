@@ -279,11 +279,11 @@ export class AppNavigationService {
                     new AppMenuItem('Abandonments', 'Pages.Tenant.Event.Exports.Abandonments', 'flaticon-file', '/app/main/event/' + event.id + '/exports/abandonments'),
                 ]),
                 new AppMenuItem('Marketing', 'Pages.Tenant.Event.Marketing', 'flaticon-rocket', '/app/main/event/' + event.id + '/marketing'),
-                new AppMenuItem('Mobile App', '', 'flaticon-app', '', [], [
-                    new AppMenuItem('Zones', '', 'flaticon-map', '/app/main/event/' + event.id + '/mobile-app/zones'),
-                    new AppMenuItem('TrafficReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/traffic'),
-                    new AppMenuItem('EntranceReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/entrance'),
-                    new AppMenuItem('SessionReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/mobile-app/content')
+                new AppMenuItem('Traffic Scanning', '', 'flaticon-app', '', [], [
+                    new AppMenuItem('Zones', '', 'flaticon-map', '/app/main/event/' + event.id + '/traffic-scanning/zones'),
+                    new AppMenuItem('TrafficReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/traffic-scanning/traffic'),
+                    new AppMenuItem('EntranceReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/traffic-scanning/entrance'),
+                    new AppMenuItem('SessionReport', '', 'flaticon-graph', '/app/main/event/' + event.id + '/traffic-scanning/content')
                 ]),
                 new AppMenuItem('EventSettings', '', 'flaticon-cogwheel', '', [], [
                     new AppMenuItem('GeneralSettings', 'Pages.Tenant.Event.Settings.General', 'flaticon-tool-1', '/app/main/event/' + event.id + '/settings/general'),
