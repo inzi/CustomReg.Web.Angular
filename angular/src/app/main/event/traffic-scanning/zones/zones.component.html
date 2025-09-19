@@ -375,7 +375,8 @@
                                             Add Grant
                                         </button>
                                         <div class="table-responsive mb-8">
-                                            <table class="table table-bordered table-striped themed-table mt-8">
+                                            <table class="table table-bordered table-striped themed-table mt-8"
+                                                *ngIf="zoneForm.get('grants').value?.length > 0">
                                                 <thead>
                                                     <tr>
                                                         <th>Name</th>
