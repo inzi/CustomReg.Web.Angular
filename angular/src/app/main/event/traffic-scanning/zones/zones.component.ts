@@ -420,6 +420,7 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
     removeDenyCode(code: string): void {
         if (this.editingDeny) {
             this.editingDeny.codes = this.editingDeny.codes.filter(c => c !== code);
+            this.refreshDenyLists();
         } else {
             const currentCodes = this.zoneForm.get('alwaysDenyCodes').value || [];
             this.zoneForm.patchValue({
@@ -489,6 +490,7 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
         this.zoneForm.patchValue({ grants });
         this.editingGrant = null;
         this.originalGrantName = null;
+        this.refreshAvailableLists();
     }
 
     toggleGrantDates(enabled: boolean): void {
@@ -509,6 +511,7 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
         this.zoneForm.patchValue({
             grants: grants.filter(g => g.name !== grant.name)
         });
+        this.refreshAvailableLists();
     }
 
     addDeny(): void {
@@ -543,6 +546,7 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
         
         this.zoneForm.patchValue({ denies });
         this.editingDeny = null;
+        this.refreshAvailableLists();
     }
 
     editDeny(deny: DenyDto): void {
@@ -570,6 +574,7 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
         this.zoneForm.patchValue({
             denies: denies.filter(d => d.name !== deny.name)
         });
+        this.refreshAvailableLists();
     }
 
     handleGrantCodesChange(value: string): void {
@@ -611,6 +616,7 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
     removeGrantCode(code: string): void {
         if (this.editingGrant) {
             this.editingGrant.codes = this.editingGrant.codes.filter(c => c !== code);
+            this.refreshGrantLists();
         }
     }
 
