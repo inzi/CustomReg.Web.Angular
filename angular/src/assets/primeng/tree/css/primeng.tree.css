@@ -38,6 +38,11 @@ p-tree[selectionmode="checkbox"] .p-tree .p-tree-container .p-treenode .p-treeno
     font-weight: 300 !important;
 }
 
+/* Dark theme specific styling for enabled permissions */
+[data-theme="dark"] p-tree[selectionmode="checkbox"] .p-tree .p-tree-container .p-treenode .p-treenode-content.p-highlight {
+    color: #b4b4b4 !important;
+}
+
 span.p-treenode-label {
     line-height: 18px !important;
     font-size: 13px !important;
