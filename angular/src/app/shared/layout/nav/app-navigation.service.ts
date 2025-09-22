@@ -296,8 +296,10 @@ export class AppNavigationService {
                     new AppMenuItem('DemographicsSettings', 'Pages.Tenant.Event.Settings.Demographics', 'la la-intersex', '/app/main/event/' + event.id + '/settings/demographics'),
                     new AppMenuItem('FormsSettings', 'Pages.Tenant.Event.Settings.FormManagement', 'flaticon-app', '/app/main/event/' + event.id + '/settings/forms'),
                     new AppMenuItem('EmailSettings', 'Pages.Tenant.Event.Settings.Emails', 'la la-envelope', '/app/main/event/' + event.id + '/settings/emails'),
+                    new AppMenuItem('EmailCampaigns', 'Pages.Tenant.Event.Settings.EmailCampaigns', 'la la-bullhorn', '/app/main/event/' + event.id + '/settings/email-campaign'),
                     new AppMenuItem('PrintingSettings', 'Pages.Tenant.Event.Settings.Printing', 'la la-print', '/app/main/event/' + event.id + '/settings/printing'),
                     new AppMenuItem('IntegrationSettings', 'Pages.Tenant.Event.Settings.General', 'la la-print', '/app/main/event/' + event.id + '/settings/integration'),
+                    new AppMenuItem('OnSite', 'Pages.Tenant.Event.Settings.General', 'la la-print', '/onsite'),
                 ]),
                 new AppMenuItem('SessionScanningSettings', 'Pages.Tenant.Event.Settings.SessionScanning', 'flaticon-map-location', '', [], [
                     new AppMenuItem('Sessions', 'Pages.Tenant.Event.Settings.SessionScanning', 'flaticon-placeholder-1', '/app/main/event/' + event.id + '/session-scanning'),

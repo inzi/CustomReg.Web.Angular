@@ -51,6 +51,7 @@ import { BarcodeSettingsComponent } from './printing/tickets/barcode-settings/ba
 import { ExampleBarcodeComponent } from './printing/tickets/barcode-settings/example-barcode/example-barcode.component';
 import { ProductSummaryComponent } from './emails/product-summary/product-summary.component';
 import { IntegrationSettingsComponent } from '@app/main/event/settings/integration/integration.component';
+import { EmailCampaignsComponent } from '@app/main/event/settings/email-campaigns/email-campaigns.component';
 import { FileUploadModule } from 'primeng/fileupload';
 import { EditorModule } from 'primeng/editor';
 import { ChipsModule } from 'primeng/chips';
@@ -109,6 +110,7 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
         ExampleBarcodeComponent,
         ProductSummaryComponent,
         IntegrationSettingsComponent,
+        EmailCampaignsComponent,
     ]
 })
 export class SettingsModule { }
