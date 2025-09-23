@@ -74,6 +74,7 @@ import { PdfViewerComponent } from './pdf-viewer/pdf-viewer.component';
 import { PdfEditorComponent } from './pdf-editor/pdf-editor.component';
 import { SelectPrinterComponent } from './select-printer/select-printer.component';
 import { NamedPrinterComponent } from './namedprinter/namedprinter.component';
+import { QRCodeScannerComponent } from './qrcode-scanner/qrcode-scanner.component';
 import { PendingChangesGuard } from './pending-changes-guard';
 import { ImageCropperModule } from 'ngx-image-cropper';
 import { WebcamModule } from 'ngx-webcam';
@@ -139,7 +140,8 @@ import { WebcamModule } from 'ngx-webcam';
         EditDemographicCheckboxComponent,
         PdfViewerComponent,
         PdfEditorComponent,
-        NamedPrinterComponent,        
+        NamedPrinterComponent,
+        QRCodeScannerComponent,        
     ],
     exports: [
         TimeZoneComboComponent,
@@ -166,6 +168,7 @@ import { WebcamModule } from 'ngx-webcam';
         EditRegistrantPhotoModalComponent,
         EditRegistrantSeatsComponent,
         NamedPrinterComponent,
+        QRCodeScannerComponent,
     ],
     providers: [
         DateTimeService,

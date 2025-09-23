@@ -20296,6 +20296,68 @@ export class RegistrantServiceProxy {
      * @param body (optional) 
      * @return Success
      */
+    selfCheckinByEmail(eventId: number | null | undefined, printer: PrinterRouting | null | undefined, emailAddress: string | null | undefined): Observable<string> {
+        let url_ = this.baseUrl + "/api/services/app/Registrant/SelfCheckinByEmail?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        if (emailAddress !== undefined)
+            url_ += "emailAddress=" + encodeURIComponent("" + emailAddress) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(printer);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processSelfCheckinByEmail(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processSelfCheckinByEmail(<any>response_);
+                } catch (e) {
+                    return <Observable<string>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<string>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processSelfCheckinByEmail(response: HttpResponseBase): Observable<string> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 !== undefined ? resultData200 : <any>null;
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<string>(<any>null);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @param confirmationNumber (optional) 
+     * @param printer (optional) 
+     * @return Success
+     */
     extCheckin(eventId: number | undefined, confirmationNumber: number | undefined, body: PrinterRouting | undefined): Observable<string> {
         let url_ = this.baseUrl + "/api/services/app/Registrant/ExtCheckin?";
         if (eventId === null)
@@ -55671,4 +55733,81 @@ export interface ILeadRetrievalScan {
     metaData: string | undefined;
     products: string[] | undefined;
     scanInfo: ScanInfo | undefined;
+}
+
+
+// ========================================
+// EVENT ONSITE PORTAL SETTINGS
+// ========================================
+
+export interface IEventOnsitePortalSettings {
+    enabled: boolean | undefined;
+    showSetup: boolean | undefined;
+    scannerEnabled: boolean | undefined;
+    nameLookupEnabled: boolean | undefined;
+    emailLookupEnabled: boolean | undefined;
+    confirmationNumberLookupEnabled: boolean | undefined;
+    customCss: string | undefined;
+    customGreeting: string | undefined;
+    successMessage: string | undefined;
+    notFoundMessage: string | undefined;
+}
+
+export class EventOnsitePortalSettings implements IEventOnsitePortalSettings {
+    enabled!: boolean | undefined;
+    showSetup!: boolean | undefined;
+    scannerEnabled!: boolean | undefined;
+    nameLookupEnabled!: boolean | undefined;
+    emailLookupEnabled!: boolean | undefined;
+    confirmationNumberLookupEnabled!: boolean | undefined;
+    customCss!: string | undefined;
+    customGreeting!: string | undefined;
+    successMessage!: string | undefined;
+    notFoundMessage!: string | undefined;
+
+    constructor(data?: IEventOnsitePortalSettings) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.enabled = data["enabled"];
+            this.showSetup = data["showSetup"];
+            this.scannerEnabled = data["scannerEnabled"];
+            this.nameLookupEnabled = data["nameLookupEnabled"];
+            this.emailLookupEnabled = data["emailLookupEnabled"];
+            this.confirmationNumberLookupEnabled = data["confirmationNumberLookupEnabled"];
+            this.customCss = data["customCss"];
+            this.customGreeting = data["customGreeting"];
+            this.successMessage = data["successMessage"];
+            this.notFoundMessage = data["notFoundMessage"];
+        }
+    }
+
+    static fromJS(data: any): EventOnsitePortalSettings {
+        data = typeof data === 'object' ? data : {};
+        let result = new EventOnsitePortalSettings();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["enabled"] = this.enabled;
+        data["showSetup"] = this.showSetup;
+        data["scannerEnabled"] = this.scannerEnabled;
+        data["nameLookupEnabled"] = this.nameLookupEnabled;
+        data["emailLookupEnabled"] = this.emailLookupEnabled;
+        data["confirmationNumberLookupEnabled"] = this.confirmationNumberLookupEnabled;
+        data["customCss"] = this.customCss;
+        data["customGreeting"] = this.customGreeting;
+        data["successMessage"] = this.successMessage;
+        data["notFoundMessage"] = this.notFoundMessage;
+        return data; 
+    }
 }

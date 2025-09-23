@@ -66,6 +66,7 @@
     "dragula": "^3.7.3",
     "eslint-plugin-import": "^2.26.0",
     "famfamfam-flags": "^1.0.0",
+    "html5-qrcode": "^2.3.8",
     "intl-tel-input": "^15.1.0",
     "jquery": "^3.6.3",
     "jqvmap": "^1.5.1",
