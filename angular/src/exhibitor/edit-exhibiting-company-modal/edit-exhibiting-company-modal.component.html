@@ -23,7 +23,7 @@
                 <label>{{l("CompanyName")}}</label>
                 <input type="text" name="companyName" #companyNameInput="ngModel" class="form-control"
                   [class.edited]="exhibitingCompany.companyName" [(ngModel)]="exhibitingCompany.companyName"
-                  maxlength="50" [class.is-invalid]="companyNameInput.invalid" />
+                  maxlength="100" [class.is-invalid]="companyNameInput.invalid" />
                   <validation-messages [formCtrl]="companyNameInput"></validation-messages>
               </div>
               <div class="form-group mb-3">
