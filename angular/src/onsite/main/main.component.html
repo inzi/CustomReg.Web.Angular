@@ -3,74 +3,91 @@
 </div>
 <div class="row" *ngIf="!setupMode">
     <div class="col-md-5" *ngIf="scannerEnabled">
-        <div class="kt-portlet">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">Scan Barcode</h3>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i class="flaticon-qr-code"></i>
+                        </span>
+                        <h3 class="card-title">
+                            Scan Barcode
+                        </h3>
                     </div>
                 </div>
             </div>
-            <div class="kt-portlet__body">
+            <div class="card-body">
                 <img src="/assets/common/images/qrscan.png" class="img-fluid" />
             </div>
         </div>
     </div>
     <div class="col-md-2" *ngIf="scannerEnabled">
-        <h2 class="text-center">OR</h2>
+        <h2 class="text-center">
+            OR
+        </h2>
     </div>
-    <div class="col-md-4" *ngIf="qrScannerEnabled">
-        <div class="kt-portlet">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">Scan Barcode</h3>
+    <div class="col-md-4 qr-scanner-card" *ngIf="qrScannerEnabled">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-title">
+                        <span class="card-icon">
+                            <i class="flaticon-qr-code"></i>
+                        </span>
+                        <h3 class="card-title">
+                            Scan Barcode
+                        </h3>
                     </div>
                 </div>
             </div>
-            <div class="kt-portlet__body">
+            <div class="card-body">
                 <app-qrcode-scanner (qrCodeRead)="handleQrCodeScan($event)"></app-qrcode-scanner>
             </div>
         </div>
     </div>
+    <div class="col-12" *ngIf="qrScannerEnabled" style="height: 8px;"></div>
     <div [class.col-md-5]="scannerEnabled" [class.col-md-4]="!scannerEnabled" [class.offset-md-4]="!scannerEnabled">
-        <div class="kt-portlet" *ngIf="nameLookupEnabled">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">Enter Name</h3>
+        <div class="card" *ngIf="nameLookupEnabled">
+            <div class="card-header">
+                <div class="card-label">
+                    <div class="card-label">
+                        <h3 class="card-title">Enter Name</h3>
                     </div>
                 </div>
             </div>
-            <div class="kt-portlet__body">
+            <div class="card-body">
                 <form (ngSubmit)="lookupbyname(firstName.value, lastName.value)">
                     <div class="form-body">
-                        <div class="form-group">
-                            <label for="firstName">First Name</label>
+                        <div class="form-group mb-2">
+                            <label for="firstName">
+                                First Name
+                            </label>
                             <input
                                 type="text"
                                 #firstNameInput
                                 [formControl]="firstName"
                                 class="form-control form-control-lg"
-                                placeholder="First Name"
-                            />
+                                placeholder="First Name"/>
+
                             <span class="form-control-feedback" *ngIf="name.touched && firstName.hasError('required')">
                                 {{ l('Required') }}
                             </span>
                         </div>
-                        <div class="form-group">
-                            <label for="lastName">Last Name</label>
+                        <div class="form-group mb-3">
+                            <label for="lastName">
+                                Last Name
+                            </label>
                             <input
                                 type="text"
                                 #lastNameInput
                                 [formControl]="lastName"
                                 class="form-control form-control-lg"
-                                placeholder="Last Name"
-                            />
+                                placeholder="Last Name"/>
+
                             <span
                                 class="form-control-feedback"
-                                *ngIf="lastName.touched && lastName.hasError('required')"
-                            >
+                                *ngIf="lastName.touched && lastName.hasError('required')">
+
                                 {{ l('Required') }}
                             </span>
                         </div>
@@ -83,32 +100,38 @@
                 </form>
             </div>
         </div>
-        <h2 class="text-center font-grey-mint" *ngIf="nameLookupEnabled">OR</h2>
+        <h2 class="text-center font-grey-mint mt-2" *ngIf="nameLookupEnabled">
+            OR
+        </h2>
 
-        <div class="kt-portlet" *ngIf="emailLookupEnabled">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">Enter Email Address</h3>
+        <div class="card" *ngIf="emailLookupEnabled">
+            <div class="card-header">
+                <div class="card-label">
+                    <div class="card-label">
+                        <h3 class="card-title">
+                            Enter Email Address
+                        </h3>
                     </div>
                 </div>
             </div>
-            <div class="kt-portlet__body">
+            <div class="card-body">
                 <form (ngSubmit)="lookupbyemail(emailAddress.value)">
                     <div class="form-body">
-                        <div class="form-group">
-                            <label for="emailAddress">Email Address</label>
+                        <div class="form-group mb-3">
+                            <label for="emailAddress">
+                                Email Address
+                            </label>
                             <input
                                 type="text"
                                 #lastNameInput
                                 [formControl]="emailAddress"
                                 class="form-control form-control-lg"
-                                placeholder="Email Address"
-                            />
+                                placeholder="Email Address"/>
+
                             <span
                                 class="form-control-feedback"
-                                *ngIf="emailAddress.touched && emailAddress.hasError('required')"
-                            >
+                                *ngIf="emailAddress.touched && emailAddress.hasError('required')">
+
                                 {{ l('Required') }}
                             </span>
                         </div>
@@ -118,38 +141,39 @@
                             type="submit"
                             class="btn btn-success"
                             [disabled]="emailform.invalid"
-                            [buttonBusy]="loading"
-                        >
+                            [buttonBusy]="loading">
+
                             Submit
                         </button>
                     </div>
                 </form>
             </div>
         </div>
-        <h2 class="text-center font-grey-mint" *ngIf="emailLookupEnabled && confirmationNumberLookupEnabled">OR</h2>
+        <h2 class="text-center font-grey-mint mt-2" *ngIf="emailLookupEnabled && confirmationNumberLookupEnabled">OR</h2>
 
-        <div class="kt-portlet" *ngIf="confirmationNumberLookupEnabled">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <h3 class="kt-portlet__head-title">Enter Confirmation Number</h3>
+        <div class="card" *ngIf="confirmationNumberLookupEnabled">
+            <div class="card-header">
+                <div class="card-label">
+                    <div class="card-label">
+                        <h3 class="card-title">
+                            Enter Confirmation Number
+                        </h3>
                     </div>
                 </div>
             </div>
-            <div class="kt-portlet__body">
+            <div class="card-body">
                 <form (ngSubmit)="printBadge(confirmationNumber.value)">
                     <div class="form-body">
-                        <div class="form-group">
+                        <div class="form-group mb-3">
                             <input
                                 type="text"
                                 [formControl]="confirmationNumber"
                                 class="form-control form-control-lg"
-                                placeholder="123456"
-                            />
+                                placeholder="123456"/>
+
                             <span
                                 class="form-control-feedback"
-                                *ngIf="confirmationNumber.touched && confirmationNumber.hasError('required')"
-                            >
+                                *ngIf="confirmationNumber.touched && confirmationNumber.hasError('required')">
                                 {{ l('Required') }}
                             </span>
                         </div>
@@ -159,8 +183,8 @@
                             type="submit"
                             class="btn btn-success"
                             [disabled]="confirmationNumber.invalid"
-                            [buttonBusy]="loading"
-                        >
+                            [buttonBusy]="loading">
+
                             Submit
                         </button>
                     </div>
@@ -172,103 +196,107 @@
 
 <div class="row">
     <div style="position: fixed; bottom: 0; left: 0">
-        <button type="button" class="btn btn-sm btn-secondary" *ngIf="!setupMode" (click)="setupMode = true">
+        <button type="button" class="btn btn-sm btn-secondary mb-4" *ngIf="!setupMode" (click)="setupMode = true">
             <i class="la la-gear"></i>
         </button>
     </div>
 
     <div class="col-md-6 offset-md-3 col-lg-4 offset-lg-4" [hidden]="!setupMode" [busyIf]="loading">
-        <div class="kt-portlet">
-            <div class="kt-portlet__head">
-                <div class="kt-portlet__head-label">
-                    <div class="kt-portlet__head-label">
-                        <span class="kt-portlet__head-icon">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-title">
+                        <span class="card-icon">
                             <i class="flaticon-placeholder-2"></i>
                         </span>
-                        <h3 class="kt-portlet__head-title">Setup Self Check In</h3>
+                        <h3 class="card-title">
+                            Setup Self Check In
+                        </h3>
                     </div>
                 </div>
             </div>
-            <div class="kt-portlet__body">
+            <div class="card-body">
                 <form role="form">
                     <div class="form-body">
                         <div class="form-group">
-                            <label for="form_control_1">Select Your Event</label>
-                            <select
-                                class="form-control w-100"
-                                id="eventId"
-                                name="eventId"
-                                [(ngModel)]="eventId"
-                                (ngModelChange)="getCustomCss(); applyCustomCss()"
-                                [disabled]="loading">
-                                <option value=""></option>
-                                <option *ngFor="let event of events" [value]="event.id">{{ event.name }}</option>
-                            </select>
+                            <label for="form_control_1">
+                                Select Your Event
+                            </label>
+                            <div class="position-relative">
+                                <select
+                                    class="form-control w-100 mb-8"
+                                    id="eventId"
+                                    name="eventId"
+                                    [(ngModel)]="eventId"
+                                    (ngModelChange)="getCustomCss(); applyCustomCss()"
+                                    [disabled]="loading">
+                                    <option value=""></option>
+                                    <option *ngFor="let event of events" [value]="event.id">
+                                        {{ event.name }}
+                                    </option>
+                                </select>
+                                <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                    <i class="la la-angle-down"></i>
+                                </div>
+                            </div>
                         </div>
-                        <div class="form-group" [hidden]="!eventId">
+                        <div class="form-group mb-8" [hidden]="!eventId">
                             <app-select-printer #selectPrinter [eventId]="eventId"></app-select-printer>
                         </div>
                         <div class="form-group">
-                            <div class="kt-checkbox-list" [hidden]="!eventId">
-                                <label class="kt-checkbox">
-                                    <input type="checkbox" name="qrScannerEnabled" [(ngModel)]="qrScannerEnabled" />
+                            <div class="form-check m-3" [hidden]="!eventId">
+                                <input class="form-check-input" type="checkbox" name="qrScannerEnabled" [(ngModel)]="qrScannerEnabled" id="qrScannerEnabled">
+                                <label class="form-check-label" for="qrScannerEnabled">
                                     QR Code Scanner
-                                    <span></span>
                                 </label>
                             </div>
-                            <div class="kt-checkbox-list" [hidden]="!eventId">
-                                <label class="kt-checkbox">
-                                    <input type="checkbox" name="scannerEnabled" [(ngModel)]="scannerEnabled" />
+                            <div class="form-check m-3" [hidden]="!eventId">
+                                <input class="form-check-input" type="checkbox" name="scannerEnabled" [(ngModel)]="scannerEnabled" id="scannerEnabled">
+                                <label class="form-check-label" for="scannerEnabled">
                                     Scanner
-                                    <span></span>
                                 </label>
                             </div>
-                            <div class="kt-checkbox-list" [hidden]="!eventId">
-                                <label class="kt-checkbox">
-                                    <input type="checkbox" name="parseInformaQRCode" [(ngModel)]="parseInformaQRCode" />
+                            <div class="form-check m-3" [hidden]="!eventId">
+                                <input class="form-check-input" type="checkbox" name="parseInformaQRCode" [(ngModel)]="parseInformaQRCode" id="parseInformaQRCode">
+                                <label class="form-check-label" for="parseInformaQRCode">
                                     Parse Informa QRCode
-                                    <span></span>
                                 </label>
                             </div>
 
-                            <div class="kt-checkbox-list" [hidden]="!eventId">
-                                <label class="kt-checkbox">
-                                    <input
-                                        type="checkbox"
-                                        name="confirmationNumberLookupEnabled"
-                                        [(ngModel)]="confirmationNumberLookupEnabled"/>
+                            <div class="form-check m-3" [hidden]="!eventId">
+                                <input class="form-check-input" type="checkbox" name="confirmationNumberLookupEnabled" [(ngModel)]="confirmationNumberLookupEnabled" id="confirmationNumberLookupEnabled">
+                                <label class="form-check-label" for="confirmationNumberLookupEnabled">
                                     Confirmation Number Lookup
-                                    <span></span>
                                 </label>
                             </div>
-                            <div class="kt-checkbox-list" [hidden]="!eventId">
-                                <label class="kt-checkbox">
-                                    <input type="checkbox" name="nameLookupEnabled" [(ngModel)]="nameLookupEnabled" />
+                            <div class="form-check m-3" [hidden]="!eventId">
+                                <input class="form-check-input" type="checkbox" name="nameLookupEnabled" [(ngModel)]="nameLookupEnabled" id="nameLookupEnabled">
+                                <label class="form-check-label" for="nameLookupEnabled">
                                     Name Lookup
-                                    <span></span>
                                 </label>
                             </div>
-                            <div class="kt-checkbox-list" [hidden]="!eventId">
-                                <label class="kt-checkbox">
-                                    <input type="checkbox" name="emailLookupEnabled" [(ngModel)]="emailLookupEnabled" />
+                            <div class="form-check m-3" [hidden]="!eventId">
+                                <input class="form-check-input" type="checkbox" name="emailLookupEnabled" [(ngModel)]="emailLookupEnabled" id="emailLookupEnabled">
+                                <label class="form-check-label" for="emailLookupEnabled">
                                     Email Lookup
-                                    <span></span>
                                 </label>
                             </div>
                         </div>
-                        <div class="form-group" [hidden]="!eventId">
-                            <label>Success Message</label>
+                        <div class="form-group mb-8 mt-8" [hidden]="!eventId">
+                            <label>
+                                Success Message
+                            </label>
                             <input
                                 type="text"
                                 class="form-control w-100"
                                 name="successMessage"
                                 [(ngModel)]="successMessage"/>
                         </div>
-                        <div class="form-group" [hidden]="!eventId">
+                        <div class="form-group mb-8" [hidden]="!eventId">
                             <label>
                                 Custom CSS
                                 <button
-                                    class="btn btn-sm btn-secondary"
+                                    class="btn btn-sm btn-secondary mb-3"
                                     (click)="customCss = defaultCss; applyCustomCss()">
                                     Reset
                                 </button>
@@ -281,7 +309,7 @@
                                 (ngModelChange)="applyCustomCss()">
                             </textarea>
                         </div>
-                        <div class="form-group" [hidden]="!eventId">
+                        <div class="form-group mb-8" [hidden]="!eventId">
                             <button
                                 class="btn btn-success"
                                 [disabled]="!selectPrinter.selectedPrinter"

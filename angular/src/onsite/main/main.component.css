@@ -1,1 +1,26 @@
-﻿
+﻿.card-header .card-title {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    min-height: 60px !important;
+}
+
+.card-header .card-title .card-icon {
+    margin-right: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.card-header .card-title h3.card-title {
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    line-height: 1.2 !important;
+}
+
+/* Ensure the card header itself has proper height */
+.card-header {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 60px !important;
+}
