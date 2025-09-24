@@ -8,7 +8,7 @@
             <h3>
                 <span *ngIf="showCompanyNameInHeader; else simpleHeader">
                     {{l("StaffMembersFor")}}
-                    <span>
+                    <span class="company-name-link">
                         {{exhibitingCompany?.companyName}}
                     </span>
                 </span>

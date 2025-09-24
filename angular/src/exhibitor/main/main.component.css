@@ -1,1 +1,10 @@
-﻿
+﻿/* Company name wrapping styles */
+.company-name-link {
+    word-wrap: break-word;
+    word-break: break-word;
+    white-space: normal;
+    max-width: 100%;
+    display: inline-block;
+    vertical-align: top;
+  }
+  

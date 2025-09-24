@@ -8,16 +8,15 @@
             <h3>
                 <span *ngIf="showCompanyNameInHeader; else simpleHeader">
                     {{l("DetailsFor")}}
-                    <span
-                        *ngIf="!loading && exhibitingCompanyDetails && permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails')">
+                    <span *ngIf="!loading && exhibitingCompanyDetails && permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails')">
                         <a target="_blank" [href]="exhibitingCompanyDetails.ssoExhibitorUrl" target="_blank"
-                            class="kt-link ml-2">
+                            class="kt-link ml-2 company-name-link">
                             {{exhibitingCompany?.companyName || 'Company'}} 
                             <i class="la la-external-link"></i>
                         </a>
                     </span>
                     <ng-template #readOnlyName>
-                        <span>{{exhibitingCompany?.companyName}}</span>
+                        <span class="company-name-link" >{{exhibitingCompany?.companyName}}</span>
                     </ng-template>
                 </span>
                 <ng-template #simpleHeader>

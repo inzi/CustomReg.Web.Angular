@@ -38,8 +38,18 @@
   
       table {
         min-width: 100%;
-        width: auto;
-        max-width: none;
+        width: 100%;
+        max-width: 100%;
+        table-layout: fixed;
+      }
+      
+      /* Prevent company name column from expanding */
+      .p-datatable-tbody > tr > td:first-child {
+        word-wrap: break-word;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+        max-width: 0;
       }
     }
   }
