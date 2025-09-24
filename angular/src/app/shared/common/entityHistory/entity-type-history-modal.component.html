@@ -11,8 +11,8 @@
 
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" *ngIf="options">
+            <div class="modal-header d-flex align-items-start">
+                <h4 class="modal-title flex-grow-1 me-3" *ngIf="options" style="word-wrap: break-word; word-break: break-word;">
                     {{
                         ('ChangeLogs' | localize) +
                             ':' +
@@ -22,7 +22,7 @@
                             ')'
                     }}
                 </h4>
-                <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                <button type="button" class="btn btn-icon btn-sm text-hover-primary flex-shrink-0" (click)="close()" aria-label="Close">
                     <i class="fa fa-times fs-1"></i>
                 </button>
             </div>
