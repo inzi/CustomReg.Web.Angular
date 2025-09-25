@@ -1,0 +1,45 @@
+/* Table border styling */
+.themed-table {
+    border: 1px solid var(--bs-border-color, #dee2e6) !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.themed-table th,
+.themed-table td {
+    border: 1px solid var(--bs-border-color, #dee2e6) !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding: 0.75rem !important;
+}
+
+/* Dark theme support */
+[data-theme="dark"] .themed-table {
+    border: 1px solid var(--kt-border-color, #495057) !important;
+}
+
+[data-theme="dark"] .themed-table th,
+[data-theme="dark"] .themed-table td {
+    border: 1px solid var(--kt-border-color, #495057) !important;
+}
+
+/* Alternative dark theme selector */
+.dark-mode .themed-table {
+    border: 1px solid #495057 !important;
+}
+
+.dark-mode .themed-table th,
+.dark-mode .themed-table td {
+    border: 1px solid #495057 !important;
+}
+
+/* Override text alignment for specific columns if needed */
+.themed-table th:first-child,
+.themed-table td:first-child {
+    text-align: left !important;
+}
+
+.themed-table th:last-child,
+.themed-table td:last-child {
+    text-align: center !important;
+}
