@@ -54,6 +54,7 @@ import { ZeroTemplateHttpConfigurationService } from './zero-template-http-confi
         ApiServiceProxies.DynamicEntityPropertyValueServiceProxy,
  		ApiServiceProxies.EventServiceProxy,
         ApiServiceProxies.EmailingServiceProxy,
+        ApiServiceProxies.EmailCampaignsServiceProxy,
         ApiServiceProxies.MembershipServiceProxy,
         ApiServiceProxies.RegistrantServiceProxy,
         ApiServiceProxies.ExhibitingCompanyServiceProxy,

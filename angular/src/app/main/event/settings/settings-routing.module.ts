@@ -12,7 +12,7 @@ import { EmailsComponent } from '@app/main/event/settings/emails/emails.componen
 import { PrintingComponent } from '@app/main/event/settings/printing/printing.component';
 import { ProductSummaryComponent } from './emails/product-summary/product-summary.component';
 import { IntegrationSettingsComponent } from '@app/main/event/settings/integration/integration.component';
-import { EmailCampaignsComponent } from '@app/main/event/settings/email-campaigns/email-campaigns.component';
+import { EmailCampaignComponent } from '@app/main/event/settings/email-campaigns/email-campaigns.component';
 
 @NgModule({
   imports: [
@@ -36,7 +36,7 @@ import { EmailCampaignsComponent } from '@app/main/event/settings/email-campaign
                   { path: 'emails', component: EmailsComponent, data: { permission: 'Pages.Tenant.Event.Settings.Emails' } },
                   { path: 'product-summary', component: ProductSummaryComponent, data: { permission: 'Pages.Tenant.Event.Settings.Emails' } },
                   { path: 'printing', component: PrintingComponent, data: { permission: 'Pages.Tenant.Event.Settings.Printing' } },
-                  { path: 'email-campaign', component: EmailCampaignsComponent, data: { permission: 'Pages.Tenant.Event.Settings.EmailCampaigns' } },
+                  { path: 'email-campaign', component: EmailCampaignComponent, data: { permission: 'Pages.Tenant.Event.Settings.EmailCampaigns' } },
                   { path: 'integration', component: IntegrationSettingsComponent, data: { permission: 'Pages.Tenant.Event.Settings.General' } },
               ]
           }

@@ -1,32 +1,591 @@
 <div [@routerTransition]>
-    <sub-header [title]="'EmailCampaigns' | localize" [description]="'EmailCampaignsDescription' | localize"></sub-header>
+    <div class="content d-flex flex-column flex-column-fluid">
+        <!--<sub-header [title]="'Email Campaigns' | localize">
+            <div class="d-flex align-items-center">
+                <button *ngIf="!readonly" (click)="createCampaign()" class="btn btn-primary" title="{{ 'Create' | localize }}">
+                    <i class="fa fa-plus"></i> {{ 'Create' | localize }}
+                </button>
+            </div>
+        </sub-header>-->
 
-    <div [class]="containerClass">
-        <div class="card card-custom gutter-b">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card m-3 p-3 shadow-sm">
-                            <div class="card-header">
-                                <div class="card-title">
-                                    <h3>
-                                        {{l("EmailCampaigns")}}
-                                    </h3>
-                                </div>
-                            </div>
-                            <div class="card-body">
-                                <div class="text-center py-5">
-                                    <i class="la la-bullhorn" style="font-size: 4rem; color: #6c757d;"></i>
-                                    <h4 class="mt-3 mb-3">{{l("ComingSoon")}}</h4>
-                                    <p class="text-muted">
-                                        {{l("EmailCampaignsPlaceholderDescription")}}
-                                    </p>
-                                    <div class="mt-4">
-                                        <button class="btn btn-primary" disabled>
-                                            <i class="la la-plus"></i>
-                                            {{l("CreateCampaign")}}
+        <div class="kt-subheader kt-grid__item">
+            <div class="kt-subheader__main">
+                <h3 class="kt-subheader__title">
+                    <span>{{"EmailCampaigns" | localize}}</span>
+                </h3>
+                <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+                <span class="kt-subheader__desc d-print-none">
+    
+                </span>
+            </div>
+            <div class="kt-subheader__toolbar d-print-none">
+                <div class="kt-subheader__wrapper">
+                    <button *ngIf="!readonly" (click)="createCampaign()" class="btn btn-primary" title="{{ 'Create' | localize }}">
+                        <i class="fa fa-plus"></i> {{ 'Create' | localize }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            <div class="kt-portlet my-5 mx-4">
+                <div class="kt-portlet__head">
+                    <div class="kt-portlet__head-label">
+                        <div class="kt-portlet__head-label">
+                            <span class="kt-portlet__head-icon">
+                                <i class="la la-envelope"></i>
+                            </span>
+                            <h3 class="kt-portlet__head-title">
+                                {{ 'EmailCampaigns' | localize }}
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="kt-portlet__body">
+                    <div *ngIf="loading" class="text-center pt-5">
+                        <div class="spinner spinner-primary"></div>
+                    </div>
+
+                    <div *ngIf="!loading" class="row">
+                        <!-- Campaign List -->
+                        <div class="col-md-4 border-right">
+                            <h5>{{ 'EmailCampaigns' | localize }}</h5>
+                            <div class="list-group mt-5">
+                                <a *ngFor="let campaign of emailCampaigns" 
+                                   (click)="selectCampaign(campaign)"
+                                   class="list-group-item list-group-item-action"
+                                   [class.active]="selectedCampaign && selectedCampaign.id === campaign.id">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="span-campaign-list-item-name">{{ campaign.name }}</span>
+                                        <button *ngIf="!readonly" (click)="deleteCampaign(campaign); $event.stopPropagation()" 
+                                                class="btn btn-sm btn-icon btn-light-danger" title="{{ 'Delete' | localize }}">
+                                            <i class="fa fa-trash"></i>
                                         </button>
                                     </div>
+                                    <small *ngIf="campaign.description" class="text-muted d-block mt-1">{{ campaign.description }}</small>
+                                </a>
+                                <div *ngIf="emailCampaigns.length === 0" class="text-center py-5">
+                                    <p class="text-muted">{{ 'NoEmailCampaignsFound' | localize }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Campaign Details -->
+                        <div class="col-md-8">
+                            <div *ngIf="!selectedCampaign" class="text-center py-5 mt-5">
+                                <p class="text-muted">{{ 'SelectOrCreateCampaign' | localize }}</p>
+                            </div>
+
+                            <div *ngIf="selectedCampaign">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <h5>{{ !selectedCampaign.id ? ('CreateCampaign' | localize) : (isEditMode ? ('EditCampaign' | localize) : ('CampaignDetails' | localize)) }}</h5>
+                                    <div *ngIf="!readonly">
+                                        <button *ngIf="!isEditMode" (click)="editCampaign()" class="btn btn-primary">
+                                            <i class="fa fa-edit"></i> {{ 'Edit' | localize }}
+                                        </button>
+                                        <button *ngIf="isEditMode" (click)="saveCampaign()" [disabled]="saving || !isNameValid()" class="btn btn-success mr-2">
+                                            <i class="fa fa-save"></i> {{ 'Save' | localize }}
+                                        </button>
+                                        <button *ngIf="isEditMode" (click)="cancelEdit()" class="btn btn-light">
+                                            {{ 'Cancel' | localize }}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Campaign Form -->
+                                <form *ngIf="isEditMode" class="form" #campaignForm="ngForm">
+                                    <div class="form-group">
+                                        <label for="campaignEnabled">{{ 'Enabled' | localize }}</label>
+                                        <div>
+                                            <label class="kt-switch kt-switch--outline kt-switch--success">
+                                                <input type="checkbox" id="campaignEnabled" [(ngModel)]="selectedCampaign.isEnabled" name="isEnabled">
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="campaignName">{{ 'Name' | localize }} *</label>
+                                        <input type="text" id="campaignName" class="form-control w-100" 
+                                               [(ngModel)]="selectedCampaign.name" name="name" required
+                                               #campaignName="ngModel"
+                                               (mouseleave)="showCampaignNameValidation = true"
+                                               [ngClass]="{'is-invalid': campaignName.invalid && showCampaignNameValidation, 'is-valid': campaignName.valid && showCampaignNameValidation}">
+                                        <div class="invalid-feedback" *ngIf="campaignName.invalid && showCampaignNameValidation">
+                                            {{ 'ThisFieldIsRequired' | localize }}
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="campaignDescription">{{ 'Description' | localize }}</label>
+                                        <textarea id="campaignDescription" class="form-control w-100" rows="3"
+                                                  [(ngModel)]="selectedCampaign.description" name="description"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="emailAccountType">{{ 'EmailAccountType' | localize }}</label>
+                                        <select id="emailAccountType" class="form-control w-100" 
+                                                [(ngModel)]="selectedCampaign.enumEmailAccountSettingType" name="emailAccountType">
+                                            <option [ngValue]="null">{{ 'Default' | localize }}</option>
+                                            <option *ngFor="let type of emailAccountTypeValues" [ngValue]="type">
+                                                {{ getEmailAccountTypeDescription(type) }}
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group campaign-type-container">
+                                        <label for="campaignType">{{ 'CampaignType' | localize }} *</label>
+                                        <select id="campaignType" class="form-control w-100" 
+                                                [(ngModel)]="selectedCampaign.campaignType" name="campaignType"
+                                                (mouseleave)="showCampaignTypeValidation = true"
+                                                [ngClass]="{'is-invalid': !isCampaignTypeValid() && showCampaignTypeValidation, 'is-valid': isCampaignTypeValid() && showCampaignTypeValidation}">
+                                            <option [ngValue]="undefined" selected>{{ 'SelectCampaignType' | localize }}</option>
+                                            <option *ngFor="let type of campaignTypeValues" [ngValue]="type">
+                                                {{ getCampaignTypeDescription(type) }}
+                                            </option>
+                                        </select>
+                                        <div class="invalid-feedback" *ngIf="!isCampaignTypeValid() && showCampaignTypeValidation">
+                                            {{ 'PleaseSelectAnOption' | localize }}
+                                        </div>
+                                    </div>
+
+                                    <!-- Filter Configuration Section -->
+                                    <div class="form-group">
+                                        <label>{{ 'EmailFilters' | localize }}</label>
+                                        <div class="filter-config-section border p-3 rounded">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div class="flex-fill">
+                                                    <div *ngIf="!selectedCampaign.filterConfiguration || !selectedCampaign.filterConfiguration.conditions || !selectedCampaign.filterConfiguration.conditions.length" 
+                                                         class="text-muted">
+                                                        {{ 'NoFiltersConfigured' | localize }}
+                                                    </div>
+                                                    <div *ngIf="selectedCampaign.filterConfiguration && selectedCampaign.filterConfiguration.conditions && selectedCampaign.filterConfiguration.conditions.length" 
+                                                         class="filter-summary">
+                                                        <div class="font-weight-bold mb-2">
+                                                            {{ selectedCampaign.filterConfiguration.logic === 0 ? ('AllFiltersMustBeTrue' | localize) : ('AnyFilterCanBeTrue' | localize) }}:
+                                                        </div>
+                                                        <ul class="list-unstyled mb-0 ml-3">
+                                                            <li *ngFor="let condition of selectedCampaign.filterConfiguration.conditions" class="mb-1">
+                                                                <i class="fa fa-circle-o mr-2" style="font-size: 8px;"></i>
+                                                                {{ getConditionDescription(condition) }}
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <button type="button" class="btn btn-sm btn-outline-primary ml-3" 
+                                                        (click)="openFilterConfiguration()">
+                                                    <i class="fa fa-filter"></i> {{ 'ConfigureFilters' | localize }}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <!-- Campaign View -->
+                                <div *ngIf="!isEditMode" class="kt-portlet mb-5">
+                                    <div class="kt-portlet__body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <strong>{{ 'Name' | localize }}:</strong>
+                                                    <p>{{ selectedCampaign.name }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <strong>{{ 'EmailAccountType' | localize }}:</strong>
+                                                    <p>{{ getEmailAccountTypeDescription(selectedCampaign.enumEmailAccountSettingType) }}</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <strong>{{ 'CampaignType' | localize }}:</strong>
+                                                    <p>
+                                                        <span *ngIf="selectedCampaign.campaignType !== null">
+                                                            {{ getCampaignTypeDescription(selectedCampaign.campaignType) }}
+                                                        </span>
+                                                        <span *ngIf="selectedCampaign.campaignType === null">-</span>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="mb-3">
+                                                    <strong>{{ 'Status' | localize }}:</strong>
+                                                    <p>
+                                                        <span *ngIf="selectedCampaign.isEnabled" class="badge badge-success">{{ 'Enabled' | localize }}</span>
+                                                        <span *ngIf="!selectedCampaign.isEnabled" class="badge badge-danger">{{ 'Disabled' | localize }}</span>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row" *ngIf="selectedCampaign.description">
+                                            <div class="col-md-12">
+                                                <div class="mb-3">
+                                                    <strong>{{ 'Description' | localize }}:</strong>
+                                                    <p>{{ selectedCampaign.description }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Filter Configuration Display -->
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="mb-3">
+                                                    <strong>{{ 'EmailFilters' | localize }}:</strong>
+                                                    <div class="filter-display p-3 border rounded mt-2">
+                                                        <div *ngIf="!selectedCampaign.filterConfiguration || !selectedCampaign.filterConfiguration.conditions || !selectedCampaign.filterConfiguration.conditions.length" 
+                                                             class="text-muted">
+                                                            {{ 'NoFiltersConfigured' | localize }}
+                                                        </div>
+                                                        <div *ngIf="selectedCampaign.filterConfiguration && selectedCampaign.filterConfiguration.conditions && selectedCampaign.filterConfiguration.conditions.length" 
+                                                             class="filter-summary">
+                                                            <div class="font-weight-bold mb-2">
+                                                                {{ selectedCampaign.filterConfiguration.logic === 0 ? ('AllFiltersMustBeTrue' | localize) : ('AnyFilterCanBeTrue' | localize) }}:
+                                                            </div>
+                                                            <ul class="list-unstyled mb-0 ml-3">
+                                                                <li *ngFor="let condition of selectedCampaign.filterConfiguration.conditions" class="mb-1">
+                                                                    <i class="fa fa-circle-o mr-2" style="font-size: 8px;"></i>
+                                                                    {{ getConditionDescription(condition) }}
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Schedules Section -->
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6>{{ 'EmailSchedules' | localize }}</h6>
+                                    <button *ngIf="!readonly && !isAddingSchedule && isEditMode" 
+                                            (click)="addSchedule()" class="btn btn-sm btn-primary" title="{{ 'AddSchedule' | localize }}">
+                                        <i class="fa fa-plus"></i> {{ 'AddSchedule' | localize }}
+                                    </button>
+                                </div>
+
+                                <!-- Add Schedule Form -->
+                                <div *ngIf="isAddingSchedule" class="kt-portlet mb-4">
+                                    <div class="kt-portlet__head">
+                                        <div class="kt-portlet__head-label">
+                                            <h6 class="kt-portlet__head-title">{{ 'NewSchedule' | localize }}</h6>
+                                        </div>
+                                    </div>
+                                    <div class="kt-portlet__body">
+                                        <form class="form">
+                                            <div class="form-group">
+                                                <label for="scheduleName">{{ 'Name' | localize }} *</label>
+                                                <input type="text" id="scheduleName" class="form-control w-100" 
+                                                       [(ngModel)]="newSchedule.name" name="scheduleName" required
+                                                       #scheduleName="ngModel"
+                                                       (mouseleave)="showScheduleNameValidation = true"
+                                                       [ngClass]="{'is-invalid': scheduleName.invalid && showScheduleNameValidation, 'is-valid': scheduleName.valid && showScheduleNameValidation}">
+                                                <div class="invalid-feedback" *ngIf="scheduleName.invalid && showScheduleNameValidation">
+                                                    {{ 'ThisFieldIsRequired' | localize }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="scheduleDescription">{{ 'Description' | localize }}</label>
+                                                <textarea id="scheduleDescription" class="form-control w-100" rows="2"
+                                                          [(ngModel)]="newSchedule.description" name="scheduleDescription"></textarea>
+                                            </div>
+                                            
+                                            <!-- Custom Email Template dropdown for Announcement campaign type -->
+                                            <div class="form-group" *ngIf="isTemplateRequired()">
+                                                <label for="emailTemplateId">{{ 'EmailTemplate' | localize }} *</label>
+                                                <select id="emailTemplateId" class="form-control w-100"
+                                                        [(ngModel)]="newSchedule.emailTemplateId" name="emailTemplateId" required
+                                                        #emailTemplateField="ngModel"
+                                                        (mouseleave)="showTemplateValidation = true"
+                                                        [ngClass]="{'is-invalid': emailTemplateField.invalid && showTemplateValidation, 'is-valid': emailTemplateField.valid && showTemplateValidation}">
+                                                    <option [ngValue]="null">{{ 'SelectEmailTemplate' | localize }}</option>
+                                                    <option *ngFor="let template of customEmailTemplates" [ngValue]="template.id">
+                                                        {{ template.name }}
+                                                    </option>
+                                                </select>
+                                                <div class="invalid-feedback" *ngIf="emailTemplateField.invalid && showTemplateValidation">
+                                                    {{ 'PleaseSelectAnEmailTemplate' | localize }}
+                                                </div>
+                                            </div>
+
+                                            <!-- Send Immediately Checkbox -->
+                                            <div class="form-group">
+                                                <div class="kt-checkbox-list">
+                                                    <label class="kt-checkbox">
+                                                        <input type="checkbox" 
+                                                               [(ngModel)]="newSchedule.sendImmediately" 
+                                                               name="sendImmediately"
+                                                               (change)="onSendImmediatelyChanged()">
+                                                        {{ 'SendImmediately' | localize }}
+                                                        <span></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Timing Fields - Only show if SendImmediately is not checked -->
+                                            <div *ngIf="!newSchedule.sendImmediately">
+                                                <!-- Date Range Fields -->
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sendAfter">{{ 'SendAfter' | localize }}{{ getTimezoneLabel() }}</label>
+                                                            <input type="datetime-local" 
+                                                                   id="sendAfter" 
+                                                                   class="form-control w-100" 
+                                                                   [(ngModel)]="newSchedule.sendAfter" 
+                                                                   name="sendAfter">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sendBefore">{{ 'SendBefore' | localize }}{{ getTimezoneLabel() }}</label>
+                                                            <input type="datetime-local" 
+                                                                   id="sendBefore" 
+                                                                   class="form-control w-100" 
+                                                                   [(ngModel)]="newSchedule.sendBefore" 
+                                                                   name="sendBefore">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Hours-based Fields -->
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="hoursAfterLastActivity">{{ 'HoursAfterLastActivity' | localize }}</label>
+                                                            <input type="number" id="hoursAfterLastActivity" class="form-control w-100" 
+                                                                   [(ngModel)]="newSchedule.hoursAfterLastActivity" name="hoursAfterLastActivity">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="hoursAfterEventEnd">{{ 'HoursAfterEventEnd' | localize }}</label>
+                                                            <input type="number" id="hoursAfterEventEnd" class="form-control w-100" 
+                                                                   [(ngModel)]="newSchedule.hoursAfterEventEnd" name="hoursAfterEventEnd">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="hoursBeforeEventStart">{{ 'HoursBeforeEventStart' | localize }}</label>
+                                                            <input type="number" id="hoursBeforeEventStart" class="form-control w-100" 
+                                                                   [(ngModel)]="newSchedule.hoursBeforeEventStart" name="hoursBeforeEventStart">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="hoursBeforeEventEnd">{{ 'HoursBeforeEventEnd' | localize }}</label>
+                                                            <input type="number" id="hoursBeforeEventEnd" class="form-control w-100" 
+                                                                   [(ngModel)]="newSchedule.hoursBeforeEventEnd" name="hoursBeforeEventEnd">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="text-right mt-3">
+                                                <button (click)="saveSchedule()" [disabled]="!isScheduleNameValid()" class="btn btn-success mr-2">
+                                                    <i class="fa fa-save"></i> {{ 'Save' | localize }}
+                                                </button>
+                                                <button (click)="cancelAddSchedule()" class="btn btn-light">
+                                                    {{ 'Cancel' | localize }}
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <!-- Edit Schedule Form -->
+                                <div *ngIf="isEditingSchedule" class="kt-portlet mb-4">
+                                    <div class="kt-portlet__head">
+                                        <div class="kt-portlet__head-label">
+                                            <h6 class="kt-portlet__head-title">{{ 'EditSchedule' | localize }}</h6>
+                                        </div>
+                                    </div>
+                                    <div class="kt-portlet__body">
+                                        <form class="form">
+                                            <div class="form-group">
+                                                <label for="editScheduleName">{{ 'Name' | localize }} *</label>
+                                                <input type="text" id="editScheduleName" class="form-control w-100" 
+                                                       [(ngModel)]="editingSchedule.name" name="editScheduleName" required
+                                                       #editScheduleName="ngModel"
+                                                       (mouseleave)="showEditScheduleNameValidation = true"
+                                                       [ngClass]="{'is-invalid': editScheduleName.invalid && showEditScheduleNameValidation, 'is-valid': editScheduleName.valid && showEditScheduleNameValidation}">
+                                                <div class="invalid-feedback" *ngIf="editScheduleName.invalid && showEditScheduleNameValidation">
+                                                    {{ 'ThisFieldIsRequired' | localize }}
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="editScheduleDescription">{{ 'Description' | localize }}</label>
+                                                <textarea id="editScheduleDescription" class="form-control w-100" rows="2"
+                                                          [(ngModel)]="editingSchedule.description" name="editScheduleDescription"></textarea>
+                                            </div>
+
+                                            <!-- Custom Email Template dropdown for Announcement campaign type -->
+                                            <div class="form-group" *ngIf="isTemplateRequired()">
+                                                <label for="editEmailTemplateId">{{ 'EmailTemplate' | localize }} *</label>
+                                                <select id="editEmailTemplateId" class="form-control w-100"
+                                                        [(ngModel)]="editingSchedule.emailTemplateId" name="editEmailTemplateId" required
+                                                        #editEmailTemplateField="ngModel"
+                                                        (mouseleave)="showTemplateValidation = true"
+                                                        [ngClass]="{'is-invalid': editEmailTemplateField.invalid && showTemplateValidation, 'is-valid': editEmailTemplateField.valid && showTemplateValidation}">
+                                                    <option [ngValue]="null">{{ 'SelectEmailTemplate' | localize }}</option>
+                                                    <option *ngFor="let template of customEmailTemplates" [ngValue]="template.id">
+                                                        {{ template.name }}
+                                                    </option>
+                                                </select>
+                                                <div class="invalid-feedback" *ngIf="editEmailTemplateField.invalid && showTemplateValidation">
+                                                    {{ 'PleaseSelectAnEmailTemplate' | localize }}
+                                                </div>
+                                            </div>
+
+                                            <!-- Send Immediately Checkbox -->
+                                            <div class="form-group">
+                                                <div class="kt-checkbox-list">
+                                                    <label class="kt-checkbox">
+                                                        <input type="checkbox" 
+                                                               [(ngModel)]="editingSchedule.sendImmediately" 
+                                                               name="editSendImmediately"
+                                                               (change)="onEditSendImmediatelyChanged()">
+                                                        {{ 'SendImmediately' | localize }}
+                                                        <span></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <!-- Timing Fields - Only show if SendImmediately is not checked -->
+                                            <div *ngIf="!editingSchedule.sendImmediately">
+                                                <!-- Date Range Fields -->
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="editSendAfter">{{ 'SendAfter' | localize }}{{ getTimezoneLabel() }}</label>
+                                                            <input type="datetime-local" 
+                                                                   id="editSendAfter" 
+                                                                   class="form-control w-100" 
+                                                                   [(ngModel)]="editingSchedule.sendAfter" 
+                                                                   name="editSendAfter">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="editSendBefore">{{ 'SendBefore' | localize }}{{ getTimezoneLabel() }}</label>
+                                                            <input type="datetime-local" 
+                                                                   id="editSendBefore" 
+                                                                   class="form-control w-100" 
+                                                                   [(ngModel)]="editingSchedule.sendBefore" 
+                                                                   name="editSendBefore">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Hours-based Fields -->
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="editHoursAfterLastActivity">{{ 'HoursAfterLastActivity' | localize }}</label>
+                                                            <input type="number" id="editHoursAfterLastActivity" class="form-control w-100" 
+                                                                   [(ngModel)]="editingSchedule.hoursAfterLastActivity" name="editHoursAfterLastActivity">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="editHoursAfterEventEnd">{{ 'HoursAfterEventEnd' | localize }}</label>
+                                                            <input type="number" id="editHoursAfterEventEnd" class="form-control w-100" 
+                                                                   [(ngModel)]="editingSchedule.hoursAfterEventEnd" name="editHoursAfterEventEnd">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="editHoursBeforeEventStart">{{ 'HoursBeforeEventStart' | localize }}</label>
+                                                            <input type="number" id="editHoursBeforeEventStart" class="form-control w-100" 
+                                                                   [(ngModel)]="editingSchedule.hoursBeforeEventStart" name="editHoursBeforeEventStart">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="editHoursBeforeEventEnd">{{ 'HoursBeforeEventEnd' | localize }}</label>
+                                                            <input type="number" id="editHoursBeforeEventEnd" class="form-control w-100" 
+                                                                   [(ngModel)]="editingSchedule.hoursBeforeEventEnd" name="editHoursBeforeEventEnd">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="text-right mt-3">
+                                                <button (click)="updateSchedule()" [disabled]="!isScheduleNameValid()" class="btn btn-success mr-2">
+                                                    <i class="fa fa-save"></i> {{ 'Save' | localize }}
+                                                </button>
+                                                <button (click)="cancelEditSchedule()" class="btn btn-light">
+                                                    {{ 'Cancel' | localize }}
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <!-- Schedules List -->
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-bordered">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>{{ 'Name' | localize }}</th>
+                                                <th>{{ 'Timing' | localize }}</th>
+                                                <th *ngIf="!readonly && isEditMode" style="width: 100px">{{ 'Actions' | localize }}</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let schedule of selectedCampaign.schedules; let i = index" 
+                                                [ngClass]="{'schedule-editing': isEditingSchedule && editingScheduleIndex === i}">
+                                                <td>
+                                                    <div>{{ schedule.name }}</div>
+                                                    <small *ngIf="schedule.description" class="text-muted">{{ schedule.description }}</small>
+                                                </td>
+                                                <td>
+                                                    <div *ngIf="schedule.sendImmediately" class="badge badge-success">
+                                                        {{ 'SendImmediately' | localize }}
+                                                    </div>
+                                                    <div *ngIf="!schedule.sendImmediately">
+                                                        <div *ngIf="schedule.sendAfter">
+                                                            <strong>{{ 'SendAfter' | localize }}:</strong> {{ formatScheduleDate(schedule.sendAfter) }}
+                                                        </div>
+                                                        <div *ngIf="schedule.sendBefore">
+                                                            <strong>{{ 'SendBefore' | localize }}:</strong> {{ formatScheduleDate(schedule.sendBefore) }}
+                                                        </div>
+                                                        <div *ngIf="schedule.hoursAfterLastActivity">
+                                                            {{ schedule.hoursAfterLastActivity }} {{ 'HoursAfterLastActivity' | localize }}
+                                                        </div>
+                                                        <div *ngIf="schedule.hoursAfterEventEnd">
+                                                            {{ schedule.hoursAfterEventEnd }} {{ 'HoursAfterEventEnd' | localize }}
+                                                        </div>
+                                                        <div *ngIf="schedule.hoursBeforeEventStart">
+                                                            {{ schedule.hoursBeforeEventStart }} {{ 'HoursBeforeEventStart' | localize }}
+                                                        </div>
+                                                        <div *ngIf="schedule.hoursBeforeEventEnd">
+                                                            {{ schedule.hoursBeforeEventEnd }} {{ 'HoursBeforeEventEnd' | localize }}
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td *ngIf="!readonly && isEditMode" style="width: 100px">
+                                                    <div class="d-flex" *ngIf="!isEditingSchedule">
+                                                        <button (click)="editSchedule(schedule)" class="btn btn-sm btn-icon btn-light-primary mr-1" title="{{ 'Edit' | localize }}">
+                                                            <i class="fa fa-edit"></i>
+                                                        </button>
+                                                        <button (click)="deleteSchedule(schedule)" class="btn btn-sm btn-icon btn-light-danger" title="{{ 'Delete' | localize }}">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                    <div *ngIf="isEditingSchedule && editingScheduleIndex === i" class="text-muted font-italic">
+                                                        {{ 'Editing' | localize }}...
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr *ngIf="!selectedCampaign.schedules || selectedCampaign.schedules.length === 0">
+                                                <td colspan="3" class="text-center py-4">
+                                                    {{ 'NoSchedulesFound' | localize }}
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         </div>
@@ -36,3 +595,9 @@
         </div>
     </div>
 </div>
+
+<!-- Filter Configuration Modal -->
+<app-recipient-filter-modal #filterModal
+    [eventId]="event?.id"
+    (filterSaved)="onFilterConfigurationSaved($event)">
+</app-recipient-filter-modal> 

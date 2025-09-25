@@ -9221,6 +9221,62 @@ export class EventServiceProxy {
         }
         return _observableOf(null as any);
     }
+
+/**
+ * @param input (optional) 
+ * @return Success
+ */
+convertToIANATimezone(input: ConvertToIANATimezoneInput | null | undefined): Observable<ConvertToIANATimezoneOutput> {
+    let url_ = this.baseUrl + "/api/services/app/Event/ConvertToIANATimezone";
+    url_ = url_.replace(/[?&]$/, "");
+
+    const content_ = JSON.stringify(input);
+
+    let options_ : any = {
+        body: content_,
+        observe: "response",
+        responseType: "blob",
+        headers: new HttpHeaders({
+            "Content-Type": "application/json", 
+            "Accept": "application/json"
+        })
+    };
+
+    return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+        return this.processConvertToIANATimezone(response_);
+    })).pipe(_observableCatch((response_: any) => {
+        if (response_ instanceof HttpResponseBase) {
+            try {
+                return this.processConvertToIANATimezone(<any>response_);
+            } catch (e) {
+                return <Observable<ConvertToIANATimezoneOutput>><any>_observableThrow(e);
+            }
+        } else
+            return <Observable<ConvertToIANATimezoneOutput>><any>_observableThrow(response_);
+    }));
+}
+
+protected processConvertToIANATimezone(response: HttpResponseBase): Observable<ConvertToIANATimezoneOutput> {
+    const status = response.status;
+    const responseBlob = 
+        response instanceof HttpResponse ? response.body : 
+        (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+    let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+    if (status === 200) {
+        return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+        let result200: any = null;
+        let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+        result200 = resultData200 ? ConvertToIANATimezoneOutput.fromJS(resultData200) : new ConvertToIANATimezoneOutput();
+        return _observableOf(result200);
+        }));
+    } else if (status !== 200 && status !== 204) {
+        return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+        return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }));
+    }
+    return _observableOf<ConvertToIANATimezoneOutput>(<any>null);
+}
 }
 
 @Injectable()
@@ -17872,6 +17928,62 @@ export class RegistrantServiceProxy {
             } else
                 return _observableThrow(response_) as any as Observable<AttendeePortalRegistrantDto>;
         }));
+    }
+
+    getCustomEmailTemplates(eventId: number, skipCount: number | null | undefined, maxResultCount: number | null | undefined): Observable<PagedResultDtoOfEmailTemplateDto> {
+        let url_ = this.baseUrl + "/api/services/app/Registrant/GetCustomEmailTemplates?";
+        if (eventId === undefined || eventId === null)
+            throw new Error("The parameter 'eventId' must be defined and cannot be null.");
+        else
+            url_ += "EventId=" + encodeURIComponent("" + eventId) + "&"; 
+        if (skipCount !== undefined)
+            url_ += "SkipCount=" + encodeURIComponent("" + skipCount) + "&"; 
+        if (maxResultCount !== undefined)
+            url_ += "MaxResultCount=" + encodeURIComponent("" + maxResultCount) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+    
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+    
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetCustomEmailTemplates(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetCustomEmailTemplates(<any>response_);
+                } catch (e) {
+                    return <Observable<PagedResultDtoOfEmailTemplateDto>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<PagedResultDtoOfEmailTemplateDto>><any>_observableThrow(response_);
+        }));
+    }
+    
+    protected processGetCustomEmailTemplates(response: HttpResponseBase): Observable<PagedResultDtoOfEmailTemplateDto> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+    
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? PagedResultDtoOfEmailTemplateDto.fromJS(resultData200) : new PagedResultDtoOfEmailTemplateDto();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<PagedResultDtoOfEmailTemplateDto>(<any>null);
     }
 
     protected processGetAttendeePortalRegistrant(response: HttpResponseBase): Observable<AttendeePortalRegistrantDto> {
@@ -33112,6 +33224,7 @@ export interface IEventAttendeePortalSettings {
 }
 
 export class EventDto implements IEventDto {
+    timeZoneId!: string | undefined;
     registrantTypes!: string[] | undefined;
     membershipTypes!: string[] | undefined;
     id!: number;
@@ -33159,6 +33272,7 @@ export class EventDto implements IEventDto {
             this.daysOut = _data["daysOut"];
             this.previousEvent_Id = _data["previousEvent_Id"];
             this.settings = _data["settings"] ? EventSettings.fromJS(_data["settings"]) : <any>undefined;
+            this.timeZoneId = _data["timeZoneId"];
             if (Array.isArray(_data["demographicItems"])) {
                 this.demographicItems = [] as any;
                 for (let item of _data["demographicItems"])
@@ -33224,6 +33338,7 @@ export class EventDto implements IEventDto {
         data["daysOut"] = this.daysOut;
         data["previousEvent_Id"] = this.previousEvent_Id;
         data["settings"] = this.settings ? this.settings.toJSON() : <any>undefined;
+        data["timeZoneId"] = this.timeZoneId;
         if (Array.isArray(this.demographicItems)) {
             data["demographicItems"] = [];
             for (let item of this.demographicItems)
@@ -33264,6 +33379,7 @@ export class EventDto implements IEventDto {
 }
 
 export interface IEventDto {
+    timeZoneId: string | undefined;
     registrantTypes: string[] | undefined;
     membershipTypes: string[] | undefined;
     id: number;
@@ -55810,4 +55926,1899 @@ export class EventOnsitePortalSettings implements IEventOnsitePortalSettings {
         data["notFoundMessage"] = this.notFoundMessage;
         return data; 
     }
+}
+
+// ========================================
+// EMAIL CAMPAIGN 
+// ========================================
+
+@Injectable()
+export class EmailCampaignsServiceProxy {
+    private http: HttpClient;
+    private baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
+        this.http = http;
+        this.baseUrl = baseUrl ? baseUrl : "";
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @param sorting (optional) 
+     * @param skipCount (optional) 
+     * @param maxResultCount (optional) 
+     * @return Success
+     */
+    getAll(eventId: number | null | undefined, sorting: string | null | undefined, skipCount: number | null | undefined, maxResultCount: number | null | undefined): Observable<PagedResultDtoOfEmailCampaignDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetAll?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        if (sorting !== undefined)
+            url_ += "Sorting=" + encodeURIComponent("" + sorting) + "&"; 
+        if (skipCount !== undefined)
+            url_ += "SkipCount=" + encodeURIComponent("" + skipCount) + "&"; 
+        if (maxResultCount !== undefined)
+            url_ += "MaxResultCount=" + encodeURIComponent("" + maxResultCount) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAll(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAll(<any>response_);
+                } catch (e) {
+                    return <Observable<PagedResultDtoOfEmailCampaignDto>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<PagedResultDtoOfEmailCampaignDto>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetAll(response: HttpResponseBase): Observable<PagedResultDtoOfEmailCampaignDto> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? PagedResultDtoOfEmailCampaignDto.fromJS(resultData200) : new PagedResultDtoOfEmailCampaignDto();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<PagedResultDtoOfEmailCampaignDto>(<any>null);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return Success
+     */
+    getEmailCampaign(id: string | null | undefined): Observable<EmailCampaignDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetEmailCampaign?";
+        if (id !== undefined)
+            url_ += "Id=" + encodeURIComponent("" + id) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEmailCampaign(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEmailCampaign(<any>response_);
+                } catch (e) {
+                    return <Observable<EmailCampaignDto>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<EmailCampaignDto>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetEmailCampaign(response: HttpResponseBase): Observable<EmailCampaignDto> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? EmailCampaignDto.fromJS(resultData200) : new EmailCampaignDto();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<EmailCampaignDto>(<any>null);
+    }
+
+    /**
+     * @param input (optional) 
+     * @return Success
+     */
+    putEmailCampaign(input: EmailCampaignDto | null | undefined): Observable<EmailCampaignDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/PutEmailCampaign";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(input);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processPutEmailCampaign(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processPutEmailCampaign(<any>response_);
+                } catch (e) {
+                    return <Observable<EmailCampaignDto>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<EmailCampaignDto>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processPutEmailCampaign(response: HttpResponseBase): Observable<EmailCampaignDto> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? EmailCampaignDto.fromJS(resultData200) : new EmailCampaignDto();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<EmailCampaignDto>(<any>null);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return Success
+     */
+    deleteEmailCampaign(id: string | null | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/DeleteEmailCampaign?";
+        if (id !== undefined)
+            url_ += "Id=" + encodeURIComponent("" + id) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+            })
+        };
+
+        return this.http.request("delete", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processDeleteEmailCampaign(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processDeleteEmailCampaign(<any>response_);
+                } catch (e) {
+                    return <Observable<void>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<void>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processDeleteEmailCampaign(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return _observableOf<void>(<any>null);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<void>(<any>null);
+    }
+
+    /**
+     * @return Success
+     */
+    getEnabledEmailAccounts(): Observable<EmailAccountDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetEnabledEmailAccounts";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEnabledEmailAccounts(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEnabledEmailAccounts(<any>response_);
+                } catch (e) {
+                    return <Observable<EmailAccountDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<EmailAccountDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetEnabledEmailAccounts(response: HttpResponseBase): Observable<EmailAccountDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(EmailAccountDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<EmailAccountDto[]>([]);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @return Success
+     */
+    getAvailableFilterTypes(eventId: number | null | undefined): Observable<FilterTypeMetadataDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetAvailableFilterTypes?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAvailableFilterTypes(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAvailableFilterTypes(<any>response_);
+                } catch (e) {
+                    return <Observable<FilterTypeMetadataDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<FilterTypeMetadataDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetAvailableFilterTypes(response: HttpResponseBase): Observable<FilterTypeMetadataDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(FilterTypeMetadataDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<FilterTypeMetadataDto[]>([]);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @return Success
+     */
+    getPackageOptions(eventId: number | null | undefined): Observable<FilterOptionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetPackageOptions?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetPackageOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetPackageOptions(<any>response_);
+                } catch (e) {
+                    return <Observable<FilterOptionDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<FilterOptionDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetPackageOptions(response: HttpResponseBase): Observable<FilterOptionDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(FilterOptionDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<FilterOptionDto[]>([]);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @return Success
+     */
+    getAccountTypeOptions(eventId: number | null | undefined): Observable<FilterOptionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetAccountTypeOptions?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetAccountTypeOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetAccountTypeOptions(<any>response_);
+                } catch (e) {
+                    return <Observable<FilterOptionDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<FilterOptionDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetAccountTypeOptions(response: HttpResponseBase): Observable<FilterOptionDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(FilterOptionDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<FilterOptionDto[]>([]);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @return Success
+     */
+    getDemographicOptions(eventId: number | null | undefined): Observable<DemographicFilterOptionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetDemographicOptions?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetDemographicOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetDemographicOptions(<any>response_);
+                } catch (e) {
+                    return <Observable<DemographicFilterOptionDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<DemographicFilterOptionDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetDemographicOptions(response: HttpResponseBase): Observable<DemographicFilterOptionDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(DemographicFilterOptionDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<DemographicFilterOptionDto[]>([]);
+    }
+
+    /**
+     * @param type (optional) 
+     * @return Success
+     */
+    getGeographicOptions(type: string | null | undefined): Observable<FilterOptionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetGeographicOptions?";
+        if (type !== undefined)
+            url_ += "type=" + encodeURIComponent("" + type) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetGeographicOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetGeographicOptions(<any>response_);
+                } catch (e) {
+                    return <Observable<FilterOptionDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<FilterOptionDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetGeographicOptions(response: HttpResponseBase): Observable<FilterOptionDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(FilterOptionDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<FilterOptionDto[]>([]);
+    }
+
+    /**
+     * @return Success
+     */
+    getPaymentStatusOptions(): Observable<FilterOptionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetPaymentStatusOptions";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetPaymentStatusOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetPaymentStatusOptions(<any>response_);
+                } catch (e) {
+                    return <Observable<FilterOptionDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<FilterOptionDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetPaymentStatusOptions(response: HttpResponseBase): Observable<FilterOptionDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(FilterOptionDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<FilterOptionDto[]>([]);
+    }
+
+    /**
+     * @return Success
+     */
+    getRegistrantStatusOptions(): Observable<FilterOptionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetRegistrantStatusOptions";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetRegistrantStatusOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetRegistrantStatusOptions(<any>response_);
+                } catch (e) {
+                    return <Observable<FilterOptionDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<FilterOptionDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetRegistrantStatusOptions(response: HttpResponseBase): Observable<FilterOptionDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(FilterOptionDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<FilterOptionDto[]>([]);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @return Success
+     */
+    getPromoCodeOptions(eventId: number | null | undefined): Observable<FilterOptionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetPromoCodeOptions?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetPromoCodeOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetPromoCodeOptions(<any>response_);
+                } catch (e) {
+                    return <Observable<FilterOptionDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<FilterOptionDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetPromoCodeOptions(response: HttpResponseBase): Observable<FilterOptionDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(FilterOptionDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<FilterOptionDto[]>([]);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @return Success
+     */
+    getProductSelectionOptions(eventId: number | null | undefined): Observable<FilterOptionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/GetProductSelectionOptions?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetProductSelectionOptions(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetProductSelectionOptions(<any>response_);
+                } catch (e) {
+                    return <Observable<FilterOptionDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<FilterOptionDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetProductSelectionOptions(response: HttpResponseBase): Observable<FilterOptionDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(FilterOptionDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<FilterOptionDto[]>([]);
+    }
+
+    /**
+     * @param eventId (optional) 
+     * @param filter (optional) 
+     * @return Success
+     */
+    testFilter(eventId: number | null | undefined, filter: EmailCampaignFilterDto | null | undefined): Observable<PagedResultDtoOfRegistrantListDto> {
+        let url_ = this.baseUrl + "/api/services/app/EmailCampaigns/TestFilter?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(filter);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processTestFilter(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processTestFilter(<any>response_);
+                } catch (e) {
+                    return <Observable<PagedResultDtoOfRegistrantListDto>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<PagedResultDtoOfRegistrantListDto>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processTestFilter(response: HttpResponseBase): Observable<PagedResultDtoOfRegistrantListDto> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? PagedResultDtoOfRegistrantListDto.fromJS(resultData200) : new PagedResultDtoOfRegistrantListDto();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<PagedResultDtoOfRegistrantListDto>(<any>null);
+    }
+}
+
+
+
+
+export class EmailCampaignDto implements IEmailCampaignDto {
+    id!: string | undefined;
+    eventId!: number | undefined;
+    tenantId!: number | undefined;
+    event!: Event | undefined;
+    name!: string | undefined;
+    description!: string | undefined;
+    campaignType!: EnumCampaignTypes | undefined;
+    schedules!: EmailCampaignScheduleDto[] | undefined;
+    enumEmailAccountSettingType!: EnumEmailAccountSettingType | undefined;
+    isEnabled!: boolean | undefined;
+    filterConfiguration!: EmailCampaignFilterDto | undefined;
+
+    constructor(data?: IEmailCampaignDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.eventId = data["eventId"];
+            this.tenantId = data["tenantId"];
+            this.event = data["event"] ? EventDto.fromJS(data["event"]) : <any>undefined;
+            this.name = data["name"];
+            this.description = data["description"];
+            this.campaignType = data["campaignType"];
+            if (data["schedules"] && data["schedules"].constructor === Array) {
+                this.schedules = [] as any;
+                for (let item of data["schedules"])
+                    this.schedules!.push(EmailCampaignScheduleDto.fromJS(item));
+            }
+            this.enumEmailAccountSettingType = data["enumEmailAccountSettingType"];
+            this.isEnabled = data["isEnabled"];
+            this.filterConfiguration = data["filterConfiguration"] ? EmailCampaignFilterDto.fromJS(data["filterConfiguration"]) : <any>undefined;
+        }
+    }
+
+    static fromJS(data: any): EmailCampaignDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmailCampaignDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["eventId"] = this.eventId;
+        data["tenantId"] = this.tenantId;
+        data["event"] = this.event ? (<any>this.event).toJSON() : <any>undefined;
+        data["name"] = this.name;
+        data["description"] = this.description;
+        data["campaignType"] = this.campaignType;
+        if (this.schedules && this.schedules.constructor === Array) {
+            data["schedules"] = [];
+            for (let item of this.schedules)
+                data["schedules"].push(item.toJSON());
+        }
+        data["enumEmailAccountSettingType"] = this.enumEmailAccountSettingType;
+        data["isEnabled"] = this.isEnabled;
+        data["filterConfiguration"] = this.filterConfiguration ? this.filterConfiguration.toJSON() : <any>undefined;
+        return data; 
+    }
+}
+
+export interface IEmailCampaignDto {
+    id: string | undefined;
+    eventId: number | undefined;
+    tenantId: number | undefined;
+    event: Event | undefined;
+    name: string | undefined;
+    description: string | undefined;
+    campaignType: EnumCampaignTypes | undefined;
+    schedules: EmailCampaignScheduleDto[] | undefined;
+    enumEmailAccountSettingType: EnumEmailAccountSettingType | undefined;
+    isEnabled: boolean | undefined;
+    filterConfiguration: EmailCampaignFilterDto | undefined;
+}
+
+
+
+
+export enum EnumCampaignTypes {
+    Abandonment = 0, 
+    Announcement = 1, 
+}
+
+export class KvEnumCampaignTypes implements IKvEnumCampaignTypes {
+    _0!: string | undefined;
+    _1!: string | undefined;
+
+    constructor(data?: IKvEnumCampaignTypes) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+        if (!data) {
+            this._0 = "Registration Abandonment Campaign";
+            this._1 = "Announcement Campaign";
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this._0 = data["0"] !== undefined ? data["0"] : "Registration Abandonment Campaign";
+            this._1 = data["1"] !== undefined ? data["1"] : "Announcement Campaign";
+        }
+    }
+
+    static fromJS(data: any): KvEnumCampaignTypes {
+        data = typeof data === 'object' ? data : {};
+        let result = new KvEnumCampaignTypes();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["0"] = this._0;
+        data["1"] = this._1;
+        return data; 
+    }
+}
+
+export interface IKvEnumCampaignTypes {
+    _0: string | undefined;
+    _1: string | undefined;
+}
+
+export class EmailCampaignScheduleDto implements IEmailCampaignScheduleDto {
+    id!: string | undefined;
+    tenantId!: number | undefined;
+    name!: string | undefined;
+    description!: string | undefined;
+    hoursAfterLastActivity!: number | undefined;
+    hoursAfterEventEnd!: number | undefined;
+    hoursBeforeEventStart!: number | undefined;
+    hoursBeforeEventEnd!: number | undefined;
+    sendAfter!: moment.Moment | undefined;
+    sendBefore!: moment.Moment | undefined;
+    sendImmediately!: boolean | undefined;
+    alreadyProcessed!: boolean | undefined;
+    emailTemplateId!: string | undefined;
+    emailTemplate!: EmailTemplateDto | undefined;
+    metadataJson!: string | undefined;
+
+    constructor(data?: IEmailCampaignScheduleDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.tenantId = data["tenantId"];
+            this.name = data["name"];
+            this.description = data["description"];
+            this.hoursAfterLastActivity = data["hoursAfterLastActivity"];
+            this.hoursAfterEventEnd = data["hoursAfterEventEnd"];
+            this.hoursBeforeEventStart = data["hoursBeforeEventStart"];
+            this.hoursBeforeEventEnd = data["hoursBeforeEventEnd"];
+            this.sendAfter = data["sendAfter"] ? moment(data["sendAfter"].toString()) : <any>undefined;
+            this.sendBefore = data["sendBefore"] ? moment(data["sendBefore"].toString()) : <any>undefined;
+            this.sendImmediately = data["sendImmediately"];
+            this.alreadyProcessed = data["alreadyProcessed"];
+            this.emailTemplateId = data["emailTemplateId"];
+            this.emailTemplate = data["emailTemplate"] ? EmailTemplateDto.fromJS(data["emailTemplate"]) : <any>undefined;
+            this.metadataJson = data["metadataJson"];
+        }
+    }
+
+    static fromJS(data: any): EmailCampaignScheduleDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmailCampaignScheduleDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["tenantId"] = this.tenantId;
+        data["name"] = this.name;
+        data["description"] = this.description;
+        data["hoursAfterLastActivity"] = this.hoursAfterLastActivity;
+        data["hoursAfterEventEnd"] = this.hoursAfterEventEnd;
+        data["hoursBeforeEventStart"] = this.hoursBeforeEventStart;
+        data["hoursBeforeEventEnd"] = this.hoursBeforeEventEnd;
+        data["sendAfter"] = this.sendAfter ? this.sendAfter.toISOString() : <any>undefined;
+        data["sendBefore"] = this.sendBefore ? this.sendBefore.toISOString() : <any>undefined;
+        data["sendImmediately"] = this.sendImmediately;
+        data["alreadyProcessed"] = this.alreadyProcessed;
+        data["emailTemplateId"] = this.emailTemplateId;
+        data["emailTemplate"] = this.emailTemplate ? this.emailTemplate.toJSON() : <any>undefined;
+        data["metadataJson"] = this.metadataJson;
+        return data; 
+    }
+}
+
+export interface IEmailCampaignScheduleDto {
+    id: string | undefined;
+    tenantId: number | undefined;
+    name: string | undefined;
+    description: string | undefined;
+    hoursAfterLastActivity: number | undefined;
+    hoursAfterEventEnd: number | undefined;
+    hoursBeforeEventStart: number | undefined;
+    hoursBeforeEventEnd: number | undefined;
+    sendAfter: moment.Moment | undefined;
+    sendBefore: moment.Moment | undefined;
+    sendImmediately: boolean | undefined;
+    alreadyProcessed: boolean | undefined;
+    emailTemplateId: string | undefined;
+    emailTemplate: EmailTemplateDto | undefined;
+    metadataJson: string | undefined;
+}
+
+export class EmailCampaignFilterDto implements IEmailCampaignFilterDto {
+    conditions!: FilterConditionDto[] | undefined;
+    logic!: FilterLogic | undefined;
+
+    constructor(data?: IEmailCampaignFilterDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            if (data["conditions"] && data["conditions"].constructor === Array) {
+                this.conditions = [] as any;
+                for (let item of data["conditions"])
+                    this.conditions!.push(FilterConditionDto.fromJS(item));
+            }
+            this.logic = data["logic"];
+        }
+    }
+
+    static fromJS(data: any): EmailCampaignFilterDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmailCampaignFilterDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        if (this.conditions && this.conditions.constructor === Array) {
+            data["conditions"] = [];
+            for (let item of this.conditions)
+                data["conditions"].push(item.toJSON());
+        }
+        data["logic"] = this.logic;
+        return data; 
+    }
+}
+
+export interface IEmailCampaignFilterDto {
+    conditions: FilterConditionDto[] | undefined;
+    logic: FilterLogic | undefined;
+}
+
+
+
+
+export enum EnumEmailAccountSettingType {
+    Abandonment = 1, 
+    Confirmation = 2, 
+    Reminder = 3, 
+    Welcome = 4, 
+    Notification = 5, 
+    Payment = 6, 
+    Security = 7, 
+}
+
+export class KvEnumEmailAccountSettingType implements IKvEnumEmailAccountSettingType {
+    _1!: string | undefined;
+    _2!: string | undefined;
+    _3!: string | undefined;
+    _4!: string | undefined;
+    _5!: string | undefined;
+    _6!: string | undefined;
+    _7!: string | undefined;
+
+    constructor(data?: IKvEnumEmailAccountSettingType) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+        if (!data) {
+            this._1 = "Abandonment";
+            this._2 = "Confirmation";
+            this._3 = "Reminder";
+            this._4 = "Welcome";
+            this._5 = "Notification";
+            this._6 = "Payment";
+            this._7 = "Security";
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this._1 = data["1"] !== undefined ? data["1"] : "Abandonment";
+            this._2 = data["2"] !== undefined ? data["2"] : "Confirmation";
+            this._3 = data["3"] !== undefined ? data["3"] : "Reminder";
+            this._4 = data["4"] !== undefined ? data["4"] : "Welcome";
+            this._5 = data["5"] !== undefined ? data["5"] : "Notification";
+            this._6 = data["6"] !== undefined ? data["6"] : "Payment";
+            this._7 = data["7"] !== undefined ? data["7"] : "Security";
+        }
+    }
+
+    static fromJS(data: any): KvEnumEmailAccountSettingType {
+        data = typeof data === 'object' ? data : {};
+        let result = new KvEnumEmailAccountSettingType();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["1"] = this._1;
+        data["2"] = this._2;
+        data["3"] = this._3;
+        data["4"] = this._4;
+        data["5"] = this._5;
+        data["6"] = this._6;
+        data["7"] = this._7;
+        return data; 
+    }
+}
+
+
+
+
+export class DemographicFilterOptionDto implements IDemographicFilterOptionDto {
+    questionId!: string | undefined;
+    questionText!: string | undefined;
+    questionType!: string | undefined;
+    options!: FilterOptionDto[] | undefined;
+
+    constructor(data?: IDemographicFilterOptionDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.questionId = data["questionId"];
+            this.questionText = data["questionText"];
+            this.questionType = data["questionType"];
+            if (data["options"] && data["options"].constructor === Array) {
+                this.options = [] as any;
+                for (let item of data["options"])
+                    this.options!.push(FilterOptionDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): DemographicFilterOptionDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new DemographicFilterOptionDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["questionId"] = this.questionId;
+        data["questionText"] = this.questionText;
+        data["questionType"] = this.questionType;
+        if (this.options && this.options.constructor === Array) {
+            data["options"] = [];
+            for (let item of this.options)
+                data["options"].push(item.toJSON());
+        }
+        return data; 
+    }
+}
+
+export interface IDemographicFilterOptionDto {
+    questionId: string | undefined;
+    questionText: string | undefined;
+    questionType: string | undefined;
+    options: FilterOptionDto[] | undefined;
+}
+
+
+
+
+export class FilterConditionDto implements IFilterConditionDto {
+    filterType!: string | undefined;
+    property!: string | undefined;
+    operator!: FilterOperator | undefined;
+    value!: any | undefined;
+    values!: any[] | undefined;
+    parameters!: { [key: string] : any; } | undefined;
+
+    constructor(data?: IFilterConditionDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.filterType = data["filterType"];
+            this.property = data["property"];
+            this.operator = data["operator"];
+            this.value = data["value"];
+            if (data["values"] && data["values"].constructor === Array) {
+                this.values = [] as any;
+                for (let item of data["values"])
+                    this.values!.push(item);
+            }
+            if (data["parameters"]) {
+                this.parameters = {} as any;
+                for (let key in data["parameters"]) {
+                    if (data["parameters"].hasOwnProperty(key))
+                        this.parameters![key] = data["parameters"][key];
+                }
+            }
+        }
+    }
+
+    static fromJS(data: any): FilterConditionDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new FilterConditionDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["filterType"] = this.filterType;
+        data["property"] = this.property;
+        data["operator"] = this.operator;
+        data["value"] = this.value;
+        if (this.values && this.values.constructor === Array) {
+            data["values"] = [];
+            for (let item of this.values)
+                data["values"].push(item);
+        }
+        if (this.parameters) {
+            data["parameters"] = {};
+            for (let key in this.parameters) {
+                if (this.parameters.hasOwnProperty(key))
+                    data["parameters"][key] = this.parameters[key];
+            }
+        }
+        return data; 
+    }
+}
+
+export interface IFilterConditionDto {
+    filterType: string | undefined;
+    property: string | undefined;
+    operator: FilterOperator | undefined;
+    value: any | undefined;
+    values: any[] | undefined;
+    parameters: { [key: string] : any; } | undefined;
+}
+
+
+
+
+export enum FilterLogic {
+    And = 0, 
+    Or = 1, 
+}
+
+
+
+
+export class FilterOptionDto implements IFilterOptionDto {
+    value!: string | undefined;
+    label!: string | undefined;
+    description!: string | undefined;
+    group!: string | undefined;
+
+    constructor(data?: IFilterOptionDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.value = data["value"];
+            this.label = data["label"];
+            this.description = data["description"];
+            this.group = data["group"];
+        }
+    }
+
+    static fromJS(data: any): FilterOptionDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new FilterOptionDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["value"] = this.value;
+        data["label"] = this.label;
+        data["description"] = this.description;
+        data["group"] = this.group;
+        return data; 
+    }
+}
+
+export interface IFilterOptionDto {
+    value: string | undefined;
+    label: string | undefined;
+    description: string | undefined;
+    group: string | undefined;
+}
+
+
+
+
+export class PagedResultDtoOfEmailCampaignDto implements IPagedResultDtoOfEmailCampaignDto {
+    totalCount!: number | undefined;
+    items!: EmailCampaignDto[] | undefined;
+
+    constructor(data?: IPagedResultDtoOfEmailCampaignDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.totalCount = data["totalCount"];
+            if (data["items"] && data["items"].constructor === Array) {
+                this.items = [] as any;
+                for (let item of data["items"])
+                    this.items!.push(EmailCampaignDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): PagedResultDtoOfEmailCampaignDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new PagedResultDtoOfEmailCampaignDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["totalCount"] = this.totalCount;
+        if (this.items && this.items.constructor === Array) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item.toJSON());
+        }
+        return data; 
+    }
+}
+
+export interface IPagedResultDtoOfEmailCampaignDto {
+    totalCount: number | undefined;
+    items: EmailCampaignDto[] | undefined;
+}
+
+
+
+
+
+export class EmailAccountDto implements IEmailAccountDto {
+    accountType!: EnumEmailAccountSettingType | undefined;
+    description!: string | undefined;
+    displayName!: string | undefined;
+    fromAddress!: string | undefined;
+
+    constructor(data?: IEmailAccountDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.accountType = data["accountType"];
+            this.description = data["description"];
+            this.displayName = data["displayName"];
+            this.fromAddress = data["fromAddress"];
+        }
+    }
+
+    static fromJS(data: any): EmailAccountDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new EmailAccountDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["accountType"] = this.accountType;
+        data["description"] = this.description;
+        data["displayName"] = this.displayName;
+        data["fromAddress"] = this.fromAddress;
+        return data; 
+    }
+}
+
+export interface IEmailAccountDto {
+    accountType: EnumEmailAccountSettingType | undefined;
+    description: string | undefined;
+    displayName: string | undefined;
+    fromAddress: string | undefined;
+}
+
+
+
+
+
+export class FilterTypeMetadataDto implements IFilterTypeMetadataDto {
+    type!: string | undefined;
+    displayName!: string | undefined;
+    description!: string | undefined;
+    valueType!: string | undefined;
+    supportedOperators!: string[] | undefined;
+    inputType!: string | undefined;
+    optionsEndpoint!: string | undefined;
+    parameters!: { [key: string] : any; } | undefined;
+
+    constructor(data?: IFilterTypeMetadataDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.type = data["type"];
+            this.displayName = data["displayName"];
+            this.description = data["description"];
+            this.valueType = data["valueType"];
+            if (data["supportedOperators"] && data["supportedOperators"].constructor === Array) {
+                this.supportedOperators = [] as any;
+                for (let item of data["supportedOperators"])
+                    this.supportedOperators!.push(item);
+            }
+            this.inputType = data["inputType"];
+            this.optionsEndpoint = data["optionsEndpoint"];
+            if (data["parameters"]) {
+                this.parameters = {} as any;
+                for (let key in data["parameters"]) {
+                    if (data["parameters"].hasOwnProperty(key))
+                        this.parameters![key] = data["parameters"][key];
+                }
+            }
+        }
+    }
+
+    static fromJS(data: any): FilterTypeMetadataDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new FilterTypeMetadataDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["type"] = this.type;
+        data["displayName"] = this.displayName;
+        data["description"] = this.description;
+        data["valueType"] = this.valueType;
+        if (this.supportedOperators && this.supportedOperators.constructor === Array) {
+            data["supportedOperators"] = [];
+            for (let item of this.supportedOperators)
+                data["supportedOperators"].push(item);
+        }
+        data["inputType"] = this.inputType;
+        data["optionsEndpoint"] = this.optionsEndpoint;
+        if (this.parameters) {
+            data["parameters"] = {};
+            for (let key in this.parameters) {
+                if (this.parameters.hasOwnProperty(key))
+                    data["parameters"][key] = this.parameters[key];
+            }
+        }
+        return data; 
+    }
+}
+
+export interface IFilterTypeMetadataDto {
+    type: string | undefined;
+    displayName: string | undefined;
+    description: string | undefined;
+    valueType: string | undefined;
+    supportedOperators: string[] | undefined;
+    inputType: string | undefined;
+    optionsEndpoint: string | undefined;
+    parameters: { [key: string] : any; } | undefined;
+}
+
+
+
+
+
+export interface IKvEnumEmailAccountSettingType {
+    _1: string | undefined;
+    _2: string | undefined;
+    _3: string | undefined;
+    _4: string | undefined;
+    _5: string | undefined;
+    _6: string | undefined;
+    _7: string | undefined;
+}
+
+
+
+
+
+export enum FilterOperator {
+    Equals = 0, 
+    NotEquals = 1, 
+    GreaterThan = 2, 
+    LessThan = 3, 
+    GreaterThanOrEqual = 4, 
+    LessThanOrEqual = 5, 
+    Contains = 6, 
+    StartsWith = 7, 
+    EndsWith = 8, 
+    In = 9, 
+    NotIn = 10, 
+    Is = 11, 
+    IsNot = 12, 
+    MoreThan = 13, 
+}
+
+
+
+
+
+export class KvFilterOperator implements IKvFilterOperator {
+    _0!: string | undefined;
+    _1!: string | undefined;
+    _2!: string | undefined;
+    _3!: string | undefined;
+    _4!: string | undefined;
+    _5!: string | undefined;
+    _6!: string | undefined;
+    _7!: string | undefined;
+    _8!: string | undefined;
+    _9!: string | undefined;
+    _10!: string | undefined;
+    _11!: string | undefined;
+    _12!: string | undefined;
+    _13!: string | undefined;
+
+    constructor(data?: IKvFilterOperator) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+        if (!data) {
+            this._0 = "Equals";
+            this._1 = "NotEquals";
+            this._2 = "GreaterThan";
+            this._3 = "LessThan";
+            this._4 = "GreaterThanOrEqual";
+            this._5 = "LessThanOrEqual";
+            this._6 = "Contains";
+            this._7 = "StartsWith";
+            this._8 = "EndsWith";
+            this._9 = "In";
+            this._10 = "NotIn";
+            this._11 = "Is";
+            this._12 = "IsNot";
+            this._13 = "MoreThan";
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this._0 = data["0"] !== undefined ? data["0"] : "Equals";
+            this._1 = data["1"] !== undefined ? data["1"] : "NotEquals";
+            this._2 = data["2"] !== undefined ? data["2"] : "GreaterThan";
+            this._3 = data["3"] !== undefined ? data["3"] : "LessThan";
+            this._4 = data["4"] !== undefined ? data["4"] : "GreaterThanOrEqual";
+            this._5 = data["5"] !== undefined ? data["5"] : "LessThanOrEqual";
+            this._6 = data["6"] !== undefined ? data["6"] : "Contains";
+            this._7 = data["7"] !== undefined ? data["7"] : "StartsWith";
+            this._8 = data["8"] !== undefined ? data["8"] : "EndsWith";
+            this._9 = data["9"] !== undefined ? data["9"] : "In";
+            this._10 = data["10"] !== undefined ? data["10"] : "NotIn";
+            this._11 = data["11"] !== undefined ? data["11"] : "Is";
+            this._12 = data["12"] !== undefined ? data["12"] : "IsNot";
+            this._13 = data["13"] !== undefined ? data["13"] : "MoreThan";
+        }
+    }
+
+    static fromJS(data: any): KvFilterOperator {
+        data = typeof data === 'object' ? data : {};
+        let result = new KvFilterOperator();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["0"] = this._0;
+        data["1"] = this._1;
+        data["2"] = this._2;
+        data["3"] = this._3;
+        data["4"] = this._4;
+        data["5"] = this._5;
+        data["6"] = this._6;
+        data["7"] = this._7;
+        data["8"] = this._8;
+        data["9"] = this._9;
+        data["10"] = this._10;
+        data["11"] = this._11;
+        data["12"] = this._12;
+        data["13"] = this._13;
+        return data; 
+    }
+}
+
+export interface IKvFilterOperator {
+    _0: string | undefined;
+    _1: string | undefined;
+    _2: string | undefined;
+    _3: string | undefined;
+    _4: string | undefined;
+    _5: string | undefined;
+    _6: string | undefined;
+    _7: string | undefined;
+    _8: string | undefined;
+    _9: string | undefined;
+    _10: string | undefined;
+    _11: string | undefined;
+    _12: string | undefined;
+    _13: string | undefined;
+}
+
+
+
+
+
+export class ConvertToIANATimezoneInput implements IConvertToIANATimezoneInput {
+    windowsTimezoneId!: string | undefined;
+
+    constructor(data?: IConvertToIANATimezoneInput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.windowsTimezoneId = data["windowsTimezoneId"];
+        }
+    }
+
+    static fromJS(data: any): ConvertToIANATimezoneInput {
+        data = typeof data === 'object' ? data : {};
+        let result = new ConvertToIANATimezoneInput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["windowsTimezoneId"] = this.windowsTimezoneId;
+        return data; 
+    }
+}
+
+export interface IConvertToIANATimezoneInput {
+    windowsTimezoneId: string | undefined;
+}
+
+
+
+
+
+export class ConvertToIANATimezoneOutput implements IConvertToIANATimezoneOutput {
+    windowsTimezoneId!: string | undefined;
+    ianaTimezoneId!: string | undefined;
+    success!: boolean | undefined;
+    errorMessage!: string | undefined;
+
+    constructor(data?: IConvertToIANATimezoneOutput) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.windowsTimezoneId = data["windowsTimezoneId"];
+            this.ianaTimezoneId = data["ianaTimezoneId"];
+            this.success = data["success"];
+            this.errorMessage = data["errorMessage"];
+        }
+    }
+
+    static fromJS(data: any): ConvertToIANATimezoneOutput {
+        data = typeof data === 'object' ? data : {};
+        let result = new ConvertToIANATimezoneOutput();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["windowsTimezoneId"] = this.windowsTimezoneId;
+        data["ianaTimezoneId"] = this.ianaTimezoneId;
+        data["success"] = this.success;
+        data["errorMessage"] = this.errorMessage;
+        return data; 
+    }
+}
+
+export interface IConvertToIANATimezoneOutput {
+    windowsTimezoneId: string | undefined;
+    ianaTimezoneId: string | undefined;
+    success: boolean | undefined;
+    errorMessage: string | undefined;
+}
+
+
+
+
+
+export class PagedResultDtoOfEmailTemplateDto implements IPagedResultDtoOfEmailTemplateDto {
+    totalCount!: number | undefined;
+    items!: EmailTemplateDto[] | undefined;
+
+    constructor(data?: IPagedResultDtoOfEmailTemplateDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.totalCount = data["totalCount"];
+            if (data["items"] && data["items"].constructor === Array) {
+                this.items = [] as any;
+                for (let item of data["items"])
+                    this.items!.push(EmailTemplateDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): PagedResultDtoOfEmailTemplateDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new PagedResultDtoOfEmailTemplateDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["totalCount"] = this.totalCount;
+        if (this.items && this.items.constructor === Array) {
+            data["items"] = [];
+            for (let item of this.items)
+                data["items"].push(item.toJSON());
+        }
+        return data; 
+    }
+}
+
+export interface IPagedResultDtoOfEmailTemplateDto {
+    totalCount: number | undefined;
+    items: EmailTemplateDto[] | undefined;
 }
