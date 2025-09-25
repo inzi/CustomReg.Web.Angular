@@ -12,14 +12,26 @@
                     </button>
                 </div>
                 
-                <div class="modal-body">
+                <!--<div class="modal-body">
                     <div class="row" *ngIf="active">
                         <div class="col-md-12">
                             <!-- TODO: app-recipient-filter component needs to be created -->
-                            <div class="alert alert-info">
+                            <!--<div class="alert alert-info">
                                 <p>Filter configuration component is not yet implemented.</p>
                                 <p>Filter Configuration: {{ filterConfiguration | json }}</p>
                             </div>
+                        </div>
+                    </div>
+                </div>-->
+
+                <div class="modal-body">
+                    <div class="row" *ngIf="active">
+                        <div class="col-md-12">
+                            <app-recipient-filter
+                                [filterConfiguration]="filterConfiguration"
+                                [eventId]="eventId"
+                                (filterChanged)="onFilterChanged($event)">
+                            </app-recipient-filter>
                         </div>
                     </div>
                 </div>

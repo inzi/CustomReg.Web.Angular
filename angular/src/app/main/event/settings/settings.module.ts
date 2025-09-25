@@ -53,10 +53,12 @@ import { ProductSummaryComponent } from './emails/product-summary/product-summar
 import { IntegrationSettingsComponent } from '@app/main/event/settings/integration/integration.component';
 import { EmailCampaignComponent } from '@app/main/event/settings/email-campaigns/email-campaigns.component';
 import { RecipientFilterModalComponent } from '@app/main/event/texting/recipient-filter-modal/recipient-filter-modal.component';
+import { RecipientFilterComponent } from '@app/main/event/texting/recipient-filter/recipient-filter.component';
 import { FileUploadModule } from 'primeng/fileupload';
 import { EditorModule } from 'primeng/editor';
 import { ChipsModule } from 'primeng/chips';
 import { AutoCompleteModule } from 'primeng/autocomplete';
+import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
 
 @NgModule({
     imports: [
@@ -83,7 +85,8 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
         EditorModule,
         AngJsoneditorModule,
         ChipsModule,
-        AutoCompleteModule
+        AutoCompleteModule,
+        ServiceProxyModule
     ],
     declarations: [
         GeneralSettingsComponent,
@@ -113,6 +116,7 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
         IntegrationSettingsComponent,
         EmailCampaignComponent,
         RecipientFilterModalComponent,
+        RecipientFilterComponent,
     ]
 })
 export class SettingsModule { }

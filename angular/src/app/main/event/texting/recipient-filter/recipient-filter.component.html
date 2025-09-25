@@ -1,0 +1,237 @@
+<div class="recipient-filter">
+    <div class="form-group">
+        <label class="d-block">{{"FilterLogic" | localize}}:</label>
+        <div class="kt-radio-inline">
+            <label class="kt-radio">
+                <input 
+                    type="radio" 
+                    name="filterLogicType" 
+                    [(ngModel)]="filterConfiguration.logicType" 
+                    [value]="0" 
+                    (change)="onConditionChange()">
+                {{"AllConditionsMustMatch" | localize}} (AND)
+                <span></span>
+            </label>
+            <label class="kt-radio ml-4">
+                <input 
+                    type="radio" 
+                    name="filterLogicType" 
+                    [(ngModel)]="filterConfiguration.logicType" 
+                    [value]="1" 
+                    (change)="onConditionChange()">
+                {{"AnyConditionCanMatch" | localize}} (OR)
+                <span></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="filter-conditions">
+        <div class="condition-row mb-3" *ngFor="let condition of filterConfiguration.conditions; let i = index">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-2">
+                    <label class="d-block d-md-none">{{"Field" | localize}}</label>
+                    <select class="form-control" [(ngModel)]="condition.filterType" (change)="onFilterTypeChange(condition)">
+                        <option value="">{{"SelectField" | localize}}</option>
+                        <option *ngFor="let type of availableFilterTypes" [value]="type.type">
+                            {{type.displayName}}
+                        </option>
+                    </select>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-2">
+                    <label class="d-block d-md-none">{{"Operator" | localize}}</label>
+                    <select class="form-control" [(ngModel)]="condition.operator" (change)="onOperatorChange(condition)">
+                        <option value="">{{"SelectOperator" | localize}}</option>
+                        <option *ngFor="let op of getAvailableOperators(condition)" [value]="op">
+                            {{getOperatorDisplayText(op)}}
+                        </option>
+                    </select>
+                </div>
+                
+                <div class="col-lg-4 col-md-9 mb-2">
+                    <label class="d-block d-md-none">{{"Value" | localize}}</label>
+                    
+                    <!-- Demographics filter - special handling -->
+                    <div *ngIf="condition.filterType === 'Demographics'">
+                        <!-- Question selector -->
+                        <select class="form-control mb-2" 
+                                [(ngModel)]="condition.parameters.QuestionId"
+                                (change)="onDemographicQuestionChange(condition)">
+                            <option value="">{{"SelectQuestion" | localize}}</option>
+                            <option *ngFor="let demo of getDemographicOptions()" [value]="demo.questionId">
+                                {{demo.questionText}}
+                            </option>
+                        </select>
+                        
+                        <!-- Answer value - dropdown if Contains operator not selected -->
+                        <select class="form-control" 
+                                [(ngModel)]="condition.value" 
+                                (change)="onConditionChange()"
+                                *ngIf="getQuestionId(condition) && condition.operator !== 'Contains'">
+                            <option value="">{{"SelectAnswer" | localize}}</option>
+                            <option *ngFor="let option of getDemographicQuestionOptions(getQuestionId(condition))" 
+                                    [value]="option.value">
+                                {{option.label}}
+                            </option>
+                        </select>
+                        
+                        <!-- Text input for Contains operator -->
+                        <input type="text" class="form-control" 
+                               [(ngModel)]="condition.value" 
+                               (change)="onConditionChange()"
+                               placeholder="{{'EnterValue' | localize}}"
+                               *ngIf="getQuestionId(condition) && condition.operator === 'Contains'">
+                    </div>
+                    
+                    <!-- Package filter - dropdown or text input based on operator -->
+                    <div *ngIf="condition.filterType === 'Package' && needsValueInput(condition)">
+                        <select class="form-control" 
+                                [(ngModel)]="condition.value" 
+                                (change)="onConditionChange()"
+                                *ngIf="condition.operator !== 'Contains'">
+                            <option value="">{{"SelectValue" | localize}}</option>
+                            <option *ngFor="let option of getFilterOptions(condition.filterType)" [value]="option.value">
+                                {{option.label}}
+                            </option>
+                        </select>
+                        
+                        <input type="text" class="form-control" 
+                               [(ngModel)]="condition.value" 
+                               (change)="onConditionChange()"
+                               placeholder="{{'EnterValue' | localize}}"
+                               *ngIf="condition.operator === 'Contains'">
+                    </div>
+                    
+                    <!-- Boolean filters (BalanceDue, BoothStaff) -->
+                    <div class="kt-radio-inline" *ngIf="(condition.filterType === 'BalanceDue' || condition.filterType === 'BoothStaff') && needsValueInput(condition)">
+                        <label class="kt-radio">
+                            <input 
+                                type="radio" 
+                                [name]="'boolValue_' + i" 
+                                [(ngModel)]="condition.value" 
+                                value="true" 
+                                (change)="onConditionChange()">
+                            {{"Yes" | localize}}
+                            <span></span>
+                        </label>
+                        <label class="kt-radio ml-3">
+                            <input 
+                                type="radio" 
+                                [name]="'boolValue_' + i" 
+                                [(ngModel)]="condition.value" 
+                                value="false" 
+                                (change)="onConditionChange()">
+                            {{"No" | localize}}
+                            <span></span>
+                        </label>
+                    </div>
+                    
+                    <!-- Dropdown for other filters with options -->
+                    <select class="form-control" 
+                            [(ngModel)]="condition.value" 
+                            (change)="onConditionChange()"
+                            *ngIf="needsValueInput(condition) && condition.filterType !== 'Demographics' && condition.filterType !== 'Package' && condition.filterType !== 'BalanceDue' && condition.filterType !== 'BoothStaff' && getFilterOptions(condition.filterType).length > 0">
+                        <option value="">{{"SelectValue" | localize}}</option>
+                        <option *ngFor="let option of getFilterOptions(condition.filterType)" [value]="option.value">
+                            {{option.label}}
+                        </option>
+                    </select>
+                    
+                    <!-- Text input for filters without options -->
+                    <input type="text" class="form-control" 
+                           [(ngModel)]="condition.value" 
+                           (change)="onConditionChange()"
+                           placeholder="{{'EnterValue' | localize}}"
+                           *ngIf="needsValueInput(condition) && condition.filterType !== 'Demographics' && condition.filterType !== 'Package' && condition.filterType !== 'BalanceDue' && condition.filterType !== 'BoothStaff' && getFilterOptions(condition.filterType).length === 0">
+                    
+                    <!-- No input needed for IsEmpty/IsNotEmpty operators -->
+                    <span class="text-muted" *ngIf="!needsValueInput(condition)">
+                        <i class="fa fa-info-circle"></i> {{"NoValueNeeded" | localize}}
+                    </span>
+                </div>
+                
+                <div class="col-lg-2 col-md-3 mb-2">
+                    <button 
+                        type="button" 
+                        class="btn btn-sm btn-danger"
+                        (click)="removeCondition(i)"
+                        title="{{'RemoveCondition' | localize}}">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <button 
+            type="button" 
+            class="btn btn-primary btn-sm"
+            (click)="addCondition()">
+            <i class="fa fa-plus mr-1"></i> {{"AddCondition" | localize}}
+        </button>
+        
+        <button 
+            type="button" 
+            class="btn btn-secondary btn-sm ml-2"
+            *ngIf="filterConfiguration.conditions && filterConfiguration.conditions.length > 0"
+            (click)="clearAllFilters()">
+            <i class="fa fa-times mr-1"></i> {{"ClearAll" | localize}}
+        </button>
+        
+        <button 
+            type="button" 
+            class="btn btn-success btn-sm ml-2"
+            *ngIf="filterConfiguration.conditions && filterConfiguration.conditions.length > 0"
+            (click)="testFilter()"
+            [disabled]="!isFilterValid() || testing">
+            <i class="fa fa-flask mr-1" *ngIf="!testing"></i>
+            <i class="fa fa-spinner fa-spin mr-1" *ngIf="testing"></i>
+            {{"TestFilter" | localize}}
+        </button>
+    </div>
+
+    <div class="alert alert-info mt-3" *ngIf="!filterConfiguration.conditions || filterConfiguration.conditions.length === 0">
+        <div class="d-flex align-items-center">
+            <i class="fa fa-info-circle mr-2"></i>
+            <span>{{"NoFiltersApplied" | localize}}</span>
+        </div>
+    </div>
+    
+    <!-- Test Results -->
+    <div class="test-results mt-3" *ngIf="testResults">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fa fa-users mr-2"></i>
+                    {{"TestResults" | localize}}
+                    <button type="button" class="close" (click)="closeTestResults()" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-3">
+                    <strong>{{"TotalMatchingRecipients" | localize}}:</strong> 
+                    <span class="badge badge-primary ml-2">{{testResults.totalCount}}</span>
+                </p>
+                
+                <div *ngIf="testResults.recipients && testResults.recipients.length > 0">
+                    <p class="mb-2"><strong>{{"SampleRecipients" | localize}}:</strong></p>
+                    <ul class="list-unstyled">
+                        <li *ngFor="let recipient of testResults.recipients" class="mb-1">
+                            <i class="fa fa-user text-muted mr-2"></i>
+                            {{recipient.firstName}} {{recipient.lastName}}
+                            <span class="text-muted ml-2">({{recipient.emailAddress}})</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div *ngIf="testResults.totalCount === 0" class="alert alert-warning mb-0">
+                    <i class="fa fa-exclamation-triangle mr-2"></i>
+                    {{"NoRecipientsMatchFilter" | localize}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

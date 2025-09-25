@@ -1,0 +1,99 @@
+.recipient-filter {
+    padding: 0;
+}
+
+.filter-conditions {
+    margin-top: 20px;
+}
+
+.condition-row {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.condition-row:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-sm {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+/* Use default alert styling from theme */
+
+/* Allow form controls to use default height */
+select.form-control, input.form-control {
+    min-width: 0;
+}
+
+/* Ensure select text is visible */
+select.form-control {
+    height: auto !important;
+    min-height: calc(1.5em + 0.75rem + 2px);
+    padding: 0.375rem 1.75rem 0.375rem 0.75rem;
+    line-height: 1.5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+    .condition-row .row {
+        margin-left: -5px;
+        margin-right: -5px;
+    }
+    
+    .condition-row .row > div {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+}
+
+@media (max-width: 767px) {
+    label {
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .kt-radio-inline {
+        display: block;
+    }
+    
+    .kt-radio-inline .kt-radio {
+        display: block;
+        margin-left: 0 !important;
+        margin-bottom: 10px;
+    }
+}
+
+/* Remove custom radio styling - use theme defaults */
+
+/* Test results styling */
+.test-results .card {
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.test-results .card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    padding: 0.75rem 1rem;
+}
+
+.test-results .card-title {
+    color: #495057;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.test-results .close {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.test-results .badge-primary {
+    font-size: 1rem;
+    padding: 0.375rem 0.75rem;
+}
