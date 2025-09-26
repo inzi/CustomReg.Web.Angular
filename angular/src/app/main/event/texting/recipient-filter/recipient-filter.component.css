@@ -9,8 +9,8 @@
 .condition-row {
     margin-bottom: 15px;
     padding: 10px;
-    background: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background: var(--kt-bg-color);
+    border: 1px solid var(--kt-border-color);
     border-radius: 4px;
 }
 
@@ -30,8 +30,8 @@ select.form-control, input.form-control {
     min-width: 0;
 }
 
-/* Ensure select text is visible */
-select.form-control {
+/* Ensure select text is visible and input fields match height */
+select.form-control, input.form-control {
     height: auto !important;
     min-height: calc(1.5em + 0.75rem + 2px);
     padding: 0.375rem 1.75rem 0.375rem 0.75rem;
@@ -57,14 +57,16 @@ select.form-control {
         margin-bottom: 0.25rem;
     }
     
+    /* Keep radio buttons inline */
     .kt-radio-inline {
-        display: block;
+        display: flex;
+        flex-wrap: wrap;
     }
     
     .kt-radio-inline .kt-radio {
-        display: block;
-        margin-left: 0 !important;
-        margin-bottom: 10px;
+        display: inline-block;
+        margin-right: 15px;
+        margin-bottom: 5px;
     }
 }
 
@@ -86,6 +88,36 @@ select.form-control {
     color: #495057;
     font-size: 1rem;
     font-weight: 500;
+}
+
+/* Dark theme support for test results */
+[data-theme="dark"] .test-results .card {
+    border: 1px solid var(--kt-border-color, #495057);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .test-results .card-header {
+    background-color: rgba(129, 129, 129, 0.016);
+    border-bottom: 1px solid var(--kt-border-color, #495057);
+}
+
+[data-theme="dark"] .test-results .card-title {
+    color: #ffffff;
+}
+
+/* Alternative dark theme selector for test results */
+body.dark-mode .test-results .card {
+    border: 1px solid #495057;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .test-results .card-header {
+    background-color: rgba(129, 129, 129, 0.016);
+    border-bottom: 1px solid #495057;
+}
+
+body.dark-mode .test-results .card-title {
+    color: #ffffff;
 }
 
 .test-results .close {
