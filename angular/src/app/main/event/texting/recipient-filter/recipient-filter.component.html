@@ -193,7 +193,8 @@
                         type="button" 
                         class="btn btn-sm btn-danger"
                         (click)="removeCondition(i)"
-                        title="{{'RemoveCondition' | localize}}">
+                        [tooltip]="'RemoveCondition' | localize"
+                        container="body">
                         <i class="fa fa-trash"></i>
                     </button>
                 </div>
