@@ -21,7 +21,7 @@ import { EntranceReportComponent } from './entrance-report.component';
             {
                 path: '',
                 component: EntranceReportComponent,
-                data: { permission: 'Pages.Tenant.Event.MobileApp' }
+                data: { permission: 'Pages.Tenant.Event.TrafficScanning.Entrance' }
             }
         ]),
         WjGridModule,

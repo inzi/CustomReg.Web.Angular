@@ -21,7 +21,7 @@ import { TrafficReportComponent } from './traffic-report.component';
             {
                 path: '',
                 component: TrafficReportComponent,
-                data: { permission: 'Pages.Tenant.Event.MobileApp' }
+                data: { permission: 'Pages.Tenant.Event.TrafficScanning.Traffic' }
             }
         ]),
         WjGridModule,

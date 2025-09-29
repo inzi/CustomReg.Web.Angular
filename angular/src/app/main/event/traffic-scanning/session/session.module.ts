@@ -21,7 +21,7 @@ import { SessionReportComponent } from './session-report.component';
             {
                 path: '',
                 component: SessionReportComponent,
-                data: { permission: 'Pages.Tenant.Event.MobileApp' }
+                data: { permission: 'Pages.Tenant.Event.TrafficScanning.Session' }
             }
         ]),
         WjGridModule,
