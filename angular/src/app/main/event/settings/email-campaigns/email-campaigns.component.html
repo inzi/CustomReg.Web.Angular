@@ -65,7 +65,7 @@
                                         <button *ngIf="isEditMode" (click)="saveCampaign()" [disabled]="saving || !isNameValid()" class="btn btn-success mr-2">
                                             <i class="fa fa-save"></i> {{ 'Save' | localize }}
                                         </button>
-                                        <button *ngIf="isEditMode" (click)="cancelEdit()" class="btn btn-light">
+                                        <button *ngIf="isEditMode" (click)="cancelEdit()" class="btn btn-secondary">
                                             {{ 'Cancel' | localize }}
                                         </button>
                                     </div>
@@ -379,7 +379,7 @@
                                                 <button (click)="saveSchedule()" [disabled]="!isScheduleNameValid()" class="btn btn-success mr-2">
                                                     <i class="fa fa-save"></i> {{ 'Save' | localize }}
                                                 </button>
-                                                <button (click)="cancelAddSchedule()" class="btn btn-light">
+                                                <button (click)="cancelAddSchedule()" class="btn btn-secondary">
                                                     {{ 'Cancel' | localize }}
                                                 </button>
                                             </div>
@@ -410,7 +410,8 @@
                                             <div class="form-group mb-8">
                                                 <label for="editScheduleDescription">{{ 'Description' | localize }}</label>
                                                 <textarea id="editScheduleDescription" class="form-control w-100" rows="2"
-                                                          [(ngModel)]="editingSchedule.description" name="editScheduleDescription"></textarea>
+                                                          [(ngModel)]="editingSchedule.description" name="editScheduleDescription">
+                                                </textarea>
                                             </div>
 
                                             <!-- Custom Email Template dropdown for Announcement campaign type -->
@@ -422,7 +423,9 @@
                                                             #editEmailTemplateField="ngModel"
                                                             (mouseleave)="showTemplateValidation = true"
                                                             [ngClass]="{'is-invalid': editEmailTemplateField.invalid && showTemplateValidation, 'is-valid': editEmailTemplateField.valid && showTemplateValidation}">
-                                                        <option [ngValue]="null">{{ 'SelectEmailTemplate' | localize }}</option>
+                                                        <option [ngValue]="null">
+                                                            {{ 'SelectEmailTemplate' | localize }}
+                                                        </option>
                                                         <option *ngFor="let template of customEmailTemplates" [ngValue]="template.id">
                                                             {{ template.name }}
                                                         </option>
@@ -513,9 +516,10 @@
 
                                             <div class="text-right mt-3">
                                                 <button (click)="updateSchedule()" [disabled]="!isScheduleNameValid()" class="btn btn-success mr-2">
-                                                    <i class="fa fa-save"></i> {{ 'Save' | localize }}
+                                                    <i class="fa fa-save"></i> 
+                                                    {{ 'Save' | localize }}
                                                 </button>
-                                                <button (click)="cancelEditSchedule()" class="btn btn-light">
+                                                <button (click)="cancelEditSchedule()" class="btn btn-secondary">
                                                     {{ 'Cancel' | localize }}
                                                 </button>
                                             </div>
