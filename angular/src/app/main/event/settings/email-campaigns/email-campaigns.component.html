@@ -274,7 +274,8 @@
                                             <div class="form-group mb-8">
                                                 <label for="scheduleDescription">{{ 'Description' | localize }}</label>
                                                 <textarea id="scheduleDescription" class="form-control w-100" rows="2"
-                                                          [(ngModel)]="newSchedule.description" name="scheduleDescription"></textarea>
+                                                          [(ngModel)]="newSchedule.description" name="scheduleDescription">
+                                                </textarea>
                                             </div>
                                             
                                             <!-- Custom Email Template dropdown for Announcement campaign type -->
@@ -377,7 +378,8 @@
 
                                             <div class="text-right mt-3">
                                                 <button (click)="saveSchedule()" [disabled]="!isScheduleNameValid()" class="btn btn-success mr-2">
-                                                    <i class="fa fa-save"></i> {{ 'Save' | localize }}
+                                                    <i class="fa fa-save"></i> 
+                                                    {{ 'Save' | localize }}
                                                 </button>
                                                 <button (click)="cancelAddSchedule()" class="btn btn-secondary">
                                                     {{ 'Cancel' | localize }}
@@ -571,10 +573,10 @@
                                                 </td>
                                                 <td *ngIf="!readonly && isEditMode" style="width: 100px">
                                                     <div class="d-flex" *ngIf="!isEditingSchedule">
-                                                        <button (click)="editSchedule(schedule)" class="btn btn-sm btn-icon btn-light-primary mr-1" title="{{ 'Edit' | localize }}">
+                                                        <button (click)="editSchedule(schedule)" class="btn btn-sm btn-icon btn-light-primary mr-1" [tooltip]="'Edit' | localize" container="body">
                                                             <i class="fa fa-edit"></i>
                                                         </button>
-                                                        <button (click)="deleteSchedule(schedule)" class="btn btn-sm btn-icon btn-light-danger" title="{{ 'Delete' | localize }}">
+                                                        <button (click)="deleteSchedule(schedule)" class="btn btn-sm btn-icon btn-light-danger" [tooltip]="'Delete' | localize" container="body">
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </div>
