@@ -993,4 +993,15 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
         return this.isGranted('Pages.Tenant.Event.TrafficScanning.Zones.Edit');
     }
     
-} 
+    // Check if user has permission to create zones
+    canCreateZones(): boolean {
+        return this.isGranted('Pages.Tenant.Event.TrafficScanning.Zones.Create');
+    }
+    
+    // Check if user can see the zone form (either create new or edit existing)
+    canAccessZoneForm(): boolean {
+        // Show form if user can create zones OR if they're editing and have edit permission
+        return this.canCreateZones() || (this.editingZoneId && this.canEditZones());
+    }
+     
+}
