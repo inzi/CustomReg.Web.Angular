@@ -93,6 +93,10 @@
                                                 <i class="fa fa-qrcode"></i>
                                                 Setup
                                             </button>
+                                            <button *ngIf="canDeleteZones()" class="btn btn-sm btn-danger mr-2" (click)="deleteZone(zone)">
+                                                <i class="fa fa-trash"></i>
+                                                Delete
+                                            </button>
                                         </div>
                                     </div>
                                     <div class="card-body"

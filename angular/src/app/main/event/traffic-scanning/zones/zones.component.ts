@@ -1003,5 +1003,62 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
         // Show form if user can create zones OR if they're editing and have edit permission
         return this.canCreateZones() || (this.editingZoneId && this.canEditZones());
     }
+    
+    // Check if user has permission to delete zones
+    canDeleteZones(): boolean {
+        return this.isGranted('Pages.Tenant.Event.TrafficScanning.Zones.Delete');
+    }
+    
+    // Delete a zone
+    deleteZone(zone: ZoneDto): void {
+        if (!zone) return;
+        
+        this.message.confirm(
+            `Are you sure you want to delete the zone "${zone.name}"? This action cannot be undone.`,
+            'Confirm Delete Zone',
+            (result) => {
+                if (result) {
+                    // Set busy state
+                    abp.ui.setBusy();
+                    
+                    // Remove zone from the local array
+                    const index = this.zoneDefinition.zones.findIndex(z => z.name === zone.name);
+                    if (index !== -1) {
+                        this.zoneDefinition.zones.splice(index, 1);
+                    }
+                    
+                    // Create updated zone definition
+                    const updatedZoneDefinition = new ZoneDefinitionDto();
+                    updatedZoneDefinition.init({
+                        ...this.zoneDefinition,
+                        id: this.zoneDefinition.id,
+                        eventId: this.event.id.toString(),
+                        tenantId: this.appSession.tenantId.toString(),
+                        zones: this.zoneDefinition.zones
+                    });
+                    
+                    // Save to server
+                    this._zoneService.upsertZoneDataForEvent(updatedZoneDefinition).subscribe(
+                        () => {
+                            // Clear form if we were editing the deleted zone
+                            if (this.editingZoneId === zone.name) {
+                                this.editingZoneId = undefined;
+                                this.createForm();
+                            }
+                            
+                            this.notify.success(this.l('DeletedSuccessfully'));
+                        },
+                        error => {
+                            this.message.error('Failed to delete zone');
+                            console.error('Error deleting zone:', error);
+                        }
+                    ).add(() => {
+                        // Clear busy state
+                        abp.ui.clearBusy();
+                    });
+                }
+            }
+        );
+    }
      
 }
