@@ -83,7 +83,7 @@
                                             {{zone.name}}
                                         </h4>
                                         <div>
-                                            <button class="btn btn-sm btn-primary mr-2" (click)="editZone(zone)">
+                                            <button *ngIf="canEditZones()" class="btn btn-sm btn-primary mr-2" (click)="editZone(zone)">
                                                 <i class="fa fa-edit"></i>
                                                 Edit
                                             </button>

@@ -987,4 +987,10 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
         }
         this.showLeadRetrieval = !this.showLeadRetrieval;
     }
+
+    // Check if user has permission to edit zones
+    canEditZones(): boolean {
+        return this.isGranted('Pages.Tenant.Event.TrafficScanning.Zones.Edit');
+    }
+    
 } 
