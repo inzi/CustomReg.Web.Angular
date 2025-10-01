@@ -1,0 +1,20 @@
+/* Texting component styles */
+.alert-info {
+    background-color: #d1ecf1;
+    border-color: #bee5eb;
+    color: #0c5460;
+}
+
+.alert-info h4 {
+    color: #0c5460;
+    margin-bottom: 10px;
+}
+
+.alert-info ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.alert-info li {
+    margin-bottom: 5px;
+}

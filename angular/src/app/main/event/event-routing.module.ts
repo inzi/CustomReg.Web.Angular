@@ -53,6 +53,11 @@ import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-gr
                         data: { preload: true, permission: 'Pages.Tenant.Event.TrafficScanning.Session' }
                     },
                     {
+                        path: 'texting',
+                        loadChildren: () => import('./texting/texting.module').then(m => m.TextingModule),
+                        data: { preload: true }
+                    },
+                    {
                         path: 'settings',
                         loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule), //Lazy load
                         data: { preload: true, permission: 'Pages.Tenant.Event.Settings' }

@@ -285,6 +285,7 @@ export class AppNavigationService {
                     new AppMenuItem('EntranceReport', 'Pages.Tenant.Event.TrafficScanning.Entrance', 'flaticon-graph', '/app/main/event/' + event.id + '/traffic-scanning/entrance'),
                     new AppMenuItem('SessionReport', 'Pages.Tenant.Event.TrafficScanning.Session', 'flaticon-graph', '/app/main/event/' + event.id + '/traffic-scanning/content')
                 ]),
+                new AppMenuItem('Texting', '', 'la la-mobile', '/app/main/event/' + event.id + '/texting'),
                 new AppMenuItem('EventSettings', '', 'flaticon-cogwheel', '', [], [
                     new AppMenuItem('GeneralSettings', 'Pages.Tenant.Event.Settings.General', 'flaticon-tool-1', '/app/main/event/' + event.id + '/settings/general'),
                     new AppMenuItem('PaymentSettings', 'Pages.Tenant.Event.Settings.Payment', 'la la-credit-card', '/app/main/event/' + event.id + '/settings/payment'),
