@@ -1,21 +1,12 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>{{"Texting" | localize}}</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc">
-                {{getStepTitle()}} - {{"Step" | localize}} {{currentStep}} {{"of" | localize}} {{totalSteps}}
-            </span>
-        </div>
-    </div>
+    <sub-header [title]="'Texting' | localize" [description]="getStepTitle() + ' - ' + ('Step' | localize) + ' ' + currentStep + ' ' + ('of' | localize) + ' ' + totalSteps"></sub-header>
     
-    <app-timezone-modal #timezoneModal></app-timezone-modal>
+    <div class="content d-flex flex-column flex-column-fluid">
+        <div class="container-fluid">
+            <app-timezone-modal #timezoneModal></app-timezone-modal>
 
-    <div class="kt-content">
-        <div class="kt-portlet">
-            <div class="kt-portlet__head">
+            <div class="card">
+            <div class="card-header">
                 <div class="kt-portlet__head-label">
                     <h3 class="kt-portlet__head-title">
                         <span *ngIf="!editingCampaignId && !cloningCampaignId">{{"SMS Campaign Wizard" | localize}}</span>
@@ -23,7 +14,7 @@
                         <span *ngIf="cloningCampaignId">{{"Clone SMS Campaign" | localize}}</span>
                     </h3>
                 </div>
-                <div class="kt-portlet__head-toolbar" *ngIf="editingCampaignId || cloningCampaignId">
+                <div class="card-header-toolbar" *ngIf="editingCampaignId || cloningCampaignId">
                     <span class="badge badge-warning" *ngIf="editingCampaignId">
                         <i class="fa fa-edit"></i> {{"EditingMode" | localize}}
                     </span>
@@ -33,7 +24,7 @@
                 </div>
             </div>
             
-            <div class="kt-portlet__body">
+            <div class="card-body">
                 <!-- Progress Bar -->
                 <div class="progress mb-4" style="height: 30px;">
                     <div class="progress-bar" role="progressbar" 
@@ -107,14 +98,15 @@
                                 <small class="form-text text-muted mt-2">
                                     {{"SmsMessageHelp" | localize}}
                                     <br>
-                                    <i class="fa fa-info-circle"></i> {{"OptOutTextAutomaticallyAppended" | localize}}
+                                    <i class="fa fa-info-circle"></i> 
+                                    {{"OptOutTextAutomaticallyAppended" | localize}}
                                 </small>
                             </div>
                         </div>
                         
                         <div class="col-lg-4">
                             <!-- Placeholders -->
-                            <div class="card bg-light">
+                            <div class="card bg-light shadow-sm">
                                 <div class="card-header">
                                     <h6 class="mb-0">{{"AvailablePlaceholders" | localize}}</h6>
                                 </div>
@@ -134,7 +126,7 @@
                             </div>
                             
                             <!-- Preview -->
-                            <div class="card mt-3">
+                            <div class="card mt-3 shadow-sm">
                                 <div class="card-header">
                                     <h6 class="mb-0">{{"MessagePreview" | localize}}</h6>
                                 </div>
@@ -163,7 +155,7 @@
                     </div>
 
                     <!-- Filter Component -->
-                    <div class="card">
+                    <div class="card shadow-sm">
                         <div class="card-header">
                             <h5>{{"RecipientFilters" | localize}}</h5>
                         </div>
@@ -284,7 +276,7 @@
                     
                     <div class="row">
                         <div class="col-lg-8">
-                            <div class="card mb-4">
+                            <div class="card mb-4 shadow-sm">
                                 <div class="card-header">
                                     <h5>{{"CampaignSummary" | localize}}</h5>
                                 </div>
@@ -323,7 +315,7 @@
             </div>
             
             <!-- Navigation Buttons -->
-            <div class="kt-portlet__foot">
+            <div class="card-footer">
                 <div class="row">
                     <div class="col-lg-12">
                         <div class="float-right">
@@ -359,7 +351,7 @@
                         
                         <button 
                             type="button" 
-                            class="btn btn-default"
+                            class="btn btn-secondary"
                             (click)="editingCampaignId || cloningCampaignId ? cancelEdit() : resetWizard()">
                             {{"Cancel" | localize}}
                         </button>
@@ -370,14 +362,14 @@
         </div>
         
         <!-- SMS Campaigns -->
-        <div class="kt-portlet mt-4">
-            <div class="kt-portlet__head">
+        <div class="card mt-4">
+            <div class="card-header">
                 <div class="kt-portlet__head-label">
                     <h3 class="kt-portlet__head-title">
                         {{"SMS Campaigns" | localize}}
                     </h3>
                 </div>
-                <div class="kt-portlet__head-toolbar">
+                <div class="card-header-toolbar">
                     <div class="d-flex align-items-center justify-content-end">
                         <!-- Refresh Button (Icon Only) -->
                         <button type="button" 
@@ -389,42 +381,47 @@
                         </button>
                         
                         <!-- Auto Refresh Toggle -->
-                        <label class="kt-switch kt-switch--icon mr-2">
-                            <input type="checkbox" 
+                        <div class="form-check form-check-inline mr-3">
+                            <input class="form-check-input" type="checkbox" 
                                    [(ngModel)]="autoRefreshEnabled" 
-                                   (ngModelChange)="toggleAutoRefresh()">
-                            <span></span>
-                        </label>
-                        <span class="mr-3" style="white-space: nowrap;">{{"AutoRefresh" | localize}}</span>
+                                   (ngModelChange)="toggleAutoRefresh()"
+                                   id="autoRefresh">
+                            <label class="form-check-label" for="autoRefresh">
+                                {{"AutoRefresh" | localize}}
+                            </label>
+                        </div>
                         
                         <!-- Filter Input -->
                         <input type="text" 
-                               class="form-control form-control-sm mr-2" 
+                               class="form-control form-control-sm" 
                                style="width: 180px;"
                                [(ngModel)]="campaignFilterText"
                                (ngModelChange)="filterCampaigns()"
                                placeholder="{{'Filter' | localize}}">
                         <button type="button" 
-                                class="btn btn-sm btn-icon btn-outline-secondary mr-3"
+                                class="btn btn-secondary mr-3"
                                 [disabled]="!campaignFilterText"
                                 (click)="clearFilter()"
-                                title="{{'ClearFilter' | localize}}">
+                                title="{{'ClearFilter' | localize}}"
+                                style="height: 34px; width: 34px;">
                             <i class="fa fa-times"></i>
                         </button>
                         
                         <!-- Show Previous Campaigns Toggle -->
-                        <label class="kt-switch kt-switch--icon mr-2">
-                            <input type="checkbox" 
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="checkbox" 
                                    [(ngModel)]="showPreviousCampaigns" 
-                                   (ngModelChange)="loadUnsentCampaigns()">
-                            <span></span>
-                        </label>
-                        <span style="white-space: nowrap;">{{"ShowPrevious" | localize}}</span>
+                                   (ngModelChange)="loadUnsentCampaigns()"
+                                   id="showPrevious">
+                            <label class="form-check-label" for="showPrevious">
+                                {{"ShowPrevious" | localize}}
+                            </label>
+                        </div>
                     </div>
                 </div>
             </div>
             
-            <div class="kt-portlet__body">
+            <div class="card-body">
                 <!-- Loading State -->
                 <div *ngIf="loadingCampaigns" class="text-center p-4">
                     <i class="fa fa-spin fa-spinner fa-3x"></i>
