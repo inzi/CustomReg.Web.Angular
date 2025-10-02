@@ -6,8 +6,13 @@ import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
+import { ModalModule } from 'ngx-bootstrap/modal';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { TimepickerModule } from 'ngx-bootstrap/timepicker';
 
 import { TextingComponent } from './texting.component';
+import { TimezoneModalComponent } from './timezone-modal/timezone-modal.component';
+import { RecipientFilterSharedModule } from './shared/recipient-filter-shared.module';
 
 @NgModule({
     imports: [
@@ -23,8 +28,15 @@ import { TextingComponent } from './texting.component';
         AppCommonModule,
         SubheaderModule,
         UtilsModule,
-        ServiceProxyModule
+        ServiceProxyModule,
+        ModalModule.forRoot(),
+        BsDatepickerModule.forRoot(),
+        TimepickerModule.forRoot(),
+        RecipientFilterSharedModule
     ],
-    declarations: [TextingComponent]
+    declarations: [
+        TextingComponent,
+        TimezoneModalComponent
+    ]
 })
 export class TextingModule { }

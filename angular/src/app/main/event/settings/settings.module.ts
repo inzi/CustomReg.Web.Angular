@@ -53,7 +53,7 @@ import { ProductSummaryComponent } from './emails/product-summary/product-summar
 import { IntegrationSettingsComponent } from '@app/main/event/settings/integration/integration.component';
 import { EmailCampaignComponent } from '@app/main/event/settings/email-campaigns/email-campaigns.component';
 import { RecipientFilterModalComponent } from '@app/main/event/texting/recipient-filter-modal/recipient-filter-modal.component';
-import { RecipientFilterComponent } from '@app/main/event/texting/recipient-filter/recipient-filter.component';
+import { RecipientFilterSharedModule } from '@app/main/event/texting/shared/recipient-filter-shared.module';
 import { FileUploadModule } from 'primeng/fileupload';
 import { EditorModule } from 'primeng/editor';
 import { ChipsModule } from 'primeng/chips';
@@ -86,7 +86,8 @@ import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module
         AngJsoneditorModule,
         ChipsModule,
         AutoCompleteModule,
-        ServiceProxyModule
+        ServiceProxyModule,
+        RecipientFilterSharedModule
     ],
     declarations: [
         GeneralSettingsComponent,
@@ -116,7 +117,6 @@ import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module
         IntegrationSettingsComponent,
         EmailCampaignComponent,
         RecipientFilterModalComponent,
-        RecipientFilterComponent,
     ]
 })
 export class SettingsModule { }

@@ -1,0 +1,62 @@
+<div bsModal #timezoneModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" 
+     [config]="{backdrop: 'static', keyboard: false}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <span>{{"SetEventTimeZone" | localize}}</span>
+                </h4>
+                <button type="button" class="close" (click)="close()" [disabled]="saving" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <i class="fa fa-warning"></i>
+                    <strong>{{"Important" | localize}}:&nbsp;</strong> 
+                    {{"EventTimeZoneRequiredForSms" | localize}}
+                </div>
+
+                <div class="form-group">
+                    <label for="timezone">{{"SelectTimeZone" | localize}} <sup class="text-danger">*</sup></label>
+                    <select 
+                        id="timezone"
+                        class="form-control w-100" 
+                        [(ngModel)]="selectedTimezone"
+                        required
+                        [disabled]="loadingTimezones">
+                        <option value="" *ngIf="!loadingTimezones">
+                            {{"SelectTimeZone" | localize}}...
+                        </option>
+                        <option value="" *ngIf="loadingTimezones">
+                            {{"LoadingWithThreeDot" | localize}}
+                        </option>
+                        <option *ngFor="let tz of timezones" [value]="tz.value">
+                            {{tz.name}}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="alert alert-info">
+                    <i class="fa fa-info-circle"></i>
+                    {{"TimeZoneUsageInfo" | localize}}
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" (click)="close()" [disabled]="saving">
+                    {{"Cancel" | localize}}
+                </button>
+                <button type="button" class="btn btn-primary" (click)="save()" [disabled]="saving || !selectedTimezone">
+                    <span *ngIf="!saving">
+                        <i class="fa fa-save"></i> {{"Save" | localize}}
+                    </span>
+                    <span *ngIf="saving">
+                        <i class="fa fa-spinner fa-spin"></i> {{"SavingWithThreeDot" | localize}}
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

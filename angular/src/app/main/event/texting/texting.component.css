@@ -1,20 +1,313 @@
-/* Texting component styles */
-.alert-info {
-    background-color: #d1ecf1;
-    border-color: #bee5eb;
-    color: #0c5460;
+/* Phone Preview Styles */
+.phone-preview {
+    background: #f5f5f5;
+    border: 2px solid #333;
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 300px;
+    margin: 0 auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.alert-info h4 {
-    color: #0c5460;
+.phone-screen {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    min-height: 200px;
+}
+
+.sms-bubble {
+    background: #e3f2fd;
+    border-radius: 15px;
+    padding: 10px 15px;
     margin-bottom: 10px;
+    word-wrap: break-word;
+    font-size: 14px;
+    color: #333;
 }
 
-.alert-info ul {
-    margin-top: 10px;
-    padding-left: 20px;
+/* Progress Bar Customization */
+.progress {
+    background-color: #e9ecef;
 }
 
-.alert-info li {
-    margin-bottom: 5px;
+.progress-bar {
+    background-color: #28a745;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Message Preview in Summary */
+.message-preview {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Card Styles */
+.card {
+    margin-bottom: 20px;
+}
+
+/* Form Styles */
+.form-check-label {
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* Table Styles */
+.table-responsive {
+    margin-top: 15px;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+}
+
+/* Button States */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Loading States */
+.fa-spin {
+    animation: fa-spin 2s infinite linear;
+}
+
+/* Wizard Step Title */
+.m-portlet__head-text {
+    font-size: 1.2rem;
+    color: #575962;
+}
+
+/* SMS Textarea Styles */
+.sms-textarea {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Placeholder List Styles */
+.placeholder-list {
+    scrollbar-width: thin;
+    scrollbar-color: #888 #f1f1f1;
+}
+
+.placeholder-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.placeholder-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.placeholder-list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+
+.placeholder-list::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.placeholder-list button {
+    transition: all 0.2s ease;
+}
+
+.placeholder-list button:hover {
+    background-color: #e9ecef !important;
+    transform: translateX(2px);
+}
+
+.placeholder-list button code {
+    font-size: 12px;
+    color: #0056b3;
+}
+
+/* SMS Preview Bubble Enhanced */
+.sms-preview .phone-screen {
+    min-height: 100px;
+}
+
+.sms-preview .sms-bubble {
+    display: inline-block;
+    max-width: 80%;
+}
+
+/* Progress Bar for Character Count */
+.progress {
+    border-radius: 3px;
+}
+
+.progress-bar.bg-warning {
+    background-color: #ffc107 !important;
+}
+
+.progress-bar.bg-danger {
+    background-color: #dc3545 !important;
+}
+
+/* Use default card styling from theme */
+
+/* Layout Fixes */
+.kt-portlet__body {
+    overflow-x: hidden;
+}
+
+.kt-content {
+    padding: 25px;
+}
+
+/* Button Group Spacing */
+.kt-portlet__foot button {
+    margin-left: 5px;
+}
+
+.kt-portlet__foot button:first-child {
+    margin-left: 0;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .phone-preview {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .kt-portlet__foot button {
+        margin-bottom: 10px;
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    .placeholder-list {
+        max-height: 200px !important;
+    }
+    
+    .kt-content {
+        padding: 15px;
+    }
+}
+
+/* Filter Input Styles */
+.form-control.form-control-sm {
+    height: calc(1.5em + .5rem + 2px);
+    padding: .25rem .5rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+}
+
+.btn.btn-sm.btn-outline-secondary {
+    padding: .25rem .5rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+}
+
+.btn.btn-sm.btn-outline-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Opt-out Input Styles */
+.input-group-text.bg-light {
+    background-color: #f8f9fa !important;
+    border-color: #ced4da;
+}
+
+.form-control.bg-light[readonly] {
+    background-color: #f8f9fa !important;
+    color: #6c757d;
+    opacity: 0.9;
+}
+
+/* Sortable Column Styles */
+.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.sortable:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Toolbar Styles */
+.kt-portlet__head-toolbar {
+    min-width: 0;
+    flex: 1;
+}
+
+.kt-portlet__head-toolbar .d-flex {
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+/* Icon buttons */
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ensure toolbar items are aligned */
+.kt-portlet__head-toolbar .kt-switch {
+    margin-bottom: 0;
+}
+
+/* Refresh button animation */
+.fa-sync {
+    transition: transform 0.3s ease;
+}
+
+/* Keep portlet head aligned */
+.kt-portlet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Auto-refresh indicator */
+.kt-switch input[type="checkbox"]:checked + span::after {
+    background-color: #28a745;
+}
+
+/* Date and Time Input Spacing */
+.row .col-md-6 .form-group {
+    margin-bottom: 1rem;
+}
+
+.row .col-md-6:first-child {
+    padding-right: 15px;
+}
+
+.row .col-md-6:last-child {
+    padding-left: 15px;
+}
+
+@media (max-width: 768px) {
+    .row .col-md-6:first-child,
+    .row .col-md-6:last-child {
+        padding-left: 15px;
+        padding-right: 15px;
+        margin-bottom: 1rem;
+    }
 }

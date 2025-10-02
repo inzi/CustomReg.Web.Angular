@@ -1,0 +1,34 @@
+/* Remove custom modal styling - let the theme handle it */
+.alert {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+/* Ensure select dropdown follows theme styling */
+select.form-control {
+    min-height: calc(1.5em + 0.75rem + 2px);
+}
+
+/* Force full width for timezone select - override global modal styles */
+.modal-content select.form-control.w-100 {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Icon spacing */
+.alert i {
+    margin-right: 8px;
+}
+
+/* Button icon spacing */
+.btn i {
+    margin-right: 5px;
+}
