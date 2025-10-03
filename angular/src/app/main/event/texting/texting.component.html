@@ -376,7 +376,8 @@
                                 class="btn btn-sm btn-icon btn-primary mr-2"
                                 [disabled]="loadingCampaigns"
                                 (click)="refreshCampaigns()"
-                                title="{{'Refresh' | localize}}">
+                                [tooltip]="'Refresh' | localize"
+                                container="body">
                             <i class="fa fa-sync" [class.fa-spin]="loadingCampaigns"></i>
                         </button>
                         

@@ -9,6 +9,7 @@ import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module
 import { ModalModule } from 'ngx-bootstrap/modal';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { TimepickerModule } from 'ngx-bootstrap/timepicker';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
 
 import { TextingComponent } from './texting.component';
 import { TimezoneModalComponent } from './timezone-modal/timezone-modal.component';
@@ -32,6 +33,7 @@ import { RecipientFilterSharedModule } from './shared/recipient-filter-shared.mo
         ModalModule.forRoot(),
         BsDatepickerModule.forRoot(),
         TimepickerModule.forRoot(),
+        TooltipModule.forRoot(),
         RecipientFilterSharedModule
     ],
     declarations: [
