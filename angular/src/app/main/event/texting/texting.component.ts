@@ -120,6 +120,9 @@ export class TextingComponent extends AppComponentBase implements OnInit, OnDest
         // Validate event timezone on load
         this.validateEventTimezone();
         
+        // Initialize character count
+        this.onMessageChange();
+        
         // Load unsent campaigns
         this.loadUnsentCampaigns();
     }
@@ -181,8 +184,9 @@ export class TextingComponent extends AppComponentBase implements OnInit, OnDest
     // Message handling
     onMessageChange(): void {
         // Calculate total message length including opt-out text
+        // Always include the opt-out text and separator, even when message is empty
         const fullMessageLength = this.messageText.length + 
-            (this.messageText.length > 0 ? this.optOutSeparator.length : 0) + 
+            this.optOutSeparator.length + 
             this.optOutText.length;
         
         this.messageCharCount = fullMessageLength;
@@ -333,8 +337,7 @@ export class TextingComponent extends AppComponentBase implements OnInit, OnDest
     resetWizard(): void {
         this.currentStep = 1;
         this.messageText = '';
-        this.messageCharCount = 0;
-        this.messageSegments = 1;
+        this.onMessageChange(); // This will set the correct character count including opt-out text
         this.filterConfiguration = new SmsCampaignFilterDto();
         this.filterConfiguration.conditions = [];
         this.filterConfiguration.logicType = 0; // And
