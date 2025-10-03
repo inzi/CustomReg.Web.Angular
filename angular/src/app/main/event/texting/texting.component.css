@@ -46,6 +46,13 @@
     border-radius: 5px;
     white-space: pre-wrap;
     word-break: break-word;
+    color: #333;
+}
+
+/* Dark theme overrides for message preview */
+:host-context([data-theme=dark]) .message-preview {
+    background: #2c2d44;
+    color: #9899ac;
 }
 
 /* Card Styles */
