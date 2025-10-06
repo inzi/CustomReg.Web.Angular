@@ -28,6 +28,16 @@ select.form-control {
     margin-right: 8px;
 }
 
+/* Make warning icon inherit text color */
+.alert-warning i.fa-warning {
+    color: inherit;
+}
+
+/* Make info icon inherit text color */
+.alert-info i.fa-info-circle {
+    color: inherit;
+}
+
 /* Button icon spacing */
 .btn i {
     margin-right: 5px;

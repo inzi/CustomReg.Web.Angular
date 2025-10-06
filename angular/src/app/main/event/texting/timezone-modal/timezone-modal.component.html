@@ -4,10 +4,12 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">
-                    <span>{{"SetEventTimeZone" | localize}}</span>
+                    <span>
+                        {{"SetEventTimeZone" | localize}}
+                    </span>
                 </h4>
-                <button type="button" class="close" (click)="close()" [disabled]="saving" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                    <i class="fa fa-times fs-1"></i>
                 </button>
             </div>
             
@@ -19,23 +21,33 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="timezone">{{"SelectTimeZone" | localize}} <sup class="text-danger">*</sup></label>
-                    <select 
-                        id="timezone"
-                        class="form-control w-100" 
-                        [(ngModel)]="selectedTimezone"
-                        required
-                        [disabled]="loadingTimezones">
-                        <option value="" *ngIf="!loadingTimezones">
-                            {{"SelectTimeZone" | localize}}...
-                        </option>
-                        <option value="" *ngIf="loadingTimezones">
-                            {{"LoadingWithThreeDot" | localize}}
-                        </option>
-                        <option *ngFor="let tz of timezones" [value]="tz.value">
-                            {{tz.name}}
-                        </option>
-                    </select>
+                    <label for="timezone">
+                        {{"SelectTimeZone" | localize}} 
+                        <sup class="text-danger">
+                            *
+                        </sup>
+                    </label>
+                    <div class="position-relative">
+                        <select 
+                            id="timezone"
+                            class="form-control w-100" 
+                            [(ngModel)]="selectedTimezone"
+                            required
+                            [disabled]="loadingTimezones">
+                            <option value="" *ngIf="!loadingTimezones">
+                                {{"SelectTimeZone" | localize}}...
+                            </option>
+                            <option value="" *ngIf="loadingTimezones">
+                                {{"LoadingWithThreeDot" | localize}}
+                            </option>
+                            <option *ngFor="let tz of timezones" [value]="tz.value">
+                                {{tz.name}}
+                            </option>
+                        </select>
+                        <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                            <i class="la la-angle-down"></i>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="alert alert-info">
@@ -45,15 +57,17 @@
             </div>
             
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" (click)="close()" [disabled]="saving">
+                <button type="button" class="btn btn-secondary" (click)="close()" [disabled]="saving">
                     {{"Cancel" | localize}}
                 </button>
                 <button type="button" class="btn btn-primary" (click)="save()" [disabled]="saving || !selectedTimezone">
                     <span *ngIf="!saving">
-                        <i class="fa fa-save"></i> {{"Save" | localize}}
+                        <i class="fa fa-save"></i> 
+                        {{"Save" | localize}}
                     </span>
                     <span *ngIf="saving">
-                        <i class="fa fa-spinner fa-spin"></i> {{"SavingWithThreeDot" | localize}}
+                        <i class="fa fa-spinner fa-spin"></i> 
+                        {{"SavingWithThreeDot" | localize}}
                     </span>
                 </button>
             </div>
