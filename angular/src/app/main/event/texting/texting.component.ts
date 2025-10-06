@@ -162,6 +162,11 @@ export class TextingComponent extends AppComponentBase implements OnInit, OnDest
                             console.log('Timezone converted:', result.timeZoneId, '->', ianaTimezone);
                         });
                 }
+            },
+            (error) => {
+                // If there's an error checking timezone, open the timezone modal
+                console.error('Error validating event timezone:', error);
+                this.showTimezoneModal();
             });
     }
 
