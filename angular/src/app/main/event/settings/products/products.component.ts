@@ -124,6 +124,8 @@ export class ProductsComponent extends AppComponentBase implements OnInit {
         newItemTemplate.id = uuidv4();
         newItemTemplate.name = '';
         newItemTemplate.quantityPerPersonAllowed = 1;
+        newItemTemplate.productSubType = 0; // Set to "Undefined" by default
+        newItemTemplate.metaData = '{}'; // Initialize with empty JSON object
         newItemTemplate.pricingPeriodPrices = Array(this.pricingPeriods.length).fill(undefined);
         this.selections.push(newItemTemplate);
         this.selectionsForm.form.markAsTouched();
