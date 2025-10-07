@@ -33878,6 +33878,8 @@ export class EventSettings implements IEventSettings {
     integration!: IntegrationTypes;
     integrationShowGroupName!: string | undefined;
     integrationSettingsJson!: string | undefined;
+    enableServiceFee!: boolean | undefined;
+    enableTaxationFee!: boolean | undefined;
 
     constructor(data?: IEventSettings) {
         if (data) {
@@ -33920,6 +33922,8 @@ export class EventSettings implements IEventSettings {
             this.integration = _data["integration"];
             this.integrationShowGroupName = _data["integrationShowGroupName"];
             this.integrationSettingsJson = _data["integrationSettingsJson"];
+            this.enableServiceFee = _data["enableServiceFee"];
+            this.enableTaxationFee = _data["enableTaxationFee"];
         }
     }
 
@@ -33962,6 +33966,8 @@ export class EventSettings implements IEventSettings {
         data["integration"] = this.integration;
         data["integrationShowGroupName"] = this.integrationShowGroupName;
         data["integrationSettingsJson"] = this.integrationSettingsJson;
+        data["enableServiceFee"] = this.enableServiceFee;
+        data["enableTaxationFee"] = this.enableTaxationFee;
         return data;
     }
 }
@@ -33997,6 +34003,8 @@ export interface IEventSettings {
     integration: IntegrationTypes;
     integrationShowGroupName: string | undefined;
     integrationSettingsJson: string | undefined;
+    enableServiceFee: boolean | undefined;
+    enableTaxationFee: boolean | undefined;
 }
 
 export class EventSettingsDto implements IEventSettingsDto {
@@ -34019,6 +34027,8 @@ export class EventSettingsDto implements IEventSettingsDto {
     integrationShowGroupName!: string | undefined;
     integrationSettingsJson!: string | undefined;
     stripeApplicationFeeLabel!: string | undefined;
+    enableServiceFee!: boolean | undefined;
+    enableTaxationFee!: boolean | undefined;
 
     constructor(data?: IEventSettingsDto) {
         if (data) {
@@ -34050,6 +34060,8 @@ export class EventSettingsDto implements IEventSettingsDto {
             this.integrationShowGroupName = _data["integrationShowGroupName"];
             this.integrationSettingsJson = _data["integrationSettingsJson"];
             this.stripeApplicationFeeLabel = _data["stripeApplicationFeeLabel"];
+            this.enableServiceFee = _data["enableServiceFee"];
+            this.enableTaxationFee = _data["enableTaxationFee"];
         }
     }
 
@@ -34081,6 +34093,8 @@ export class EventSettingsDto implements IEventSettingsDto {
         data["integrationShowGroupName"] = this.integrationShowGroupName;
         data["integrationSettingsJson"] = this.integrationSettingsJson;
         data["stripeApplicationFeeLabel"] = this.stripeApplicationFeeLabel;
+        data["enableServiceFee"] = this.enableServiceFee;
+        data["enableTaxationFee"] = this.enableTaxationFee;
         return data;
     }
 }
@@ -34105,6 +34119,8 @@ export interface IEventSettingsDto {
     integrationShowGroupName: string | undefined;
     integrationSettingsJson: string | undefined;
     stripeApplicationFeeLabel: string | undefined;
+    enableServiceFee: boolean | undefined;
+    enableTaxationFee: boolean | undefined;
 }
 
 export class EventStatisticsDto implements IEventStatisticsDto {
@@ -50220,6 +50236,8 @@ export class SelectionEditDto implements ISelectionEditDto {
     usePricingPeriods!: boolean;
     basePrice!: number | undefined;
     pricingPeriodPrices!: number[] | undefined;
+    productSubType!: EnumProductType | undefined;
+    metaData!: string | undefined;
 
     constructor(data?: ISelectionEditDto) {
         if (data) {
@@ -60535,4 +60553,28 @@ export interface IPreviewSmsCampaignInput {
     messageText: string;
     filterConfiguration: SmsCampaignFilterDto | undefined;
     scheduledSendTime: moment.Moment | undefined;
+}
+
+
+
+
+
+
+export enum EnumProductType {
+    Undefined = 0, 
+    Selection = 1, 
+    Package = 2, 
+    Other = 3, 
+    ServiceFee = 4, 
+    PaidServiceFee = 5, 
+    ApplicationFee = 6, 
+    TaxationFee = 7, 
+    PaidTaxationFee = 8, 
+    LicenseKey = 9, 
+    MobileSubscription = 10, 
+    DeviceRental = 11, 
+    DevicePurchase = 12, 
+    LeadRetrievalService = 13, 
+    SeatReservation = 14, 
+    LeadRetrievalLicenseKey = 15, 
 }

@@ -4,7 +4,7 @@ import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { fadeInOutAnimation } from '@shared/animations/componentTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
-import { EventServiceProxy, PackageEditDto, SelectionEditDto, PricingPeriodsListDto } from '@shared/service-proxies/service-proxies';
+import { EventServiceProxy, PackageEditDto, SelectionEditDto, PricingPeriodsListDto, EnumProductType } from '@shared/service-proxies/service-proxies';
 
 import * as _ from 'lodash';
 import { finalize } from 'rxjs/operators';
@@ -173,5 +173,25 @@ export class ProductsComponent extends AppComponentBase implements OnInit {
                 this.getSelections();
                 this.eventDataService.refresh();
             });
+    }
+
+    nameToSafeClassName(name: string): string { 
+        return name.replace(/[^a-zA-Z0-9]/g, '-'); 
+    }
+
+    onProductSubTypeChange(selection: SelectionEditDto): void {
+        // Auto-populate metadata for Device Rental and Lead Retrieval License Key
+        // Convert to number since HTML select returns string values
+        const subTypeNumber = Number(selection.productSubType);
+        
+        if (subTypeNumber === EnumProductType.DeviceRental || subTypeNumber === EnumProductType.LeadRetrievalLicenseKey) {
+            selection.metaData = '{"quantity": 1}';
+        } else {
+            // Clear metadata for all other sub types
+            selection.metaData = '{}';
+        }
+        
+        // Mark the form as touched to ensure Angular detects the change
+        this.selectionsForm.form.markAsTouched();
     }
 }

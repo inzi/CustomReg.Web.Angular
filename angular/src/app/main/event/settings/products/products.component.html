@@ -57,16 +57,28 @@
                                                     <th class="table-column-header">
                                                         {{l("RegistrantType")}}
                                                     </th>
+                                                    <th *ngIf="!pricingPeriods.length">
+                                                        {{ l('Price') }}
+                                                    </th>
                                                     <th *ngIf="pricingPeriods.length">
                                                         <i class="la la-calendar-check-o"
-                                                            [tooltip]="l('UsePricingPeriods')" container="body" placement="left"></i>
+                                                            [tooltip]="l('UsePricingPeriods')" 
+                                                            container="body" 
+                                                            placement="left">
+                                                        </i>
                                                     </th>
                                                     <th *ngFor="let pricingPeriod of pricingPeriods">
                                                         {{pricingPeriod.description}} </th>
-                                                    <th *ngIf="!pricingPeriods?.length"></th>
                                                     <th *ngIf="showAdvancedSettings">
                                                         {{l("ZeroPriceDisplayText")}}
                                                     </th>
+                                                    <th *ngIf="showAdvancedSettings && event.settings.enableServiceFee">
+                                                        {{ l('Service Fee(s)') }}
+                                                    </th>
+                                                    <th *ngIf="showAdvancedSettings && event.settings.enableTaxationFee">
+                                                        {{ l('Tax Rate') }}
+                                                    </th>
+                                                    <th *ngIf="!pricingPeriods?.length"></th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -225,16 +237,31 @@
                                                     <th>
                                                         {{l("QuantityPerPersonAllowed")}}
                                                     </th>
+                                                    <th *ngIf="!pricingPeriods.length">
+                                                        {{ l('Price') }}
+                                                    </th>
                                                     <th *ngIf="pricingPeriods.length">
                                                         <i class="la la-calendar-check-o"
                                                             [tooltip]="l('UsePricingPeriods')" container="body" placement="left"></i>
                                                     </th>
                                                     <th *ngFor="let pricingPeriod of pricingPeriods">
                                                         {{pricingPeriod.description}} </th>
-                                                    <th *ngIf="!pricingPeriods?.length"></th>
                                                     <th *ngIf="showAdvancedSettings">
                                                         {{l("ZeroPriceDisplayText")}}
                                                     </th>
+                                                    <th *ngIf="showAdvancedSettings && event.settings.enableServiceFee">
+                                                        {{ l('Service Fee') }}
+                                                    </th>
+                                                    <th *ngIf="showAdvancedSettings && event.settings.enableTaxationFee">
+                                                        {{ l('Tax Rate') }}
+                                                    </th>
+                                                    <th *ngIf="showAdvancedSettings">
+                                                        {{ l('Sub Type') }}
+                                                    </th>
+                                                    <th *ngIf="showAdvancedSettings">
+                                                        {{ l('MetaData') }}
+                                                    </th>
+                                                    <th *ngIf="!pricingPeriods?.length"></th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -340,6 +367,86 @@
                                                                 name="zeroPriceDisplayText-{{selection.id}}"
                                                                 [(ngModel)]="selection.zeroPriceDisplayText"
                                                                 maxlength="300" />
+                                                        </div>
+                                                    </td>
+                                                    <td *ngIf="showAdvancedSettings && event.settings.enableServiceFee">
+                                                        <div class="form-group">
+                                                            Fixed:
+                                                            <input
+                                                                type="number"
+                                                                min="0"
+                                                                class="form-control"
+                                                                name="serviceFee-{{ selection.id }}"
+                                                                [ngClass]="nameToSafeClassName('serviceFee-' + selection.name)"
+                                                                [(ngModel)]="selection.serviceFee"
+                                                                maxlength="300"
+                                                            />
+                                                            %:
+                                                            <input
+                                                                type="number"
+                                                                min="0"
+                                                                max="100"
+                                                                class="form-control"
+                                                                name="serviceFeePercentage-{{ selection.id }}"
+                                                                [ngClass]="nameToSafeClassName('serviceFeePercentage-' + selection.name)"
+                                                                [(ngModel)]="selection.serviceFeePercentage"
+                                                                maxlength="300"
+                                                            />
+                                                        </div>
+                                                    </td>
+                                                    <td *ngIf="showAdvancedSettings && event.settings.enableTaxationFee">
+                                                        <div class="form-group">
+                                                            <input
+                                                                type="number"
+                                                                min="0"
+                                                                max="100"
+                                                                class="form-control"
+                                                                name="taxationFeePercentage-{{ selection.id }}"
+                                                                [ngClass]="nameToSafeClassName('taxationFeePercentage-' + selection.name)"
+                                                                [(ngModel)]="selection.taxationFeePercentage"
+                                                                maxlength="300"
+                                                            />
+                                                        </div>
+                                                    </td>
+                                                    <td *ngIf="showAdvancedSettings">
+                                                        <div class="form-group">
+                                                            <select
+                                                                class="form-control"
+                                                                name="productSubType-{{ selection.id }}"
+                                                                [ngClass]="nameToSafeClassName('productSubType-' + selection.name)"
+                                                                [(ngModel)]="selection.productSubType"
+                                                                (change)="onProductSubTypeChange(selection)"
+                                                            >
+                                                                <option [value]="0">{{ l('Undefined') }}</option>
+                                                                <option [value]="1">{{ l('Selection') }}</option>
+                                                                <option [value]="2">{{ l('Package') }}</option>
+                                                                <option [value]="3">{{ l('Other') }}</option>
+                                                                <option [value]="4">{{ l('ServiceFees') }}</option>
+                                                                <option [value]="5">{{ l('PaidServiceFee') }}</option>
+                                                                <option [value]="6">{{ l('ApplicationFee') }}</option>
+                                                                <option [value]="7">{{ l('TaxationFees') }}</option>
+                                                                <option [value]="8">{{ l('PaidTaxationFee') }}</option>
+                                                                <option [value]="9">{{ l('LicenseKey') }}</option>
+                                                                <option [value]="10">{{ l('MobileSubscription') }}</option>
+                                                                <option [value]="11">{{ l('DeviceRental') }}</option>
+                                                                <option [value]="12">{{ l('DevicePurchase') }}</option>
+                                                                <option [value]="13">{{ l('LeadRetrievalService') }}</option>
+                                                                <option [value]="14">{{ l('SeatReservation') }}</option>
+                                                                <option [value]="15">{{ l('LeadRetrievalLicenseKey') }}</option>
+                                                            </select>
+                                                        </div>
+                                                    </td>
+                                                    <td *ngIf="showAdvancedSettings">
+                                                        <div class="form-group">
+                                                            <input
+                                                                type="text"
+                                                                min="0"
+                                                                class="form-control"
+                                                                name="metadata-{{ selection.id }}"
+                                                                [ngClass]="nameToSafeClassName('metadata-' + selection.name)"
+                                                                [(ngModel)]="selection.metaData"
+                                                                maxlength="300"
+                                                            />
                                                         </div>
                                                     </td>
                                                 </tr>
