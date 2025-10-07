@@ -620,6 +620,20 @@ export class TextingComponent extends AppComponentBase implements OnInit, OnDest
         this.resetWizard();
     }
     
+    // Show confirmation dialog for cancel action
+    confirmCancel(): void {
+        const isEditingOrCloning = this.editingCampaignId || this.cloningCampaignId;
+        const message = isEditingOrCloning 
+            ? this.l('CancelTextMessageEditText')
+            : this.l('CancelTextMessageCreationText');
+        
+        this.message.confirm(message, this.l('CancelTextMessageCreation'), (result: boolean) => {
+            if (result) {
+                this.resetWizard();
+            }
+        });
+    }
+    
     // Check if campaign can be edited (not sent yet)
     canEditCampaign(campaign: SmsCampaignDto): boolean {
         // Only allow editing if campaign has future schedules
