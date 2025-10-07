@@ -5,23 +5,30 @@
                 [disabled]="packagesForm.invalid" [buttonBusy]="loadingPackages" (click)="savePackages()">
                 <span>
                     <i class="la la-save"></i>
-                    <span>{{l("Save")}} {{l("Packages")}}</span>
+                    <span>
+                        {{l("Save")}} {{l("Packages")}}
+                    </span>
                 </span>
             </button>
             <button role="button" class="btn btn-success" *ngIf="selectionsForm.touched" [@fadeInOut]
                 [disabled]="selectionsForm.invalid" [buttonBusy]="loadingSelections" (click)="saveSelections()">
                 <span>
                     <i class="la la-save"></i>
-                    <span>{{l("Save")}} {{l("Selections")}}</span>
+                    <span>
+                        {{l("Save")}} {{l("Selections")}}
+                    </span>
                 </span>
             </button>
             <button class="btn btn-secondary" (click)="pricingPeriodsModal.show()">
-                <i class="la la-calendar"></i> {{l("PricingPeriods")}}
+                <i class="la la-calendar"></i> 
+                {{l("PricingPeriods")}}
             </button>
             <button class="btn btn-secondary"
+                [class.btn-dark]="showAdvancedSettings"
                 *ngIf="feature.isEnabled('App.Registration.EnterpriseFeatures.All')"
                 [class.active]="showAdvancedSettings" (click)="showAdvancedSettings = !showAdvancedSettings">
-                <i class="la la-gear"></i> {{l("ToggleAdvancedOptions")}}
+                <i class="la la-gear"></i> 
+                {{l("ToggleAdvancedOptions")}}
             </button>
         </div>
     </sub-header>
@@ -410,30 +417,35 @@
                                                     </td>
                                                     <td *ngIf="showAdvancedSettings">
                                                         <div class="form-group">
-                                                            <select
-                                                                class="form-control"
-                                                                name="productSubType-{{ selection.id }}"
-                                                                [ngClass]="nameToSafeClassName('productSubType-' + selection.name)"
-                                                                [(ngModel)]="selection.productSubType"
-                                                                (change)="onProductSubTypeChange(selection)"
-                                                            >
-                                                                <option [value]="0">{{ l('Undefined') }}</option>
-                                                                <option [value]="1">{{ l('Selection') }}</option>
-                                                                <option [value]="2">{{ l('Package') }}</option>
-                                                                <option [value]="3">{{ l('Other') }}</option>
-                                                                <option [value]="4">{{ l('ServiceFees') }}</option>
-                                                                <option [value]="5">{{ l('PaidServiceFee') }}</option>
-                                                                <option [value]="6">{{ l('ApplicationFee') }}</option>
-                                                                <option [value]="7">{{ l('TaxationFees') }}</option>
-                                                                <option [value]="8">{{ l('PaidTaxationFee') }}</option>
-                                                                <option [value]="9">{{ l('LicenseKey') }}</option>
-                                                                <option [value]="10">{{ l('MobileSubscription') }}</option>
-                                                                <option [value]="11">{{ l('DeviceRental') }}</option>
-                                                                <option [value]="12">{{ l('DevicePurchase') }}</option>
-                                                                <option [value]="13">{{ l('LeadRetrievalService') }}</option>
-                                                                <option [value]="14">{{ l('SeatReservation') }}</option>
-                                                                <option [value]="15">{{ l('LeadRetrievalLicenseKey') }}</option>
-                                                            </select>
+                                                            <div class="position-relative">
+                                                                <select
+                                                                    class="form-control"
+                                                                    name="productSubType-{{ selection.id }}"
+                                                                    [ngClass]="nameToSafeClassName('productSubType-' + selection.name)"
+                                                                    [(ngModel)]="selection.productSubType"
+                                                                    (change)="onProductSubTypeChange(selection)"
+                                                                >
+                                                                    <option [value]="0">{{ l('Undefined') }}</option>
+                                                                    <option [value]="1">{{ l('Selection') }}</option>
+                                                                    <option [value]="2">{{ l('Package') }}</option>
+                                                                    <option [value]="3">{{ l('Other') }}</option>
+                                                                    <option [value]="4">{{ l('ServiceFees') }}</option>
+                                                                    <option [value]="5">{{ l('PaidServiceFee') }}</option>
+                                                                    <option [value]="6">{{ l('ApplicationFee') }}</option>
+                                                                    <option [value]="7">{{ l('TaxationFees') }}</option>
+                                                                    <option [value]="8">{{ l('PaidTaxationFee') }}</option>
+                                                                    <option [value]="9">{{ l('LicenseKey') }}</option>
+                                                                    <option [value]="10">{{ l('MobileSubscription') }}</option>
+                                                                    <option [value]="11">{{ l('DeviceRental') }}</option>
+                                                                    <option [value]="12">{{ l('DevicePurchase') }}</option>
+                                                                    <option [value]="13">{{ l('LeadRetrievalService') }}</option>
+                                                                    <option [value]="14">{{ l('SeatReservation') }}</option>
+                                                                    <option [value]="15">{{ l('LeadRetrievalLicenseKey') }}</option>
+                                                                </select>
+                                                                <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                                                    <i class="la la-angle-down"></i>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </td>
                                                     <td *ngIf="showAdvancedSettings">
