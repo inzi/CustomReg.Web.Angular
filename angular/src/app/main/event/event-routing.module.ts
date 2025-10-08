@@ -55,7 +55,7 @@ import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-gr
                     {
                         path: 'texting',
                         loadChildren: () => import('./texting/texting.module').then(m => m.TextingModule),
-                        data: { preload: true }
+                        data: { preload: true, permission: 'Pages.Tenant.Event.Texting' }
                     },
                     {
                         path: 'settings',

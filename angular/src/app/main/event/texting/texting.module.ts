@@ -23,7 +23,8 @@ import { RecipientFilterSharedModule } from './shared/recipient-filter-shared.mo
         RouterModule.forChild([
             {
                 path: '',
-                component: TextingComponent
+                component: TextingComponent,
+                data: { permission: 'Pages.Tenant.Event.Texting' }
             }
         ]),
         AppCommonModule,
