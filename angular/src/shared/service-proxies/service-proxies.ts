@@ -50264,6 +50264,8 @@ export class SelectionEditDto implements ISelectionEditDto {
                 for (let item of _data["pricingPeriodPrices"])
                     this.pricingPeriodPrices!.push(item);
             }
+            this.productSubType = _data["productSubType"];
+            this.metaData = _data["metaData"];
         }
     }
 
@@ -50290,6 +50292,8 @@ export class SelectionEditDto implements ISelectionEditDto {
             for (let item of this.pricingPeriodPrices)
                 data["pricingPeriodPrices"].push(item);
         }
+        data["productSubType"] = this.productSubType;
+        data["metaData"] = this.metaData;
         return data;
     }
 }
@@ -50305,6 +50309,8 @@ export interface ISelectionEditDto {
     usePricingPeriods: boolean;
     basePrice: number | undefined;
     pricingPeriodPrices: number[] | undefined;
+    productSubType: EnumProductType | undefined;
+    metaData: string | undefined;
 }
 
 export class SelectionGroupPermissions implements ISelectionGroupPermissions {
