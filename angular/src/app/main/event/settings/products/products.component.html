@@ -119,7 +119,7 @@
                                                             <input type="text" class="form-control" #name="ngModel"
                                                                 name="name-{{package.id}}" [(ngModel)]="package.name"
                                                                 required maxlength="128" [disabled]="readonly"
-                                                                [class.is-invalid]="name.touched && name.invalid" />
+                                                                [class.is-invalid]="name.invalid" />
                                                             <span class="form-control-feedback" *ngIf="name.invalid">
                                                                 {{l("Required")}}
                                                             </span>
@@ -303,7 +303,7 @@
                                                                 name="name-{{selection.id}}"
                                                                 [(ngModel)]="selection.name" required maxlength="128"
                                                                 [disabled]="readonly"
-                                                                [class.is-invalid]="name.touched && name.invalid" />
+                                                                [class.is-invalid]="name.invalid" />
                                                             <span class="form-control-feedback" *ngIf="name.invalid">
                                                                 {{l("Required")}}
                                                             </span>
