@@ -117,6 +117,28 @@ export class ProductsComponent extends AppComponentBase implements OnInit {
             });
     }
 
+    onPackageUsePricingPeriodsChange(packageItem: PackageEditDto): void {
+        if (packageItem.usePricingPeriods) {
+            // Toggled ON: Copy basePrice to the last pricing period (Regular period)
+            if (this.pricingPeriods.length > 0) {
+                const regularPeriodIndex = this.pricingPeriods.length - 1;
+                if (packageItem.basePrice !== undefined && packageItem.basePrice !== null) {
+                    packageItem.pricingPeriodPrices[regularPeriodIndex] = packageItem.basePrice;
+                }
+            }
+        } else {
+            // Toggled OFF: Copy the last pricing period (Regular period) back to basePrice
+            if (this.pricingPeriods.length > 0) {
+                const regularPeriodIndex = this.pricingPeriods.length - 1;
+                const regularPrice = packageItem.pricingPeriodPrices[regularPeriodIndex];
+                if (regularPrice !== undefined && regularPrice !== null) {
+                    packageItem.basePrice = regularPrice;
+                }
+            }
+        }
+        this.packagesForm.form.markAsTouched();
+    }
+
     //BEGIN Selections
 
     addSelection(): void {
@@ -175,6 +197,28 @@ export class ProductsComponent extends AppComponentBase implements OnInit {
                 this.getSelections();
                 this.eventDataService.refresh();
             });
+    }
+
+    onSelectionUsePricingPeriodsChange(selection: SelectionEditDto): void {
+        if (selection.usePricingPeriods) {
+            // Toggled ON: Copy basePrice to the last pricing period (Regular period)
+            if (this.pricingPeriods.length > 0) {
+                const regularPeriodIndex = this.pricingPeriods.length - 1;
+                if (selection.basePrice !== undefined && selection.basePrice !== null) {
+                    selection.pricingPeriodPrices[regularPeriodIndex] = selection.basePrice;
+                }
+            }
+        } else {
+            // Toggled OFF: Copy the last pricing period (Regular period) back to basePrice
+            if (this.pricingPeriods.length > 0) {
+                const regularPeriodIndex = this.pricingPeriods.length - 1;
+                const regularPrice = selection.pricingPeriodPrices[regularPeriodIndex];
+                if (regularPrice !== undefined && regularPrice !== null) {
+                    selection.basePrice = regularPrice;
+                }
+            }
+        }
+        this.selectionsForm.form.markAsTouched();
     }
 
     nameToSafeClassName(name: string): string { 

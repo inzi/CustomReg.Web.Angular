@@ -147,6 +147,7 @@
                                                             <input type="checkbox" class="form-check-input"
                                                                 name="usePricingPeriods-{{package.id}}"
                                                                 [(ngModel)]="package.usePricingPeriods"
+                                                                (ngModelChange)="onPackageUsePricingPeriodsChange(package)"
                                                                 [disabled]="readonly">
                                                             <span></span>
                                                         </label>
@@ -329,6 +330,7 @@
                                                             <input type="checkbox" class="form-check-input"
                                                                 name="usePricingPeriods-{{selection.id}}"
                                                                 [(ngModel)]="selection.usePricingPeriods"
+                                                                (ngModelChange)="onSelectionUsePricingPeriodsChange(selection)"
                                                                 [disabled]="readonly">
                                                             <span></span>
                                                         </label>
