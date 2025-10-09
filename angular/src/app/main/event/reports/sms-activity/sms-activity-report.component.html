@@ -1,0 +1,19 @@
+<div [@routerTransition]>
+    <sub-header [title]="'SMSActivityReport' | localize">
+        <div role="actions">
+        </div>
+    </sub-header>
+
+    <div [class]="containerClass" [busyIf]="loading">
+        <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
+            <div class="card-body">
+                <div class="text-center p-5">
+                    <i class="la la-mobile la-5x text-muted mb-4"></i>
+                    <h3 class="text-muted">SMS Activity Report</h3>
+                    <p class="text-muted">This report is coming soon.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

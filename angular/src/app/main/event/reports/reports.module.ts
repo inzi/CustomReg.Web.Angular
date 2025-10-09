@@ -23,6 +23,7 @@ import { GeographicComponent } from '@app/main/event/reports/geographic/geograph
 import { DemographicsComponent } from '@app/main/event/reports/demographics/demographics.component';
 import { StatusComponent } from './filters/status/status.component';
 import { ShowAnalysisComponent } from './show-analysis/show-analysis.component';
+import { SmsActivityReportComponent } from './sms-activity/sms-activity-report.component';
 
 @NgModule({
     imports: [
@@ -34,6 +35,7 @@ import { ShowAnalysisComponent } from './show-analysis/show-analysis.component';
             { path: 'geographic', component: GeographicComponent, data: { permission: 'Pages.Tenant.Event.Reports.Geographic' } },
             { path: 'demographics', component: DemographicsComponent, data: { permission: 'Pages.Tenant.Event.Reports.Demographics' } },
             { path: 'show-analysis', component: ShowAnalysisComponent, data: { permission: 'Pages.Tenant.Event.Reports.ShowAnalysis' } },
+            { path: 'sms-activity', component: SmsActivityReportComponent, data: { permission: 'Pages.Tenant.Event.Reports' } },
         ]),
 
         CommonModule,
@@ -60,6 +62,7 @@ import { ShowAnalysisComponent } from './show-analysis/show-analysis.component';
         StatusComponent,
         PromoCodesComponent,
         ShowAnalysisComponent,
+        SmsActivityReportComponent,
     ],
     exports: [RouterModule]
 })
