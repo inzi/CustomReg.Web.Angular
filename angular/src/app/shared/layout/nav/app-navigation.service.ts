@@ -253,7 +253,7 @@ export class AppNavigationService {
             new AppMenuItem('Geographic', 'Pages.Tenant.Event.Reports.Geographic', 'la la-globe', '/app/main/event/' + event.id + '/reports/geographic'),
             new AppMenuItem('Demographics', 'Pages.Tenant.Event.Reports.Demographics', 'la la-venus-mars', '/app/main/event/' + event.id + '/reports/demographics'),
             new AppMenuItem('ShowAnalysis', 'Pages.Tenant.Event.Reports.ShowAnalysis', 'flaticon-statistics', '/app/main/event/' + event.id + '/reports/show-analysis'),
-            new AppMenuItem('SMSActivity', '', 'la la-comment', '/app/main/event/' + event.id + '/reports/sms-activity'),
+            new AppMenuItem('SMSActivity', 'Pages.Tenant.Event.Reports.SmsActivity', 'la la-comment', '/app/main/event/' + event.id + '/reports/sms-activity'),
         ]);
 
         if(event.settings.powerBIWorkspaceId) {

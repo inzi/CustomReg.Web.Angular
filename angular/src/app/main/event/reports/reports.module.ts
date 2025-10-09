@@ -35,7 +35,7 @@ import { SmsActivityReportComponent } from './sms-activity/sms-activity-report.c
             { path: 'geographic', component: GeographicComponent, data: { permission: 'Pages.Tenant.Event.Reports.Geographic' } },
             { path: 'demographics', component: DemographicsComponent, data: { permission: 'Pages.Tenant.Event.Reports.Demographics' } },
             { path: 'show-analysis', component: ShowAnalysisComponent, data: { permission: 'Pages.Tenant.Event.Reports.ShowAnalysis' } },
-            { path: 'sms-activity', component: SmsActivityReportComponent, data: { permission: 'Pages.Tenant.Event.Reports' } },
+            { path: 'sms-activity', component: SmsActivityReportComponent, data: { permission: 'Pages.Tenant.Event.Reports.SmsActivity' } },
         ]),
 
         CommonModule,
