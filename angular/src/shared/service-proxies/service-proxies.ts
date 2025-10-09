@@ -59205,6 +59205,66 @@ export class SmsCampaignsServiceProxy {
         }
         return _observableOf<PreviewSmsCampaignOutput>(<any>null);
     }
+
+    /**
+     * @param eventId (optional) 
+     * @param startDate (optional) 
+     * @param endDate (optional) 
+     * @return Success
+     */
+    getSmsActivityReport(eventId: number | null | undefined, startDate: moment.Moment | null | undefined, endDate: moment.Moment | null | undefined): Observable<SmsActivityReportDto> {
+        let url_ = this.baseUrl + "/api/services/app/SmsCampaigns/GetSmsActivityReport?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        if (startDate !== undefined)
+            url_ += "startDate=" + encodeURIComponent(startDate ? "" + startDate.toJSON() : "") + "&"; 
+        if (endDate !== undefined)
+            url_ += "endDate=" + encodeURIComponent(endDate ? "" + endDate.toJSON() : "") + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetSmsActivityReport(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetSmsActivityReport(<any>response_);
+                } catch (e) {
+                    return <Observable<SmsActivityReportDto>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<SmsActivityReportDto>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetSmsActivityReport(response: HttpResponseBase): Observable<SmsActivityReportDto> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? SmsActivityReportDto.fromJS(resultData200) : new SmsActivityReportDto();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<SmsActivityReportDto>(<any>null);
+    }
 }
 
 
@@ -60583,4 +60643,267 @@ export enum EnumProductType {
     LeadRetrievalService = 13, 
     SeatReservation = 14, 
     LeadRetrievalLicenseKey = 15, 
+}
+
+
+
+
+
+// ========================================
+// SMS ACTIVITY REPORT
+// ========================================
+
+export interface ISmsActivityReportDto {
+    tenantId: number | undefined;
+    eventId: number | undefined;
+    startDate: moment.Moment | undefined;
+    endDate: moment.Moment | undefined;
+    totalMessages: number | undefined;
+    totalSegments: number | undefined;
+    uniqueRecipients: number | undefined;
+    dailyActivities: SmsDailyActivityDto[] | undefined;
+}
+
+export interface ISmsDailyActivityDto {
+    date: moment.Moment | undefined;
+    dayOfWeek: string | undefined;
+    totalMessages: number | undefined;
+    totalSegments: number | undefined;
+    uniqueRecipients: number | undefined;
+    successfulDeliveries: number | undefined;
+    failedDeliveries: number | undefined;
+    hourlyActivities: SmsHourlyActivityDto[] | undefined;
+}
+
+export interface ISmsHourlyActivityDto {
+    hour: number | undefined;
+    hourLabel: string | undefined;
+    messageCount: number | undefined;
+    segmentCount: number | undefined;
+    campaignActivities: SmsCampaignActivityDto[] | undefined;
+}
+
+export interface ISmsCampaignActivityDto {
+    campaignId: string | undefined;
+    campaignName: string | undefined;
+    messageCount: number | undefined;
+    segmentCount: number | undefined;
+}
+
+
+
+
+export class SmsActivityReportDto implements ISmsActivityReportDto {
+    tenantId!: number | undefined;
+    eventId!: number | undefined;
+    startDate!: moment.Moment | undefined;
+    endDate!: moment.Moment | undefined;
+    totalMessages!: number | undefined;
+    totalSegments!: number | undefined;
+    uniqueRecipients!: number | undefined;
+    dailyActivities!: SmsDailyActivityDto[] | undefined;
+
+    constructor(data?: ISmsActivityReportDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.tenantId = data["tenantId"];
+            this.eventId = data["eventId"];
+            this.startDate = data["startDate"] ? moment(data["startDate"].toString()) : <any>undefined;
+            this.endDate = data["endDate"] ? moment(data["endDate"].toString()) : <any>undefined;
+            this.totalMessages = data["totalMessages"];
+            this.totalSegments = data["totalSegments"];
+            this.uniqueRecipients = data["uniqueRecipients"];
+            if (data["dailyActivities"] && data["dailyActivities"].constructor === Array) {
+                this.dailyActivities = [] as any;
+                for (let item of data["dailyActivities"])
+                    this.dailyActivities!.push(SmsDailyActivityDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): SmsActivityReportDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new SmsActivityReportDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["tenantId"] = this.tenantId;
+        data["eventId"] = this.eventId;
+        data["startDate"] = this.startDate ? this.startDate.toISOString() : <any>undefined;
+        data["endDate"] = this.endDate ? this.endDate.toISOString() : <any>undefined;
+        data["totalMessages"] = this.totalMessages;
+        data["totalSegments"] = this.totalSegments;
+        data["uniqueRecipients"] = this.uniqueRecipients;
+        if (this.dailyActivities && this.dailyActivities.constructor === Array) {
+            data["dailyActivities"] = [];
+            for (let item of this.dailyActivities)
+                data["dailyActivities"].push(item.toJSON());
+        }
+        return data; 
+    }
+}
+
+export class SmsDailyActivityDto implements ISmsDailyActivityDto {
+    date!: moment.Moment | undefined;
+    dayOfWeek!: string | undefined;
+    totalMessages!: number | undefined;
+    totalSegments!: number | undefined;
+    uniqueRecipients!: number | undefined;
+    successfulDeliveries!: number | undefined;
+    failedDeliveries!: number | undefined;
+    hourlyActivities!: SmsHourlyActivityDto[] | undefined;
+
+    constructor(data?: ISmsDailyActivityDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.date = data["date"] ? moment(data["date"].toString()) : <any>undefined;
+            this.dayOfWeek = data["dayOfWeek"];
+            this.totalMessages = data["totalMessages"];
+            this.totalSegments = data["totalSegments"];
+            this.uniqueRecipients = data["uniqueRecipients"];
+            this.successfulDeliveries = data["successfulDeliveries"];
+            this.failedDeliveries = data["failedDeliveries"];
+            if (data["hourlyActivities"] && data["hourlyActivities"].constructor === Array) {
+                this.hourlyActivities = [] as any;
+                for (let item of data["hourlyActivities"])
+                    this.hourlyActivities!.push(SmsHourlyActivityDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): SmsDailyActivityDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new SmsDailyActivityDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["date"] = this.date ? this.date.toISOString() : <any>undefined;
+        data["dayOfWeek"] = this.dayOfWeek;
+        data["totalMessages"] = this.totalMessages;
+        data["totalSegments"] = this.totalSegments;
+        data["uniqueRecipients"] = this.uniqueRecipients;
+        data["successfulDeliveries"] = this.successfulDeliveries;
+        data["failedDeliveries"] = this.failedDeliveries;
+        if (this.hourlyActivities && this.hourlyActivities.constructor === Array) {
+            data["hourlyActivities"] = [];
+            for (let item of this.hourlyActivities)
+                data["hourlyActivities"].push(item.toJSON());
+        }
+        return data; 
+    }
+}
+
+export class SmsHourlyActivityDto implements ISmsHourlyActivityDto {
+    hour!: number | undefined;
+    hourLabel!: string | undefined;
+    messageCount!: number | undefined;
+    segmentCount!: number | undefined;
+    campaignActivities!: SmsCampaignActivityDto[] | undefined;
+
+    constructor(data?: ISmsHourlyActivityDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.hour = data["hour"];
+            this.hourLabel = data["hourLabel"];
+            this.messageCount = data["messageCount"];
+            this.segmentCount = data["segmentCount"];
+            if (data["campaignActivities"] && data["campaignActivities"].constructor === Array) {
+                this.campaignActivities = [] as any;
+                for (let item of data["campaignActivities"])
+                    this.campaignActivities!.push(SmsCampaignActivityDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): SmsHourlyActivityDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new SmsHourlyActivityDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["hour"] = this.hour;
+        data["hourLabel"] = this.hourLabel;
+        data["messageCount"] = this.messageCount;
+        data["segmentCount"] = this.segmentCount;
+        if (this.campaignActivities && this.campaignActivities.constructor === Array) {
+            data["campaignActivities"] = [];
+            for (let item of this.campaignActivities)
+                data["campaignActivities"].push(item.toJSON());
+        }
+        return data; 
+    }
+}
+
+export class SmsCampaignActivityDto implements ISmsCampaignActivityDto {
+    campaignId!: string | undefined;
+    campaignName!: string | undefined;
+    messageCount!: number | undefined;
+    segmentCount!: number | undefined;
+
+    constructor(data?: ISmsCampaignActivityDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.campaignId = data["campaignId"];
+            this.campaignName = data["campaignName"];
+            this.messageCount = data["messageCount"];
+            this.segmentCount = data["segmentCount"];
+        }
+    }
+
+    static fromJS(data: any): SmsCampaignActivityDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new SmsCampaignActivityDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["campaignId"] = this.campaignId;
+        data["campaignName"] = this.campaignName;
+        data["messageCount"] = this.messageCount;
+        data["segmentCount"] = this.segmentCount;
+        return data; 
+    }
 }
