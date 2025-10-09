@@ -1,0 +1,184 @@
+/* Daily row styling */
+.daily-row {
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.daily-row:hover {
+    background-color: rgba(88, 103, 221, 0.05);
+}
+
+/* Hourly row styling */
+.hourly-row {
+    background-color: rgba(0, 0, 0, 0.02);
+    font-size: 0.9em;
+}
+
+.hourly-header {
+    background-color: rgba(88, 103, 221, 0.08);
+    font-weight: 600;
+}
+
+/* Dark theme support */
+:host-context(.dark-mode) .daily-row:hover,
+:host-context([data-bs-theme="dark"]) .daily-row:hover {
+    background-color: rgba(88, 103, 221, 0.15);
+}
+
+:host-context(.dark-mode) .hourly-row,
+:host-context([data-bs-theme="dark"]) .hourly-row {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+:host-context(.dark-mode) .hourly-header,
+:host-context([data-bs-theme="dark"]) .hourly-header {
+    background-color: rgba(88, 103, 221, 0.15);
+}
+
+.hour-label {
+    padding-left: 30px;
+}
+
+/* Table enhancements */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    font-weight: 600;
+    color: #595d6e;
+    padding: 1rem;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    padding: 0.75rem 1rem;
+}
+
+/* Dark theme table support */
+:host-context(.dark-mode) .table thead th,
+:host-context([data-bs-theme="dark"]) .table thead th {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Icon styling */
+.la-plus-square,
+.la-minus-square {
+    color: #5867dd;
+    font-size: 1.2em;
+}
+
+.la-clock-o {
+    color: #6c757d;
+    margin-right: 5px;
+}
+
+/* Dark theme icon support */
+:host-context(.dark-mode) .la-clock-o,
+:host-context([data-bs-theme="dark"]) .la-clock-o {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Widget styling for summary panel */
+.kt-widget1 {
+    padding: 0;
+}
+
+.kt-widget1__item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #e2e5ec;
+}
+
+.kt-widget1__item:last-child {
+    border-bottom: none;
+}
+
+.kt-widget1__title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #48465b;
+    margin-bottom: 0.25rem;
+}
+
+.kt-widget1__desc {
+    font-size: 0.85rem;
+    color: #a1a5b7;
+}
+
+.kt-widget1__number {
+    font-size: 1.75rem;
+    font-weight: 600;
+    display: block;
+    text-align: right;
+}
+
+/* Loading state */
+.text-center {
+    padding: 3rem;
+}
+
+.text-center i {
+    color: #5867dd;
+    margin-bottom: 1rem;
+}
+
+.text-center p {
+    color: #6c757d;
+    margin-top: 1rem;
+}
+
+/* Dark theme loading state */
+:host-context(.dark-mode) .text-center p,
+:host-context([data-bs-theme="dark"]) .text-center p {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Success rate progress */
+.kt-widget4__progress {
+    display: inline-block;
+}
+
+.kt-widget4__stats {
+    font-weight: 600;
+    color: #48465b;
+}
+
+/* Dark theme success rate */
+:host-context(.dark-mode) .kt-widget4__stats,
+:host-context([data-bs-theme="dark"]) .kt-widget4__stats {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Badge customization */
+.kt-badge {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .kt-subheader__main {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .kt-subheader__desc {
+        margin-top: 0.5rem;
+        display: block;
+    }
+
+    .table {
+        font-size: 0.85rem;
+    }
+
+    .table thead th,
+    .table tbody td {
+        padding: 0.5rem;
+    }
+
+    .hour-label {
+        padding-left: 20px;
+    }
+}

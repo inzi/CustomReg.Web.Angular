@@ -132,6 +132,61 @@ export class SmsActivityReportComponent extends AppComponentBase implements OnIn
         const startDate = formValue.startDate ? moment(formValue.startDate).startOf('day').toDate() : null;
         const endDate = formValue.endDate ? moment(formValue.endDate).endOf('day').toDate() : null;
 
+        /*// TEMPORARY TEST DATA - UNCOMMENT THIS TO USE FAKE DATA TO TEST THE FRONT END FUNCTIONALITY
+        setTimeout(() => {
+            this.report = {
+                totalMessages: 1250,
+                totalSegments: 1580,
+                uniqueRecipients: 487,
+                dailyActivities: [
+                    {
+                        date: moment().subtract(2, 'days').toDate(),
+                        dayOfWeek: moment().subtract(2, 'days').format('dddd'),
+                        totalMessages: 450,
+                        totalSegments: 560,
+                        uniqueRecipients: 198,
+                        successfulDeliveries: 445,
+                        failedDeliveries: 5,
+                        hourlyActivities: [
+                            { hour: 9, messageCount: 120, segmentCount: 145, campaignActivities: [{ campaignName: 'Welcome Campaign' }], hourLabel: '9:00 AM' },
+                            { hour: 14, messageCount: 200, segmentCount: 250, campaignActivities: [{ campaignName: 'Reminder Campaign' }], hourLabel: '2:00 PM' },
+                            { hour: 18, messageCount: 130, segmentCount: 165, campaignActivities: [{ campaignName: 'Event Update' }], hourLabel: '6:00 PM' }
+                        ]
+                    },
+                    {
+                        date: moment().subtract(1, 'days').toDate(),
+                        dayOfWeek: moment().subtract(1, 'days').format('dddd'),
+                        totalMessages: 380,
+                        totalSegments: 475,
+                        uniqueRecipients: 152,
+                        successfulDeliveries: 378,
+                        failedDeliveries: 2,
+                        hourlyActivities: [
+                            { hour: 10, messageCount: 150, segmentCount: 185, campaignActivities: [{ campaignName: 'Morning Update' }], hourLabel: '10:00 AM' },
+                            { hour: 15, messageCount: 230, segmentCount: 290, campaignActivities: [{ campaignName: 'Afternoon Alert', }], hourLabel: '3:00 PM' }
+                        ]
+                    },
+                    {
+                        date: moment().toDate(),
+                        dayOfWeek: moment().format('dddd'),
+                        totalMessages: 420,
+                        totalSegments: 545,
+                        uniqueRecipients: 137,
+                        successfulDeliveries: 415,
+                        failedDeliveries: 5,
+                        hourlyActivities: [
+                            { hour: 8, messageCount: 180, segmentCount: 225, campaignActivities: [{ campaignName: 'Daily Digest' }], hourLabel: '8:00 AM' },
+                            { hour: 12, messageCount: 140, segmentCount: 175, campaignActivities: [{ campaignName: 'Lunch Special' }], hourLabel: '12:00 PM' },
+                            { hour: 16, messageCount: 100, segmentCount: 145, campaignActivities: [{ campaignName: 'Last Call' }], hourLabel: '4:00 PM' }
+                        ]
+                    }
+                ]
+            } as any;
+            this.loading = false;
+        }, 500);
+        return;
+        // END TEMPORARY TEST DATA*/
+
         this._smsCampaignsService.getSmsActivityReport(
             this.event.id,
             moment(startDate),

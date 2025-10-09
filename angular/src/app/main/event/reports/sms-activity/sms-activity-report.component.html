@@ -1,42 +1,46 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>SMS Activity Report</span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <div *ngIf="report">
-                <span class="kt-subheader__desc">
-                    Total: {{ report.totalMessages || 0 }} messages | {{ report.totalSegments || 0 }} segments | {{ report.uniqueRecipients || 0 }} recipients
-                </span>
-            </div>
-        </div>
-        <div class="kt-subheader__toolbar">
-            <button class="btn btn-outline-success" (click)="export()" [disabled]="!report || !report.dailyActivities || report.dailyActivities.length === 0">
+    <sub-header [title]="'SMSActivityReport' | localize">
+        <div role="actions">
+            <span *ngIf="report" class="kt-subheader__desc me-3">
+                Total: {{ report.totalMessages || 0 }} messages | {{ report.totalSegments || 0 }} segments | {{ report.uniqueRecipients || 0 }} recipients
+            </span>
+            <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()" [disabled]="!report || !report.dailyActivities || report.dailyActivities.length === 0">
                 <i class="la la-file-excel-o"></i>
                 {{ l('ExportToExcel') }}
             </button>
         </div>
-    </div>
+    </sub-header>
 
-    <div class="kt-content">
+    <div [class]="containerClass" [busyIf]="loading">
         <div class="row">
             <!-- Filters Panel -->
             <div class="col-md-3">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <h3 class="kt-portlet__head-title">
-                                Filters
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <span class="fs-1 me-3">
+                                <i class="la la-filter"></i>
+                            </span>
+                            <h3 class="">
+                                {{l("ReportFilters")}}
                             </h3>
                         </div>
+                        <div class="card-toolbar d-print-none">
+                            <button type="button" class="btn btn-circle btn-secondary" (click)="form.reset(); refresh()">
+                                <i class="la la-undo"></i> 
+                                {{l("Reset")}}
+                            </button>
+                        </div>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <form [formGroup]="form" (ngSubmit)="refresh()">
                             <div *ngIf="isUsingDefaultDates" class="alert alert-info">
-                                <small><i class="la la-info-circle"></i> Showing last 12 months of activity</small>
+                                <small>
+                                    <i class="la la-info-circle" style="color: inherit;"></i> 
+                                    Showing last 12 months of activity
+                                </small>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group mb-8">
                                 <label>Start Date <span class="text-danger" *ngIf="form.get('endDate').value">*</span></label>
                                 <input type="date" class="form-control" formControlName="startDate"
                                        [class.is-invalid]="form.get('startDate').invalid && form.get('startDate').touched">
@@ -50,7 +54,7 @@
                                     Start date must be before end date
                                 </div>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group mb-8">
                                 <label>End Date</label>
                                 <input type="date" class="form-control" formControlName="endDate"
                                        [class.is-invalid]="form.get('endDate').invalid && form.get('endDate').touched">
@@ -61,7 +65,7 @@
                                     End date must be after start date
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary btn-block" [disabled]="loading || form.invalid">
+                            <button type="submit" class="btn btn-primary btn-block mb-8 w-100" [disabled]="loading || form.invalid">
                                 <i class="fa fa-refresh" [class.fa-spin]="loading"></i>
                                 Refresh
                             </button>
@@ -70,36 +74,39 @@
                 </div>
 
                 <!-- Summary Panel -->
-                <div class="kt-portlet" *ngIf="report">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <h3 class="kt-portlet__head-title">
-                                Summary
+                <div class="card m-3 p-3 shadow-sm" *ngIf="report">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <span class="fs-1 me-3">
+                                <i class="la la-list"></i>
+                            </span>
+                            <h3 class="">
+                                {{l("Summary")}}
                             </h3>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
-                        <div class="kt-widget1">
-                            <div class="kt-widget1__item">
-                                <div class="kt-widget1__info">
-                                    <h3 class="kt-widget1__title">Total Messages</h3>
-                                    <span class="kt-widget1__desc">SMS messages sent</span>
+                    <div class="card-body">
+                        <div class="d-flex flex-column gap-4">
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+                                <div>
+                                    <h5 class="mb-1">Total Messages</h5>
+                                    <span class="text-muted small">SMS messages sent</span>
                                 </div>
-                                <span class="kt-widget1__number kt-font-brand">{{ report.totalMessages }}</span>
+                                <span class="fs-2 fw-bold text-primary">{{ report?.totalMessages || 0 }}</span>
                             </div>
-                            <div class="kt-widget1__item">
-                                <div class="kt-widget1__info">
-                                    <h3 class="kt-widget1__title">Total Segments</h3>
-                                    <span class="kt-widget1__desc">Message segments used</span>
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-3">
+                                <div>
+                                    <h5 class="mb-1">Total Segments</h5>
+                                    <span class="text-muted small">Message segments used</span>
                                 </div>
-                                <span class="kt-widget1__number kt-font-success">{{ report.totalSegments }}</span>
+                                <span class="fs-2 fw-bold text-success">{{ report?.totalSegments || 0 }}</span>
                             </div>
-                            <div class="kt-widget1__item">
-                                <div class="kt-widget1__info">
-                                    <h3 class="kt-widget1__title">Unique Recipients</h3>
-                                    <span class="kt-widget1__desc">Individual phone numbers</span>
+                            <div class="d-flex justify-content-between align-items-center pb-3">
+                                <div>
+                                    <h5 class="mb-1">Unique Recipients</h5>
+                                    <span class="text-muted small">Individual phone numbers</span>
                                 </div>
-                                <span class="kt-widget1__number kt-font-info">{{ report.uniqueRecipients }}</span>
+                                <span class="fs-2 fw-bold text-info">{{ report?.uniqueRecipients || 0 }}</span>
                             </div>
                         </div>
                     </div>
@@ -108,15 +115,18 @@
 
             <!-- Report Grid -->
             <div class="col-md-9">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <h3 class="kt-portlet__head-title">
-                                Daily Activity
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <span class="fs-1 me-3">
+                                <i class="la la-calendar"></i>
+                            </span>
+                            <h3 class="">
+                                {{l("DailyActivity")}}
                             </h3>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <div *ngIf="loading" class="text-center">
                             <i class="fa fa-spinner fa-spin fa-3x"></i>
                             <p>Loading SMS activity data...</p>
