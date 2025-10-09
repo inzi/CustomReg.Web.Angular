@@ -290,4 +290,14 @@ export class SmsActivityReportComponent extends AppComponentBase implements OnIn
         const rate = (daily.successfulDeliveries / daily.totalMessages) * 100;
         return rate.toFixed(1) + '%';
     }
+
+    getSummaryDescription(): string {
+        if (!this.report) {
+            return '';
+        }
+        const messages = this.report.totalMessages || 0;
+        const segments = this.report.totalSegments || 0;
+        const recipients = this.report.uniqueRecipients || 0;
+        return `Total: ${messages} messages | ${segments} segments | ${recipients} recipients`;
+    }
 }

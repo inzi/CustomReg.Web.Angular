@@ -1,9 +1,6 @@
 <div [@routerTransition]>
-    <sub-header [title]="'SMSActivityReport' | localize">
+    <sub-header [title]="'SMSActivityReport' | localize" [description]="getSummaryDescription()">
         <div role="actions">
-            <span *ngIf="report" class="kt-subheader__desc me-3">
-                Total: {{ report.totalMessages || 0 }} messages | {{ report.totalSegments || 0 }} segments | {{ report.uniqueRecipients || 0 }} recipients
-            </span>
             <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()" [disabled]="!report || !report.dailyActivities || report.dailyActivities.length === 0">
                 <i class="la la-file-excel-o"></i>
                 {{ l('ExportToExcel') }}
