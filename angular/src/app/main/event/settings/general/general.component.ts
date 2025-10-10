@@ -14,6 +14,7 @@ import { finalize } from 'rxjs/operators';
 })
 export class GeneralSettingsComponent extends AppComponentBase implements OnInit {
 
+    private isInitialized = false;
 
     constructor(
         injector: Injector,
@@ -58,6 +59,11 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
             { quantity: 9, discountPercent: this.event.settings.multiRegPackageDiscountFor9 },
             { quantity: 10, discountPercent: this.event.settings.multiRegPackageDiscountFor10 }
         ];
+        
+        // Mark as initialized after a short delay to avoid auto-save on load
+        setTimeout(() => {
+            this.isInitialized = true;
+        }, 100);
     }
 
     saving = false;
@@ -92,6 +98,11 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
     }
 
     saveEventBasicInfo() {
+        // Don't save if component hasn't finished initializing
+        if (!this.isInitialized) {
+            return;
+        }
+        
         this.saving = true;
         const updateInput = {
             id: this.event.id,
