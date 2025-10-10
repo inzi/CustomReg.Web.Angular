@@ -2,6 +2,7 @@ import { Component, Injector, OnInit } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { EventServiceProxy } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
+
 import { finalize } from 'rxjs/operators';
 
 
@@ -88,6 +89,33 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
                 () => {
                     this.message.error(this.l("ErrorSaving"));
                 });
+    }
+
+    saveEventBasicInfo() {
+        this.saving = true;
+        const updateInput = {
+            id: this.event.id,
+            name: this.event.name,
+            startDay: this.event.startDay,
+            endDay: this.event.endDay,
+            timeZoneId: this.event.timeZoneId,
+            eventSeriesTag: this.event.eventSeriesTag,
+            lrSalesEventID: this.event.lrSalesEventID,
+            lrForEventId: this.event.lrForEventId
+        } as any;
+        
+        this._eventService
+            .updateEvent(updateInput)
+            .pipe(finalize(() => (this.saving = false)))
+            .subscribe(
+                () => {
+                    this.notify.success(this.l('SuccessfullySaved'));
+                    this.eventDataService.refresh();
+                },
+                () => {
+                    this.message.error(this.l('ErrorSaving'));
+                }
+            );
     }
 
 }

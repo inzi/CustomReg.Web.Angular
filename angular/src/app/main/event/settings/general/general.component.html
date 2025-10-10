@@ -21,6 +21,15 @@
                                 </div>
                             </div>
                             <div class="card-body">
+                                <div class="form-group">
+                                    <label>
+                                        {{ l('TimeZone') }}
+                                    </label>
+                                    <timezone-combo name="timeZoneId" [(ngModel)]="event.timeZoneId" [defaultTimezoneScope]="1" (ngModelChange)="saveEventBasicInfo()"></timezone-combo>
+                                    <small class="form-text text-muted">
+                                        Used for scheduling purposes to show date/times in event time zone
+                                    </small>
+                                </div>
 
                                 <div class="mb-3">
                                     <label class="form-check form-switch form-check-custom form-check-solid">
@@ -30,7 +39,8 @@
                                         <span class="form-check-label">{{l("QualificationEnabled")}}</span>
                                     </label>
                                     <div class="alert alert-info mt-2" *ngIf="event.settings.isQualificationEnabled">
-                                        {{l('QualificationEnabledTooltip')}}</div>
+                                        {{l('QualificationEnabledTooltip')}}
+                                    </div>
                                 </div>
 
                                 <div class="mb-3">

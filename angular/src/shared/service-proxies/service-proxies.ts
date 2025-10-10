@@ -33242,6 +33242,9 @@ export class EventDto implements IEventDto {
     selections!: ProductListDto[] | undefined;
     tickets!: TicketDto[] | undefined;
     forms!: FormListDto[] | undefined;
+    eventSeriesTag!: string | undefined;
+    lrSalesEventID!: string | undefined;
+    lrForEventId!: number | undefined;
 
     constructor(data?: IEventDto) {
         if (data) {
@@ -33273,6 +33276,9 @@ export class EventDto implements IEventDto {
             this.previousEvent_Id = _data["previousEvent_Id"];
             this.settings = _data["settings"] ? EventSettings.fromJS(_data["settings"]) : <any>undefined;
             this.timeZoneId = _data["timeZoneId"];
+            this.eventSeriesTag = _data["eventSeriesTag"];
+            this.lrSalesEventID = _data["lrSalesEventID"];
+            this.lrForEventId = _data["lrForEventId"];
             if (Array.isArray(_data["demographicItems"])) {
                 this.demographicItems = [] as any;
                 for (let item of _data["demographicItems"])
