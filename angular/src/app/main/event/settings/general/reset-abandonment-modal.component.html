@@ -1,0 +1,87 @@
+<div bsModal #resetAbandonmentModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="resetAbandonmentModalLabel" aria-hidden="true" [config]="{backdrop: 'static'}">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="resetAbandonmentModalLabel">
+                    <span>Reset Abandonment Activity</span>
+                </h4>
+                <button type="button" class="close" (click)="close()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <h5><i class="icon fas fa-exclamation-triangle"></i> Warning!</h5>
+                    Resetting abandonment activity timestamps can affect email campaign delivery.
+                    Incorrectly making these changes could result in attendees getting duplicate emails
+                    or being skipped from campaigns entirely.
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Reset Activity To:</label>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="resetTo" id="resetToNow"
+                               [(ngModel)]="resetToNow" [value]="true" (change)="onResetToNowChange()">
+                        <label class="form-check-label" for="resetToNow">
+                            Now ({{ currentDateTime | date:'medium' }})
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="resetTo" id="resetToCustom"
+                               [(ngModel)]="resetToNow" [value]="false">
+                        <label class="form-check-label" for="resetToCustom">
+                            Custom Date/Time
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" *ngIf="!resetToNow">
+                    <label for="customDateTime" class="form-label">Custom Date/Time:</label>
+                    <input type="datetime-local" class="form-control" id="customDateTime"
+                           [(ngModel)]="customDateTime" name="customDateTime">
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="onlyBeforeEnabled"
+                               [(ngModel)]="onlyBeforeEnabled">
+                        <label class="form-check-label" for="onlyBeforeEnabled">
+                            Only reset abandonments with activity before a specific time
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" *ngIf="onlyBeforeEnabled">
+                    <label for="onlyBeforeDateTime" class="form-label">Only Before Date/Time:</label>
+                    <input type="datetime-local" class="form-control" id="onlyBeforeDateTime"
+                           [(ngModel)]="onlyBeforeDateTime" name="onlyBeforeDateTime">
+                    <small class="form-text text-muted">
+                        Only abandonments with activity before this time will be updated
+                    </small>
+                </div>
+
+                <div class="alert alert-info">
+                    <h6>Preview:</h6>
+                    <p *ngIf="resetToNow">
+                        This will reset abandonment activity timestamps to <strong>now</strong>
+                        <span *ngIf="onlyBeforeEnabled"> for abandonments with activity before {{ onlyBeforeDateTime }}</span>.
+                    </p>
+                    <p *ngIf="!resetToNow">
+                        This will reset abandonment activity timestamps to <strong>{{ customDateTime }}</strong>
+                        <span *ngIf="onlyBeforeEnabled"> for abandonments with activity before {{ onlyBeforeDateTime }}</span>.
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="close()" [disabled]="saving">
+                    {{ l('Cancel') }}
+                </button>
+                <button type="button" class="btn btn-danger" (click)="resetAbandonmentActivity()"
+                        [disabled]="saving" [busyIf]="saving">
+                    <i class="la la-refresh" *ngIf="!saving"></i>
+                    {{ l('Confirm') }} - Reset Abandonment Activity
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

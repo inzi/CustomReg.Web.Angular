@@ -1,9 +1,10 @@
-import { Component, Injector, OnInit } from '@angular/core';
+import { Component, Injector, OnInit, ViewChild } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { EventServiceProxy } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 
 import { finalize } from 'rxjs/operators';
+import { ResetAbandonmentModalComponent } from './reset-abandonment-modal.component';
 
 
 @Component({
@@ -127,6 +128,12 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
                     this.message.error(this.l('ErrorSaving'));
                 }
             );
+    }
+
+    @ViewChild('resetAbandonmentModal', { static: false }) resetAbandonmentModal: ResetAbandonmentModalComponent;
+
+    openResetAbandonmentModal() {
+        this.resetAbandonmentModal.show();
     }
 
 }

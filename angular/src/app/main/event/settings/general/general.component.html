@@ -191,8 +191,40 @@
                     </div>
                 </div>
 
+                <div class="kt-portlet kt-portlet--mobile" [busyIf]="saving">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <div class="kt-portlet__head-label">
+                                <span class="kt-portlet__head-icon">
+                                    <i class="la la-envelope-o"></i>
+                                </span>
+                                <h3 class="kt-portlet__head-title">Abandonments</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div class="form-group">
+                            <p class="text-muted">
+                                Manage abandonment campaign activity timestamps for this event. Use this when enabling
+                                abandonment campaigns after registrations have already been abandoned.
+                            </p>
+                            <button
+                                type="button"
+                                class="btn btn-warning"
+                                (click)="openResetAbandonmentModal()"
+                                [disabled]="saving"
+                            >
+                                <i class="la la-refresh"></i>
+                                Reset Abandonment Activity
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
 
 </div>
+
+<reset-abandonment-modal #resetAbandonmentModal></reset-abandonment-modal>

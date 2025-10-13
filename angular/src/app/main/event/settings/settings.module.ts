@@ -54,6 +54,7 @@ import { IntegrationSettingsComponent } from '@app/main/event/settings/integrati
 import { EmailCampaignComponent } from '@app/main/event/settings/email-campaigns/email-campaigns.component';
 import { RecipientFilterModalComponent } from '@app/main/event/texting/recipient-filter-modal/recipient-filter-modal.component';
 import { RecipientFilterSharedModule } from '@app/main/event/texting/shared/recipient-filter-shared.module';
+import { ResetAbandonmentModalComponent } from './general/reset-abandonment-modal.component';
 import { FileUploadModule } from 'primeng/fileupload';
 import { EditorModule } from 'primeng/editor';
 import { ChipsModule } from 'primeng/chips';
@@ -117,6 +118,7 @@ import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module
         IntegrationSettingsComponent,
         EmailCampaignComponent,
         RecipientFilterModalComponent,
+        ResetAbandonmentModalComponent,
     ]
 })
 export class SettingsModule { }

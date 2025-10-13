@@ -5009,6 +5009,62 @@ export class EventServiceProxy {
     }
 
     /**
+    * @param input (optional) 
+    * @return Success
+    */
+    resetAbandonmentActivity(input: ResetAbandonmentActivityInputDto | null | undefined): Observable<ResetAbandonmentActivityOutputDto> {
+ 	    let url_ = this.baseUrl + "/api/services/app/Event/ResetAbandonmentActivity";
+ 	    url_ = url_.replace(/[?&]$/, "");
+
+	    const content_ = JSON.stringify(input);
+
+	    let options_ : any = {
+		    body: content_,
+		    observe: "response",
+		    responseType: "blob",
+		    headers: new HttpHeaders({
+		    	"Content-Type": "application/json", 
+			    "Accept": "application/json"
+		    })
+	    };
+
+	    return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+		    return this.processResetAbandonmentActivity(response_);
+	    })).pipe(_observableCatch((response_: any) => {
+		    if (response_ instanceof HttpResponseBase) {
+			    try {
+				    return this.processResetAbandonmentActivity(<any>response_);
+			    } catch (e) {
+				    return <Observable<ResetAbandonmentActivityOutputDto>><any>_observableThrow(e);
+			    }
+		    } else
+			    return <Observable<ResetAbandonmentActivityOutputDto>><any>_observableThrow(response_);
+	    }));
+    }
+
+    protected processResetAbandonmentActivity(response: HttpResponseBase): Observable<ResetAbandonmentActivityOutputDto> {
+	    const status = response.status;
+	    const responseBlob = 
+		    response instanceof HttpResponse ? response.body : 
+		    (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+	    let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+	    if (status === 200) {
+		    return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+		    let result200: any = null;
+		    let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+		    result200 = resultData200 ? ResetAbandonmentActivityOutputDto.fromJS(resultData200) : new ResetAbandonmentActivityOutputDto();
+		    return _observableOf(result200);
+		    }));
+	    } else if (status !== 200 && status !== 204) {
+		    return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+		    return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+		    }));
+	    }
+	    return _observableOf<ResetAbandonmentActivityOutputDto>(<any>null);
+    }
+
+    /**
      * @param name (optional) 
      * @param daysOutMinimum (optional) 
      * @param year (optional) 
@@ -60912,4 +60968,111 @@ export class SmsCampaignActivityDto implements ISmsCampaignActivityDto {
         data["segmentCount"] = this.segmentCount;
         return data; 
     }
+}
+
+
+
+
+
+
+// ========================================
+// RESET ABANDONMENT MODAL
+// ========================================
+
+export interface IResetAbandonmentActivityInputDto {
+	tenantId: number | undefined;
+	eventId: number | undefined;
+	resetToTime: moment.Moment | undefined;
+	onlyBeforeTime: moment.Moment | undefined;
+}
+
+export interface IResetAbandonmentActivityOutputDto {
+	updatedCount: number | undefined;
+	message: string | undefined;
+	success: boolean | undefined;
+}
+
+
+
+
+export class ResetAbandonmentActivityInputDto implements IResetAbandonmentActivityInputDto {
+	tenantId!: number | undefined;
+	eventId!: number | undefined;
+	resetToTime!: moment.Moment | undefined;
+	onlyBeforeTime!: moment.Moment | undefined;
+
+	constructor(data?: IResetAbandonmentActivityInputDto) {
+		if (data) {
+			for (var property in data) {
+				if (data.hasOwnProperty(property))
+					(<any>this)[property] = (<any>data)[property];
+			}
+		}
+	}
+
+	init(data?: any) {
+		if (data) {
+			this.tenantId = data["tenantId"];
+			this.eventId = data["eventId"];
+			this.resetToTime = data["resetToTime"] ? moment(data["resetToTime"].toString()) : <any>undefined;
+			this.onlyBeforeTime = data["onlyBeforeTime"] ? moment(data["onlyBeforeTime"].toString()) : <any>undefined;
+		}
+	}
+
+	static fromJS(data: any): ResetAbandonmentActivityInputDto {
+		data = typeof data === 'object' ? data : {};
+		let result = new ResetAbandonmentActivityInputDto();
+		result.init(data);
+		return result;
+	}
+
+	toJSON(data?: any) {
+		data = typeof data === 'object' ? data : {};
+		data["tenantId"] = this.tenantId;
+		data["eventId"] = this.eventId;
+		data["resetToTime"] = this.resetToTime ? this.resetToTime.toISOString() : <any>undefined;
+		data["onlyBeforeTime"] = this.onlyBeforeTime ? this.onlyBeforeTime.toISOString() : <any>undefined;
+		return data; 
+	}
+}
+
+
+
+
+export class ResetAbandonmentActivityOutputDto implements IResetAbandonmentActivityOutputDto {
+	updatedCount!: number | undefined;
+	message!: string | undefined;
+	success!: boolean | undefined;
+
+	constructor(data?: IResetAbandonmentActivityOutputDto) {
+		if (data) {
+			for (var property in data) {
+				if (data.hasOwnProperty(property))
+					(<any>this)[property] = (<any>data)[property];
+			}
+		}
+	}
+
+	init(data?: any) {
+		if (data) {
+			this.updatedCount = data["updatedCount"];
+			this.message = data["message"];
+			this.success = data["success"];
+		}
+	}
+
+	static fromJS(data: any): ResetAbandonmentActivityOutputDto {
+		data = typeof data === 'object' ? data : {};
+		let result = new ResetAbandonmentActivityOutputDto();
+		result.init(data);
+		return result;
+	}
+
+	toJSON(data?: any) {
+		data = typeof data === 'object' ? data : {};
+		data["updatedCount"] = this.updatedCount;
+		data["message"] = this.message;
+		data["success"] = this.success;
+		return data; 
+	}
 }
