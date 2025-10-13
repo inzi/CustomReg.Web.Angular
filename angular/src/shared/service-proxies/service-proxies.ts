@@ -5008,6 +5008,7 @@ export class EventServiceProxy {
         this.baseUrl = baseUrl !== undefined && baseUrl !== null ? baseUrl : "";
     }
 
+
     /**
     * @param input (optional) 
     * @return Success
@@ -30444,6 +30445,10 @@ export class CreateEventInput implements ICreateEventInput {
     name!: string;
     startDay!: DateTime | undefined;
     endDay!: DateTime | undefined;
+    timeZoneId!: string | undefined;
+    eventSeriesTag!: string | undefined;
+    lrSalesEventID!: number | undefined;
+    lrForEventId!: number | undefined;
 
     constructor(data?: ICreateEventInput) {
         if (data) {
@@ -61076,3 +61081,26 @@ export class ResetAbandonmentActivityOutputDto implements IResetAbandonmentActiv
 		return data; 
 	}
 }
+
+
+
+
+
+
+
+
+
+
+export interface ICreateEventInput {
+    name: string;
+    startDay: DateTime | undefined;
+    endDay: DateTime | undefined;
+    timeZoneId: string | undefined;
+    eventSeriesTag: string | undefined;
+    lrSalesEventID: number | undefined;
+    lrForEventId: number | undefined;
+}
+
+
+
+
