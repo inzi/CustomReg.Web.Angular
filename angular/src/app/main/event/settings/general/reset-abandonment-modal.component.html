@@ -2,31 +2,38 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="resetAbandonmentModalLabel">
-                    <span>Reset Abandonment Activity</span>
-                </h4>
-                <button type="button" class="close" (click)="close()" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                <h3 class="modal-title" id="resetAbandonmentModalLabel">
+                    <span>
+                        Reset Abandonment Activity
+                    </span>
+                </h3>
+                <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                    <i class="fa fa-times fs-1"></i>
                 </button>
             </div>
             <div class="modal-body">
-                <div class="alert alert-warning">
-                    <h5><i class="icon fas fa-exclamation-triangle"></i> Warning!</h5>
+                <div class="alert alert-warning mb-8">
+                    <h5 class="alert-heading">
+                        <i class="icon fas fa-exclamation-triangle alert-heading"></i> 
+                        Warning!
+                    </h5>
                     Resetting abandonment activity timestamps can affect email campaign delivery.
                     Incorrectly making these changes could result in attendees getting duplicate emails
                     or being skipped from campaigns entirely.
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Reset Activity To:</label>
-                    <div class="form-check">
+                    <label class="form-label">
+                        Reset Activity To:
+                    </label>
+                    <div class="form-check mb-4">
                         <input class="form-check-input" type="radio" name="resetTo" id="resetToNow"
                                [(ngModel)]="resetToNow" [value]="true" (change)="onResetToNowChange()">
                         <label class="form-check-label" for="resetToNow">
                             Now ({{ currentDateTime | date:'medium' }})
                         </label>
                     </div>
-                    <div class="form-check">
+                    <div class="form-check mb-4">
                         <input class="form-check-input" type="radio" name="resetTo" id="resetToCustom"
                                [(ngModel)]="resetToNow" [value]="false">
                         <label class="form-check-label" for="resetToCustom">
@@ -35,13 +42,15 @@
                     </div>
                 </div>
 
-                <div class="form-group" *ngIf="!resetToNow">
-                    <label for="customDateTime" class="form-label">Custom Date/Time:</label>
+                <div class="form-group mb-4" *ngIf="!resetToNow">
+                    <label for="customDateTime" class="form-label">
+                        Custom Date/Time:
+                    </label>
                     <input type="datetime-local" class="form-control" id="customDateTime"
                            [(ngModel)]="customDateTime" name="customDateTime">
                 </div>
 
-                <div class="form-group">
+                <div class="form-group mb-4">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="onlyBeforeEnabled"
                                [(ngModel)]="onlyBeforeEnabled">
@@ -52,7 +61,9 @@
                 </div>
 
                 <div class="form-group" *ngIf="onlyBeforeEnabled">
-                    <label for="onlyBeforeDateTime" class="form-label">Only Before Date/Time:</label>
+                    <label for="onlyBeforeDateTime" class="form-label">
+                        Only Before Date/Time:
+                    </label>
                     <input type="datetime-local" class="form-control" id="onlyBeforeDateTime"
                            [(ngModel)]="onlyBeforeDateTime" name="onlyBeforeDateTime">
                     <small class="form-text text-muted">
@@ -60,8 +71,10 @@
                     </small>
                 </div>
 
-                <div class="alert alert-info">
-                    <h6>Preview:</h6>
+                <div class="alert alert-info mt-8">
+                    <h6 class="alert-heading">
+                        Preview:
+                    </h6>
                     <p *ngIf="resetToNow">
                         This will reset abandonment activity timestamps to <strong>now</strong>
                         <span *ngIf="onlyBeforeEnabled"> for abandonments with activity before {{ onlyBeforeDateTime }}</span>.
