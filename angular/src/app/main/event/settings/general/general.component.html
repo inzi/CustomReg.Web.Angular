@@ -36,7 +36,9 @@
                                         <input type="checkbox" class="form-check-input"
                                             [(ngModel)]="event.settings.isQualificationEnabled"
                                             (change)="saveSettings()" name="isQualificationEnabled" />
-                                        <span class="form-check-label">{{l("QualificationEnabled")}}</span>
+                                        <span class="form-check-label">
+                                            {{l("QualificationEnabled")}}
+                                        </span>
                                     </label>
                                     <div class="alert alert-info mt-2" *ngIf="event.settings.isQualificationEnabled">
                                         {{l('QualificationEnabledTooltip')}}
@@ -48,7 +50,9 @@
                                         <input type="checkbox" class="form-check-input"
                                             [(ngModel)]="event.settings.photoRequiredForCheckin"
                                             (change)="saveSettings()" name="photoRequiredForCheckin" />
-                                        <span class="form-check-label">Photo Required for Check-In</span>
+                                        <span class="form-check-label">
+                                            Photo Required for Check-In
+                                        </span>
                                     </label>
                                     <div class="alert alert-info mt-2" *ngIf="event.settings.photoRequiredForCheckin">
                                         Photo must be on the attendee's record before printing badge.
@@ -60,7 +64,9 @@
                                         <input type="checkbox" class="form-check-input"
                                             [(ngModel)]="event.settings.checkinEmailEnabled" (change)="saveSettings()"
                                             name="checkinEmailEnabled" />
-                                        <span class="form-check-label">Check-In Email Enabled</span>
+                                        <span class="form-check-label">
+                                            Check-In Email Enabled
+                                        </span>
                                     </label>
                                     <div class="alert alert-info mt-2" *ngIf="event.settings.checkinEmailEnabled">
                                         Attendee will be sent an email upon check-in. Can be used as a digital badge, to
@@ -74,7 +80,9 @@
                                         <input type="checkbox" class="form-check-input"
                                             [checked]="event.settings.multiRegEnabled" (change)="toggleMultiReg()"
                                             name="multiRegEnabled" />
-                                        <span class="form-check-label">{{l("MultiRegEnabled")}}</span>
+                                        <span class="form-check-label">
+                                            {{l("MultiRegEnabled")}}
+                                        </span>
                                     </label>
                                 </div>
 
@@ -85,7 +93,9 @@
                                                 <div class="col-md-3">
                                                     <div class="mb-3">
                                                         <label class="form-label"
-                                                            for="multiRegLimit">{{l("MultiRegLimit")}}</label>
+                                                            for="multiRegLimit">
+                                                            {{l("MultiRegLimit")}}
+                                                        </label>
                                                         <input class="form-control" type="number" class="form-control"
                                                             [(ngModel)]="event.settings.multiRegLimit" min="2"
                                                             max="10" />
@@ -93,7 +103,8 @@
                                                     <button type="button" class="btn btn-primary"
                                                         style="margin-top:20px;" (click)="saveMultiReg()"
                                                         [busyIf]="saving">
-                                                        <i class="la la-save"></i> {{l("Save")}}
+                                                        <i class="la la-save"></i> 
+                                                        {{l("Save")}}
                                                     </button>
                                                 </div>
                                                 <div class="col-md-9">
@@ -104,7 +115,8 @@
                                                             style="width:80px" min="0" max="100" step="0.01" />
                                                         <span
                                                             class="input-group-text">{{l("MultiRegPercentDiscountFor{0}",
-                                                            multiDiscount.quantity)}}</span>
+                                                            multiDiscount.quantity)}}
+                                                        </span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -122,7 +134,9 @@
                     </div>
 
                 </div>
+
                 <app-attendee-portal-settings></app-attendee-portal-settings>
+
                 <app-exhibitor-portal-settings></app-exhibitor-portal-settings>
 
 
@@ -141,32 +155,41 @@
                     <div class="card-body">
 
                         <div class="mb-3">
-                            <label class="form-label" for="biWorkSpaceID">PowerBI WorkspaceId</label>
+                            <label class="form-label" for="biWorkSpaceID">
+                                PowerBI WorkspaceId
+                            </label>
                             <input type="text" class="form-control" #powerBIWorkspaceIdInput="ngModel" name="biWorkSpaceID"
                                 [(ngModel)]="event.settings.powerBIWorkspaceId" maxlength="128" />
                         </div>
                         <div>
                             <button class="btn btn-primary" (disabled)="!powerBIWorkspaceIdInput.touched"
-                                (click)="setPowerBIWorkspaceId()" [busyIf]="saving"><i class="la la-save"></i>{{l('Save')}}</button>
+                                (click)="setPowerBIWorkspaceId()" [busyIf]="saving">
+                                <i class="la la-save"></i>
+                                {{l('Save')}}
+                            </button>
                         </div>
 
                     </div>
                 </div>
 
-                <div class="kt-portlet kt-portlet--mobile">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <span class="kt-portlet__head-icon">
+                <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-title">
+                                <span class="card-icon">
                                     <i class="la la-link"></i>
                                 </span>
-                                <h3 class="kt-portlet__head-title">Lead Retrieval Integration</h3>
+                                <h3 class="card-title">
+                                    Lead Retrieval Integration
+                                </h3>
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <div class="form-group">
-                            <label>Lead Retrieval Sales Event ID</label>
+                            <label>
+                                Lead Retrieval Sales Event ID
+                            </label>
                             <input
                                 type="number"
                                 class="form-control"
@@ -174,11 +197,15 @@
                                 [(ngModel)]="event.lrSalesEventID"
                                 (change)="saveEventBasicInfo()"
                             />
-                            <small class="form-text text-muted">ID used by this event to identify the Lead Retrieval sales event</small>
+                            <small class="form-text text-muted">
+                                ID used by this event to identify the Lead Retrieval sales event
+                            </small>
                         </div>
 
-                        <div class="form-group">
-                            <label>Lead Retrieval For Event ID</label>
+                        <div class="form-group mt-6">
+                            <label>
+                                Lead Retrieval For Event ID
+                            </label>
                             <input
                                 type="number"
                                 class="form-control"
@@ -186,27 +213,30 @@
                                 [(ngModel)]="event.lrForEventId"
                                 (change)="saveEventBasicInfo()"
                             />
-                            <small class="form-text text-muted">ID used by Lead Retrieval sales event to identify this event</small>
+                            <small class="form-text text-muted">
+                                ID used by Lead Retrieval sales event to identify this event
+                            </small>
                         </div>
                     </div>
                 </div>
 
-                <div class="kt-portlet kt-portlet--mobile" [busyIf]="saving">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <div class="kt-portlet__head-label">
-                                <span class="kt-portlet__head-icon">
+                <div class="card card-custom gutter-b m-3 p-3 shadow-sm" [busyIf]="saving">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-title">
+                                <span class="card-icon">
                                     <i class="la la-envelope-o"></i>
                                 </span>
-                                <h3 class="kt-portlet__head-title">Abandonments</h3>
+                                <h3 class="card-title">
+                                    Abandonments
+                                </h3>
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <div class="form-group">
                             <p class="text-muted">
-                                Manage abandonment campaign activity timestamps for this event. Use this when enabling
-                                abandonment campaigns after registrations have already been abandoned.
+                                Manage abandonment campaign activity timestamps for this event. Use this when enabling abandonment campaigns after registrations have already been abandoned.
                             </p>
                             <button
                                 type="button"
@@ -220,11 +250,9 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-
 </div>
 
 <reset-abandonment-modal #resetAbandonmentModal></reset-abandonment-modal>
