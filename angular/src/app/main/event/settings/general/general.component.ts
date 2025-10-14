@@ -1,25 +1,58 @@
-import { Component, Injector, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Injector, OnInit, QueryList, ViewChildren, ViewChild } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { EventServiceProxy } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { finalize } from 'rxjs/operators';
 import { ResetAbandonmentModalComponent } from './reset-abandonment-modal.component';
-
 
 @Component({
     selector: 'general-settings',
     templateUrl: './general.component.html',
     styleUrls: ['./general.component.css'],
-    animations: [appModuleAnimation()]
+    animations: [appModuleAnimation()],
+    // ,providers: [Router]
 })
-export class GeneralSettingsComponent extends AppComponentBase implements OnInit {
+export class GeneralSettingsComponent extends AppComponentBase implements OnInit, AfterViewInit {
+    @ViewChild('resetAbandonmentModal', { static: false }) resetAbandonmentModal: ResetAbandonmentModalComponent;
 
-    private isInitialized = false;
+    // make the panels collapsable
+    ngAfterViewInit() {
+        const heads = this.el.nativeElement.querySelectorAll('.kt-portlet__head');
+        console.log('ngAfterViewInit    ' + heads.length);
+        heads.forEach((head) => {
+            head.addEventListener('click', this.toggleBody);
+        });
+    }
+    toggleBody(event: Event) {
+        console.log('toggleBody');
+        const head = event.currentTarget as HTMLElement;
+        const body = head.nextElementSibling as HTMLElement;
+        body.classList.toggle('d-none');
+        // Remove existing icons
+        const head_label = head.querySelector('.kt-portlet__head-label');
+        const existingIcon = head_label.querySelector('.collapse-icon');
+        if (existingIcon) {
+            head_label.removeChild(existingIcon);
+        }
+        // Add the appropriate icon based on whether the body is collapsed or not
+        if (body.classList.contains('d-none')) {
+            const icon = document.createElement('i');
+            icon.classList.add('collapse-icon');
+            icon.classList.add('fas');
+            icon.classList.add('fa-chevron-circle-down');
+            //kt-portlet__head-icon
+
+            head_label.prepend(icon);
+        }
+    }
 
     constructor(
         injector: Injector,
-        private _eventService: EventServiceProxy
+        private _eventService: EventServiceProxy,
+        private _router: Router,
+        private el: ElementRef
     ) {
         super(injector);
     }
@@ -31,7 +64,41 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
         }
         this.saveSettings();
     }
-
+    toggleEnableWallet() {
+        this.event.settings.enableWallet = !this.event.settings.enableWallet;
+        this.saveSettings();
+    }
+    toggleServiceFees() {
+        this.event.settings.enableServiceFee = !this.event.settings.enableServiceFee;
+        this.saveSettings();
+    }
+    toggleTaxationFees() {
+        this.event.settings.enableTaxationFee = !this.event.settings.enableTaxationFee;
+        this.saveSettings();
+        this._router.navigate([this._router.url]);
+    }
+    pickServiceFee() {
+        console.log('pickServiceFee');
+    }
+    pickServiceFeeType(isPercentage: boolean) {
+        this.isServiceFeePercentage = isPercentage;
+        console.log('pickServiceFeeType');
+        console.log(isPercentage);
+        console.log(this.isServiceFeePercentage);
+    }
+    toggleServiceFeeType() {
+        this.isServiceFeePercentage = !this.isServiceFeePercentage;
+    }
+    toggleSelectionRaffle() {
+        this.event.settings.enableSelectionRaffle = !this.event.settings.enableSelectionRaffle;
+        this.saveSettings();
+        this._router.navigate([this._router.url]);
+    }
+    toggleEnableReservations() {
+        this.event.settings.enableReservations = !this.event.settings.enableReservations;
+        this.saveSettings();
+        this._router.navigate([this._router.url]);
+    }
     saveMultiReg(): void {
         this.event.settings.multiRegPackageDiscountFor2 = this.multiRegDiscounts[0].discountPercent;
         this.event.settings.multiRegPackageDiscountFor3 = this.multiRegDiscounts[1].discountPercent;
@@ -46,7 +113,7 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
         this.saveSettings();
     }
 
-    multiRegDiscounts: { quantity: number, discountPercent: number }[];
+    multiRegDiscounts: { quantity: number; discountPercent: number }[];
 
     ngOnInit() {
         this.multiRegDiscounts = [
@@ -58,52 +125,67 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
             { quantity: 7, discountPercent: this.event.settings.multiRegPackageDiscountFor7 },
             { quantity: 8, discountPercent: this.event.settings.multiRegPackageDiscountFor8 },
             { quantity: 9, discountPercent: this.event.settings.multiRegPackageDiscountFor9 },
-            { quantity: 10, discountPercent: this.event.settings.multiRegPackageDiscountFor10 }
+            { quantity: 10, discountPercent: this.event.settings.multiRegPackageDiscountFor10 },
         ];
-        
-        // Mark as initialized after a short delay to avoid auto-save on load
-        setTimeout(() => {
-            this.isInitialized = true;
-        }, 100);
-    }
 
+        if (this.event.settings.enableServiceFee && this.event.settings.serviceFee > 0) {
+            this.isServiceFeePercentage = false;
+        }
+    }
+    isServiceFeePercentage = true;
     saving = false;
 
     saveSettings() {
         this.saving = true;
-        this._eventService.updateAllSettings(this.event.id, this.event.settings)
-            .pipe(finalize(() => this.saving = false))
-            .subscribe((result) => {
-                this.notify.success(this.l("SuccessfullySaved"));
-                this.eventDataService.refresh();
-            },
-                () => {
-                    this.message.error(this.l("ErrorSaving"));
-                });
-    }
+        if (this.isServiceFeePercentage) {
+            this.event.settings.serviceFee = 0;
+        } else {
+            this.event.settings.serviceFeePercentage = 0;
+        }
+        // if (!this.event.settings.enableServiceFee)
+        // {
+        //     this.event.settings.serviceFee = 0;
+        //     this.event.settings.serviceFeePercentage = 0;
+        // }
+        // if (!this.event.settings.enableTaxationFee)
+        // {
+        //     this.event.settings.taxationFee = 0;
+        //     this.event.settings.taxationFeePercentage = 0;
+        // }
 
+        this._eventService
+            .updateAllSettings(this.event.id, this.event.settings)
+            .pipe(finalize(() => (this.saving = false)))
+            .subscribe(
+                (result) => {
+                    this.notify.success(this.l('SuccessfullySaved'));
+                    this.eventDataService.refresh();
+                },
+                () => {
+                    this.message.error(this.l('ErrorSaving'));
+                }
+            );
+    }
 
     //one off setting
 
     setPowerBIWorkspaceId() {
         this.saving = true;
-        this._eventService.setPowerBIWorkspaceId(this.event.id, this.event.settings.powerBIWorkspaceId)
-            .pipe(finalize(() => this.saving = false))
-            .subscribe((result) => {
-                this.notify.success(this.l("SuccessfullySaved"));
-                this.eventDataService.refresh();
-            },
+        this._eventService
+            .setPowerBIWorkspaceId(this.event.id, this.event.settings.powerBIWorkspaceId)
+            .pipe(finalize(() => (this.saving = false)))
+            .subscribe(
+                (result) => {
+                    this.notify.success(this.l('SuccessfullySaved'));
+                    this.eventDataService.refresh();
+                },
                 () => {
-                    this.message.error(this.l("ErrorSaving"));
-                });
+                    this.message.error(this.l('ErrorSaving'));
+                }
+            );
     }
 
     saveEventBasicInfo() {
-        // Don't save if component hasn't finished initializing
-        if (!this.isInitialized) {
-            return;
-        }
-        
         this.saving = true;
         const updateInput = {
             id: this.event.id,
@@ -130,10 +212,7 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
             );
     }
 
-    @ViewChild('resetAbandonmentModal', { static: false }) resetAbandonmentModal: ResetAbandonmentModalComponent;
-
     openResetAbandonmentModal() {
         this.resetAbandonmentModal.show();
     }
-
 }

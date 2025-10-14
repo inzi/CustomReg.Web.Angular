@@ -33915,10 +33915,10 @@ export interface IEventPrintingVariables {
 }
 
 export class EventSettings implements IEventSettings {
-    isQualificationEnabled!: boolean;
-    photoRequiredForCheckin!: boolean;
-    checkinEmailEnabled!: boolean;
-    multiRegEnabled!: boolean;
+    isQualificationEnabled!: boolean | undefined;
+    photoRequiredForCheckin!: boolean | undefined;
+    checkinEmailEnabled!: boolean | undefined;
+    multiRegEnabled!: boolean | undefined;
     multiRegLimit!: number | undefined;
     multiRegPackageDiscountFor2!: number | undefined;
     multiRegPackageDiscountFor3!: number | undefined;
@@ -33929,24 +33929,35 @@ export class EventSettings implements IEventSettings {
     multiRegPackageDiscountFor8!: number | undefined;
     multiRegPackageDiscountFor9!: number | undefined;
     multiRegPackageDiscountFor10!: number | undefined;
+    parentTenantId!: number | undefined;
+    parentEventId!: number | undefined;
     currencyCode!: string;
-    billMeApplicationFee!: boolean;
-    applicationFee!: number;
-    applicationFeePercentage!: number;
+    billMeApplicationFee!: boolean | undefined;
+    applicationFee!: number | undefined;
+    applicationFeePercentage!: number | undefined;
     stripeConnectUserId!: number | undefined;
-    stripeApplicationFee!: number;
-    stripeApplicationFeePercentage!: number;
+    stripeApplicationFee!: number | undefined;
+    stripeApplicationFeePercentage!: number | undefined;
     stripeApplicationFeeLabel!: string | undefined;
     paymentGateway_Name!: string | undefined;
     paymentGateway_Credentials!: string | undefined;
     paymentGateway_Spreedly_Token!: string | undefined;
     campaignMonitorClientId!: string | undefined;
     powerBIWorkspaceId!: string | undefined;
-    integration!: IntegrationTypes;
+    integration!: IntegrationTypes | undefined;
     integrationShowGroupName!: string | undefined;
     integrationSettingsJson!: string | undefined;
     enableServiceFee!: boolean | undefined;
+    defaultServiceFeeLabel!: string | undefined;
+    serviceFee!: number | undefined;
+    serviceFeePercentage!: number | undefined;
     enableTaxationFee!: boolean | undefined;
+    defaultTaxationFeeLabel!: string | undefined;
+    taxationFee!: number | undefined;
+    taxationFeePercentage!: number | undefined;
+    enableSelectionRaffle!: boolean | undefined;
+    enableReservations!: boolean | undefined;
+    enableWallet!: boolean | undefined;
 
     constructor(data?: IEventSettings) {
         if (data) {
@@ -33973,6 +33984,8 @@ export class EventSettings implements IEventSettings {
             this.multiRegPackageDiscountFor8 = _data["multiRegPackageDiscountFor8"];
             this.multiRegPackageDiscountFor9 = _data["multiRegPackageDiscountFor9"];
             this.multiRegPackageDiscountFor10 = _data["multiRegPackageDiscountFor10"];
+            this.parentTenantId = _data["parentTenantId"];
+            this.parentEventId = _data["parentEventId"];
             this.currencyCode = _data["currencyCode"];
             this.billMeApplicationFee = _data["billMeApplicationFee"];
             this.applicationFee = _data["applicationFee"];
@@ -33990,7 +34003,16 @@ export class EventSettings implements IEventSettings {
             this.integrationShowGroupName = _data["integrationShowGroupName"];
             this.integrationSettingsJson = _data["integrationSettingsJson"];
             this.enableServiceFee = _data["enableServiceFee"];
+            this.defaultServiceFeeLabel = _data["defaultServiceFeeLabel"];
+            this.serviceFee = _data["serviceFee"];
+            this.serviceFeePercentage = _data["serviceFeePercentage"];
             this.enableTaxationFee = _data["enableTaxationFee"];
+            this.defaultTaxationFeeLabel = _data["defaultTaxationFeeLabel"];
+            this.taxationFee = _data["taxationFee"];
+            this.taxationFeePercentage = _data["taxationFeePercentage"];
+            this.enableSelectionRaffle = _data["enableSelectionRaffle"];
+            this.enableReservations = _data["enableReservations"];
+            this.enableWallet = _data["enableWallet"];
         }
     }
 
@@ -34017,6 +34039,8 @@ export class EventSettings implements IEventSettings {
         data["multiRegPackageDiscountFor8"] = this.multiRegPackageDiscountFor8;
         data["multiRegPackageDiscountFor9"] = this.multiRegPackageDiscountFor9;
         data["multiRegPackageDiscountFor10"] = this.multiRegPackageDiscountFor10;
+        data["parentTenantId"] = this.parentTenantId;
+        data["parentEventId"] = this.parentEventId;
         data["currencyCode"] = this.currencyCode;
         data["billMeApplicationFee"] = this.billMeApplicationFee;
         data["applicationFee"] = this.applicationFee;
@@ -34034,16 +34058,25 @@ export class EventSettings implements IEventSettings {
         data["integrationShowGroupName"] = this.integrationShowGroupName;
         data["integrationSettingsJson"] = this.integrationSettingsJson;
         data["enableServiceFee"] = this.enableServiceFee;
+        data["defaultServiceFeeLabel"] = this.defaultServiceFeeLabel;
+        data["serviceFee"] = this.serviceFee;
+        data["serviceFeePercentage"] = this.serviceFeePercentage;
         data["enableTaxationFee"] = this.enableTaxationFee;
+        data["defaultTaxationFeeLabel"] = this.defaultTaxationFeeLabel;
+        data["taxationFee"] = this.taxationFee;
+        data["taxationFeePercentage"] = this.taxationFeePercentage;
+        data["enableSelectionRaffle"] = this.enableSelectionRaffle;
+        data["enableReservations"] = this.enableReservations;
+        data["enableWallet"] = this.enableWallet;
         return data;
     }
 }
 
 export interface IEventSettings {
-    isQualificationEnabled: boolean;
-    photoRequiredForCheckin: boolean;
-    checkinEmailEnabled: boolean;
-    multiRegEnabled: boolean;
+    isQualificationEnabled: boolean | undefined;
+    photoRequiredForCheckin: boolean | undefined;
+    checkinEmailEnabled: boolean | undefined;
+    multiRegEnabled: boolean | undefined;
     multiRegLimit: number | undefined;
     multiRegPackageDiscountFor2: number | undefined;
     multiRegPackageDiscountFor3: number | undefined;
@@ -34054,32 +34087,43 @@ export interface IEventSettings {
     multiRegPackageDiscountFor8: number | undefined;
     multiRegPackageDiscountFor9: number | undefined;
     multiRegPackageDiscountFor10: number | undefined;
+    parentTenantId: number | undefined;
+    parentEventId: number | undefined;
     currencyCode: string;
-    billMeApplicationFee: boolean;
-    applicationFee: number;
-    applicationFeePercentage: number;
+    billMeApplicationFee: boolean | undefined;
+    applicationFee: number | undefined;
+    applicationFeePercentage: number | undefined;
     stripeConnectUserId: number | undefined;
-    stripeApplicationFee: number;
-    stripeApplicationFeePercentage: number;
+    stripeApplicationFee: number | undefined;
+    stripeApplicationFeePercentage: number | undefined;
     stripeApplicationFeeLabel: string | undefined;
     paymentGateway_Name: string | undefined;
     paymentGateway_Credentials: string | undefined;
     paymentGateway_Spreedly_Token: string | undefined;
     campaignMonitorClientId: string | undefined;
     powerBIWorkspaceId: string | undefined;
-    integration: IntegrationTypes;
+    integration: IntegrationTypes | undefined;
     integrationShowGroupName: string | undefined;
     integrationSettingsJson: string | undefined;
     enableServiceFee: boolean | undefined;
+    defaultServiceFeeLabel: string | undefined;
+    serviceFee: number | undefined;
+    serviceFeePercentage: number | undefined;
     enableTaxationFee: boolean | undefined;
+    defaultTaxationFeeLabel: string | undefined;
+    taxationFee: number | undefined;
+    taxationFeePercentage: number | undefined;
+    enableSelectionRaffle: boolean | undefined;
+    enableReservations: boolean | undefined;
+    enableWallet: boolean | undefined;
 }
 
 export class EventSettingsDto implements IEventSettingsDto {
     currencyCode!: string | undefined;
-    isQualificationEnabled!: boolean;
-    photoRequiredForCheckin!: boolean;
-    checkinEmailEnabled!: boolean;
-    multiRegEnabled!: boolean;
+    isQualificationEnabled!: boolean | undefined;
+    photoRequiredForCheckin!: boolean | undefined;
+    checkinEmailEnabled!: boolean | undefined;
+    multiRegEnabled!: boolean | undefined;
     multiRegLimit!: number | undefined;
     multiRegPackageDiscountFor2!: number | undefined;
     multiRegPackageDiscountFor3!: number | undefined;
@@ -34090,12 +34134,23 @@ export class EventSettingsDto implements IEventSettingsDto {
     multiRegPackageDiscountFor8!: number | undefined;
     multiRegPackageDiscountFor9!: number | undefined;
     multiRegPackageDiscountFor10!: number | undefined;
-    integration!: IntegrationTypes;
+    integration!: IntegrationTypes | undefined;
     integrationShowGroupName!: string | undefined;
     integrationSettingsJson!: string | undefined;
     stripeApplicationFeeLabel!: string | undefined;
     enableServiceFee!: boolean | undefined;
+    defaultServiceFeeLabel!: string | undefined;
+    serviceFee!: number | undefined;
+    serviceFeePercentage!: number | undefined;
     enableTaxationFee!: boolean | undefined;
+    defaultTaxationFeeLabel!: string | undefined;
+    taxationFee!: number | undefined;
+    taxationFeePercentage!: number | undefined;
+    enableSelectionRaffle!: boolean | undefined;
+    enableReservations!: boolean | undefined;
+    enableWallet!: boolean | undefined;
+    parentTenantId!: number | undefined;
+    parentEventId!: number | undefined;
 
     constructor(data?: IEventSettingsDto) {
         if (data) {
@@ -34128,7 +34183,18 @@ export class EventSettingsDto implements IEventSettingsDto {
             this.integrationSettingsJson = _data["integrationSettingsJson"];
             this.stripeApplicationFeeLabel = _data["stripeApplicationFeeLabel"];
             this.enableServiceFee = _data["enableServiceFee"];
+            this.defaultServiceFeeLabel = _data["defaultServiceFeeLabel"];
+            this.serviceFee = _data["serviceFee"];
+            this.serviceFeePercentage = _data["serviceFeePercentage"];
             this.enableTaxationFee = _data["enableTaxationFee"];
+            this.defaultTaxationFeeLabel = _data["defaultTaxationFeeLabel"];
+            this.taxationFee = _data["taxationFee"];
+            this.taxationFeePercentage = _data["taxationFeePercentage"];
+            this.enableSelectionRaffle = _data["enableSelectionRaffle"];
+            this.enableReservations = _data["enableReservations"];
+            this.enableWallet = _data["enableWallet"];
+            this.parentTenantId = _data["parentTenantId"];
+            this.parentEventId = _data["parentEventId"];
         }
     }
 
@@ -34161,17 +34227,28 @@ export class EventSettingsDto implements IEventSettingsDto {
         data["integrationSettingsJson"] = this.integrationSettingsJson;
         data["stripeApplicationFeeLabel"] = this.stripeApplicationFeeLabel;
         data["enableServiceFee"] = this.enableServiceFee;
+        data["defaultServiceFeeLabel"] = this.defaultServiceFeeLabel;
+        data["serviceFee"] = this.serviceFee;
+        data["serviceFeePercentage"] = this.serviceFeePercentage;
         data["enableTaxationFee"] = this.enableTaxationFee;
+        data["defaultTaxationFeeLabel"] = this.defaultTaxationFeeLabel;
+        data["taxationFee"] = this.taxationFee;
+        data["taxationFeePercentage"] = this.taxationFeePercentage;
+        data["enableSelectionRaffle"] = this.enableSelectionRaffle;
+        data["enableReservations"] = this.enableReservations;
+        data["enableWallet"] = this.enableWallet;
+        data["parentTenantId"] = this.parentTenantId;
+        data["parentEventId"] = this.parentEventId;
         return data;
     }
 }
 
 export interface IEventSettingsDto {
     currencyCode: string | undefined;
-    isQualificationEnabled: boolean;
-    photoRequiredForCheckin: boolean;
-    checkinEmailEnabled: boolean;
-    multiRegEnabled: boolean;
+    isQualificationEnabled: boolean | undefined;
+    photoRequiredForCheckin: boolean | undefined;
+    checkinEmailEnabled: boolean | undefined;
+    multiRegEnabled: boolean | undefined;
     multiRegLimit: number | undefined;
     multiRegPackageDiscountFor2: number | undefined;
     multiRegPackageDiscountFor3: number | undefined;
@@ -34182,12 +34259,23 @@ export interface IEventSettingsDto {
     multiRegPackageDiscountFor8: number | undefined;
     multiRegPackageDiscountFor9: number | undefined;
     multiRegPackageDiscountFor10: number | undefined;
-    integration: IntegrationTypes;
+    integration: IntegrationTypes | undefined;
     integrationShowGroupName: string | undefined;
     integrationSettingsJson: string | undefined;
     stripeApplicationFeeLabel: string | undefined;
     enableServiceFee: boolean | undefined;
+    defaultServiceFeeLabel: string | undefined;
+    serviceFee: number | undefined;
+    serviceFeePercentage: number | undefined;
     enableTaxationFee: boolean | undefined;
+    defaultTaxationFeeLabel: string | undefined;
+    taxationFee: number | undefined;
+    taxationFeePercentage: number | undefined;
+    enableSelectionRaffle: boolean | undefined;
+    enableReservations: boolean | undefined;
+    enableWallet: boolean | undefined;
+    parentTenantId: number | undefined;
+    parentEventId: number | undefined;
 }
 
 export class EventStatisticsDto implements IEventStatisticsDto {

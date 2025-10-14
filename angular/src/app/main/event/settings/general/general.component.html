@@ -124,6 +124,262 @@
                                     </div>
                                 </div>
 
+                                <div class="form-group">
+                                    <div class="kt-checkbox-list">
+                                        <label class="kt-checkbox">
+                                            <input
+                                                type="checkbox"
+                                                class="form-control"
+                                                [checked]="event.settings.enableSelectionRaffle"
+                                                (change)="toggleSelectionRaffle()"
+                                                name="enableSelectionRaffle"
+                                            />
+                                            {{ l('SelectionRaffleEnabled') }}
+                                            <span></span>
+                                        </label>
+                                        <div class="alert alert-info" *ngIf="event.settings.enableSelectionRaffle">
+                                            Enable Selection Raffle Tool.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="kt-checkbox-list">
+                                        <label class="kt-checkbox">
+                                            <input
+                                                type="checkbox"
+                                                class="form-control"
+                                                [checked]="event.settings.enableReservations"
+                                                (change)="toggleEnableReservations()"
+                                                name="enableReservations"
+                                            />
+                                            {{ l('ReservationsEnabled') }}
+                                            <span></span>
+                                        </label>
+                                        <div class="alert alert-info" *ngIf="event.settings.enableReservations">
+                                            Enable Reservations.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="kt-checkbox-list">
+                                        <label class="kt-checkbox">
+                                            <input
+                                                type="checkbox"
+                                                class="form-control"
+                                                [checked]="event.settings.enableWallet"
+                                                (change)="toggleEnableWallet()"
+                                                name="enableWallet"
+                                            />
+                                            {{ l('EnableWallet') }}
+                                            <span></span>
+                                        </label>
+                                        <div class="alert alert-info" *ngIf="event.settings.enableWallet">
+                                            Enable Wallet Server.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="kt-checkbox-list">
+                                        <label class="kt-checkbox">
+                                            <input
+                                                type="checkbox"
+                                                class="form-control"
+                                                [checked]="event.settings.enableServiceFee"
+                                                (change)="toggleServiceFees()"
+                                                name="enableServiceFee"
+                                            />
+                                            {{ l('ServiceFeesEnabled') }}
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                    <div class="alert alert-info" *ngIf="event.settings.enableServiceFee">
+                                        Fees can be overridden on a product or selection basis, under advanced.
+                                    </div>
+                                </div>
+                                <div class="form-group" *ngIf="event.settings.enableServiceFee">
+                                    <div class="kt-portlet kt-portlet--mobile">
+                                        <div class="kt-portlet__body">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label for="serviceFeeDescription">{{ l('ServiceFeeDescription') }}</label>
+                                                    <input
+                                                        type="text"
+                                                        class="form-control"
+                                                        name="serviceFeeDescription"
+                                                        [(ngModel)]="event.settings.defaultServiceFeeLabel"
+                                                        maxlength="128"
+                                                    />
+                                                    <div>
+                                                        <input
+                                                            type="radio"
+                                                            id="serviceFeefixedorpercentage2"
+                                                            name="serviceFeefixedorpercentage2"
+                                                            [checked]="isServiceFeePercentage"
+                                                            (change)="pickServiceFeeType(true)"
+                                                        />
+                                                        <label for="serviceFeefixedorpercentage2">
+                                                            &nbsp;{{ l('Percentage') }}
+                                                        </label>
+                                                        <span>&nbsp;</span>
+                                                        <input
+                                                            type="radio"
+                                                            id="serviceFeefixedorpercentage1"
+                                                            name="serviceFeefixedorpercentage1"
+                                                            [value]="false"
+                                                            [checked]="!isServiceFeePercentage"
+                                                            (change)="pickServiceFeeType(false)"
+                                                        />
+                                                        <label for="serviceFeefixedorpercentage1">&nbsp;{{ l('Fixed') }}</label>
+                                                    </div>
+                                                    <div *ngIf="!isServiceFeePercentage">
+                                                        <label for="serviceFee">{{ l('FixedServiceFee') }}</label>
+                                                        <input
+                                                            type="number"
+                                                            class="form-control"
+                                                            name="serviceFee"
+                                                            [(ngModel)]="event.settings.serviceFee"
+                                                            min="0"
+                                                            (change)="pickServiceFee()"
+                                                        />
+                                                    </div>
+                                                    <div *ngIf="isServiceFeePercentage">
+                                                        <label for="serviceFeePercentage">
+                                                            {{ l('PercentageServiceFee') }}
+                                                        </label>
+                                                        <input
+                                                            type="number"
+                                                            class="form-control"
+                                                            name="serviceFeePercentage"
+                                                            [(ngModel)]="event.settings.serviceFeePercentage"
+                                                            min="0"
+                                                            max="100"
+                                                            (change)="pickServiceFee()"
+                                                        />
+                                                    </div>
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-primary"
+                                                        style="margin-top: 20px"
+                                                        name="saveServiceFee"
+                                                        (click)="saveSettings()"
+                                                    >
+                                                        <i class="la la-save"></i>
+                                                        {{ l('Save') }}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="kt-checkbox-list">
+                                        <label class="kt-checkbox">
+                                            <input
+                                                type="checkbox"
+                                                class="form-control"
+                                                [checked]="event.settings.enableTaxationFee"
+                                                (change)="toggleTaxationFees()"
+                                                name="enableTaxationFee"
+                                            />
+                                            {{ l('TaxationFeesEnabled') }}
+                                            <span></span>
+                                        </label>
+                                        <div class="alert alert-info" *ngIf="event.settings.enableTaxationFee">
+                                            Rates are cumulative on a product or selection basis, under advanced.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group" *ngIf="event.settings.enableTaxationFee">
+                                    <div class="kt-portlet kt-portlet--mobile">
+                                        <div class="kt-portlet__body">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label for="defaultTaxationFeeLabel">
+                                                        {{ l('TaxationFeeDescription') }}
+                                                    </label>
+                                                    <input
+                                                        type="text"
+                                                        class="form-control"
+                                                        name="defaultTaxationFeeLabel"
+                                                        [(ngModel)]="event.settings.defaultTaxationFeeLabel"
+                                                        maxlength="128"
+                                                    />
+                                                    <div>
+                                                        <label for="taxationFeePercentage">
+                                                            {{ l('PercentageTaxationFee') }}
+                                                        </label>
+                                                        <input
+                                                            type="number"
+                                                            class="form-control"
+                                                            name="taxationFeePercentage"
+                                                            [(ngModel)]="event.settings.taxationFeePercentage"
+                                                            min="0"
+                                                            max="100"
+                                                        />
+                                                        <button
+                                                            type="button"
+                                                            class="btn btn-primary"
+                                                            style="margin-top: 20px"
+                                                            name="saveTaxationFeePercentage"
+                                                            (click)="saveSettings()"
+                                                        >
+                                                            <i class="la la-save"></i>
+                                                            {{ l('Save') }}
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="kt-portlet kt-portlet--mobile">
+                                        <div class="kt-portlet__body">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div>
+                                                        <label for="parentTenantId">
+                                                            {{ l('ParentTenantId') }}
+                                                        </label>
+                                                        <input
+                                                            type="number"
+                                                            class="form-control w-100 mb-3"
+                                                            name="parentTenantId"
+                                                            [(ngModel)]="event.settings.parentTenantId"
+                                                            (change)="saveSettings()"
+                                                        />
+                                                    </div>
+                                                    <div>
+                                                        <label for="parentEventId">
+                                                            {{ l('ParentEventId') }}
+                                                        </label>
+                                                        <input
+                                                            type="number"
+                                                            class="form-control w-100"
+                                                            name="parentEventId"
+                                                            [(ngModel)]="event.settings.parentEventId"
+                                                            (change)="saveSettings()"
+                                                        />
+                                                    </div>
+                                                    <div class="mt-3">
+                                                        <label>Event Series Tag</label>
+                                                        <input
+                                                            type="text"
+                                                            class="form-control"
+                                                            name="eventSeriesTag"
+                                                            [(ngModel)]="event.eventSeriesTag"
+                                                            (change)="saveEventBasicInfo()"
+                                                            maxlength="255"
+                                                            placeholder="e.g. 2024-Conference"
+                                                        />
+                                                        <small class="form-text text-muted">Used to group events together (e.g. same event across multiple years)</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
 
