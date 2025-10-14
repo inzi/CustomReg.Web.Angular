@@ -114,6 +114,31 @@ export class RegistrantStatusLabelComponent extends AppComponentBase implements 
         }
     }
 
+    getStatusIcon(status: RegistrantStatus): string {
+        switch (status) {
+            case RegistrantStatus.Canceled:
+                return 'la la-minus';
+            case RegistrantStatus.Blocked:
+                return 'la la-ban';
+            case RegistrantStatus.Registered:
+                return 'la la-check';
+            case RegistrantStatus.Pending:
+                return 'la la-hourglass-o';
+            case RegistrantStatus.Qualified:
+                return 'la la-check';
+            case RegistrantStatus.Unqualified:
+                return 'la la-close';
+            case RegistrantStatus.InformationRequested:
+                return 'la la-hourglass-start';
+            case RegistrantStatus.InformationProvided:
+                return 'la la-hourglass-end';
+            case RegistrantStatus.Verified:
+                return 'la la-certificate';
+            default:
+                return 'la la-question';
+        }
+    }
+
     updateStatus(status: number) {
         let doIt = () => {
             this._registrantService.editRegistrantStatus(this.registrant.id, status)
