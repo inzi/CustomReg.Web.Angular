@@ -4,17 +4,17 @@
         <div role="actions">
             <ng-container *ngIf="selectedEvent && canEditEvents">
                 <a *ngIf="isGranted('Pages.Tenant.Events.Edit')" (click)="editEventModal.show(selectedEvent)"
-                    title="{{l('Edit')}}" class="btn btn-sm btn-default d-print-none">
+                    title="{{l('Edit')}}" class="btn btn-md btn-secondary d-print-none">
                     <i class="la la-edit"></i> 
                     {{l("Edit")}}
                 </a>
                 <a *ngIf="isGranted('Pages.Tenant.Events.Copy')" (click)="copyEvent(selectedEvent)"
-                    title="{{l('Copy')}}" class="btn btn-sm btn-default d-print-none">
+                    title="{{l('Copy')}}" class="btn btn-md btn-secondary d-print-none">
                     <i class="la la-copy"></i> 
                     {{l("Copy")}}
                 </a>
                 <a *ngIf="isGranted('Pages.Tenant.Events.Delete')" (click)="deleteEvent(selectedEvent)"
-                    title="{{l('Delete')}}" class="btn btn-sm btn-default d-print-none">
+                    title="{{l('Delete')}}" class="btn btn-md btn-secondary d-print-none me-2">
                     <i class="la la-trash"></i> 
                     {{l("Delete")}}
                 </a>
