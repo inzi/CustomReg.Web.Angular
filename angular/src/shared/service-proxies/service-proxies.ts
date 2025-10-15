@@ -5009,6 +5009,114 @@ export class EventServiceProxy {
     }
 
 
+    /**
+    * @param eventId (optional) 
+    * @return Success
+    */
+    getEventWalletSettings(eventId: number | null | undefined): Observable<EventWalletSettings> {
+        let url_ = this.baseUrl + "/api/services/app/Event/GetEventWalletSettings?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetEventWalletSettings(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetEventWalletSettings(<any>response_);
+                } catch (e) {
+                    return <Observable<EventWalletSettings>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<EventWalletSettings>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetEventWalletSettings(response: HttpResponseBase): Observable<EventWalletSettings> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? EventWalletSettings.fromJS(resultData200) : new EventWalletSettings();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<EventWalletSettings>(<any>null);
+    }
+
+    /**
+    * @param eventId (optional) 
+    * @param input (optional) 
+    * @return Success
+    */
+    updateEventWalletSettings(eventId: number | null | undefined, input: EventWalletSettings | null | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/Event/UpdateEventWalletSettings?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(input);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processUpdateEventWalletSettings(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processUpdateEventWalletSettings(<any>response_);
+                } catch (e) {
+                    return <Observable<void>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<void>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processUpdateEventWalletSettings(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return _observableOf<void>(<any>null);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<void>(<any>null);
+    }
 
 
     /**
@@ -61563,6 +61671,83 @@ export class EventPaymentPortalSettings implements IEventPaymentPortalSettings {
         data = typeof data === 'object' ? data : {};
         data["topContent"] = this.topContent;
         data["bottomContent"] = this.bottomContent;
+        return data; 
+    }
+}
+
+
+
+
+
+export interface IEventWalletSettings {
+    badgeColor: string | undefined;
+    latitude: string | undefined;
+    longitude: string | undefined;
+    logoPath: string | undefined;
+    iconPath: string | undefined;
+    icon2XPath: string | undefined;
+    icon3XPath: string | undefined;
+    thumbnailPath: string | undefined;
+    thumbnail2XPath: string | undefined;
+    thumbnail3XPath: string | undefined;
+}
+
+
+export class EventWalletSettings implements IEventWalletSettings {
+    badgeColor!: string | undefined;
+    latitude!: string | undefined;
+    longitude!: string | undefined;
+    logoPath!: string | undefined;
+    iconPath!: string | undefined;
+    icon2XPath!: string | undefined;
+    icon3XPath!: string | undefined;
+    thumbnailPath!: string | undefined;
+    thumbnail2XPath!: string | undefined;
+    thumbnail3XPath!: string | undefined;
+
+    constructor(data?: IEventWalletSettings) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.badgeColor = data["badgeColor"];
+            this.latitude = data["latitude"];
+            this.longitude = data["longitude"];
+            this.logoPath = data["logoPath"];
+            this.iconPath = data["iconPath"];
+            this.icon2XPath = data["icon2XPath"];
+            this.icon3XPath = data["icon3XPath"];
+            this.thumbnailPath = data["thumbnailPath"];
+            this.thumbnail2XPath = data["thumbnail2XPath"];
+            this.thumbnail3XPath = data["thumbnail3XPath"];
+        }
+    }
+
+    static fromJS(data: any): EventWalletSettings {
+        data = typeof data === 'object' ? data : {};
+        let result = new EventWalletSettings();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["badgeColor"] = this.badgeColor;
+        data["latitude"] = this.latitude;
+        data["longitude"] = this.longitude;
+        data["logoPath"] = this.logoPath;
+        data["iconPath"] = this.iconPath;
+        data["icon2XPath"] = this.icon2XPath;
+        data["icon3XPath"] = this.icon3XPath;
+        data["thumbnailPath"] = this.thumbnailPath;
+        data["thumbnail2XPath"] = this.thumbnail2XPath;
+        data["thumbnail3XPath"] = this.thumbnail3XPath;
         return data; 
     }
 }

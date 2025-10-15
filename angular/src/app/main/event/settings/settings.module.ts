@@ -62,6 +62,7 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
 import { OnsitePortalSettingsComponent } from './general/onsite-portal-settings/onsite-portal-settings.component';
 import { PaymentPortalSettingsComponent } from './general/payment-portal-settings/payment-portal-settings.component';
+import { WalletSettingsComponent } from './general/wallet-settings/wallet-settings.component';
 
 @NgModule({
     imports: [
@@ -123,6 +124,7 @@ import { PaymentPortalSettingsComponent } from './general/payment-portal-setting
         ResetAbandonmentModalComponent,
         OnsitePortalSettingsComponent,
         PaymentPortalSettingsComponent,
+        WalletSettingsComponent,
     ]
 })
 export class SettingsModule { }
