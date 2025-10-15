@@ -61,6 +61,7 @@ import { ChipsModule } from 'primeng/chips';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
 import { OnsitePortalSettingsComponent } from './general/onsite-portal-settings/onsite-portal-settings.component';
+import { PaymentPortalSettingsComponent } from './general/payment-portal-settings/payment-portal-settings.component';
 
 @NgModule({
     imports: [
@@ -121,6 +122,7 @@ import { OnsitePortalSettingsComponent } from './general/onsite-portal-settings/
         RecipientFilterModalComponent,
         ResetAbandonmentModalComponent,
         OnsitePortalSettingsComponent,
+        PaymentPortalSettingsComponent,
     ]
 })
 export class SettingsModule { }

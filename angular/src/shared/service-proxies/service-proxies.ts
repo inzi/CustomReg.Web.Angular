@@ -5009,6 +5009,118 @@ export class EventServiceProxy {
     }
 
 
+
+
+    /**
+    * @param eventId (optional) 
+    * @return Success
+    */
+    getPaymentPortalSettings(eventId: number | null | undefined): Observable<EventPaymentPortalSettings> {
+        let url_ = this.baseUrl + "/api/services/app/Event/GetPaymentPortalSettings?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetPaymentPortalSettings(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetPaymentPortalSettings(<any>response_);
+                } catch (e) {
+                    return <Observable<EventPaymentPortalSettings>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<EventPaymentPortalSettings>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetPaymentPortalSettings(response: HttpResponseBase): Observable<EventPaymentPortalSettings> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? EventPaymentPortalSettings.fromJS(resultData200) : new EventPaymentPortalSettings();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<EventPaymentPortalSettings>(<any>null);
+    }
+
+    /**
+    * @param eventId (optional) 
+    * @param input (optional) 
+    * @return Success
+    */
+    updatePaymentPortalSettings(eventId: number | null | undefined, input: EventPaymentPortalSettings | null | undefined): Observable<void> {
+        let url_ = this.baseUrl + "/api/services/app/Event/UpdatePaymentPortalSettings?";
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(input);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processUpdatePaymentPortalSettings(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processUpdatePaymentPortalSettings(<any>response_);
+                } catch (e) {
+                    return <Observable<void>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<void>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processUpdatePaymentPortalSettings(response: HttpResponseBase): Observable<void> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return _observableOf<void>(<any>null);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<void>(<any>null);
+    }
+
+
     /**
     * @param input (optional) 
     * @return Success
@@ -61414,3 +61526,43 @@ export interface ICreateEventInput {
 
 
 
+
+export interface IEventPaymentPortalSettings {
+    topContent: string | undefined;
+    bottomContent: string | undefined;
+}
+
+export class EventPaymentPortalSettings implements IEventPaymentPortalSettings {
+    topContent!: string | undefined;
+    bottomContent!: string | undefined;
+
+    constructor(data?: IEventPaymentPortalSettings) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.topContent = data["topContent"];
+            this.bottomContent = data["bottomContent"];
+        }
+    }
+
+    static fromJS(data: any): EventPaymentPortalSettings {
+        data = typeof data === 'object' ? data : {};
+        let result = new EventPaymentPortalSettings();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["topContent"] = this.topContent;
+        data["bottomContent"] = this.bottomContent;
+        return data; 
+    }
+}
