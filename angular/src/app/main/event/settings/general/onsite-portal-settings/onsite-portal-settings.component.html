@@ -1,0 +1,96 @@
+<div class="kt-portlet" [busyIf]="loading">
+  <div class="kt-portlet__head">
+    <div class="kt-portlet__head-label">
+      <div class="kt-portlet__head-label">
+        <span class="kt-portlet__head-icon">
+          <i class="la la-briefcase"></i>
+        </span>
+        <h3 class="kt-portlet__head-title">
+          {{l("OnsitePortal")}}
+        </h3>
+      </div>
+    </div>
+    <div class="kt-portlet__head-toolbar">
+      <button role="button" class="btn btn-brand" (click)="saveSettings()">
+        <i class="la la-save"></i> {{l("Save")}}
+      </button>
+    </div>
+  </div>
+  <div class="kt-portlet__body" *ngIf="settings">
+    <div class="form-group">
+      <div class="kt-checkbox-list">
+        <label class="kt-checkbox">
+          <input type="checkbox" class="form-control" [(ngModel)]="settings.enabled" name="enabled" />
+          Enable Onsite Settings
+          <span></span>
+        </label>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="kt-checkbox-list">
+        <label class="kt-checkbox">
+          <input type="checkbox" class="form-control" [(ngModel)]="settings.showSetup" name="showSetup" />
+          Skip Onsite Setup Dialog and use these setting by default
+          <span></span>
+        </label>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="kt-checkbox-list">
+        <label class="kt-checkbox">
+          <input type="checkbox" class="form-control" [(ngModel)]="settings.scannerEnabled" name="scannerEnabled" />
+          Enable Scanner
+          <span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="kt-checkbox-list">
+        <label class="kt-checkbox">
+          <input type="checkbox" class="form-control" [(ngModel)]="settings.nameLookupEnabled"
+            name="nameLookupEnabled" />
+          Enable Name Lookup
+          <span></span>
+        </label>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="kt-checkbox-list">
+        <label class="kt-checkbox">
+          <input type="checkbox" class="form-control" [(ngModel)]="settings.emailLookupEnabled"
+            name="emailLookupEnabled" />
+          Enable Email Lookup
+          <span></span>
+        </label>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="kt-checkbox-list">
+        <label class="kt-checkbox">
+          <input type="checkbox" class="form-control" [(ngModel)]="settings.confirmationNumberLookupEnabled"
+            name="confirmationNumberLookupEnabled" />
+          Enable CRI confirmationNumber Lookup
+          <span></span>
+        </label>
+      </div>
+    </div>
+    <h4>Custom CSS</h4>
+    <textarea class="form-control w-100" [(ngModel)]="settings.customCss" name="customCss" rows="10"></textarea>
+    <br />
+    <h4>Custom Greeting</h4>
+    <app-wysiwyg name="customGreeting" [(ngModel)]="settings.customGreeting"></app-wysiwyg>
+
+    <br />
+    <br />
+
+    <h4>Success Message</h4>
+    <app-wysiwyg name="successMessage" [(ngModel)]="settings.successMessage"></app-wysiwyg>
+
+    <br />
+    <br />
+
+    <h4>Not Found Message</h4>
+    <app-wysiwyg name="notFoundMessage" [(ngModel)]="settings.notFoundMessage"></app-wysiwyg>
+  </div>
+</div>

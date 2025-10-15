@@ -60,6 +60,7 @@ import { EditorModule } from 'primeng/editor';
 import { ChipsModule } from 'primeng/chips';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
+import { OnsitePortalSettingsComponent } from './general/onsite-portal-settings/onsite-portal-settings.component';
 
 @NgModule({
     imports: [
@@ -119,6 +120,7 @@ import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module
         EmailCampaignComponent,
         RecipientFilterModalComponent,
         ResetAbandonmentModalComponent,
+        OnsitePortalSettingsComponent,
     ]
 })
 export class SettingsModule { }
