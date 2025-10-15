@@ -40,7 +40,7 @@
                                             {{l("QualificationEnabled")}}
                                         </span>
                                     </label>
-                                    <div class="alert alert-info mt-2" *ngIf="event.settings.isQualificationEnabled">
+                                    <div class="alert alert-info mt-3" *ngIf="event.settings.isQualificationEnabled">
                                         {{l('QualificationEnabledTooltip')}}
                                     </div>
                                 </div>
@@ -54,7 +54,7 @@
                                             Photo Required for Check-In
                                         </span>
                                     </label>
-                                    <div class="alert alert-info mt-2" *ngIf="event.settings.photoRequiredForCheckin">
+                                    <div class="alert alert-info mt-3" *ngIf="event.settings.photoRequiredForCheckin">
                                         Photo must be on the attendee's record before printing badge.
                                     </div>
                                 </div>
@@ -68,7 +68,7 @@
                                             Check-In Email Enabled
                                         </span>
                                     </label>
-                                    <div class="alert alert-info mt-2" *ngIf="event.settings.checkinEmailEnabled">
+                                    <div class="alert alert-info mt-3" *ngIf="event.settings.checkinEmailEnabled">
                                         Attendee will be sent an email upon check-in. Can be used as a digital badge, to
                                         relay information, or
                                         for sponsorship material.
@@ -124,112 +124,115 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group">
-                                    <div class="kt-checkbox-list">
-                                        <label class="kt-checkbox">
-                                            <input
-                                                type="checkbox"
-                                                class="form-control"
-                                                [checked]="event.settings.enableSelectionRaffle"
-                                                (change)="toggleSelectionRaffle()"
-                                                name="enableSelectionRaffle"
-                                            />
+                                <div class="mb-3">
+                                    <label class="form-check form-switch form-check-custom form-check-solid">
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            [checked]="event.settings.enableSelectionRaffle"
+                                            (change)="toggleSelectionRaffle()"
+                                            name="enableSelectionRaffle"
+                                        />
+                                        <span class="form-check-label">
                                             {{ l('SelectionRaffleEnabled') }}
-                                            <span></span>
-                                        </label>
-                                        <div class="alert alert-info" *ngIf="event.settings.enableSelectionRaffle">
-                                            Enable Selection Raffle Tool.
-                                        </div>
+                                        </span>
+                                    </label>
+                                    <div class="alert alert-info mt-3" *ngIf="event.settings.enableSelectionRaffle">
+                                        Enable Selection Raffle Tool.
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <div class="kt-checkbox-list">
-                                        <label class="kt-checkbox">
-                                            <input
-                                                type="checkbox"
-                                                class="form-control"
-                                                [checked]="event.settings.enableReservations"
-                                                (change)="toggleEnableReservations()"
-                                                name="enableReservations"
-                                            />
+                                <div class="mb-3">
+                                    <label class="form-check form-switch form-check-custom form-check-solid">
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            [checked]="event.settings.enableReservations"
+                                            (change)="toggleEnableReservations()"
+                                            name="enableReservations"
+                                        />
+                                        <span class="form-check-label">
                                             {{ l('ReservationsEnabled') }}
-                                            <span></span>
-                                        </label>
-                                        <div class="alert alert-info" *ngIf="event.settings.enableReservations">
-                                            Enable Reservations.
-                                        </div>
+                                        </span>
+                                    </label>
+                                    <div class="alert alert-info mt-3" *ngIf="event.settings.enableReservations">
+                                        Enable Reservations.
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <div class="kt-checkbox-list">
-                                        <label class="kt-checkbox">
-                                            <input
-                                                type="checkbox"
-                                                class="form-control"
-                                                [checked]="event.settings.enableWallet"
-                                                (change)="toggleEnableWallet()"
-                                                name="enableWallet"
-                                            />
+                                <div class="mb-3">
+                                    <label class="form-check form-switch form-check-custom form-check-solid">
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            [checked]="event.settings.enableWallet"
+                                            (change)="toggleEnableWallet()"
+                                            name="enableWallet"
+                                        />
+                                        <span class="form-check-label">
                                             {{ l('EnableWallet') }}
-                                            <span></span>
-                                        </label>
-                                        <div class="alert alert-info" *ngIf="event.settings.enableWallet">
-                                            Enable Wallet Server.
-                                        </div>
+                                        </span>
+                                    </label>
+                                    <div class="alert alert-info mt-3" *ngIf="event.settings.enableWallet">
+                                        Enable Wallet Server.
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <div class="kt-checkbox-list">
-                                        <label class="kt-checkbox">
-                                            <input
-                                                type="checkbox"
-                                                class="form-control"
-                                                [checked]="event.settings.enableServiceFee"
-                                                (change)="toggleServiceFees()"
-                                                name="enableServiceFee"
-                                            />
+                                <div class="mb-3">
+                                    <label class="form-check form-switch form-check-custom form-check-solid">
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            [checked]="event.settings.enableServiceFee"
+                                            (change)="toggleServiceFees()"
+                                            name="enableServiceFee"
+                                        />
+                                        <span class="form-check-label">
                                             {{ l('ServiceFeesEnabled') }}
-                                            <span></span>
-                                        </label>
-                                    </div>
-                                    <div class="alert alert-info" *ngIf="event.settings.enableServiceFee">
+                                        </span>
+                                    </label>
+                                    <div class="alert alert-info mt-3" *ngIf="event.settings.enableServiceFee">
                                         Fees can be overridden on a product or selection basis, under advanced.
                                     </div>
                                 </div>
                                 <div class="form-group" *ngIf="event.settings.enableServiceFee">
-                                    <div class="kt-portlet kt-portlet--mobile">
-                                        <div class="kt-portlet__body">
+                                    <div class="card p-3 shadow-sm">
+                                        <div class="card-body">
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <label for="serviceFeeDescription">{{ l('ServiceFeeDescription') }}</label>
                                                     <input
                                                         type="text"
-                                                        class="form-control"
+                                                        class="form-control mb-3"
                                                         name="serviceFeeDescription"
                                                         [(ngModel)]="event.settings.defaultServiceFeeLabel"
                                                         maxlength="128"
                                                     />
-                                                    <div>
-                                                        <input
-                                                            type="radio"
-                                                            id="serviceFeefixedorpercentage2"
-                                                            name="serviceFeefixedorpercentage2"
-                                                            [checked]="isServiceFeePercentage"
-                                                            (change)="pickServiceFeeType(true)"
-                                                        />
-                                                        <label for="serviceFeefixedorpercentage2">
-                                                            &nbsp;{{ l('Percentage') }}
-                                                        </label>
-                                                        <span>&nbsp;</span>
-                                                        <input
-                                                            type="radio"
-                                                            id="serviceFeefixedorpercentage1"
-                                                            name="serviceFeefixedorpercentage1"
-                                                            [value]="false"
-                                                            [checked]="!isServiceFeePercentage"
-                                                            (change)="pickServiceFeeType(false)"
-                                                        />
-                                                        <label for="serviceFeefixedorpercentage1">&nbsp;{{ l('Fixed') }}</label>
+                                                    <div class="mb-3">
+                                                        <div class="form-check form-check-inline">
+                                                            <input
+                                                                type="radio"
+                                                                id="serviceFeefixedorpercentage2"
+                                                                name="serviceFeefixedorpercentage"
+                                                                class="form-check-input"
+                                                                [checked]="isServiceFeePercentage"
+                                                                (change)="pickServiceFeeType(true)"
+                                                            />
+                                                            <label class="form-check-label" for="serviceFeefixedorpercentage2">
+                                                                {{ l('Percentage') }}
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check form-check-inline">
+                                                            <input
+                                                                type="radio"
+                                                                id="serviceFeefixedorpercentage1"
+                                                                name="serviceFeefixedorpercentage"
+                                                                class="form-check-input"
+                                                                [value]="false"
+                                                                [checked]="!isServiceFeePercentage"
+                                                                (change)="pickServiceFeeType(false)"
+                                                            />
+                                                            <label class="form-check-label" for="serviceFeefixedorpercentage1">
+                                                                {{ l('Fixed') }}
+                                                            </label>
+                                                        </div>
                                                     </div>
                                                     <div *ngIf="!isServiceFeePercentage">
                                                         <label for="serviceFee">{{ l('FixedServiceFee') }}</label>
@@ -271,27 +274,26 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group">
-                                    <div class="kt-checkbox-list">
-                                        <label class="kt-checkbox">
-                                            <input
-                                                type="checkbox"
-                                                class="form-control"
-                                                [checked]="event.settings.enableTaxationFee"
-                                                (change)="toggleTaxationFees()"
-                                                name="enableTaxationFee"
-                                            />
+                                <div class="mb-3">
+                                    <label class="form-check form-switch form-check-custom form-check-solid">
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input"
+                                            [checked]="event.settings.enableTaxationFee"
+                                            (change)="toggleTaxationFees()"
+                                            name="enableTaxationFee"
+                                        />
+                                        <span class="form-check-label">
                                             {{ l('TaxationFeesEnabled') }}
-                                            <span></span>
-                                        </label>
-                                        <div class="alert alert-info" *ngIf="event.settings.enableTaxationFee">
-                                            Rates are cumulative on a product or selection basis, under advanced.
-                                        </div>
+                                        </span>
+                                    </label>
+                                    <div class="alert alert-info mt-3" *ngIf="event.settings.enableTaxationFee">
+                                        Rates are cumulative on a product or selection basis, under advanced.
                                     </div>
                                 </div>
                                 <div class="form-group" *ngIf="event.settings.enableTaxationFee">
-                                    <div class="kt-portlet kt-portlet--mobile">
-                                        <div class="kt-portlet__body">
+                                    <div class="card p-3 shadow-sm">
+                                        <div class="card-body">
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <label for="defaultTaxationFeeLabel">
@@ -299,7 +301,7 @@
                                                     </label>
                                                     <input
                                                         type="text"
-                                                        class="form-control"
+                                                        class="form-control mb-3"
                                                         name="defaultTaxationFeeLabel"
                                                         [(ngModel)]="event.settings.defaultTaxationFeeLabel"
                                                         maxlength="128"
@@ -333,8 +335,8 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <div class="kt-portlet kt-portlet--mobile">
-                                        <div class="kt-portlet__body">
+                                    <div class="card p-3 shadow-sm">
+                                        <div class="card-body">
                                             <div class="row">
                                                 <div class="col-md-12">
                                                     <div>
