@@ -13,7 +13,8 @@ export class OnsitePortalSettingsComponent extends AppComponentBase implements O
 
   loading = false;
 
-  settings: EventOnsitePortalSettings;
+  /* The following line and the getSettings() have been changed to help with the move to the upgrade. Should be possible to revert back to what they were in the old system once these settings are fully working if needed. */
+  settings: EventOnsitePortalSettings = new EventOnsitePortalSettings();
 
   constructor(
     injector: Injector,
@@ -30,7 +31,16 @@ export class OnsitePortalSettingsComponent extends AppComponentBase implements O
     this.loading = true;
     this._eventService.getOnsitePortalSettings(this.event.id)
       .pipe(finalize(() => this.loading = false))
-      .subscribe(result => this.settings = result);
+      .subscribe(
+        result => {
+          console.log('Onsite portal settings loaded:', result);
+          this.settings = result || new EventOnsitePortalSettings();
+        },
+        error => {
+          console.error('Error loading onsite portal settings:', error);
+          this.notify.error('Failed to load onsite portal settings');
+        }
+      );
   }
 
   saveSettings() {
