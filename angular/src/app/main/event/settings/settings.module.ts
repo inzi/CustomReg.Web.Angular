@@ -59,6 +59,7 @@ import { FileUploadModule } from 'primeng/fileupload';
 import { EditorModule } from 'primeng/editor';
 import { ChipsModule } from 'primeng/chips';
 import { AutoCompleteModule } from 'primeng/autocomplete';
+import { ColorPickerModule } from 'primeng/colorpicker';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
 import { OnsitePortalSettingsComponent } from './general/onsite-portal-settings/onsite-portal-settings.component';
 import { PaymentPortalSettingsComponent } from './general/payment-portal-settings/payment-portal-settings.component';
@@ -90,6 +91,7 @@ import { WalletSettingsComponent } from './general/wallet-settings/wallet-settin
         AngJsoneditorModule,
         ChipsModule,
         AutoCompleteModule,
+        ColorPickerModule,
         ServiceProxyModule,
         RecipientFilterSharedModule
     ],

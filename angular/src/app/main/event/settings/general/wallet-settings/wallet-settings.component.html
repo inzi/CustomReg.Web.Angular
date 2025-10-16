@@ -1,85 +1,102 @@
-<div class="kt-portlet" [busyIf]="loading">
-    <div class="kt-portlet__head">
-        <div class="kt-portlet__head-label">
-            <div class="kt-portlet__head-label">
-                <span class="kt-portlet__head-icon">
-                    <i class="la la-briefcase"></i>
-                </span>
-                <h3 class="kt-portlet__head-title">
-                    {{ l('WalletSettings') }}
-                </h3>
-            </div>
+<div class="card m-3 p-3 shadow-sm" [busyIf]="loading">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="fs-1 me-2">
+                <i class="la la-briefcase"></i>
+            </span>
+            <h3 class="">
+                {{ l('WalletSettings') }}
+            </h3>
         </div>
-        <div class="kt-portlet__head-toolbar">
-            <button role="button" class="btn btn-brand" (click)="saveSettings()">
+        <div class="card-toolbar">
+            <button role="button" class="btn btn-primary" (click)="saveSettings()">
                 <i class="la la-save"></i>
                 {{ l('Save') }}
             </button>
         </div>
     </div>
-    <div class="kt-portlet__body" *ngIf="settings">
+    <div class="card-body" *ngIf="settings">
         <div class="row">
-            <label for="badgeColor">{{ l('BadgeColor') }}</label>
-            <div class="alert-icon" [tooltip]="l('BadgeColorToolTip')">
-                <i class="flaticon-questions-circular-button"></i>
-            </div>
+            <label for="badgeColor">
+                {{ l('BadgeColor') }}
+                <span class="alert-icon ms-2" [tooltip]="l('BadgeColorToolTip')">
+                    <i class="flaticon-questions-circular-button"></i>
+                </span>
+            </label>
             <p-colorPicker
                 class="col-4 p-colorPicker"
                 name="badgeColor"
-                [(ngModel)]="settings.badgeColor"
-            ></p-colorPicker>
+                [(ngModel)]="settings.badgeColor">
+            </p-colorPicker>
         </div>
         <div class="row">&nbsp;</div>
         <div class="row">
-            <label for="latitude">{{ l('Latitude') }}</label>
-            <div class="alert-icon" [tooltip]="l('LatitudeToolTip')">
-                <i class="flaticon-questions-circular-button"></i>
-            </div>
+            <label for="latitude">
+                {{ l('Latitude') }}
+                <span class="alert-icon ms-2" [tooltip]="l('LatitudeToolTip')">
+                    <i class="flaticon-questions-circular-button"></i>
+                </span>
+            </label>
             <input type="text" class="form-control" name="latitude" [(ngModel)]="settings.latitude" required />
         </div>
+        <div class="row">&nbsp;</div>
         <div class="row">
-            <label for="longitude">{{ l('Longitude') }}</label>
-            <div class="alert-icon" [tooltip]="l('LongitudeToolTip')">
-                <i class="flaticon-questions-circular-button"></i>
-            </div>
+            <label for="longitude">
+                {{ l('Longitude') }}
+                <span class="alert-icon ms-2" [tooltip]="l('LongitudeToolTip')">
+                    <i class="flaticon-questions-circular-button"></i>
+                </span>
+            </label>
             <input type="text" class="form-control" name="longitude" [(ngModel)]="settings.longitude" required />
         </div>
         <div class="row">&nbsp;</div>
         <div class="row">
-            <label for="logoPath">{{ l('LogoPath') }}</label>
-            <div class="alert-icon" [tooltip]="l('LogoPathToolTip')">
-                <i class="flaticon-questions-circular-button"></i>
-            </div>
+            <label for="logoPath">
+                {{ l('LogoPath') }}
+                <span class="alert-icon ms-2" [tooltip]="l('LogoPathToolTip')">
+                    <i class="flaticon-questions-circular-button"></i>
+                </span>
+            </label>
             <input type="text" class="form-control" name="logoPath" [(ngModel)]="settings.logoPath" required />
         </div>
         <div class="row">&nbsp;</div>
         <div class="row">
-            <label for="iconPath">{{ l('IconPath') }}</label>
-            <div class="alert-icon" [tooltip]="l('IconPathToolTip')">
-                <i class="flaticon-questions-circular-button"></i>
-            </div>
+            <label for="iconPath">
+                {{ l('IconPath') }}
+                <span class="alert-icon ms-2" [tooltip]="l('IconPathToolTip')">
+                    <i class="flaticon-questions-circular-button"></i>
+                </span>
+            </label>
             <input type="text" class="form-control" name="iconPath" [(ngModel)]="settings.iconPath" required />
         </div>
+        <div class="row">&nbsp;</div>
         <div class="row">
-            <label for="icon2XPath">{{ l('Icon2XPath') }}</label>
-            <div class="alert-icon" [tooltip]="l('Icon2XPathToolTip')">
-                <i class="flaticon-questions-circular-button"></i>
-            </div>
+            <label for="icon2XPath">
+                {{ l('Icon2XPath') }}
+                <span class="alert-icon ms-2" [tooltip]="l('Icon2XPathToolTip')">
+                    <i class="flaticon-questions-circular-button"></i>
+                </span>
+            </label>
             <input type="text" class="form-control" name="icon2XPath" [(ngModel)]="settings.icon2XPath" required />
         </div>
+        <div class="row">&nbsp;</div>
         <div class="row">
-            <label for="icon3XPath">{{ l('Icon3XPath') }}</label>
-            <div class="alert-icon" [tooltip]="l('Icon3XPathToolTip')">
-                <i class="flaticon-questions-circular-button"></i>
-            </div>
+            <label for="icon3XPath">
+                {{ l('Icon3XPath') }}
+                <span class="alert-icon ms-2" [tooltip]="l('Icon3XPathToolTip')">
+                    <i class="flaticon-questions-circular-button"></i>
+                </span>
+            </label>
             <input type="text" class="form-control" name="icon3XPath" [(ngModel)]="settings.icon3XPath" required />
         </div>
         <div class="row">&nbsp;</div>
         <div class="row">
-            <label for="thumbnailPath">{{ l('ThumbnailPath') }}</label>
-            <div class="alert-icon" [tooltip]="l('ThumbnailPathToolTip')">
-                <i class="flaticon-questions-circular-button"></i>
-            </div>
+            <label for="thumbnailPath">
+                {{ l('ThumbnailPath') }}
+                <span class="alert-icon ms-2" [tooltip]="l('ThumbnailPathToolTip')">
+                    <i class="flaticon-questions-circular-button"></i>
+                </span>
+            </label>
             <input
                 type="text"
                 class="form-control"
@@ -88,11 +105,14 @@
                 required
             />
         </div>
+        <div class="row">&nbsp;</div>
         <div class="row">
-            <label for="thumbnail2XPath">{{ l('Thumbnail2XPath') }}</label>
-            <div class="alert-icon" [tooltip]="l('Thumbnail2XPathToolTip')">
-                <i class="flaticon-questions-circular-button"></i>
-            </div>
+            <label for="thumbnail2XPath">
+                {{ l('Thumbnail2XPath') }}
+                <span class="alert-icon ms-2" [tooltip]="l('Thumbnail2XPathToolTip')">
+                    <i class="flaticon-questions-circular-button"></i>
+                </span>
+            </label>
             <input
                 type="text"
                 class="form-control"
@@ -101,11 +121,14 @@
                 required
             />
         </div>
+        <div class="row">&nbsp;</div>
         <div class="row">
-            <label for="thumbnail3XPath">{{ l('Thumbnail3XPath') }}</label>
-            <div class="alert-icon" [tooltip]="l('Thumbnail3XPathToolTip')">
-                <i class="flaticon-questions-circular-button"></i>
-            </div>
+            <label for="thumbnail3XPath">
+                {{ l('Thumbnail3XPath') }}
+                <span class="alert-icon ms-2" [tooltip]="l('Thumbnail3XPathToolTip')">
+                    <i class="flaticon-questions-circular-button"></i>
+                </span>
+            </label>
             <input
                 type="text"
                 class="form-control"
@@ -114,5 +137,6 @@
                 required
             />
         </div>
+        <div class="row">&nbsp;</div>
     </div>
 </div>
