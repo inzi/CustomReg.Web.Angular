@@ -1,96 +1,89 @@
-<div class="kt-portlet" [busyIf]="loading">
-  <div class="kt-portlet__head">
-    <div class="kt-portlet__head-label">
-      <div class="kt-portlet__head-label">
-        <span class="kt-portlet__head-icon">
-          <i class="la la-briefcase"></i>
-        </span>
-        <h3 class="kt-portlet__head-title">
-          {{l("OnsitePortal")}}
-        </h3>
-      </div>
+<div class="card m-3 p-3 shadow-sm" [busyIf]="loading">
+  <div class="card-header">
+    <div class="card-title">
+      <span class="fs-1 me-2">
+        <i class="la la-briefcase"></i>
+      </span>
+      <h3 class="">
+        {{l("OnsitePortal")}}
+      </h3>
     </div>
-    <div class="kt-portlet__head-toolbar">
-      <button role="button" class="btn btn-brand" (click)="saveSettings()">
-        <i class="la la-save"></i> {{l("Save")}}
+    <div class="card-toolbar">
+      <button role="button" class="btn btn-primary" (click)="saveSettings()">
+        <i class="la la-save"></i> 
+        {{l("Save")}}
       </button>
     </div>
   </div>
-  <div class="kt-portlet__body" *ngIf="settings">
-    <div class="form-group">
-      <div class="kt-checkbox-list">
-        <label class="kt-checkbox">
-          <input type="checkbox" class="form-control" [(ngModel)]="settings.enabled" name="enabled" />
+  <div class="card-body" *ngIf="settings">
+    <div class="mb-3">
+      <label class="form-check form-switch form-check-custom form-check-solid">
+        <input type="checkbox" class="form-check-input" [(ngModel)]="settings.enabled" name="enabled" />
+        <span class="form-check-label">
           Enable Onsite Settings
-          <span></span>
-        </label>
-      </div>
+        </span>
+      </label>
     </div>
-    <div class="form-group">
-      <div class="kt-checkbox-list">
-        <label class="kt-checkbox">
-          <input type="checkbox" class="form-control" [(ngModel)]="settings.showSetup" name="showSetup" />
-          Skip Onsite Setup Dialog and use these setting by default
-          <span></span>
+    <div class="mb-3">
+        <label class="form-check form-switch form-check-custom form-check-solid">
+          <input type="checkbox" class="form-check-input" [(ngModel)]="settings.showSetup" name="showSetup" />
+          <span class="form-check-label">
+            Skip Onsite Setup Dialog and use these setting by default
+          </span>
         </label>
-      </div>
     </div>
-    <div class="form-group">
-      <div class="kt-checkbox-list">
-        <label class="kt-checkbox">
-          <input type="checkbox" class="form-control" [(ngModel)]="settings.scannerEnabled" name="scannerEnabled" />
-          Enable Scanner
-          <span></span>
+    <div class="mb-3">
+        <label class="form-check form-switch form-check-custom form-check-solid">
+          <input type="checkbox" class="form-check-input" [(ngModel)]="settings.scannerEnabled" name="scannerEnabled" />
+          <span class="form-check-label">
+            Enable Scanner
+          </span>
         </label>
-      </div>
     </div>
 
-    <div class="form-group">
-      <div class="kt-checkbox-list">
-        <label class="kt-checkbox">
-          <input type="checkbox" class="form-control" [(ngModel)]="settings.nameLookupEnabled"
-            name="nameLookupEnabled" />
+    <div class="mb-3">
+      <label class="form-check form-switch form-check-custom form-check-solid">
+        <input type="checkbox" class="form-check-input" [(ngModel)]="settings.nameLookupEnabled"
+          name="nameLookupEnabled" />
+        <span class="form-check-label">
           Enable Name Lookup
-          <span></span>
-        </label>
-      </div>
+        </span>
+      </label>
     </div>
-    <div class="form-group">
-      <div class="kt-checkbox-list">
-        <label class="kt-checkbox">
-          <input type="checkbox" class="form-control" [(ngModel)]="settings.emailLookupEnabled"
-            name="emailLookupEnabled" />
+    <div class="mb-3">
+      <label class="form-check form-switch form-check-custom form-check-solid">
+        <input type="checkbox" class="form-check-input" [(ngModel)]="settings.emailLookupEnabled"
+          name="emailLookupEnabled" />
+        <span class="form-check-label">
           Enable Email Lookup
-          <span></span>
-        </label>
-      </div>
+        </span>
+      </label>
     </div>
-    <div class="form-group">
-      <div class="kt-checkbox-list">
-        <label class="kt-checkbox">
-          <input type="checkbox" class="form-control" [(ngModel)]="settings.confirmationNumberLookupEnabled"
-            name="confirmationNumberLookupEnabled" />
+    <div class="mb-3">
+      <label class="form-check form-switch form-check-custom form-check-solid">
+        <input type="checkbox" class="form-check-input" [(ngModel)]="settings.confirmationNumberLookupEnabled"
+          name="confirmationNumberLookupEnabled" />
+        <span class="form-check-label">
           Enable CRI confirmationNumber Lookup
-          <span></span>
-        </label>
-      </div>
+        </span>
+      </label>
     </div>
     <h4>Custom CSS</h4>
     <textarea class="form-control w-100" [(ngModel)]="settings.customCss" name="customCss" rows="10"></textarea>
     <br />
     <h4>Custom Greeting</h4>
-    <app-wysiwyg name="customGreeting" [(ngModel)]="settings.customGreeting"></app-wysiwyg>
+    <p-editor name="customGreeting" [(ngModel)]="settings.customGreeting" [style]="{'height':'200px'}"></p-editor>
 
     <br />
     <br />
 
     <h4>Success Message</h4>
-    <app-wysiwyg name="successMessage" [(ngModel)]="settings.successMessage"></app-wysiwyg>
+    <p-editor name="successMessage" [(ngModel)]="settings.successMessage" [style]="{'height':'200px'}"></p-editor>
 
     <br />
     <br />
 
     <h4>Not Found Message</h4>
-    <app-wysiwyg name="notFoundMessage" [(ngModel)]="settings.notFoundMessage"></app-wysiwyg>
+    <p-editor name="notFoundMessage" [(ngModel)]="settings.notFoundMessage" [style]="{'height':'200px'}"></p-editor>
   </div>
 </div>
