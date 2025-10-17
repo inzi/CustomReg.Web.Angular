@@ -414,6 +414,13 @@
                                 Advanced Reports
                             </h3>
                         </div>
+                        <div class="card-toolbar">
+                            <button role="button" class="btn btn-primary" (disabled)="!powerBIWorkspaceIdInput.touched"
+                                (click)="setPowerBIWorkspaceId()" [busyIf]="saving">
+                                <i class="la la-save"></i>
+                                {{l('Save')}}
+                            </button>
+                        </div>
                     </div>
 
                     <div class="card-body">
@@ -424,13 +431,6 @@
                             </label>
                             <input type="text" class="form-control" #powerBIWorkspaceIdInput="ngModel" name="biWorkSpaceID"
                                 [(ngModel)]="event.settings.powerBIWorkspaceId" maxlength="128" />
-                        </div>
-                        <div>
-                            <button class="btn btn-primary" (disabled)="!powerBIWorkspaceIdInput.touched"
-                                (click)="setPowerBIWorkspaceId()" [busyIf]="saving">
-                                <i class="la la-save"></i>
-                                {{l('Save')}}
-                            </button>
                         </div>
 
                     </div>
