@@ -69,6 +69,8 @@ export class InventoryComponent extends AppComponentBase implements OnInit {
             actionOnWaitlistMaximumCapacityReached: null,
             productsCount: null
         }));
+        // Maintain the original sort order after unlinking
+        this.packages = this.packages.sort((a, b) => a.products.length - b.products.length);
         this.packagesSharedMaxEdited = true;
         this.packagesForm.form.markAsTouched();
     }
@@ -117,6 +119,8 @@ export class InventoryComponent extends AppComponentBase implements OnInit {
             actionOnWaitlistMaximumCapacityReached: null,
             productsCount: null
         }));
+        // Maintain the original sort order after unlinking
+        this.selections = this.selections.sort((a, b) => a.products.length - b.products.length);
         this.selectionsSharedMaxEdited = true;
         this.selectionsForm.form.markAsTouched();
     }
