@@ -46984,8 +46984,10 @@ export class PromoCodesEditDto implements IPromoCodesEditDto {
     type!: string | undefined;
     description!: string | undefined;
     isActive!: boolean;
-    activeUntil!: DateTime | undefined;
+    activeUntil!: moment.Moment | undefined;
     maximumUses!: number | undefined;
+    applyBasedOnEmailDomain!: boolean | undefined;
+    emailDomains!: string | undefined;
     packageDiscounts!: ProductPromoCodeDiscountEditDto[] | undefined;
     selectionDiscounts!: ProductPromoCodeDiscountEditDto[] | undefined;
 
@@ -47004,8 +47006,10 @@ export class PromoCodesEditDto implements IPromoCodesEditDto {
             this.type = _data["type"];
             this.description = _data["description"];
             this.isActive = _data["isActive"];
-            this.activeUntil = _data["activeUntil"] ? DateTime.fromISO(_data["activeUntil"].toString()) : <any>undefined;
+            this.activeUntil = _data["activeUntil"] ? moment(_data["activeUntil"].toString()) : <any>undefined;
             this.maximumUses = _data["maximumUses"];
+            this.applyBasedOnEmailDomain = _data["applyBasedOnEmailDomain"];
+            this.emailDomains = _data["emailDomains"];
             if (Array.isArray(_data["packageDiscounts"])) {
                 this.packageDiscounts = [] as any;
                 for (let item of _data["packageDiscounts"])
@@ -47053,8 +47057,10 @@ export interface IPromoCodesEditDto {
     type: string | undefined;
     description: string | undefined;
     isActive: boolean;
-    activeUntil: DateTime | undefined;
+    activeUntil: moment.Moment | undefined;
     maximumUses: number | undefined;
+    applyBasedOnEmailDomain: boolean | undefined;
+    emailDomains: string | undefined;
     packageDiscounts: ProductPromoCodeDiscountEditDto[] | undefined;
     selectionDiscounts: ProductPromoCodeDiscountEditDto[] | undefined;
 }
@@ -47065,9 +47071,11 @@ export class PromoCodesListDto implements IPromoCodesListDto {
     type!: string | undefined;
     description!: string | undefined;
     isActive!: boolean;
-    activeUntil!: DateTime | undefined;
+    activeUntil!: moment.Moment | undefined;
     readonly isCurrentlyActive!: boolean;
     maximumUses!: number | undefined;
+    applyBasedOnEmailDomain!: boolean | undefined;
+    emailDomains!: string | undefined;
     uses!: number;
     packageDiscounts!: ProductPromoCodeDiscountListDto[] | undefined;
     selectionDiscounts!: ProductPromoCodeDiscountListDto[] | undefined;
@@ -47088,9 +47096,11 @@ export class PromoCodesListDto implements IPromoCodesListDto {
             this.type = _data["type"];
             this.description = _data["description"];
             this.isActive = _data["isActive"];
-            this.activeUntil = _data["activeUntil"] ? DateTime.fromISO(_data["activeUntil"].toString()) : <any>undefined;
+            this.activeUntil = _data["activeUntil"] ? moment(_data["activeUntil"].toString()) : <any>undefined;
             (<any>this).isCurrentlyActive = _data["isCurrentlyActive"];
             this.maximumUses = _data["maximumUses"];
+            this.applyBasedOnEmailDomain = _data["applyBasedOnEmailDomain"];
+            this.emailDomains = _data["emailDomains"];
             this.uses = _data["uses"];
             if (Array.isArray(_data["packageDiscounts"])) {
                 this.packageDiscounts = [] as any;
@@ -47143,9 +47153,11 @@ export interface IPromoCodesListDto {
     type: string | undefined;
     description: string | undefined;
     isActive: boolean;
-    activeUntil: DateTime | undefined;
+    activeUntil: moment.Moment | undefined;
     isCurrentlyActive: boolean;
     maximumUses: number | undefined;
+    applyBasedOnEmailDomain: boolean | undefined;
+    emailDomains: string | undefined;
     uses: number;
     packageDiscounts: ProductPromoCodeDiscountListDto[] | undefined;
     selectionDiscounts: ProductPromoCodeDiscountListDto[] | undefined;

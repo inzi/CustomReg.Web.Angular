@@ -13,16 +13,17 @@
                         <div class="card m-3 p-3 shadow-sm">
                             <div class="card-header">
                                 <div class="card-title">
-                                        <span class="fs-1 me-3">
-                                            <i class="la la-filter"></i>
-                                        </span>
-                                        <h3 class="">
-                                            {{l("ReportFilters")}}
-                                        </h3>
+                                    <span class="fs-1 me-3">
+                                        <i class="la la-filter"></i>
+                                    </span>
+                                    <h3 class="">
+                                        {{l("ReportFilters")}}
+                                    </h3>
                                 </div>
                                 <div class="card-toolbar d-print-none">
                                     <div class="kt-portlet__head-group">
-                                        <button type="button" class="btn btn-circle btn-secondary"
+                                        <button type="button" 
+                                            class="btn btn-circle btn-secondary"
                                             (click)="resetFilters()">
                                             <i class="la la-undo"></i>
                                             {{l("Reset")}}
@@ -36,8 +37,11 @@
                                         {{l("DateRange")}}
                                     </label>
                                     <div class="col-md-9">
-                                        <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
-                                            (ngModelChange)="applyFilters()" [placeholder]="'AllTime' | localize">
+                                        <input class="form-control" 
+                                            bsDaterangepicker 
+                                            [(ngModel)]="selectedDateRange"
+                                            (ngModelChange)="applyFilters()" 
+                                            [placeholder]="'AllTime' | localize">
                                     </div>
                                 </div>
                             </div>
@@ -61,7 +65,11 @@
                                     <button class="btn btn-outline btn-outline-success btn-active-light-success" 
                                         (click)="export()"
                                         [disabled]="!dataFiltered || dataFiltered.length === 0 || exporting">
-                                        <span *ngIf="exporting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                        <span *ngIf="exporting" 
+                                            class="spinner-border spinner-border-sm me-2" 
+                                            role="status" 
+                                            aria-hidden="true">
+                                        </span>
                                         <i class="la la-file-excel-o" *ngIf="!exporting"></i> 
                                         {{exporting ? l('Exporting') : l('ExportToExcel')}}
                                     </button>
@@ -70,9 +78,14 @@
 
                             <div class="card-body">
 
-                                <p-table #promoCodesDT [value]="dataFiltered" [columns]="promoCodeCols"
-                                    [responsive]="true" sortField="code" stateStorage="local"
-                                    stateKey="promoCodes-local" [exportFilename]="promoCodeExportFileName">
+                                <p-table #promoCodesDT 
+                                    [value]="dataFiltered" 
+                                    [columns]="promoCodeCols"
+                                    [responsive]="true" 
+                                    sortField="code" 
+                                    stateStorage="local"
+                                    stateKey="promoCodes-local" 
+                                    [exportFilename]="promoCodeExportFileName">
                                     <ng-template pTemplate="header" let-columns>
                                         <tr>
                                             <th *ngFor="let col of columns" [pSortableColumn]="col.field">

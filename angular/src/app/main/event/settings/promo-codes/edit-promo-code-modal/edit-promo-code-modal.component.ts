@@ -48,7 +48,9 @@ export class EditPromoCodeModalComponent extends AppComponentBase {
       activeUntil: undefined,
       maximumUses: undefined,
       packageDiscounts: [],
-      selectionDiscounts: []
+      selectionDiscounts: [],
+      applyBasedOnEmailDomain: false,
+      emailDomains: ''
     });
 
     this.active = true;
@@ -68,6 +70,8 @@ export class EditPromoCodeModalComponent extends AppComponentBase {
     this.promoCode.maximumUses = matched && matched.maximumUses;
     this.promoCode.packageDiscounts = matched && matched.packageDiscounts || [];
     this.promoCode.selectionDiscounts = matched && matched.selectionDiscounts || [];
+    this.promoCode.applyBasedOnEmailDomain = matched && matched.applyBasedOnEmailDomain || false;
+    this.promoCode.emailDomains = matched && matched.emailDomains || '';
   }
 
   onShown(): void {

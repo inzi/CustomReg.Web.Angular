@@ -7,7 +7,7 @@ import * as wjcGrid from '@grapecity/wijmo.grid';
 import { DataMap } from '@grapecity/wijmo.grid';
 import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 
-import { DateTime } from 'luxon';
+import * as moment from 'moment';
 import * as _ from 'lodash';
 import { finalize, tap } from 'rxjs/operators';
 
@@ -15,27 +15,26 @@ import { finalize, tap } from 'rxjs/operators';
     selector: 'app-promo-codes',
     templateUrl: './promo-codes.component.html',
     styleUrls: ['./promo-codes.component.css'],
-    animations: [appModuleAnimation()]
+    animations: [appModuleAnimation()],
 })
 export class PromoCodesComponent extends AppComponentBase implements OnInit {
-
     loading = false;
     saving = false;
     editing = false;
-    
+
     isReadOnly = !this.isGranted('Pages.Tenant.Event.Settings.PromoCodes.Edit');
 
-    columns: { binding: string, header: string, dataType: string, visible?: boolean, readOnly?: boolean, dataMap?: DataMap }[] = [];
+    columns: { binding: string; header: string; dataType: string; visible?: boolean; readOnly?: boolean; dataMap?: DataMap }[] = [];
 
     promoCodes: PromoCodesListDto[];
 
-    @ViewChild('flexGrid') flexGrid: wjcGrid.FlexGrid;
+    @ViewChild('flexGrid', { static: false }) flexGrid: wjcGrid.FlexGrid;
     data: any[] = [];
 
     usedCodes: string[] = [];
 
     fileNameExcelFile: string;
-    
+
     selectedProductFilter: string | null = null;
 
     discountTypeDataMap: DataMap = this.getDataMapFromAppEnum(ProductDiscountType, 'ProductDiscountType');
@@ -57,10 +56,7 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
         return new DataMap(pairs, 'key', 'name');
     }
 
-    constructor(
-        private _eventService: EventServiceProxy,
-        injector: Injector
-    ) {
+    constructor(private _eventService: EventServiceProxy, injector: Injector) {
         super(injector);
     }
 
@@ -81,22 +77,24 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
             { binding: 'uses', header: 'Uses', dataType: 'String', readOnly: true, visible: true },
             { binding: 'maximumUses', header: 'Maximum Uses', dataType: 'Number', visible: true },
             { binding: 'active', header: 'Active', dataType: 'Boolean', visible: true },
-            { binding: 'expires', header: 'Expires', dataType: 'Date', visible: true }
+            { binding: 'expires', header: 'Expires', dataType: 'Date', visible: true },
+            { binding: 'applyBasedOnEmailDomain', header: 'Apply To Email', dataType: 'Boolean', visible: true },
+            { binding: 'emailDomains', header: 'Email Domains', dataType: 'String', visible: true },
         ];
-        this.event.packages
-            .forEach(p => {
-                this.columns.push({ binding: p.id + '-amount', header: p.name, dataType: 'Number', visible: true });
-                this.columns.push({ binding: p.id + '-type', header: p.name, dataType: 'Number', dataMap: this.discountTypeDataMap, visible: true });
-            });
-        this.event.selections
-            .forEach(p => {
-                this.columns.push({ binding: p.id + '-amount', header: p.name, dataType: 'Number', visible: true });
-                this.columns.push({ binding: p.id + '-type', header: p.name, dataType: 'Number', dataMap: this.discountTypeDataMap, visible: true });
-            });
+        this.event.packages.forEach((p) => {
+            this.columns.push({ binding: p.id + '-amount', header: p.name, dataType: 'Number', visible: true });
+            this.columns.push({ binding: p.id + '-type', header: p.name, dataType: 'Number', dataMap: this.discountTypeDataMap, visible: true });
+        });
+        this.event.selections.forEach((p) => {
+            this.columns.push({ binding: p.id + '-amount', header: p.name, dataType: 'Number', visible: true });
+            this.columns.push({ binding: p.id + '-type', header: p.name, dataType: 'Number', dataMap: this.discountTypeDataMap, visible: true });
+        });
     }
 
-    get visibleColumns() { return this.columns.filter(c => c.visible); }
-    
+    get visibleColumns() {
+        return this.columns.filter((c) => c.visible);
+    }
+
     get selectedProductFilterText(): string {
         if (!this.selectedProductFilter) {
             return 'Show All Products';
@@ -119,30 +117,30 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
     filterProductColumn(id: string) {
         this.selectedProductFilter = id;
         
-        let productColumns = this.columns
-            .filter(c => c.binding.indexOf('-amount') >= 0 || c.binding.indexOf('-type') >= 0);
+        let productColumns = this.columns.filter((c) => c.binding.indexOf('-amount') >= 0 || c.binding.indexOf('-type') >= 0);
 
-        productColumns
-            .forEach(c => c.visible = true);
+        productColumns.forEach((c) => (c.visible = true));
 
         if (id) {
-            productColumns
-                .filter(c => c.binding.indexOf(id) < 0)
-                .forEach(c => c.visible = false);
+            productColumns.filter((c) => c.binding.indexOf(id) < 0).forEach((c) => (c.visible = false));
         }
     }
 
     getPromoCodes() {
         this.loading = true;
-        this._eventService.getPromoCodes(this.event.id)
+        this._eventService
+            .getPromoCodes(this.event.id)
             .pipe(
                 tap(() => setTimeout(() => this.flexGrid.autoSizeColumns(), 0)),
-                finalize(() => this.loading = false)
+                finalize(() => (this.loading = false))
             )
-            .subscribe(result => {
+            .subscribe((result) => {
                 this.promoCodes = result.items;
-                this.setColumns(_.flatMap(this.promoCodes, (p => p.packageDiscounts)), _.flatMap(this.promoCodes, (p => p.selectionDiscounts)));
-                this.data = this.promoCodes.map(item => {
+                this.setColumns(
+                    _.flatMap(this.promoCodes, (p) => p.packageDiscounts),
+                    _.flatMap(this.promoCodes, (p) => p.selectionDiscounts)
+                );
+                this.data = this.promoCodes.map((item) => {
                     let row = {
                         code: item.code,
                         type: item.type || '',
@@ -150,19 +148,21 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
                         uses: item.uses,
                         maximumUses: item.maximumUses || '',
                         active: item.isActive,
-                        expires: item.activeUntil ? item.activeUntil : ''
+                        expires: item.activeUntil ? item.activeUntil.toDate() : '',
+                        applyBasedOnEmailDomain: item.applyBasedOnEmailDomain,
+                        emailDomains: item.emailDomains,
                     };
-                    item.packageDiscounts.forEach(p => {
+                    item.packageDiscounts.forEach((p) => {
                         row[p.productId + '-amount'] = p.amount;
                         row[p.productId + '-type'] = p.type;
                     });
-                    item.selectionDiscounts.forEach(p => {
+                    item.selectionDiscounts.forEach((p) => {
                         row[p.productId + '-amount'] = p.amount;
                         row[p.productId + '-type'] = p.type;
                     });
                     return row;
                 });
-                this.usedCodes = this.promoCodes.filter(p => p.uses > 0).map(p => p.code);
+                this.usedCodes = this.promoCodes.filter((p) => p.uses > 0).map((p) => p.code);
             });
     }
 
@@ -170,46 +170,48 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
         this.editing = true;
     }
     cancelEdit() {
-        this.message.confirm(
-            'You will lose data on this form',
-            'Really Cancel?',
-            isConfirmed => {
-                if (isConfirmed) {
-                    this.editing = false;
-                    this.getPromoCodes();
-                }
+        this.message.confirm('You will lose data on this form', 'Really Cancel?', (isConfirmed) => {
+            if (isConfirmed) {
+                this.editing = false;
+                this.getPromoCodes();
             }
-        );
+        });
     }
 
     get validationErrors(): string[] {
         let returnVal = [];
-        let codeCounts = _.countBy(this.data.filter(row => row.code), row => row.code.toUpperCase());
-        Object.keys(codeCounts).filter(key => codeCounts[key] > 1)
-            .forEach(c => returnVal.push(c + ' is a duplicate. '));
-        this.usedCodes.filter(c => !this.data.some(row => c.localeCompare(row.code) === 0))
-            .forEach(c => returnVal.push(c + 'has been used and must be included. '));
+        let codeCounts = _.countBy(
+            this.data.filter((row) => row.code),
+            (row) => row.code.toUpperCase()
+        );
+        Object.keys(codeCounts)
+            .filter((key) => codeCounts[key] > 1)
+            .forEach((c) => returnVal.push(c + ' is a duplicate. '));
+        this.usedCodes.filter((c) => !this.data.some((row) => c.localeCompare(row.code) === 0)).forEach((c) => returnVal.push(c + 'has been used and must be included. '));
         return returnVal;
     }
 
     saveFromEdit() {
         this.saving = true;
 
-        let dto = this.data.map(row => {
+        let dto = this.data.map((row) => {
+            let packageDiscounts = this.event.packages.map(
+                (p) =>
+                    new ProductPromoCodeDiscountEditDto({
+                        productId: p.id,
+                        amount: row[p.id + '-amount'],
+                        type: row[p.id + '-type'],
+                    })
+            );
 
-            let packageDiscounts = this.event.packages
-                .map(p => new ProductPromoCodeDiscountEditDto({
-                    productId: p.id,
-                    amount: row[p.id + '-amount'],
-                    type: row[p.id + '-type'],
-                }));
-
-            let selectionDiscounts = this.event.selections
-                .map(p => new ProductPromoCodeDiscountEditDto({
-                    productId: p.id,
-                    amount: row[p.id + '-amount'],
-                    type: row[p.id + '-type']
-                }));
+            let selectionDiscounts = this.event.selections.map(
+                (p) =>
+                    new ProductPromoCodeDiscountEditDto({
+                        productId: p.id,
+                        amount: row[p.id + '-amount'],
+                        type: row[p.id + '-type'],
+                    })
+            );
 
             return new PromoCodesEditDto({
                 code: row.code,
@@ -217,20 +219,22 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
                 description: row.description,
                 maximumUses: row.maximumUses,
                 isActive: row.active,
-                activeUntil: row.expires ? row.expires: null,
+                activeUntil: row.expires ? moment(row.expires) : null,
+                applyBasedOnEmailDomain: row.applyBasedOnEmailDomain,
+                emailDomains: row.emailDomains,
                 packageDiscounts: packageDiscounts,
-                selectionDiscounts: selectionDiscounts
+                selectionDiscounts: selectionDiscounts,
             });
         });
 
-        this._eventService.putPromoCodes(this.event.id, dto)
-            .pipe(finalize(() => this.saving = false))
+        this._eventService
+            .putPromoCodes(this.event.id, dto)
+            .pipe(finalize(() => (this.saving = false)))
             .subscribe(() => {
                 this.notify.success(this.l('SavedSuccessfully'));
                 this.editing = false;
             });
     }
-
 
     // Save FlexGrid to xlsx file.
     exportExcelFile() {
@@ -249,13 +253,11 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
                 flexGrid,
                 { includeColumnHeaders: true },
                 fileName,
-                function (base64) {
-                },
+                function (base64) {},
                 function (reason) {
                     component.message.error('Error Exporting');
-                });
+                }
+            );
         }
     }
-
 }
-
