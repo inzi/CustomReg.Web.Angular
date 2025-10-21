@@ -173,9 +173,13 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
         this._eventService.getPackagesTickets(this.event.id)
             .pipe(finalize(() => this.loadingPackages = false))
             .subscribe((result) => {
-                this.packages = result.items.map(pkg => ({ ...pkg, editEnabled: false })) as any;
+                // Filter out deleted packages by checking if they exist in event.packages
+                const activePackageIds = (this.event.packages || []).map(p => p.id);
+                const filteredItems = result.items.filter(pkg => activePackageIds.includes(pkg.productId));
+                
+                this.packages = filteredItems.map(pkg => ({ ...pkg, editEnabled: false })) as any;
                 // Store original data for cancel functionality - create deep copies
-                this.originalPackages = result.items.map(pkg => ({
+                this.originalPackages = filteredItems.map(pkg => ({
                     productId: pkg.productId,
                     productName: pkg.productName,
                     tickets: [...(pkg.tickets || [])], // Deep copy of tickets array
@@ -230,9 +234,13 @@ export class AssignTicketsComponent extends AppComponentBase implements OnInit {
         this._eventService.getSelectionsTickets(this.event.id)
             .pipe(finalize(() => this.loadingSelections = false))
             .subscribe((result) => {
-                this.selections = result.items.map(selection => ({ ...selection, editEnabled: false })) as any;
+                // Filter out deleted selections by checking if they exist in event.selections
+                const activeSelectionIds = (this.event.selections || []).map(s => s.id);
+                const filteredItems = result.items.filter(selection => activeSelectionIds.includes(selection.productId));
+                
+                this.selections = filteredItems.map(selection => ({ ...selection, editEnabled: false })) as any;
                 // Store original data for cancel functionality - create deep copies
-                this.originalSelections = result.items.map(selection => ({
+                this.originalSelections = filteredItems.map(selection => ({
                     productId: selection.productId,
                     productName: selection.productName,
                     tickets: [...(selection.tickets || [])], // Deep copy of tickets array
