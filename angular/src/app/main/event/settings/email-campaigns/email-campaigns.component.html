@@ -9,27 +9,26 @@
         </sub-header>
 
         <div class="container-fluid">
-            <div class="card my-5 mx-4">
-                <div class="card-header">
-                    <div class="card-title">
-                        <span class="me-3">
-                            <i class="la la-envelope la-lg"></i>
-                        </span>
-                        <h3 class="">
-                            {{ 'EmailCampaigns' | localize }}
-                        </h3>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div *ngIf="loading" class="text-center pt-5">
-                        <div class="spinner spinner-primary"></div>
-                    </div>
+            <div *ngIf="loading" class="text-center pt-5">
+                <div class="spinner spinner-primary"></div>
+            </div>
 
-                    <div *ngIf="!loading" class="row">
-                        <!-- Campaign List -->
-                        <div class="col-md-4 border-right">
-                            <h5>{{ 'EmailCampaigns' | localize }}</h5>
-                            <div class="list-group mt-5">
+            <div *ngIf="!loading" class="row">
+                <!-- Campaign List -->
+                <div class="col-md-4">
+                    <div class="card m-3 p-3 shadow-sm">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <span class="me-3">
+                                    <i class="la la-envelope la-lg"></i>
+                                </span>
+                                <h3 class="">
+                                    {{ 'EmailCampaigns' | localize }}
+                                </h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group">
                                 <a *ngFor="let campaign of emailCampaigns" 
                                    (click)="selectCampaign(campaign)"
                                    class="list-group-item list-group-item-action"
@@ -37,7 +36,7 @@
                                     <div class="d-flex justify-content-between align-items-center">
                                         <span class="span-campaign-list-item-name">{{ campaign.name }}</span>
                                         <button *ngIf="!readonly" (click)="deleteCampaign(campaign); $event.stopPropagation()" 
-                                                class="btn btn-sm btn-icon btn-light-danger" title="{{ 'Delete' | localize }}">
+                                                class="btn btn-sm btn-icon btn-danger">
                                             <i class="fa fa-trash"></i>
                                         </button>
                                     </div>
@@ -48,218 +47,224 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
 
-                        <!-- Campaign Details -->
-                        <div class="col-md-8">
-                            <div *ngIf="!selectedCampaign" class="text-center py-5 mt-5">
+                <!-- Campaign Details -->
+                <div class="col-md-8">
+                    <div *ngIf="!selectedCampaign" class="card m-3 p-3 shadow-sm">
+                        <div class="card-body">
+                            <div class="text-center py-5">
                                 <p class="text-muted">{{ 'SelectOrCreateCampaign' | localize }}</p>
                             </div>
+                        </div>
+                    </div>
 
-                            <div *ngIf="selectedCampaign">
-                                <div class="d-flex justify-content-between align-items-center mb-4">
-                                    <h5>{{ !selectedCampaign.id ? ('CreateCampaign' | localize) : (isEditMode ? ('EditCampaign' | localize) : ('CampaignDetails' | localize)) }}</h5>
-                                    <div *ngIf="!readonly">
-                                        <button *ngIf="!isEditMode" (click)="editCampaign()" class="btn btn-primary">
-                                            <i class="fa fa-edit"></i> {{ 'Edit' | localize }}
-                                        </button>
-                                        <button *ngIf="isEditMode" (click)="saveCampaign()" [disabled]="saving || !isNameValid()" class="btn btn-success mr-2">
-                                            <i class="fa fa-save"></i> {{ 'Save' | localize }}
-                                        </button>
-                                        <button *ngIf="isEditMode" (click)="cancelEdit()" class="btn btn-secondary">
-                                            {{ 'Cancel' | localize }}
-                                        </button>
+                    <div *ngIf="selectedCampaign" class="card m-3 p-3 shadow-sm">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <h3>{{ !selectedCampaign.id ? ('CreateCampaign' | localize) : (isEditMode ? ('EditCampaign' | localize) : ('CampaignDetails' | localize)) }}</h3>
+                            </div>
+                            <div class="card-toolbar" *ngIf="!readonly">
+                                <button *ngIf="!isEditMode" (click)="editCampaign()" class="btn btn-primary">
+                                    <i class="fa fa-edit"></i> {{ 'Edit' | localize }}
+                                </button>
+                                <button *ngIf="isEditMode" (click)="saveCampaign()" [disabled]="saving || !isNameValid()" class="btn btn-success mr-2">
+                                    <i class="fa fa-save"></i> {{ 'Save' | localize }}
+                                </button>
+                                <button *ngIf="isEditMode" (click)="cancelEdit()" class="btn btn-secondary">
+                                    {{ 'Cancel' | localize }}
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <!-- Campaign Form -->
+                            <form *ngIf="isEditMode" class="form" #campaignForm="ngForm">
+                                <div class="form-group mb-8">
+                                    <label for="campaignEnabled">{{ 'Enabled' | localize }}</label>
+                                    <div>
+                                        <label class="form-check form-switch form-check-custom form-check-solid">
+                                            <input type="checkbox" class="form-check-input" id="campaignEnabled" [(ngModel)]="selectedCampaign.isEnabled" name="isEnabled">
+                                            <span class="form-check-label">{{ 'Enabled' | localize }}</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-8">
+                                    <label for="campaignName">{{ 'Name' | localize }} *</label>
+                                    <input type="text" id="campaignName" class="form-control w-100" 
+                                           [(ngModel)]="selectedCampaign.name" name="name" required
+                                           #campaignName="ngModel"
+                                           (mouseleave)="showCampaignNameValidation = true"
+                                           [ngClass]="{'is-invalid': campaignName.invalid && showCampaignNameValidation, 'is-valid': campaignName.valid && showCampaignNameValidation}">
+                                    <div class="invalid-feedback" *ngIf="campaignName.invalid && showCampaignNameValidation">
+                                        {{ 'ThisFieldIsRequired' | localize }}
+                                    </div>
+                                </div>
+                                <div class="form-group mb-8">
+                                    <label for="campaignDescription">{{ 'Description' | localize }}</label>
+                                    <textarea id="campaignDescription" class="form-control w-100" rows="3"
+                                              [(ngModel)]="selectedCampaign.description" name="description"></textarea>
+                                </div>
+                                <div class="form-group mb-8">
+                                    <label for="emailAccountType">{{ 'EmailAccountType' | localize }}</label>
+                                    <div class="position-relative">
+                                        <select id="emailAccountType" class="form-control w-100" 
+                                                [(ngModel)]="selectedCampaign.enumEmailAccountSettingType" name="emailAccountType">
+                                            <option [ngValue]="null">{{ 'Default' | localize }}</option>
+                                            <option *ngFor="let type of emailAccountTypeValues" [ngValue]="type">
+                                                {{ getEmailAccountTypeDescription(type) }}
+                                            </option>
+                                        </select>
+                                        <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                            <i class="la la-angle-down"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group campaign-type-container mb-8">
+                                    <label for="campaignType">{{ 'CampaignType' | localize }} *</label>
+                                    <div class="position-relative">
+                                        <select id="campaignType" class="form-control w-100" 
+                                                [(ngModel)]="selectedCampaign.campaignType" name="campaignType"
+                                                (mouseleave)="showCampaignTypeValidation = true"
+                                                [ngClass]="{'is-invalid': !isCampaignTypeValid() && showCampaignTypeValidation, 'is-valid': isCampaignTypeValid() && showCampaignTypeValidation}">
+                                            <option [ngValue]="undefined" selected>{{ 'SelectCampaignType' | localize }}</option>
+                                            <option *ngFor="let type of campaignTypeValues" [ngValue]="type">
+                                                {{ getCampaignTypeDescription(type) }}
+                                            </option>
+                                        </select>
+                                        <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                            <i class="la la-angle-down"></i>
+                                        </div>
+                                    </div>
+                                    <div class="invalid-feedback" *ngIf="!isCampaignTypeValid() && showCampaignTypeValidation">
+                                        {{ 'PleaseSelectAnOption' | localize }}
                                     </div>
                                 </div>
 
-                                <!-- Campaign Form -->
-                                <form *ngIf="isEditMode" class="form" #campaignForm="ngForm">
-                                    <div class="form-group mb-8">
-                                        <label for="campaignEnabled">{{ 'Enabled' | localize }}</label>
-                                        <div>
-                                            <label class="form-check form-switch form-check-custom form-check-solid">
-                                                <input type="checkbox" class="form-check-input" id="campaignEnabled" [(ngModel)]="selectedCampaign.isEnabled" name="isEnabled">
-                                                <span class="form-check-label">{{ 'Enabled' | localize }}</span>
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <div class="form-group mb-8">
-                                        <label for="campaignName">{{ 'Name' | localize }} *</label>
-                                        <input type="text" id="campaignName" class="form-control w-100" 
-                                               [(ngModel)]="selectedCampaign.name" name="name" required
-                                               #campaignName="ngModel"
-                                               (mouseleave)="showCampaignNameValidation = true"
-                                               [ngClass]="{'is-invalid': campaignName.invalid && showCampaignNameValidation, 'is-valid': campaignName.valid && showCampaignNameValidation}">
-                                        <div class="invalid-feedback" *ngIf="campaignName.invalid && showCampaignNameValidation">
-                                            {{ 'ThisFieldIsRequired' | localize }}
-                                        </div>
-                                    </div>
-                                    <div class="form-group mb-8">
-                                        <label for="campaignDescription">{{ 'Description' | localize }}</label>
-                                        <textarea id="campaignDescription" class="form-control w-100" rows="3"
-                                                  [(ngModel)]="selectedCampaign.description" name="description"></textarea>
-                                    </div>
-                                    <div class="form-group mb-8">
-                                        <label for="emailAccountType">{{ 'EmailAccountType' | localize }}</label>
-                                        <div class="position-relative">
-                                            <select id="emailAccountType" class="form-control w-100" 
-                                                    [(ngModel)]="selectedCampaign.enumEmailAccountSettingType" name="emailAccountType">
-                                                <option [ngValue]="null">{{ 'Default' | localize }}</option>
-                                                <option *ngFor="let type of emailAccountTypeValues" [ngValue]="type">
-                                                    {{ getEmailAccountTypeDescription(type) }}
-                                                </option>
-                                            </select>
-                                            <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
-                                                <i class="la la-angle-down"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="form-group campaign-type-container mb-8">
-                                        <label for="campaignType">{{ 'CampaignType' | localize }} *</label>
-                                        <div class="position-relative">
-                                            <select id="campaignType" class="form-control w-100" 
-                                                    [(ngModel)]="selectedCampaign.campaignType" name="campaignType"
-                                                    (mouseleave)="showCampaignTypeValidation = true"
-                                                    [ngClass]="{'is-invalid': !isCampaignTypeValid() && showCampaignTypeValidation, 'is-valid': isCampaignTypeValid() && showCampaignTypeValidation}">
-                                                <option [ngValue]="undefined" selected>{{ 'SelectCampaignType' | localize }}</option>
-                                                <option *ngFor="let type of campaignTypeValues" [ngValue]="type">
-                                                    {{ getCampaignTypeDescription(type) }}
-                                                </option>
-                                            </select>
-                                            <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
-                                                <i class="la la-angle-down"></i>
-                                            </div>
-                                        </div>
-                                        <div class="invalid-feedback" *ngIf="!isCampaignTypeValid() && showCampaignTypeValidation">
-                                            {{ 'PleaseSelectAnOption' | localize }}
-                                        </div>
-                                    </div>
-
-                                    <!-- Filter Configuration Section -->
-                                    <div class="form-group mb-8">
-                                        <label>{{ 'EmailFilters' | localize }}</label>
-                                        <div class="filter-config-section border p-3 rounded">
-                                            <div class="d-flex justify-content-between align-items-start">
-                                                <div class="flex-fill">
-                                                    <div *ngIf="!selectedCampaign.filterConfiguration || !selectedCampaign.filterConfiguration.conditions || !selectedCampaign.filterConfiguration.conditions.length" 
-                                                         class="text-muted">
-                                                        {{ 'NoFiltersConfigured' | localize }}
+                                <!-- Filter Configuration Section -->
+                                <div class="form-group mb-8">
+                                    <label>{{ 'EmailFilters' | localize }}</label>
+                                    <div class="filter-config-section border p-3 rounded">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div class="flex-fill">
+                                                <div *ngIf="!selectedCampaign.filterConfiguration || !selectedCampaign.filterConfiguration.conditions || !selectedCampaign.filterConfiguration.conditions.length" 
+                                                     class="text-muted">
+                                                    {{ 'NoFiltersConfigured' | localize }}
+                                                </div>
+                                                <div *ngIf="selectedCampaign.filterConfiguration && selectedCampaign.filterConfiguration.conditions && selectedCampaign.filterConfiguration.conditions.length" 
+                                                     class="filter-summary">
+                                                    <div class="font-weight-bold mb-2">
+                                                        {{ selectedCampaign.filterConfiguration.logic === 0 ? ('AllFiltersMustBeTrue' | localize) : ('AnyFilterCanBeTrue' | localize) }}:
                                                     </div>
-                                                    <div *ngIf="selectedCampaign.filterConfiguration && selectedCampaign.filterConfiguration.conditions && selectedCampaign.filterConfiguration.conditions.length" 
-                                                         class="filter-summary">
-                                                        <div class="font-weight-bold mb-2">
-                                                            {{ selectedCampaign.filterConfiguration.logic === 0 ? ('AllFiltersMustBeTrue' | localize) : ('AnyFilterCanBeTrue' | localize) }}:
-                                                        </div>
-                                                        <ul class="list-unstyled mb-0 ml-3">
-                                                            <li *ngFor="let condition of selectedCampaign.filterConfiguration.conditions" class="mb-1">
-                                                                <i class="fa fa-circle-o mr-2" style="font-size: 8px;"></i>
-                                                                {{ getConditionDescription(condition) }}
-                                                            </li>
-                                                        </ul>
-                                                    </div>
+                                                    <ul class="list-unstyled mb-0 ml-3">
+                                                        <li *ngFor="let condition of selectedCampaign.filterConfiguration.conditions" class="mb-1">
+                                                            <i class="fa fa-circle-o mr-2" style="font-size: 8px;"></i>
+                                                            {{ getConditionDescription(condition) }}
+                                                        </li>
+                                                    </ul>
                                                 </div>
-                                                <button type="button" class="btn btn-light-primary btn-sm ml-3" 
-                                                        (click)="openFilterConfiguration()">
-                                                    <i class="fa fa-filter me-2"></i> {{ 'ConfigureFilters' | localize }}
-                                                </button>
                                             </div>
+                                            <button type="button" class="btn btn-light-primary btn-sm ml-3" 
+                                                    (click)="openFilterConfiguration()">
+                                                <i class="fa fa-filter me-2"></i> {{ 'ConfigureFilters' | localize }}
+                                            </button>
                                         </div>
                                     </div>
-                                </form>
+                                </div>
+                            </form>
 
-                                <!-- Campaign View -->
-                                <div *ngIf="!isEditMode" class="card mb-5">
-                                    <div class="card-body">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <div class="mb-3">
-                                                    <strong>{{ 'Name' | localize }}:</strong>
-                                                    <p>{{ selectedCampaign.name }}</p>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="mb-3">
-                                                    <strong>{{ 'EmailAccountType' | localize }}:</strong>
-                                                    <p>{{ getEmailAccountTypeDescription(selectedCampaign.enumEmailAccountSettingType) }}</p>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="mb-3">
-                                                    <strong>{{ 'CampaignType' | localize }}:</strong>
-                                                    <p>
-                                                        <span *ngIf="selectedCampaign.campaignType !== null">
-                                                            {{ getCampaignTypeDescription(selectedCampaign.campaignType) }}
-                                                        </span>
-                                                        <span *ngIf="selectedCampaign.campaignType === null">-</span>
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <div class="mb-3">
-                                                    <strong>{{ 'Status' | localize }}:</strong>
-                                                    <p>
-                                                        <span *ngIf="selectedCampaign.isEnabled" class="badge badge-success">{{ 'Enabled' | localize }}</span>
-                                                        <span *ngIf="!selectedCampaign.isEnabled" class="badge badge-danger">{{ 'Disabled' | localize }}</span>
-                                                    </p>
-                                                </div>
-                                            </div>
+                            <!-- Campaign View -->
+                            <div *ngIf="!isEditMode">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <strong>{{ 'Name' | localize }}:</strong>
+                                            <p>{{ selectedCampaign.name }}</p>
                                         </div>
-                                        <div class="row" *ngIf="selectedCampaign.description">
-                                            <div class="col-md-12">
-                                                <div class="mb-3">
-                                                    <strong>{{ 'Description' | localize }}:</strong>
-                                                    <p>{{ selectedCampaign.description }}</p>
-                                                </div>
-                                            </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <strong>{{ 'EmailAccountType' | localize }}:</strong>
+                                            <p>{{ getEmailAccountTypeDescription(selectedCampaign.enumEmailAccountSettingType) }}</p>
                                         </div>
-
-                                        <!-- Filter Configuration Display -->
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <div class="mb-3">
-                                                    <strong>{{ 'EmailFilters' | localize }}:</strong>
-                                                    <div class="filter-display p-3 border rounded mt-2">
-                                                        <div *ngIf="!selectedCampaign.filterConfiguration || !selectedCampaign.filterConfiguration.conditions || !selectedCampaign.filterConfiguration.conditions.length" 
-                                                             class="text-muted">
-                                                            {{ 'NoFiltersConfigured' | localize }}
-                                                        </div>
-                                                        <div *ngIf="selectedCampaign.filterConfiguration && selectedCampaign.filterConfiguration.conditions && selectedCampaign.filterConfiguration.conditions.length" 
-                                                             class="filter-summary">
-                                                            <div class="font-weight-bold mb-2">
-                                                                {{ selectedCampaign.filterConfiguration.logic === 0 ? ('AllFiltersMustBeTrue' | localize) : ('AnyFilterCanBeTrue' | localize) }}:
-                                                            </div>
-                                                            <ul class="list-unstyled mb-0 ml-3">
-                                                                <li *ngFor="let condition of selectedCampaign.filterConfiguration.conditions" class="mb-1">
-                                                                    <i class="fa fa-circle-o mr-2" style="font-size: 8px;"></i>
-                                                                    {{ getConditionDescription(condition) }}
-                                                                </li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <strong>{{ 'CampaignType' | localize }}:</strong>
+                                            <p>
+                                                <span *ngIf="selectedCampaign.campaignType !== null">
+                                                    {{ getCampaignTypeDescription(selectedCampaign.campaignType) }}
+                                                </span>
+                                                <span *ngIf="selectedCampaign.campaignType === null">-</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <strong>{{ 'Status' | localize }}:</strong>
+                                            <p>
+                                                <span *ngIf="selectedCampaign.isEnabled" class="badge badge-success">{{ 'Enabled' | localize }}</span>
+                                                <span *ngIf="!selectedCampaign.isEnabled" class="badge badge-danger">{{ 'Disabled' | localize }}</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" *ngIf="selectedCampaign.description">
+                                    <div class="col-md-12">
+                                        <div class="mb-3">
+                                            <strong>{{ 'Description' | localize }}:</strong>
+                                            <p>{{ selectedCampaign.description }}</p>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Schedules Section -->
-                                <div class="d-flex justify-content-between align-items-center mb-3">
-                                    <h6>{{ 'EmailSchedules' | localize }}</h6>
-                                    <button *ngIf="!readonly && !isAddingSchedule && isEditMode" 
-                                            (click)="addSchedule()" class="btn btn-sm btn-primary" title="{{ 'AddSchedule' | localize }}">
-                                        <i class="fa fa-plus"></i> 
-                                        {{ 'AddSchedule' | localize }}
-                                    </button>
-                                </div>
-
-                                <!-- Add Schedule Form -->
-                                <div *ngIf="isAddingSchedule" class="card shadow-sm mb-4">
-                                    <div class="card-header">
-                                        <div class="card-title">
-                                            <h5 class="">{{ 'NewSchedule' | localize }}</h5>
+                                <!-- Filter Configuration Display -->
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="mb-3">
+                                            <strong>{{ 'EmailFilters' | localize }}:</strong>
+                                            <div class="filter-display p-3 border rounded mt-2">
+                                                <div *ngIf="!selectedCampaign.filterConfiguration || !selectedCampaign.filterConfiguration.conditions || !selectedCampaign.filterConfiguration.conditions.length" 
+                                                     class="text-muted">
+                                                    {{ 'NoFiltersConfigured' | localize }}
+                                                </div>
+                                                <div *ngIf="selectedCampaign.filterConfiguration && selectedCampaign.filterConfiguration.conditions && selectedCampaign.filterConfiguration.conditions.length" 
+                                                     class="filter-summary">
+                                                    <div class="font-weight-bold mb-2">
+                                                        {{ selectedCampaign.filterConfiguration.logic === 0 ? ('AllFiltersMustBeTrue' | localize) : ('AnyFilterCanBeTrue' | localize) }}:
+                                                    </div>
+                                                    <ul class="list-unstyled mb-0 ml-3">
+                                                        <li *ngFor="let condition of selectedCampaign.filterConfiguration.conditions" class="mb-1">
+                                                            <i class="fa fa-circle-o mr-2" style="font-size: 8px;"></i>
+                                                            {{ getConditionDescription(condition) }}
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="card-body">
-                                        <form class="form">
+                                </div>
+                            </div>
+
+                            <!-- Schedules Section -->
+                            <div class="d-flex justify-content-between align-items-center mb-3 mt-5">
+                                <h6>{{ 'EmailSchedules' | localize }}</h6>
+                                <button *ngIf="!readonly && !isAddingSchedule && isEditMode" 
+                                        (click)="addSchedule()" class="btn btn-sm btn-primary" title="{{ 'AddSchedule' | localize }}">
+                                    <i class="fa fa-plus"></i> 
+                                    {{ 'AddSchedule' | localize }}
+                                </button>
+                            </div>
+
+                            <!-- Add Schedule Form -->
+                            <div *ngIf="isAddingSchedule" class="card shadow-sm mb-4">
+                                <div class="card-header">
+                                    <div class="card-title">
+                                        <h5 class="">{{ 'NewSchedule' | localize }}</h5>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <form class="form">
                                             <div class="form-group mb-8">
                                                 <label for="scheduleName">{{ 'Name' | localize }} *</label>
                                                 <input type="text" id="scheduleName" class="form-control w-100" 
@@ -573,10 +578,10 @@
                                                 </td>
                                                 <td *ngIf="!readonly && isEditMode" style="width: 100px">
                                                     <div class="d-flex" *ngIf="!isEditingSchedule">
-                                                        <button (click)="editSchedule(schedule)" class="btn btn-sm btn-icon btn-light-primary mr-1" [tooltip]="'Edit' | localize" container="body">
+                                                        <button (click)="editSchedule(schedule)" class="btn btn-sm btn-icon btn-primary mr-1" [tooltip]="'Edit' | localize" container="body">
                                                             <i class="fa fa-edit"></i>
                                                         </button>
-                                                        <button (click)="deleteSchedule(schedule)" class="btn btn-sm btn-icon btn-light-danger" [tooltip]="'Delete' | localize" container="body">
+                                                        <button (click)="deleteSchedule(schedule)" class="btn btn-sm btn-icon btn-danger" [tooltip]="'Delete' | localize" container="body">
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </div>
@@ -593,7 +598,6 @@
                                         </tbody>
                                     </table>
                                 </div>
-                            </div>
                         </div>
                     </div>
                 </div>
