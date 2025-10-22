@@ -152,6 +152,7 @@ export class MembershipComponent extends AppComponentBase implements OnInit {
             .subscribe(() => {
                 this.notify.success(this.l('SavedSuccessfully'));
                 this.editing = false;
+                this.bulkEditEnabled = false;
                 this.getMembers();
             });
     }
