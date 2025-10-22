@@ -164,7 +164,11 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
         this._emailCampaignsService.getAll(this.event.id, null, 0, 1000)
             .pipe(finalize(() => this.loading = false))
             .subscribe(result => {
-                this.emailCampaigns = result.items;
+                this.emailCampaigns = result.items.sort((a, b) => {
+                    const nameA = (a.name || '').toLowerCase();
+                    const nameB = (b.name || '').toLowerCase();
+                    return nameA.localeCompare(nameB);
+                });
                 this.updateAvailableCampaignTypes();
             });
     }
