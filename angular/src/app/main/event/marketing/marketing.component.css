@@ -138,5 +138,5 @@
 }
 
 .dark-mode {
-    filter: invert(88%) hue-rotate(180deg);
+    /* filter: invert(88%) hue-rotate(180deg); */
 }
