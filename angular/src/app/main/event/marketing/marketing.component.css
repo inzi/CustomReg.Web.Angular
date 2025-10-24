@@ -137,6 +137,20 @@
     background-color: rgba(253, 57, 122, 0.15);
 }
 
+/* Dark mode overrides for iframe. Previously used for negative effect but that is not a viable solution. Leaving this in case a better solution is found. */
 .dark-mode {
     /* filter: invert(88%) hue-rotate(180deg); */
+}
+
+/* Dark mode overrides for infobox text */
+:host-context([data-theme=dark]) .kt-infobox .kt-infobox__title {
+    color: #ffffff;
+}
+
+:host-context([data-theme=dark]) .kt-infobox .kt-infobox__subtitle {
+    color: #e1e1e1;
+}
+
+:host-context([data-theme=dark]) .kt-infobox .kt-infobox__content {
+    color: #adb5bd;
 }
