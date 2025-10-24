@@ -156,6 +156,10 @@ function initializeTenantResources(injector: Injector) {
                     value: 'stylesheet',
                 },
                 {
+                    key: 'type',
+                    value: 'text/css',
+                },
+                {
                     key: 'href',
                     value:
                         AppConsts.remoteServiceBaseUrl +

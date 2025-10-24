@@ -35,7 +35,8 @@ interface TimeData {
     selector: 'app-show-analysis',
     templateUrl: './show-analysis.component.html',
     styleUrls: ['./show-analysis.component.less'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    animations: [appModuleAnimation()]
 })
 export class ShowAnalysisComponent extends ExportComponentBase implements OnInit {
     get fileName() {

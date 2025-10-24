@@ -139,6 +139,7 @@
 
 /* Dark mode overrides for iframe. Previously used for negative effect but that is not a viable solution. Leaving this in case a better solution is found. */
 .dark-mode {
+    filter: none;
     /* filter: invert(88%) hue-rotate(180deg); */
 }
 
