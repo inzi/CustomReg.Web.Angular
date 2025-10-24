@@ -45,7 +45,30 @@ export class TimezoneModalComponent extends AppComponentBase implements OnInit {
             .pipe(finalize(() => this.loadingTimezones = false))
             .subscribe((result) => {
                 this.timezones = result.items;
+                this.normalizeDefaultUtcValue();
             });
+    }
+
+    private normalizeDefaultUtcValue(): void {
+        // Find "Default [UTC]" option (has empty or null value)
+        const defaultUtcOption = this.timezones.find(tz => 
+            tz.name && tz.name.toLowerCase().includes('default') && 
+            tz.name.toLowerCase().includes('utc') && 
+            (!tz.value || tz.value === '')
+        );
+        
+        if (defaultUtcOption) {
+            // Find the regular UTC option
+            const utcOption = this.timezones.find(tz => 
+                tz.name && (tz.name === 'UTC' || tz.name.toLowerCase() === 'utc') && 
+                tz.value && tz.value !== ''
+            );
+            
+            if (utcOption) {
+                // Set Default [UTC] to have the same value as regular UTC
+                defaultUtcOption.value = utcOption.value;
+            }
+        }
     }
 
     show(eventId: number): void {
