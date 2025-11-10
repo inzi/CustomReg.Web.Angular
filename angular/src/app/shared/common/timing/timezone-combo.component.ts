@@ -50,9 +50,9 @@ export class TimeZoneComboComponent extends AppComponentBase implements OnInit, 
         if (this.selectedTimeZone) {
             if (!obj || obj === '') {
                 // If no value is provided, default to "Select Time Zone..." option.
-                this.selectedTimeZone.setValue(this.selectOptionValue);
+                this.selectedTimeZone.setValue(this.selectOptionValue, { emitEvent: false });
             } else {
-                this.selectedTimeZone.setValue(obj);
+                this.selectedTimeZone.setValue(obj, { emitEvent: false });
             }
         }
     }
