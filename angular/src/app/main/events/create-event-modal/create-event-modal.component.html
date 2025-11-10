@@ -5,7 +5,9 @@
             <form *ngIf="active" #eventForm="ngForm" novalidate (ngSubmit)="save()">
                 <div class="modal-header">
                     <div class="modal-title">
-                        <h3>{{l("Create New Event")}}</h3>
+                        <h3>
+                            {{l("Create New Event")}}
+                        </h3>
                     </div>
                     <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
                         <i class="fa fa-times fs-1"></i>
@@ -14,12 +16,16 @@
                 <div class="modal-body">
 
                     <div class="form-group form-md-line-input form-md-floating-label no-hint mb-4">
-                        <label class="fw-bold">{{l("Event Name")}}</label>
+                        <label class="fw-bold">
+                            {{l("Event Name")}}
+                        </label>
                         <input #nameInput class="form-control" type="text" name="name" [(ngModel)]="name" required maxlength="128">
                     </div>
 
-                    <div class="form-group">
-                        <label class="control-label fw-bold">{{l("Show Days")}}</label>
+                    <div class="form-group mb-4">
+                        <label class="control-label fw-bold">
+                            {{l("Show Days")}}
+                        </label>
                         <input type="text"
                         class="form-control"
                         #dateRangePicker="bsDaterangepicker"
@@ -29,12 +35,30 @@
                         dateRangePickerLuxonModifier />
                     </div>
 
+                    <div class="form-group mb-4">
+                        <label class="control-label">
+                            {{l("TimeZone")}}
+                        </label>
+                        <timezone-combo name="timeZoneId" [(ngModel)]="timeZoneId" [defaultTimezoneScope]="1"></timezone-combo>
+                    </div>
+
+                    <div class="form-group form-md-line-input form-md-floating-label no-hint">
+                        <label>
+                            {{l("EventSeriesTag")}}
+                        </label>
+                        <input class="form-control" type="text" name="eventSeriesTag" [(ngModel)]="eventSeriesTag" maxlength="255">
+                    </div>
+
                 </div>
                 <div class="modal-footer">
-                    <button [disabled]="saving" type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
+                    <button [disabled]="saving" type="button" class="btn btn-secondary" (click)="close()">
+                        {{l("Cancel")}}
+                    </button>
                     <button type="submit" class="btn btn-primary" [disabled]="!eventForm.form.valid" [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
                         <i class="la la-save"></i>
-                        <span>{{l("Save")}}</span>
+                        <span>
+                            {{l("Save")}}
+                        </span>
                     </button>
                 </div>
             </form>
