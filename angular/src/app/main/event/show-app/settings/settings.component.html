@@ -1,27 +1,14 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>
-                    {{ 'ShowAppSettings' | localize }}
-                </span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-                {{ l('ShowAppSettingsHeaderInfo') }}
-            </span>
-        </div>
-        <div class="kt-subheader__toolbar d-print-none"></div>
-    </div>
+    <sub-header [title]="'ShowAppSettings' | localize" [description]="l('ShowAppSettingsHeaderInfo')"></sub-header>
 
     <app-timezone-modal #timezoneModal></app-timezone-modal>
 
-    <div class="kt-content">
+    <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
         <div class="row">
             <div class="col-lg-12" *ngIf="event?.settings" [busyIf]="saving">
                 <div class="kt-portlet kt-portlet--mobile">
                     <div class="kt-portlet__body">
-                        <div class="form-group">
+                        <div class="form-group mb-4 mt-4">
                             <label for="showappShowName" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppShowName') }}
                             </label>
@@ -33,7 +20,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             />
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-4">
                             <label for="showappRegistrationURL" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppRegistrationURL') }}
                             </label>
@@ -45,7 +32,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             />
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-4">
                             <label for="showappWebSiteURL" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppWebSiteURL') }}
                             </label>
@@ -57,7 +44,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             />
                         </div>
-                        <div class="form-group" *ngIf="showInfo.floorMapURL !== null || showInfo.floorMapURL !== ''">
+                        <div class="form-group mb-4" *ngIf="showInfo.floorMapURL !== null || showInfo.floorMapURL !== ''">
                             <label for="showappFloorMapURL" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppFloorMapURL') }}
                             </label>
@@ -70,7 +57,7 @@
                             />
                         </div>
                         <div class="form-group" *ngIf="showInfo.floorMapURL === null || showInfo.floorMapURL === ''">
-                            <form #logoUploadForm *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')">
+                            <form #logoUploadForm *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')" class="mb-4">
                                 <label for="showappFloorMapFile" class="col-sm-2 control-label text-nowrap">
                                     {{ l('ShowAppFloorMapURL') }}
                                 </label>
@@ -88,7 +75,7 @@
                                 </button>
                             </form>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-4">
                             <label for="showappAboutText" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppAboutText') }}
                             </label>
@@ -101,7 +88,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             ></textarea>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-4">
                             <label for="showappVenueName" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppVenueName') }}
                             </label>
@@ -113,7 +100,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             />
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-4">
                             <label for="showappVenueAddress" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppVenueAddress') }}
                             </label>
@@ -125,7 +112,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             />
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-4">
                             <label for="showappVenueAboutText" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppVenueAboutText') }}
                             </label>
@@ -138,7 +125,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             ></textarea>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-4">
                             <label for="showappAppName" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppAppName') }}
                             </label>
@@ -150,7 +137,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             />
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-4">
                             <label for="showappAppleAppStoreURL" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppAppleAppStoreURL') }}
                             </label>
@@ -162,7 +149,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             />
                         </div>
-                        <div class="form-group">
+                        <div class="form-group mb-4     ">
                             <label for="showappGooglePlayStoreURL" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppGooglePlayStoreURL') }}
                             </label>
@@ -175,7 +162,7 @@
                             />
                         </div>
                         <div
-                            class="form-group"
+                            class="form-group mb-4"
                             *ngIf="showInfo.launchSiteImageURL !== null || showInfo.launchSiteImageURL !== ''"
                         >
                             <label for="showappLaunchSiteImageURL" class="col-sm-2 control-label text-nowrap">
@@ -202,7 +189,7 @@
                             class="form-group"
                             *ngIf="showInfo.launchSiteImageURL === null || showInfo.launchSiteImageURL === ''"
                         >
-                            <form #logoUploadForm *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')">
+                            <form #logoUploadForm *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')" class="mb-4">
                                 <label for="launchSiteImage" class="col-sm-2 control-label text-nowrap">
                                     {{ l('ShowAppLaunchSiteLogo') }}
                                 </label>
@@ -221,7 +208,7 @@
                             </form>
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group mb-4">
                             <label for="showappLaunchSiteText" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppLaunchSiteText') }}
                             </label>
@@ -246,7 +233,7 @@
                                 {{ l('ShowAppAddSocialLink') }}
                             </button>
                         </div>
-                        <div class="table-responsive mb-2">
+                        <div class="table-responsive mb-4">
                             <table
                                 class="table table-bordered"
                                 *ngIf="showInfo.socialMediaAccounts && showInfo.socialMediaAccounts.length > 0"
@@ -290,7 +277,7 @@
                         <button
                             *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             type="button"
-                            class="btn btn-primary"
+                            class="btn btn-primary w-100"
                             style="margin-top: 20px"
                             (click)="saveShowInfo()"
                         >
@@ -307,13 +294,15 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">{{ isEditingSocialMediaLink() ? l('ShowAppEditSocialMediaLink') : l('ShowAppCreateSocialMediaLink') }}</h5>
-                    <button type="button" class="close" (click)="socialMediaLink = null">
-                        <span>&times;</span>
+                    <h5 class="modal-title">
+                        {{ isEditingSocialMediaLink() ? l('ShowAppEditSocialMediaLink') : l('ShowAppCreateSocialMediaLink') }}
+                    </h5>
+                    <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="socialMediaLink = null" aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="form-group">
+                    <div class="form-group mb-4">
                         <label>
                             Social Media App
                             <span class="text-danger">*</span>
@@ -327,7 +316,7 @@
                             <option value="XTwitter">X/Twitter</option>
                         </select>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group mb-4">
                         <label>
                             Handle
                             <span class="text-danger">*</span>
@@ -339,7 +328,7 @@
                             placeholder="Enter Social Media Handle"
                         />
                     </div>
-                    <div class="form-group">
+                    <div class="form-group mb-4">
                         <label>
                             URL
                             <span class="text-danger">*</span>

@@ -6,6 +6,7 @@ import { FileUploadModule } from 'ng2-file-upload';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
+import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
 import { SettingsComponent } from './settings.component';
 import { TimezoneModalModule } from '@app/main/event/shared/timezone-modal.module';
 
@@ -24,6 +25,7 @@ import { TimezoneModalModule } from '@app/main/event/shared/timezone-modal.modul
         AppCommonModule,
         UtilsModule,
         ServiceProxyModule,
+        SubheaderModule,
         TimezoneModalModule,
     ],
     declarations: [SettingsComponent],
