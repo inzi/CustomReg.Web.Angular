@@ -58,18 +58,23 @@ import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-gr
                         data: { preload: true }
                     },
                     {
+                        path: 'show-app/sessions',
+                        loadChildren: () => import('./show-app/sessions/sessions.module').then(m => m.SessionsModule),
+                        data: { preload: true }
+                    },
+                    {
                         path: 'texting',
                         loadChildren: () => import('./texting/texting.module').then(m => m.TextingModule),
                         data: { preload: true, permission: 'Pages.Tenant.Event.Texting' }
                     },
                     {
                         path: 'settings',
-                        loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule), //Lazy load
+                        loadChildren: () => import('./settings/settings.module').then(m => m.SettingsModule),
                         data: { preload: true, permission: 'Pages.Tenant.Event.Settings' }
                     },
                     {
                         path: 'session-scanning',
-                        loadChildren: () => import('./session-scanning/session-scanning.module').then(m => m.SessionScanningModule), //Lazy load
+                        loadChildren: () => import('./session-scanning/session-scanning.module').then(m => m.SessionScanningModule),
                         data: { preload: false, permission: 'Pages.Tenant.Event.Settings.SessionScanning' }
                     }
                 ]
