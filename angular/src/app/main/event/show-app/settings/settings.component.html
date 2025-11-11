@@ -1,0 +1,368 @@
+<div [@routerTransition]>
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+                <span>
+                    {{ 'ShowAppSettings' | localize }}
+                </span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc d-print-none">
+                {{ l('ShowAppSettingsHeaderInfo') }}
+            </span>
+        </div>
+        <div class="kt-subheader__toolbar d-print-none"></div>
+    </div>
+
+    <app-timezone-modal #timezoneModal></app-timezone-modal>
+
+    <div class="kt-content">
+        <div class="row">
+            <div class="col-lg-12" *ngIf="event?.settings" [busyIf]="saving">
+                <div class="kt-portlet kt-portlet--mobile">
+                    <div class="kt-portlet__body">
+                        <div class="form-group">
+                            <label for="showappShowName" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppShowName') }}
+                            </label>
+                            <input
+                                id="showappShowName"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="showInfo.showName"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="showappRegistrationURL" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppRegistrationURL') }}
+                            </label>
+                            <input
+                                id="showappRegistrationURL"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="showInfo.registrationURL"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="showappWebSiteURL" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppWebSiteURL') }}
+                            </label>
+                            <input
+                                id="showappWebSiteURL"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="showInfo.webSiteURL"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                        <div class="form-group" *ngIf="showInfo.floorMapURL !== null || showInfo.floorMapURL !== ''">
+                            <label for="showappFloorMapURL" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppFloorMapURL') }}
+                            </label>
+                            <input
+                                id="showappFloorMapURL"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="showInfo.floorMapURL"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                        <div class="form-group" *ngIf="showInfo.floorMapURL === null || showInfo.floorMapURL === ''">
+                            <form #logoUploadForm *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')">
+                                <label for="showappFloorMapFile" class="col-sm-2 control-label text-nowrap">
+                                    {{ l('ShowAppFloorMapURL') }}
+                                </label>
+                                <input
+                                    id="showappFloorMapFile"
+                                    class="form-control"
+                                    type="file"
+                                    ng2FileSelect
+                                    [uploader]="pdfUploader"
+                                    accept="application/pdf"
+                                    title="Upload a PDF that represents the show exhibitor floor map"
+                                />
+                                <button (click)="onUploadFloorMap()" class="btn btn-success mt-2">
+                                    Upload
+                                </button>
+                            </form>
+                        </div>
+                        <div class="form-group">
+                            <label for="showappAboutText" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppAboutText') }}
+                            </label>
+                            <textarea
+                                id="showappAboutText"
+                                type="text"
+                                class="form-control w-100"
+                                rows="10"
+                                [(ngModel)]="showInfo.aboutText"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            ></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="showappVenueName" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppVenueName') }}
+                            </label>
+                            <input
+                                id="showappVenueName"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="showInfo.venueName"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="showappVenueAddress" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppVenueAddress') }}
+                            </label>
+                            <input
+                                id="showappVenueAddress"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="showInfo.venueAddress"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="showappVenueAboutText" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppVenueAboutText') }}
+                            </label>
+                            <textarea
+                                id="showappVenueAboutText"
+                                type="text"
+                                class="form-control w-100"
+                                rows="10"
+                                [(ngModel)]="showInfo.venueAboutText"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            ></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="showappAppName" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppAppName') }}
+                            </label>
+                            <input
+                                id="showappAppName"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="showInfo.appName"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="showappAppleAppStoreURL" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppAppleAppStoreURL') }}
+                            </label>
+                            <input
+                                id="showappAppleAppStoreURL"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="showInfo.appleAppStoreURL"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                        <div class="form-group">
+                            <label for="showappGooglePlayStoreURL" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppGooglePlayStoreURL') }}
+                            </label>
+                            <input
+                                id="showappGooglePlayStoreURL"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="showInfo.googlePlayStoreURL"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                        <div
+                            class="form-group"
+                            *ngIf="showInfo.launchSiteImageURL !== null || showInfo.launchSiteImageURL !== ''"
+                        >
+                            <label for="showappLaunchSiteImageURL" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppLaunchSiteImageURL') }}
+                            </label>
+                            <input
+                                id="showappLaunchSiteImageURL"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="showInfo.launchSiteImageURL"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                        <div *ngIf="showInfo.launchSiteImageURL !== null || showInfo.launchSiteImageURL !== ''">
+                            <img
+                                [src]="showInfo.launchSiteImageURL"
+                                *ngIf="showInfo.launchSiteImageURL"
+                                alt="Launch Site Logo"
+                                class="exhibitor-logo-preview"
+                            />
+                        </div>
+                        <div>&nbsp;</div>
+                        <div
+                            class="form-group"
+                            *ngIf="showInfo.launchSiteImageURL === null || showInfo.launchSiteImageURL === ''"
+                        >
+                            <form #logoUploadForm *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')">
+                                <label for="launchSiteImage" class="col-sm-2 control-label text-nowrap">
+                                    {{ l('ShowAppLaunchSiteLogo') }}
+                                </label>
+                                <input
+                                    id="launchSiteImage"
+                                    class="form-control"
+                                    type="file"
+                                    ng2FileSelect
+                                    [uploader]="logoUploader"
+                                    accept="image/png"
+                                    title="Upload a 72 DPI 400 x 400 PNG File to be displayed on the Show App Launch Site"
+                                />
+                                <button (click)="uploadLogo()" class="btn btn-success mt-2">
+                                    Upload
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="showappLaunchSiteText" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppLaunchSiteText') }}
+                            </label>
+                            <textarea
+                                id="showappLaunchSiteText"
+                                type="text"
+                                class="form-control w-100"
+                                rows="10"
+                                [(ngModel)]="showInfo.launchSiteText"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            ></textarea>
+                        </div>
+                        <div class="ml-2 mr-2 mb-2">
+                            {{ l('ShowAppSocialMediaLinks') }}
+                        </div>
+                        <div class="ml-2 mr-2 mb-2">
+                            <button
+                                *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                class="btn btn-primary"
+                                (click)="addSocialMediaLink()"
+                            >
+                                {{ l('ShowAppAddSocialLink') }}
+                            </button>
+                        </div>
+                        <div class="table-responsive mb-2">
+                            <table
+                                class="table table-bordered"
+                                *ngIf="showInfo.socialMediaAccounts && showInfo.socialMediaAccounts.length > 0"
+                            >
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Handle</th>
+                                        <th>URL</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let link of showInfo.socialMediaAccounts">
+                                        <td>{{ link.socialMediaType }}</td>
+                                        <td>{{ link.socialMediaHandle }}</td>
+                                        <td>{{ link.socialMediaUrl }}</td>
+                                        <td>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-primary mr-1"
+                                                (click)="editSocialMediaLink(link.id)"
+                                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                            >
+                                                <i class="fa fa-edit"></i>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-danger"
+                                                (click)="deleteSocialMediaLink(link.id)"
+                                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                            >
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button
+                            *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            type="button"
+                            class="btn btn-primary"
+                            style="margin-top: 20px"
+                            (click)="saveShowInfo()"
+                        >
+                            <i class="la la-save"></i>
+                            {{ l('Save') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6"></div>
+        </div>
+    </div>
+    <div *ngIf="socialMediaLink" class="modal fade show d-block" tabindex="-1" role="dialog" style="z-index: 1050;">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">{{ isEditingSocialMediaLink() ? l('ShowAppEditSocialMediaLink') : l('ShowAppCreateSocialMediaLink') }}</h5>
+                    <button type="button" class="close" (click)="socialMediaLink = null">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>
+                            Social Media App
+                            <span class="text-danger">*</span>
+                        </label>
+                        <select class="form-control" id="socialMediaType" (change)="onSocialMediaTypeChange($event)">
+                            <option value="Facebook" selected>Facebook</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="TikTok">TikTok</option>
+                            <option value="LinkedIn">LinkedIn</option>
+                            <option value="XTwitter">X/Twitter</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            Handle
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            [(ngModel)]="socialMediaLink.socialMediaHandle"
+                            placeholder="Enter Social Media Handle"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            URL
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            [(ngModel)]="socialMediaLink.socialMediaUrl"
+                            placeholder="Enter Social Media URL"
+                        />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" (click)="closeAddSocialMediaModal()">
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-primary" (click)="saveSocialMedia(socialMediaLink)">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal backdrop -->
+    <div *ngIf="socialMediaLink" class="modal-backdrop show"></div>
+</div>

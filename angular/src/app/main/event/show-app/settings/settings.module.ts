@@ -1,0 +1,31 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { FileUploadModule } from 'ng2-file-upload';
+import { AppCommonModule } from '@app/shared/common/app-common.module';
+import { UtilsModule } from '@shared/utils/utils.module';
+import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
+import { SettingsComponent } from './settings.component';
+import { TimezoneModalModule } from '@app/main/event/shared/timezone-modal.module';
+
+@NgModule({
+    imports: [
+        CommonModule,
+        FormsModule,
+        ReactiveFormsModule,
+        RouterModule.forChild([
+            {
+                path: '',
+                component: SettingsComponent,
+            },
+        ]),
+        FileUploadModule,
+        AppCommonModule,
+        UtilsModule,
+        ServiceProxyModule,
+        TimezoneModalModule,
+    ],
+    declarations: [SettingsComponent],
+})
+export class SettingsModule {}

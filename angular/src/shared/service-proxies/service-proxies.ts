@@ -61763,3 +61763,313 @@ export class EventWalletSettings implements IEventWalletSettings {
         return data; 
     }
 }
+
+
+
+
+
+
+export class ShowAppShowInfoDto implements IShowAppShowInfoDto {
+    id!: string | undefined;
+    partitionKey!: string | undefined;
+    showName!: string | undefined;
+    tenantId!: number | undefined;
+    eventId!: number | undefined;
+    registrationURL!: string | undefined;
+    webSiteURL!: string | undefined;
+    floorMapURL!: string | undefined;
+    aboutText!: string | undefined;
+    venueName!: string | undefined;
+    venueAddress!: string | undefined;
+    venueAboutText!: string | undefined;
+    appleAppStoreURL!: string | undefined;
+    googlePlayStoreURL!: string | undefined;
+    appName!: string | undefined;
+    launchSiteImageURL!: string | undefined;
+    launchSiteText!: string | undefined;
+    socialMediaAccounts!: ShowAppSocialMediaInfoDto[] | undefined;
+
+    constructor(data?: IShowAppShowInfoDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.partitionKey = data["partitionKey"];
+            this.showName = data["showName"];
+            this.tenantId = data["tenantId"];
+            this.eventId = data["eventId"];
+            this.registrationURL = data["registrationURL"];
+            this.webSiteURL = data["webSiteURL"];
+            this.floorMapURL = data["floorMapURL"];
+            this.aboutText = data["aboutText"];
+            this.venueName = data["venueName"];
+            this.venueAddress = data["venueAddress"];
+            this.venueAboutText = data["venueAboutText"];
+            this.appleAppStoreURL = data["appleAppStoreURL"];
+            this.googlePlayStoreURL = data["googlePlayStoreURL"];
+            this.appName = data["appName"];
+            this.launchSiteImageURL = data["launchSiteImageURL"];
+            this.launchSiteText = data["launchSiteText"];
+            if (data["socialMediaAccounts"] && data["socialMediaAccounts"].constructor === Array) {
+                this.socialMediaAccounts = [] as any;
+                for (let item of data["socialMediaAccounts"])
+                    this.socialMediaAccounts!.push(ShowAppSocialMediaInfoDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): ShowAppShowInfoDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ShowAppShowInfoDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["partitionKey"] = this.partitionKey;
+        data["showName"] = this.showName;
+        data["tenantId"] = this.tenantId;
+        data["eventId"] = this.eventId;
+        data["registrationURL"] = this.registrationURL;
+        data["webSiteURL"] = this.webSiteURL;
+        data["floorMapURL"] = this.floorMapURL;
+        data["aboutText"] = this.aboutText;
+        data["venueName"] = this.venueName;
+        data["venueAddress"] = this.venueAddress;
+        data["venueAboutText"] = this.venueAboutText;
+        data["appleAppStoreURL"] = this.appleAppStoreURL;
+        data["googlePlayStoreURL"] = this.googlePlayStoreURL;
+        data["appName"] = this.appName;
+        data["launchSiteImageURL"] = this.launchSiteImageURL;
+        data["launchSiteText"] = this.launchSiteText;
+        if (this.socialMediaAccounts && this.socialMediaAccounts.constructor === Array) {
+            data["socialMediaAccounts"] = [];
+            for (let item of this.socialMediaAccounts)
+                data["socialMediaAccounts"].push(item.toJSON());
+        }
+        return data; 
+    }
+}
+
+export interface IShowAppShowInfoDto {
+    id: string | undefined;
+    partitionKey: string | undefined;
+    showName: string | undefined;
+    tenantId: number | undefined;
+    eventId: number | undefined;
+    registrationURL: string | undefined;
+    webSiteURL: string | undefined;
+    floorMapURL: string | undefined;
+    aboutText: string | undefined;
+    venueName: string | undefined;
+    venueAddress: string | undefined;
+    venueAboutText: string | undefined;
+    appleAppStoreURL: string | undefined;
+    googlePlayStoreURL: string | undefined;
+    appName: string | undefined;
+    launchSiteImageURL: string | undefined;
+    launchSiteText: string | undefined;
+    socialMediaAccounts: ShowAppSocialMediaInfoDto[] | undefined;
+}
+
+
+
+
+
+
+export class ShowAppSocialMediaInfoDto implements IShowAppSocialMediaInfoDto {
+    id!: string | undefined;
+    socialMediaType!: string | undefined;
+    socialMediaHandle!: string | undefined;
+    socialMediaUrl!: string | undefined;
+
+    constructor(data?: IShowAppSocialMediaInfoDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.socialMediaType = data["socialMediaType"];
+            this.socialMediaHandle = data["socialMediaHandle"];
+            this.socialMediaUrl = data["socialMediaUrl"];
+        }
+    }
+
+    static fromJS(data: any): ShowAppSocialMediaInfoDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ShowAppSocialMediaInfoDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["socialMediaType"] = this.socialMediaType;
+        data["socialMediaHandle"] = this.socialMediaHandle;
+        data["socialMediaUrl"] = this.socialMediaUrl;
+        return data; 
+    }
+}
+
+export interface IShowAppSocialMediaInfoDto {
+    id: string | undefined;
+    socialMediaType: string | undefined;
+    socialMediaHandle: string | undefined;
+    socialMediaUrl: string | undefined;
+}
+
+
+
+
+
+
+export interface FileParameter {
+    data: any;
+    fileName: string;
+}
+
+
+
+
+
+
+@Injectable()
+export class ShowAppServiceProxy {
+    private http: HttpClient;
+    private baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(@Inject(HttpClient) http: HttpClient, @Optional() @Inject(API_BASE_URL) baseUrl?: string) {
+        this.http = http;
+        this.baseUrl = baseUrl ? baseUrl : "";
+    }
+
+    /**
+     * @param tenantId (optional) 
+     * @param eventId (optional) 
+     * @return Success
+     */
+    getShowInfo(tenantId: number | null | undefined, eventId: number | null | undefined): Observable<ShowAppShowInfoDto> {
+        let url_ = this.baseUrl + "/api/services/app/ShowApp/GetShowInfo?";
+        if (tenantId !== undefined)
+            url_ += "tenantId=" + encodeURIComponent("" + tenantId) + "&"; 
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetShowInfo(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetShowInfo(<any>response_);
+                } catch (e) {
+                    return <Observable<ShowAppShowInfoDto>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<ShowAppShowInfoDto>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetShowInfo(response: HttpResponseBase): Observable<ShowAppShowInfoDto> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? ShowAppShowInfoDto.fromJS(resultData200) : new ShowAppShowInfoDto();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<ShowAppShowInfoDto>(<any>null);
+    }
+
+    /**
+     * @param input (optional) 
+     * @return Success
+     */
+    updateShowInfo(input: ShowAppShowInfoDto | null | undefined): Observable<boolean> {
+        let url_ = this.baseUrl + "/api/services/app/ShowApp/UpdateShowInfo";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(input);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processUpdateShowInfo(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processUpdateShowInfo(<any>response_);
+                } catch (e) {
+                    return <Observable<boolean>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<boolean>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processUpdateShowInfo(response: HttpResponseBase): Observable<boolean> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 !== undefined ? resultData200 : <any>null;
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<boolean>(<any>null);
+    }
+}
