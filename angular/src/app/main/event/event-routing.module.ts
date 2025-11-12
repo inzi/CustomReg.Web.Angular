@@ -53,14 +53,10 @@ import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-gr
                         data: { preload: true, permission: 'Pages.Tenant.Event.TrafficScanning.Session' }
                     },
                     {
-                        path: 'show-app/settings',
-                        loadChildren: () => import('./show-app/settings/settings.module').then(m => m.SettingsModule),
-                        data: { preload: true }
-                    },
-                    {
-                        path: 'show-app/sessions',
-                        loadChildren: () => import('./show-app/sessions/sessions.module').then(m => m.SessionsModule),
-                        data: { preload: true }
+                        path: 'show-app',
+                        loadChildren: () =>
+                            import('./show-app/show-app-tools.module').then((m) => m.ShowAppToolsModule),
+                        data: { preload: true, permission: 'Pages.Tenant.Event.ShowApp' },
                     },
                     {
                         path: 'texting',
