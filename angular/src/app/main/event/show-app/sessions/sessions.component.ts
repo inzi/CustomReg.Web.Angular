@@ -18,6 +18,7 @@ import * as moment from 'moment-timezone';
 @Component({
     selector: 'show-app-sessions',
     templateUrl: './sessions.component.html',
+    styleUrls: ['./sessions.component.css'],
     animations: [appModuleAnimation()],
 })
 export class SessionsComponent extends AppComponentBase implements OnInit, AfterViewInit {

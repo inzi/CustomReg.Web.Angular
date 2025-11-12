@@ -1,18 +1,5 @@
 <div [@routerTransition]>
-    <div class="kt-subheader kt-grid__item">
-        <div class="kt-subheader__main">
-            <h3 class="kt-subheader__title">
-                <span>
-                    {{ 'ShowAppSessions' | localize }}
-                </span>
-            </h3>
-            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
-            <span class="kt-subheader__desc d-print-none">
-                {{ l('ShowAppSessionsHeaderInfo') }}
-            </span>
-        </div>
-        <div class="kt-subheader__toolbar d-print-none"></div>
-    </div>
+    <sub-header [title]="'ShowAppSessions' | localize" [description]="'ShowAppSessionsHeaderInfo' | localize"></sub-header>
 
     <app-timezone-modal #timezoneModal></app-timezone-modal>
 
@@ -20,15 +7,15 @@
         <div *ngIf="loading" class="text-center p-4">
             <div class="spinner spinner-primary"></div>
         </div>
-        <div [class.d-none]="loading" class="row">
+        <div class="row">
             <!-- Left Column: Zone Definitions Summary -->
             <div class="col-md-5">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <h3 class="kt-portlet__head-title">{{ l('ShowAppSessions') }}</h3>
-                        </div>
-                        <div class="kt-portlet__head-toolbar">
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            {{ l('ShowAppSessions') }}
+                        </h3>
+                        <div class="card-toolbar">
                             <button
                                 *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                 class="btn btn-sm btn-primary"
@@ -41,15 +28,17 @@
                             </button>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <div *ngIf="!sessions || sessions.length === 0" class="alert alert-info">
                             No sessions have been defined yet. Use the form on the right to create a new zone.
                         </div>
                         <div class="row" *ngIf="sessions && sessions.length > 0">
                             <div class="col-12">
-                                <div class="card mb-3" *ngFor="let session of sessions">
+                                <div class="card mb-3 p-3 shadow-sm" *ngFor="let session of sessions">
                                     <div class="card-header d-flex justify-content-between align-items-center">
-                                        <h4 class="mb-0">{{ session.title }} - {{ session.accessCode }}</h4>
+                                        <h4 class="mb-0">
+                                            {{ session.title }} - {{ session.accessCode }}
+                                        </h4>
                                         <div>
                                             <button
                                                 *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
@@ -73,14 +62,17 @@
                                     </div>
                                     <div class="card-body">
                                         <div class="row mb-3">
-                                            <div class="col-5">Room: {{ session.roomNumber }}</div>
+                                            <div class="col-5">
+                                                Room: {{ session.roomNumber }}
+                                            </div>
                                             <div class="col-7">
-                                                Time: {{ session.startDateTime.format('LLL') }} -
-                                                {{ session.endDateTime.format('LT') }}
+                                                Time: {{ session.startDateTime.format('LLL') }} - {{ session.endDateTime.format('LT') }}
                                             </div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-12">Description: {{ session.description }}</div>
+                                            <div class="col-12">
+                                                Description: {{ session.description }}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -91,17 +83,15 @@
             </div>
             <!-- Right Column: Create/Edit Zone Form -->
             <div class="col-md-7" *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit') && sessionBeingEdited">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <h3 class="kt-portlet__head-title">
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-header">
+                        <h3 class="card-title">
                                 {{ editingSessionId ? l('ShowAppEditSession') : l('ShowAppSessionCreateSession') }}
-                            </h3>
-                        </div>
+                        </h3>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <div class="form-horizontal">
-                            <div class="form-group ml-2 mr-2">
+                            <div class="form-group ml-2 mr-2 mb-4">
                                 <label for="showappSessionTitle" class="control-label">
                                     {{ l('ShowAppSessionTitle') }}
                                 </label>
@@ -114,7 +104,7 @@
                                     required
                                 />
                             </div>
-                            <div class="form-group ml-2 mr-2">
+                            <div class="form-group ml-2 mr-2 mb-4">
                                 <label for="showappSessionStartTime" class="control-label">
                                     {{ l('ShowAppSessionStartTime') }}
                                 </label>
@@ -128,7 +118,7 @@
                                     (ngModelChange)="startDateTimeChanged($event)"
                                 />
                             </div>
-                            <div class="form-group ml-2 mr-2">
+                            <div class="form-group ml-2 mr-2 mb-4">
                                 <label for="showappSessionEndTime" class="control-label">
                                     {{ l('ShowAppSessionEndTime') }}
                                 </label>
@@ -142,7 +132,7 @@
                                     (ngModelChange)="endDateTimeChanged($event)"
                                 />
                             </div>
-                            <div class="form-group ml-2 mr-2">
+                            <div class="form-group ml-2 mr-2 mb-4">
                                 <label for="showappSessionAccessCode" class="control-label">
                                     {{ l('ShowAppSessionAccessCode') }}
                                 </label>
@@ -154,7 +144,7 @@
                                     [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                 />
                             </div>
-                            <div class="form-group ml-2 mr-2">
+                            <div class="form-group ml-2 mr-2 mb-4">
                                 <label for="showappSessionRoomNumber" class="control-label">
                                     {{ l('ShowAppSessionRoomNumber') }}
                                 </label>
@@ -166,7 +156,7 @@
                                     [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                 />
                             </div>
-                            <div class="form-group ml-2 mr-2">
+                            <div class="form-group ml-2 mr-2 mb-4">
                                 <label for="showappSessionCredits" class="control-label">
                                     {{ l('ShowAppSessionCredits') }}
                                 </label>
@@ -178,7 +168,7 @@
                                     [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                 />
                             </div>
-                            <div class="form-group ml-2 mr-2">
+                            <div class="form-group ml-2 mr-2 mb-4">
                                 <label for="showappSessionDescription" class="control-label">
                                     {{ l('ShowAppSessionDescription') }}
                                 </label>
@@ -191,7 +181,7 @@
                                     [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                 ></textarea>
                             </div>
-                            <div class="form-group ml-2 mr-2">
+                            <div class="form-group ml-2 mr-2 mb-4">
                                 <label for="showappSessionLearningObjectives" class="control-label">
                                     {{ l('ShowAppSessionLearningObjectives') }}
                                 </label>
@@ -204,7 +194,7 @@
                                     [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                 ></textarea>
                             </div>
-                            <div class="form-group ml-2 mr-2">
+                            <div class="form-group ml-2 mr-2 mb-4">
                                 <label class="control-label">
                                     {{ l('ShowAppSessionTracks') }}
                                 </label>
@@ -218,7 +208,7 @@
                                         [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                     />
                                     <div class="input-group-append">
-                                        <button class="btn btn-primary" type="button" (click)="addTrack()">
+                                        <button class="btn btn-primary flat-left-button" type="button" (click)="addTrack()">
                                             <i class="fa fa-plus"></i>
                                         </button>
                                     </div>
@@ -232,14 +222,16 @@
                                         style="display: flex; align-items: center; margin-bottom: 5px; padding-bottom: 10px"
                                         [style.border-bottom]="isLast ? 'none' : '1px solid #e0e0e0'"
                                     >
-                                        <span style="flex: 1; margin-right: 10px">{{ track }}</span>
+                                        <span style="flex: 1; margin-right: 10px">
+                                            {{ track }}
+                                        </span>
                                         <button class="btn btn-danger btn-sm" (click)="removeTrack(i)">
                                             <i class="fa fa-trash"></i>
                                         </button>
                                     </div>
                                 </div>
                             </div>
-                            <div class="form-group ml-2 mr-2">
+                            <div class="form-group ml-2 mr-2 mb-4">
                                 <label class="control-label">
                                     {{ l('ShowAppSessionDocumentURLs') }}
                                 </label>
@@ -253,7 +245,7 @@
                                         [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                     />
                                     <div class="input-group-append">
-                                        <button class="btn btn-primary" type="button" (click)="addDocumentURL()">
+                                        <button class="btn btn-primary flat-left-button" type="button" (click)="addDocumentURL()">
                                             <i class="fa fa-plus"></i>
                                         </button>
                                     </div>
@@ -347,7 +339,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        <!--</div>-->
         <div *ngIf="speakerBeingEdited" class="modal show d-block" tabindex="-1" role="dialog" style="z-index: 1050;">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
@@ -355,12 +347,12 @@
                         <h5 class="modal-title">
                             {{ isEditingSpeaker() ? l('ShowAppEditSpeaker') : l('ShowAppCreateSpeaker') }}
                         </h5>
-                        <button class="close" (click)="speakerBeingEdited = null">
-                            <span>&times;</span>
+                        <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="speakerBeingEdited = null" aria-label="Close">
+                            <i class="fa fa-times fs-1"></i>
                         </button>
                     </div>
                     <div class="modal-body">
-                        <div class="form-group ml-2 mr-2">
+                        <div class="form-group ml-2 mr-2 mb-4">
                             <label>
                                 First Name
                                 <span class="text-danger">*</span>
@@ -373,7 +365,7 @@
                                 required
                             />
                         </div>
-                        <div class="form-group ml-2 mr-2">
+                        <div class="form-group ml-2 mr-2 mb-4">
                             <label>
                                 Last Name
                                 <span class="text-danger">*</span>
@@ -386,7 +378,7 @@
                                 required
                             />
                         </div>
-                        <div class="form-group ml-2 mr-2">
+                        <div class="form-group ml-2 mr-2 mb-4">
                             <label>Title</label>
                             <input
                                 type="text"
@@ -395,7 +387,7 @@
                                 placeholder="Enter Speaker's Title"
                             />
                         </div>
-                        <div class="form-group ml-2 mr-2">
+                        <div class="form-group ml-2 mr-2 mb-4">
                             <label>Suffix</label>
                             <input
                                 type="text"
@@ -404,7 +396,7 @@
                                 placeholder="Enter Speaker's Suffix"
                             />
                         </div>
-                        <div class="form-group ml-2 mr-2">
+                        <div class="form-group ml-2 mr-2 mb-4">
                             <label>Profile URL</label>
                             <input
                                 type="text"
@@ -413,7 +405,7 @@
                                 placeholder="Enter Speaker's Social Media Profile URL"
                             />
                         </div>
-                        <div class="form-group ml-2 mr-2">
+                        <div class="form-group ml-2 mr-2 mb-4">
                             <label>Company Name</label>
                             <input
                                 type="text"
@@ -422,7 +414,7 @@
                                 placeholder="Enter Speaker's Company Name"
                             />
                         </div>
-                        <div class="form-group ml-2 mr-2">
+                        <div class="form-group ml-2 mr-2 mb-4">
                             <label>Company Website URL</label>
                             <input
                                 type="text"
@@ -433,8 +425,12 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button class="btn btn-secondary" (click)="speakerBeingEdited = null">Cancel</button>
-                        <button class="btn btn-primary" (click)="saveSpeaker(speakerBeingEdited)">Save</button>
+                        <button class="btn btn-secondary" (click)="speakerBeingEdited = null">
+                            Cancel
+                        </button>
+                        <button class="btn btn-primary" (click)="saveSpeaker(speakerBeingEdited)">
+                            Save
+                        </button>
                     </div>
                 </div>
             </div>

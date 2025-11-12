@@ -8,6 +8,7 @@ import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
 import { SessionsComponent } from './sessions.component';
 import { TimezoneModalModule } from '@app/main/event/shared/timezone-modal.module';
+import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
 
 @NgModule({
     imports: [
@@ -26,6 +27,7 @@ import { TimezoneModalModule } from '@app/main/event/shared/timezone-modal.modul
         AppCommonModule,
         UtilsModule,
         TimezoneModalModule,
+        SubheaderModule,
     ],
     declarations: [
         SessionsComponent,
