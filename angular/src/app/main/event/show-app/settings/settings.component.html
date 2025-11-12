@@ -149,7 +149,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             />
                         </div>
-                        <div class="form-group mb-4     ">
+                        <div class="form-group mb-4">
                             <label for="showappGooglePlayStoreURL" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppGooglePlayStoreURL') }}
                             </label>
@@ -290,6 +290,10 @@
             <div class="col-lg-6"></div>
         </div>
     </div>
+
+    <!-- Modal backdrop -->
+    <div *ngIf="socialMediaLink" class="modal-backdrop show"></div>
+
     <div *ngIf="socialMediaLink" class="modal fade show d-block" tabindex="-1" role="dialog" style="z-index: 1050;">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -352,6 +356,5 @@
             </div>
         </div>
     </div>
-    <!-- Modal backdrop -->
-    <div *ngIf="socialMediaLink" class="modal-backdrop show"></div>
+    
 </div>

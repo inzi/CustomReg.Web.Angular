@@ -340,6 +340,10 @@
                 </div>
             </div>
         <!--</div>-->
+
+        <!-- Modal backdrop -->
+        <div *ngIf="speakerBeingEdited" class="modal-backdrop show"></div>
+    
         <div *ngIf="speakerBeingEdited" class="modal show d-block" tabindex="-1" role="dialog" style="z-index: 1050;">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
@@ -436,6 +440,5 @@
             </div>
         </div>
     </div>
-    <!-- Modal backdrop -->
-    <div *ngIf="speakerBeingEdited" class="modal-backdrop show"></div>
+    
 </div>
