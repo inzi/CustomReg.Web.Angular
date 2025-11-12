@@ -61960,6 +61960,185 @@ export class ShowAppServiceProxy {
         this.baseUrl = baseUrl ? baseUrl : "";
     }
 
+
+
+    /**
+     * @param input (optional) 
+     * @return Success
+     */
+    postSessionDelete(input: ShowAppSessionDto | null | undefined): Observable<boolean> {
+        let url_ = this.baseUrl + "/api/services/app/ShowApp/PostSessionDelete";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(input);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processPostSessionDelete(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processPostSessionDelete(<any>response_);
+                } catch (e) {
+                    return <Observable<boolean>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<boolean>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processPostSessionDelete(response: HttpResponseBase): Observable<boolean> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 !== undefined ? resultData200 : <any>null;
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<boolean>(<any>null);
+    }
+
+
+    /**
+     * @param tenantId (optional) 
+     * @param eventId (optional) 
+     * @return Success
+     */
+    getSessionsForEvent(tenantId: number | null | undefined, eventId: number | null | undefined): Observable<ShowAppSessionDto[]> {
+        let url_ = this.baseUrl + "/api/services/app/ShowApp/GetSessionsForEvent?";
+        if (tenantId !== undefined)
+            url_ += "tenantId=" + encodeURIComponent("" + tenantId) + "&"; 
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetSessionsForEvent(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetSessionsForEvent(<any>response_);
+                } catch (e) {
+                    return <Observable<ShowAppSessionDto[]>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<ShowAppSessionDto[]>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetSessionsForEvent(response: HttpResponseBase): Observable<ShowAppSessionDto[]> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            if (resultData200 && resultData200.constructor === Array) {
+                result200 = [] as any;
+                for (let item of resultData200)
+                    result200!.push(ShowAppSessionDto.fromJS(item));
+            }
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<ShowAppSessionDto[]>([]);
+    }
+
+
+    /**
+     * @param input (optional) 
+     * @return Success
+     */
+    updateSession(input: ShowAppSessionDto | null | undefined): Observable<boolean> {
+        let url_ = this.baseUrl + "/api/services/app/ShowApp/UpdateSession";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(input);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processUpdateSession(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processUpdateSession(<any>response_);
+                } catch (e) {
+                    return <Observable<boolean>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<boolean>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processUpdateSession(response: HttpResponseBase): Observable<boolean> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 !== undefined ? resultData200 : <any>null;
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<boolean>(<any>null);
+    }
+
+
+
     /**
      * @param tenantId (optional) 
      * @param eventId (optional) 
@@ -62071,5 +62250,213 @@ export class ShowAppServiceProxy {
             }));
         }
         return _observableOf<boolean>(<any>null);
+    }
+}
+
+
+
+
+
+
+export interface IShowAppSessionDto {
+    id: string | undefined;
+    partitionKey: string | undefined;
+    tenantId: number | undefined;
+    eventId: number | undefined;
+    accessCode: string | undefined;
+    title: string | undefined;
+    description: string | undefined;
+    learningObjectives: string | undefined;
+    roomNumber: string | undefined;
+    tracks: string[] | undefined;
+    credits: string | undefined;
+    startDateTime: moment.Moment | undefined;
+    endDateTime: moment.Moment | undefined;
+    isFavorite: boolean | undefined;
+    speakers: ShowAppSpeakerDto[] | undefined;
+    docmentURLs: string[] | undefined;
+    notes: string | undefined;
+}
+
+
+
+
+
+
+export class ShowAppSessionDto implements IShowAppSessionDto {
+    id!: string | undefined;
+    partitionKey!: string | undefined;
+    tenantId!: number | undefined;
+    eventId!: number | undefined;
+    accessCode!: string | undefined;
+    title!: string | undefined;
+    description!: string | undefined;
+    learningObjectives!: string | undefined;
+    roomNumber!: string | undefined;
+    tracks!: string[] | undefined;
+    credits!: string | undefined;
+    startDateTime!: moment.Moment | undefined;
+    endDateTime!: moment.Moment | undefined;
+    isFavorite!: boolean | undefined;
+    speakers!: ShowAppSpeakerDto[] | undefined;
+    docmentURLs!: string[] | undefined;
+    notes!: string | undefined;
+
+    constructor(data?: IShowAppSessionDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.partitionKey = data["partitionKey"];
+            this.tenantId = data["tenantId"];
+            this.eventId = data["eventId"];
+            this.accessCode = data["accessCode"];
+            this.title = data["title"];
+            this.description = data["description"];
+            this.learningObjectives = data["learningObjectives"];
+            this.roomNumber = data["roomNumber"];
+            if (data["tracks"] && data["tracks"].constructor === Array) {
+                this.tracks = [] as any;
+                for (let item of data["tracks"])
+                    this.tracks!.push(item);
+            }
+            this.credits = data["credits"];
+            this.startDateTime = data["startDateTime"] ? moment(data["startDateTime"].toString()) : <any>undefined;
+            this.endDateTime = data["endDateTime"] ? moment(data["endDateTime"].toString()) : <any>undefined;
+            this.isFavorite = data["isFavorite"];
+            if (data["speakers"] && data["speakers"].constructor === Array) {
+                this.speakers = [] as any;
+                for (let item of data["speakers"])
+                    this.speakers!.push(ShowAppSpeakerDto.fromJS(item));
+            }
+            if (data["docmentURLs"] && data["docmentURLs"].constructor === Array) {
+                this.docmentURLs = [] as any;
+                for (let item of data["docmentURLs"])
+                    this.docmentURLs!.push(item);
+            }
+            this.notes = data["notes"];
+        }
+    }
+
+    static fromJS(data: any): ShowAppSessionDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ShowAppSessionDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["partitionKey"] = this.partitionKey;
+        data["tenantId"] = this.tenantId;
+        data["eventId"] = this.eventId;
+        data["accessCode"] = this.accessCode;
+        data["title"] = this.title;
+        data["description"] = this.description;
+        data["learningObjectives"] = this.learningObjectives;
+        data["roomNumber"] = this.roomNumber;
+        if (this.tracks && this.tracks.constructor === Array) {
+            data["tracks"] = [];
+            for (let item of this.tracks)
+                data["tracks"].push(item);
+        }
+        data["credits"] = this.credits;
+        data["startDateTime"] = this.startDateTime ? this.startDateTime.toISOString() : <any>undefined;
+        data["endDateTime"] = this.endDateTime ? this.endDateTime.toISOString() : <any>undefined;
+        data["isFavorite"] = this.isFavorite;
+        if (this.speakers && this.speakers.constructor === Array) {
+            data["speakers"] = [];
+            for (let item of this.speakers)
+                data["speakers"].push(item.toJSON());
+        }
+        if (this.docmentURLs && this.docmentURLs.constructor === Array) {
+            data["docmentURLs"] = [];
+            for (let item of this.docmentURLs)
+                data["docmentURLs"].push(item);
+        }
+        data["notes"] = this.notes;
+        return data; 
+    }
+}
+
+
+
+
+
+
+export interface IShowAppSpeakerDto {
+    id: string | undefined;
+    firstName: string | undefined;
+    lastName: string | undefined;
+    title: string | undefined;
+    suffix: string | undefined;
+    companyName: string | undefined;
+    profileURL: string | undefined;
+    companyWebSiteURL: string | undefined;
+}
+
+
+
+
+
+
+export class ShowAppSpeakerDto implements IShowAppSpeakerDto {
+    id!: string | undefined;
+    firstName!: string | undefined;
+    lastName!: string | undefined;
+    title!: string | undefined;
+    suffix!: string | undefined;
+    companyName!: string | undefined;
+    profileURL!: string | undefined;
+    companyWebSiteURL!: string | undefined;
+
+    constructor(data?: IShowAppSpeakerDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.firstName = data["firstName"];
+            this.lastName = data["lastName"];
+            this.title = data["title"];
+            this.suffix = data["suffix"];
+            this.companyName = data["companyName"];
+            this.profileURL = data["profileURL"];
+            this.companyWebSiteURL = data["companyWebSiteURL"];
+        }
+    }
+
+    static fromJS(data: any): ShowAppSpeakerDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ShowAppSpeakerDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["firstName"] = this.firstName;
+        data["lastName"] = this.lastName;
+        data["title"] = this.title;
+        data["suffix"] = this.suffix;
+        data["companyName"] = this.companyName;
+        data["profileURL"] = this.profileURL;
+        data["companyWebSiteURL"] = this.companyWebSiteURL;
+        return data; 
     }
 }

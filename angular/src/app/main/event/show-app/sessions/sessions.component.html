@@ -1,15 +1,445 @@
 <div [@routerTransition]>
-    <div class="kt-portlet kt-portlet--mobile">
-        <div class="kt-portlet__head">
-            <div class="kt-portlet__head-label">
-                <h3 class="kt-portlet__head-title">
-                    Sessions
-                </h3>
+    <div class="kt-subheader kt-grid__item">
+        <div class="kt-subheader__main">
+            <h3 class="kt-subheader__title">
+                <span>
+                    {{ 'ShowAppSessions' | localize }}
+                </span>
+            </h3>
+            <span class="kt-subheader__separator kt-subheader__separator--v"></span>
+            <span class="kt-subheader__desc d-print-none">
+                {{ l('ShowAppSessionsHeaderInfo') }}
+            </span>
+        </div>
+        <div class="kt-subheader__toolbar d-print-none"></div>
+    </div>
+
+    <app-timezone-modal #timezoneModal></app-timezone-modal>
+
+    <div class="kt-content">
+        <div *ngIf="loading" class="text-center p-4">
+            <div class="spinner spinner-primary"></div>
+        </div>
+        <div [class.d-none]="loading" class="row">
+            <!-- Left Column: Zone Definitions Summary -->
+            <div class="col-md-5">
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">{{ l('ShowAppSessions') }}</h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <button
+                                *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                class="btn btn-sm btn-primary"
+                                (click)="createSession()"
+                            >
+                                
+                                <i class="fa fa-plus"></i>
+                                {{ l('ShowAppCreateSession') }}
+                                
+                            </button>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div *ngIf="!sessions || sessions.length === 0" class="alert alert-info">
+                            No sessions have been defined yet. Use the form on the right to create a new zone.
+                        </div>
+                        <div class="row" *ngIf="sessions && sessions.length > 0">
+                            <div class="col-12">
+                                <div class="card mb-3" *ngFor="let session of sessions">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h4 class="mb-0">{{ session.title }} - {{ session.accessCode }}</h4>
+                                        <div>
+                                            <button
+                                                *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                                class="btn btn-sm btn-primary"
+                                                (click)="editSession(session)"
+                                                [tooltip]="'Edit'"
+                                                container="body"
+                                            >
+                                                <i class="fa fa-edit"></i>
+                                            </button>
+                                            <button
+                                                *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                                class="btn btn-sm btn-danger"
+                                                (click)="deleteSession(session)"
+                                                [tooltip]="'Delete'"
+                                                container="body"
+                                            >
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row mb-3">
+                                            <div class="col-5">Room: {{ session.roomNumber }}</div>
+                                            <div class="col-7">
+                                                Time: {{ session.startDateTime.format('LLL') }} -
+                                                {{ session.endDateTime.format('LT') }}
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">Description: {{ session.description }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Create/Edit Zone Form -->
+            <div class="col-md-7" *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit') && sessionBeingEdited">
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                {{ editingSessionId ? l('ShowAppEditSession') : l('ShowAppSessionCreateSession') }}
+                            </h3>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div class="form-horizontal">
+                            <div class="form-group ml-2 mr-2">
+                                <label for="showappSessionTitle" class="control-label">
+                                    {{ l('ShowAppSessionTitle') }}
+                                </label>
+                                <input
+                                    id="showappSessionTitle"
+                                    type="text"
+                                    class="form-control w-100"
+                                    [(ngModel)]="sessionBeingEdited.title"
+                                    [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                    required
+                                />
+                            </div>
+                            <div class="form-group ml-2 mr-2">
+                                <label for="showappSessionStartTime" class="control-label">
+                                    {{ l('ShowAppSessionStartTime') }}
+                                </label>
+                                <input
+                                    id="showappSessionStartTime"
+                                    type="datetime-local"
+                                    class="form-control w-100"
+                                    [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                    required
+                                    [ngModel]="sessionBeingEdited.startDateTime.format('YYYY-MM-DDTHH:mm')"
+                                    (ngModelChange)="startDateTimeChanged($event)"
+                                />
+                            </div>
+                            <div class="form-group ml-2 mr-2">
+                                <label for="showappSessionEndTime" class="control-label">
+                                    {{ l('ShowAppSessionEndTime') }}
+                                </label>
+                                <input
+                                    id="showappSessionEndTime"
+                                    type="datetime-local"
+                                    class="form-control w-100"
+                                    [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                    required
+                                    [ngModel]="sessionBeingEdited.endDateTime.format('YYYY-MM-DDTHH:mm')"
+                                    (ngModelChange)="endDateTimeChanged($event)"
+                                />
+                            </div>
+                            <div class="form-group ml-2 mr-2">
+                                <label for="showappSessionAccessCode" class="control-label">
+                                    {{ l('ShowAppSessionAccessCode') }}
+                                </label>
+                                <input
+                                    id="showappSessionAccessCode"
+                                    type="text"
+                                    class="form-control w-100"
+                                    [(ngModel)]="sessionBeingEdited.accessCode"
+                                    [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                />
+                            </div>
+                            <div class="form-group ml-2 mr-2">
+                                <label for="showappSessionRoomNumber" class="control-label">
+                                    {{ l('ShowAppSessionRoomNumber') }}
+                                </label>
+                                <input
+                                    id="showappSessionRoomNumber"
+                                    type="text"
+                                    class="form-control w-100"
+                                    [(ngModel)]="sessionBeingEdited.roomNumber"
+                                    [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                />
+                            </div>
+                            <div class="form-group ml-2 mr-2">
+                                <label for="showappSessionCredits" class="control-label">
+                                    {{ l('ShowAppSessionCredits') }}
+                                </label>
+                                <input
+                                    id="showappSessionCredits"
+                                    type="text"
+                                    class="form-control w-100"
+                                    [(ngModel)]="sessionBeingEdited.credits"
+                                    [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                />
+                            </div>
+                            <div class="form-group ml-2 mr-2">
+                                <label for="showappSessionDescription" class="control-label">
+                                    {{ l('ShowAppSessionDescription') }}
+                                </label>
+                                <textarea
+                                    id="showappSessionDescription"
+                                    type="text"
+                                    class="form-control w-100"
+                                    rows="10"
+                                    [(ngModel)]="sessionBeingEdited.description"
+                                    [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                ></textarea>
+                            </div>
+                            <div class="form-group ml-2 mr-2">
+                                <label for="showappSessionLearningObjectives" class="control-label">
+                                    {{ l('ShowAppSessionLearningObjectives') }}
+                                </label>
+                                <textarea
+                                    id="showappSessionLearningObjectives"
+                                    type="text"
+                                    class="form-control w-100"
+                                    rows="10"
+                                    [(ngModel)]="sessionBeingEdited.learningObjectives"
+                                    [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                ></textarea>
+                            </div>
+                            <div class="form-group ml-2 mr-2">
+                                <label class="control-label">
+                                    {{ l('ShowAppSessionTracks') }}
+                                </label>
+                                <div class="input-group mb-2">
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        [(ngModel)]="newTrackName"
+                                        placeholder="{{ l('ShowAppSessionEnterTrackName') }}"
+                                        (keyup.enter)="addTrack()"
+                                        [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                    />
+                                    <div class="input-group-append">
+                                        <button class="btn btn-primary" type="button" (click)="addTrack()">
+                                            <i class="fa fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div
+                                    *ngIf="sessionBeingEdited.tracks && sessionBeingEdited.tracks.length > 0"
+                                    style="margin-top: 10px"
+                                >
+                                    <div
+                                        *ngFor="let track of sessionBeingEdited.tracks; let i = index; let isLast = last"
+                                        style="display: flex; align-items: center; margin-bottom: 5px; padding-bottom: 10px"
+                                        [style.border-bottom]="isLast ? 'none' : '1px solid #e0e0e0'"
+                                    >
+                                        <span style="flex: 1; margin-right: 10px">{{ track }}</span>
+                                        <button class="btn btn-danger btn-sm" (click)="removeTrack(i)">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group ml-2 mr-2">
+                                <label class="control-label">
+                                    {{ l('ShowAppSessionDocumentURLs') }}
+                                </label>
+                                <div class="input-group mb-2">
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        [(ngModel)]="newDocumentURL"
+                                        placeholder="{{ l('ShowAppSessionEnterDocumentURL') }}"
+                                        (keyup.enter)="addDocumentURL()"
+                                        [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                    />
+                                    <div class="input-group-append">
+                                        <button class="btn btn-primary" type="button" (click)="addDocumentURL()">
+                                            <i class="fa fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div
+                                    *ngIf="sessionBeingEdited.docmentURLs && sessionBeingEdited.docmentURLs.length > 0"
+                                    style="margin-top: 10px"
+                                >
+                                    <div
+                                        *ngFor="let documentURL of sessionBeingEdited.docmentURLs; let i = index; let isLast = last"
+                                        style="display: flex; align-items: center; margin-bottom: 5px; padding-bottom: 10px"
+                                        [style.border-bottom]="isLast ? 'none' : '1px solid #e0e0e0'"
+                                    >
+                                        <span style="flex: 1; margin-right: 10px">
+                                            {{ documentURL }}
+                                        </span>
+                                        <button class="btn btn-danger btn-sm" (click)="removeDocumentURL(i)">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ml-2 mr-2 mb-2">
+                                {{ l('ShowAppSessionSpeakers') }}
+                            </div>
+                            <div class="ml-2 mr-2 mb-2">
+                                <button class="btn btn-primary" (click)="addSpeaker()">
+                                    {{ l('ShowAppSessionAddSpeaker') }}
+                                </button>
+                            </div>
+                            <div class="table-responsive mb-2">
+                                <table
+                                    class="table table-bordered"
+                                    *ngIf="sessionBeingEdited.speakers && sessionBeingEdited.speakers.length > 0"
+                                >
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Company</th>
+                                            <th>Profile URL</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let speaker of sessionBeingEdited.speakers">
+                                            <td>{{ speaker.firstName }} {{ speaker.lastName }}</td>
+                                            <td>{{ speaker.companyName }}</td>
+                                            <td>{{ speaker.profileURL }}</td>
+                                            <td>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-primary mr-1"
+                                                    (click)="editSpeaker(speaker)"
+                                                    [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                                >
+                                                    <i class="fa fa-edit"></i>
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-danger"
+                                                    (click)="deleteSpeaker(speaker.id)"
+                                                    [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                                >
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <button
+                                *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                class="btn btn-secondary"
+                                style="margin-top: 20px"
+                                (click)="sessionBeingEdited = null"
+                            >
+                                {{ l('Cancel') }}
+                            </button>
+                            <button
+                                *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                class="btn btn-primary"
+                                style="margin-top: 20px"
+                                (click)="saveSession(sessionBeingEdited)"
+                            >
+                                <i class="la la-save"></i>
+                                {{ l('Save') }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="kt-portlet__body">
-            <p>Sessions page placeholder</p>
+        <div *ngIf="speakerBeingEdited" class="modal show d-block" tabindex="-1" role="dialog" style="z-index: 1050;">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            {{ isEditingSpeaker() ? l('ShowAppEditSpeaker') : l('ShowAppCreateSpeaker') }}
+                        </h5>
+                        <button class="close" (click)="speakerBeingEdited = null">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group ml-2 mr-2">
+                            <label>
+                                First Name
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                [(ngModel)]="speakerBeingEdited.firstName"
+                                placeholder="Enter Speaker's First Name"
+                                required
+                            />
+                        </div>
+                        <div class="form-group ml-2 mr-2">
+                            <label>
+                                Last Name
+                                <span class="text-danger">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                [(ngModel)]="speakerBeingEdited.lastName"
+                                placeholder="Enter Speaker's First Name"
+                                required
+                            />
+                        </div>
+                        <div class="form-group ml-2 mr-2">
+                            <label>Title</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                [(ngModel)]="speakerBeingEdited.title"
+                                placeholder="Enter Speaker's Title"
+                            />
+                        </div>
+                        <div class="form-group ml-2 mr-2">
+                            <label>Suffix</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                [(ngModel)]="speakerBeingEdited.suffix"
+                                placeholder="Enter Speaker's Suffix"
+                            />
+                        </div>
+                        <div class="form-group ml-2 mr-2">
+                            <label>Profile URL</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                [(ngModel)]="speakerBeingEdited.profileURL"
+                                placeholder="Enter Speaker's Social Media Profile URL"
+                            />
+                        </div>
+                        <div class="form-group ml-2 mr-2">
+                            <label>Company Name</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                [(ngModel)]="speakerBeingEdited.companyName"
+                                placeholder="Enter Speaker's Company Name"
+                            />
+                        </div>
+                        <div class="form-group ml-2 mr-2">
+                            <label>Company Website URL</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                [(ngModel)]="speakerBeingEdited.companyWebSiteURL"
+                                placeholder="Enter Speaker's Company's Website URL"
+                            />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" (click)="speakerBeingEdited = null">Cancel</button>
+                        <button class="btn btn-primary" (click)="saveSpeaker(speakerBeingEdited)">Save</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+    <!-- Modal backdrop -->
+    <div *ngIf="speakerBeingEdited" class="modal-backdrop show"></div>
 </div>
-
