@@ -33,24 +33,10 @@ import { AttendeeGroupsComponent } from './attendees/attendee-groups/attendee-gr
                     },
                     { path: 'marketing', component: MarketingComponent, data: { permission: 'Pages.Tenant.Event.Marketing' } },
                     {
-                        path: 'traffic-scanning/zones',
-                        loadChildren: () => import('./traffic-scanning/zones/zones.module').then(m => m.ZonesModule),
-                        data: { preload: true, permission: 'Pages.Tenant.Event.TrafficScanning.Zones' }
-                    },
-                    {
-                        path: 'traffic-scanning/traffic',
-                        loadChildren: () => import('./traffic-scanning/traffic/traffic.module').then(m => m.TrafficModule),
-                        data: { preload: true, permission: 'Pages.Tenant.Event.TrafficScanning.Traffic' }
-                    },
-                    {
-                        path: 'traffic-scanning/entrance',
-                        loadChildren: () => import('./traffic-scanning/entrance/entrance.module').then(m => m.EntranceModule),
-                        data: { preload: true, permission: 'Pages.Tenant.Event.TrafficScanning.Entrance' }
-                    },
-                    {
-                        path: 'traffic-scanning/content',
-                        loadChildren: () => import('./traffic-scanning/session/session.module').then(m => m.SessionModule),
-                        data: { preload: true, permission: 'Pages.Tenant.Event.TrafficScanning.Session' }
+                        path: 'traffic-scanning',
+                        loadChildren: () =>
+                            import('./traffic-scanning/traffic-scanning-tools.module').then((m) => m.TrafficScanningToolsModule),
+                        data: { preload: true, permission: 'Pages.Tenant.Event.TrafficScanning' },
                     },
                     {
                         path: 'show-app',
