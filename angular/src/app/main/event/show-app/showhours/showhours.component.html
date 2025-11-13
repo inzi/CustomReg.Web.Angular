@@ -11,14 +11,14 @@
         <div class="row"> <!-- Removed [class.d-none]="loading" to get contents to appear. Might be able to be readded later. -->
             <!-- Left Column: Zone Definitions Summary -->
             <div class="col-md-12">
-                <div class="kt-portlet">
-                    <div class="kt-portlet__head">
-                        <div class="kt-portlet__head-label">
-                            <h3 class="kt-portlet__head-title">
+                <div class="card m-3 p-3 shadow-sm">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h3>
                                 {{ l('ShowAppShowHours') }}
                             </h3>
                         </div>
-                        <div class="kt-portlet__head-toolbar">
+                        <div class="card-toolbar">
                             <button
                                 *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                 class="btn btn-sm btn-primary"
@@ -29,9 +29,9 @@
                             </button>
                         </div>
                     </div>
-                    <div class="kt-portlet__body">
+                    <div class="card-body">
                         <div *ngIf="!showHours || showHours.hours === undefined || showHours.hours.length === 0" class="alert alert-info">
-                            No show hours have been defined yet. Click the Add button to create a new entry.
+                            {{ l('ShowAppNoShowHoursDefined') }}
                         </div>
                         <div class="row" *ngIf="showHours && showHours.hours !== undefined && showHours.hours.length > 0">
                             <div class="col-12">
@@ -71,23 +71,29 @@
                             </div>
                         </div>
                     </div>
-                    <div class="kt-portlet_foot"></div>
+                    <div class="card-footer"></div>
                 </div>
             </div>
         </div>
+
+        
+        <!-- Modal backdrop -->
+        <div *ngIf="hourEntryBeingEdited" class="modal-backdrop show"></div>
+
+
         <div *ngIf="hourEntryBeingEdited" class="modal show d-block" tabindex="-1" role="dialog">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">
+                        <h4 class="modal-title">
                             {{ isEditingEntry() ? l('ShowAppEditShowHoursEntry') : l('ShowAppCreateShowHoursEntry') }}
-                        </h5>
-                        <button class="close" (click)="hourEntryBeingEdited = null">
-                            <span>&times;</span>
+                        </h4>
+                        <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="hourEntryBeingEdited = null" aria-label="Close">
+                            <i class="fa fa-times fs-1"></i>
                         </button>
                     </div>
                     <div class="modal-body">
-                        <div class="form-group ml-2 mr-2">
+                        <div class="form-group ml-2 mr-2 mb-4">
                             <label for="showappShowHoursStartTime" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppShowHoursStartTime') }}
                             </label>
@@ -101,7 +107,7 @@
                                 (ngModelChange)="startDateTimeChanged($event)"
                             />
                         </div>
-                        <div class="form-group ml-2 mr-2">
+                        <div class="form-group ml-2 mr-2 mb-4">
                             <label for="showappShowHoursEndTime" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppShowHoursEndTime') }}
                             </label>
@@ -116,7 +122,7 @@
                             />
                         </div>
                         <div class="form-group ml-2 mr-2">
-                            <label for="showappShowHoursDescription" class="col-sm-2 control-label">
+                            <label for="showappShowHoursDescription" class="col-sm-2 control-label mb-4">
                                 {{ l('ShowAppShowHoursDescription') }}
                             </label>
                             <input
@@ -140,8 +146,4 @@
             </div>
         </div>
     </div>
-    <!-- Modal backdrop -->
-    <div *ngIf="hourEntryBeingEdited" class="modal-backdrop show"></div>
 </div>
-
-

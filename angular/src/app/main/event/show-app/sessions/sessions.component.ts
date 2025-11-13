@@ -130,7 +130,7 @@ export class SessionsComponent extends AppComponentBase implements OnInit, After
     }
 
     deleteSession(session: ShowAppSessionDto) {
-        this.message.confirm('Are you sure you want to delete this session?', 'Delete Session', (result: boolean) => {
+        this.message.confirm(this.l('ShowAppSessionDeleteSessionDescription'), this.l('AreYouSure'), (result: boolean) => {
             if (result) {
                 this._showAppServiceProxy.postSessionDelete(session).subscribe(
                     () => {
