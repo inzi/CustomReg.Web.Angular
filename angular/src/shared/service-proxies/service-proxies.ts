@@ -61963,6 +61963,123 @@ export class ShowAppServiceProxy {
 
 
     /**
+     * @param tenantId (optional) 
+     * @param eventId (optional) 
+     * @return Success
+     */
+    getShowHours(tenantId: number | null | undefined, eventId: number | null | undefined): Observable<ShowAppShowHoursDto> {
+        let url_ = this.baseUrl + "/api/services/app/ShowApp/GetShowHours?";
+        if (tenantId !== undefined)
+            url_ += "tenantId=" + encodeURIComponent("" + tenantId) + "&"; 
+        if (eventId !== undefined)
+            url_ += "eventId=" + encodeURIComponent("" + eventId) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetShowHours(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetShowHours(<any>response_);
+                } catch (e) {
+                    return <Observable<ShowAppShowHoursDto>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<ShowAppShowHoursDto>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetShowHours(response: HttpResponseBase): Observable<ShowAppShowHoursDto> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? ShowAppShowHoursDto.fromJS(resultData200) : new ShowAppShowHoursDto();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<ShowAppShowHoursDto>(<any>null);
+    }
+
+
+
+    /**
+     * @param input (optional) 
+     * @return Success
+     */
+    updateShowHours(input: ShowAppShowHoursDto | null | undefined): Observable<boolean> {
+        let url_ = this.baseUrl + "/api/services/app/ShowApp/UpdateShowHours";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(input);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processUpdateShowHours(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processUpdateShowHours(<any>response_);
+                } catch (e) {
+                    return <Observable<boolean>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<boolean>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processUpdateShowHours(response: HttpResponseBase): Observable<boolean> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 !== undefined ? resultData200 : <any>null;
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<boolean>(<any>null);
+    }
+
+
+
+    /**
      * @param input (optional) 
      * @return Success
      */
@@ -62459,4 +62576,117 @@ export class ShowAppSpeakerDto implements IShowAppSpeakerDto {
         data["companyWebSiteURL"] = this.companyWebSiteURL;
         return data; 
     }
+}
+
+
+
+
+
+
+export class ShowAppShowHoursDto implements IShowAppShowHoursDto {
+    id!: string | undefined;
+    partitionKey!: string | undefined;
+    tenantId!: number | undefined;
+    eventId!: number | undefined;
+    hours!: ShowAppShowHourEntryDto[] | undefined;
+
+    constructor(data?: IShowAppShowHoursDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.partitionKey = data["partitionKey"];
+            this.tenantId = data["tenantId"];
+            this.eventId = data["eventId"];
+            if (data["hours"] && data["hours"].constructor === Array) {
+                this.hours = [] as any;
+                for (let item of data["hours"])
+                    this.hours!.push(ShowAppShowHourEntryDto.fromJS(item));
+            }
+        }
+    }
+
+    static fromJS(data: any): ShowAppShowHoursDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ShowAppShowHoursDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["partitionKey"] = this.partitionKey;
+        data["tenantId"] = this.tenantId;
+        data["eventId"] = this.eventId;
+        if (this.hours && this.hours.constructor === Array) {
+            data["hours"] = [];
+            for (let item of this.hours)
+                data["hours"].push(item.toJSON());
+        }
+        return data; 
+    }
+}
+
+export interface IShowAppShowHoursDto {
+    id: string | undefined;
+    partitionKey: string | undefined;
+    tenantId: number | undefined;
+    eventId: number | undefined;
+    hours: ShowAppShowHourEntryDto[] | undefined;
+}
+
+export class ShowAppShowHourEntryDto implements IShowAppShowHourEntryDto {
+    id!: string | undefined;
+    description!: string | undefined;
+    startDateTime!: moment.Moment | undefined;
+    endDateTime!: moment.Moment | undefined;
+
+    constructor(data?: IShowAppShowHourEntryDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.description = data["description"];
+            this.startDateTime = data["startDateTime"] ? moment(data["startDateTime"].toString()) : <any>undefined;
+            this.endDateTime = data["endDateTime"] ? moment(data["endDateTime"].toString()) : <any>undefined;
+        }
+    }
+
+    static fromJS(data: any): ShowAppShowHourEntryDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ShowAppShowHourEntryDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["description"] = this.description;
+        data["startDateTime"] = this.startDateTime ? this.startDateTime.toISOString() : <any>undefined;
+        data["endDateTime"] = this.endDateTime ? this.endDateTime.toISOString() : <any>undefined;
+        return data; 
+    }
+}
+
+export interface IShowAppShowHourEntryDto {
+    id: string | undefined;
+    description: string | undefined;
+    startDateTime: moment.Moment | undefined;
+    endDateTime: moment.Moment | undefined;
 }

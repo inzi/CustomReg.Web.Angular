@@ -2,13 +2,11 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { FileUploadModule } from 'ng2-file-upload';
 import { AppCommonModule } from '@app/shared/common/app-common.module';
 import { UtilsModule } from '@shared/utils/utils.module';
-import { ServiceProxyModule } from '@shared/service-proxies/service-proxy.module';
-import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
 import { ShowHoursComponent } from './showhours.component';
 import { TimezoneModalModule } from '@app/main/event/shared/timezone-modal.module';
+import { SubheaderModule } from '@app/shared/common/sub-header/subheader.module';
 
 @NgModule({
     imports: [
@@ -19,14 +17,13 @@ import { TimezoneModalModule } from '@app/main/event/shared/timezone-modal.modul
             {
                 path: '',
                 component: ShowHoursComponent,
+                data: { permission: 'Pages.Tenant.Event.ShowApp' },
             },
         ]),
-        FileUploadModule,
         AppCommonModule,
         UtilsModule,
-        ServiceProxyModule,
-        SubheaderModule,
         TimezoneModalModule,
+        SubheaderModule,
     ],
     declarations: [ShowHoursComponent],
 })
