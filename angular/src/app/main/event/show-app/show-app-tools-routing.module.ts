@@ -23,6 +23,11 @@ import { RouterModule } from '@angular/router';
                         loadChildren: () => import('./showhours/showhours.module').then((m) => m.ShowHoursModule),
                         data: { permission: 'Pages.Tenant.Event.ShowApp' },
                     },
+                    {
+                        path: 'reghours',
+                        loadChildren: () => import('./reghours/reghours.module').then((m) => m.RegHoursModule),
+                        data: { permission: 'Pages.Tenant.Event.ShowApp' },
+                    },
                 ],
             },
         ]),

@@ -289,7 +289,8 @@ export class AppNavigationService {
                 new AppMenuItem('Show App', '', 'flaticon-app', '', [], [
                     new AppMenuItem('ShowAppInfo', '', 'flaticon-map', '/app/main/event/' + event.id + '/show-app/settings'),
                     new AppMenuItem('ShowAppSessions', '', 'flaticon-graph', '/app/main/event/' + event.id + '/show-app/sessions'),
-                    new AppMenuItem('ShowAppShowHours', '', 'flaticon-graph', '/app/main/event/' + event.id + '/show-app/showhours')
+                    new AppMenuItem('ShowAppShowHours', '', 'flaticon-graph', '/app/main/event/' + event.id + '/show-app/showhours'),
+                    new AppMenuItem('ShowAppRegHours', '', 'flaticon-graph', '/app/main/event/' + event.id + '/show-app/reghours')
                 ]),
                 new AppMenuItem('Texting', 'Pages.Tenant.Event.Texting', 'la la-mobile', '/app/main/event/' + event.id + '/texting'),
                 new AppMenuItem('EventSettings', '', 'flaticon-cogwheel', '', [], [
