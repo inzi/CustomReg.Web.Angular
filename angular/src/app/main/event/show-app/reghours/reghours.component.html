@@ -1,14 +1,147 @@
 <div [@routerTransition]>
-    <div class="kt-portlet kt-portlet--mobile">
-        <div class="kt-portlet__head">
-            <div class="kt-portlet__head-label">
-                <h3 class="kt-portlet__head-title">
-                    Registration Hours
-                </h3>
+
+    <sub-header [title]="'ShowAppRegHours' | localize" [description]="'ShowAppRegHoursHeaderInfo' | localize"></sub-header>
+
+    <app-timezone-modal #timezoneModal></app-timezone-modal>
+
+    <div class="kt-content">
+        <div *ngIf="loading" class="text-center p-4">
+            <div class="spinner spinner-primary"></div>
+        </div>
+        <div [class.d-none]="loading" class="row">
+            <!-- Left Column: Zone Definitions Summary -->
+            <div class="col-md-12">
+                <div class="kt-portlet">
+                    <div class="kt-portlet__head">
+                        <div class="kt-portlet__head-label">
+                            <h3 class="kt-portlet__head-title">
+                                {{ l('ShowAppRegHours') }}
+                            </h3>
+                        </div>
+                        <div class="kt-portlet__head-toolbar">
+                            <button
+                                *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                class="btn btn-sm btn-primary"
+                                (click)="createShowHourEntry()"
+                            >
+                                <i class="fa fa-plus"></i>
+                                {{ l('ShowAppCreateRegHours') }}
+                            </button>
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+                        <div *ngIf="!showHours.hours || showHours.hours.length === 0" class="alert alert-info">
+                            No registration hours have been defined yet. Click the Add button to create a new entry.
+                        </div>
+                        <div class="row" *ngIf="showHours.hours && showHours.hours.length > 0">
+                            <div class="col-12">
+                                <div class="card mb-3" *ngFor="let hourEntry of showHours.hours">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h4 class="mb-0">
+                                            {{ hourEntry.startDateTime.format('LL') }}
+                                        </h4>
+                                        <div>
+                                            <button
+                                                *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                                class="btn btn-sm btn-primary"
+                                                (click)="editShowHourEntry(hourEntry)"
+                                            >
+                                                <i class="fa fa-edit"></i>
+                                            </button>
+                                            <button
+                                                *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                                class="btn btn-sm btn-danger"
+                                                (click)="deleteShowHourEntry(hourEntry)"
+                                            >
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row mb-3">
+                                            Time: {{ hourEntry.startDateTime.format('LLL') }} - {{ hourEntry.endDateTime.format('LT') }}
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                Description: {{ hourEntry.description }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kt-portlet_foot"></div>
+                </div>
             </div>
         </div>
-        <div class="kt-portlet__body">
-            <p>Registration Hours page placeholder</p>
+        <div *ngIf="hourEntryBeingEdited" class="modal show d-block" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            {{ isEditingEntry() ? l('ShowAppEditRegHoursEntry') : l('ShowAppCreateRegHoursEntry') }}
+                        </h5>
+                        <button class="close" (click)="hourEntryBeingEdited = null">
+                            <span>
+                                &times;
+                            </span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group ml-2 mr-2">
+                            <label for="showappRegHoursStartTime" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppRegHoursStartTime') }}
+                            </label>
+                            <input
+                                id="showappRegHoursStartTime"
+                                type="datetime-local"
+                                class="form-control w-100"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                required
+                                [ngModel]="hourEntryBeingEdited.startDateTime.format('YYYY-MM-DDTHH:mm')"
+                                (ngModelChange)="startDateTimeChanged($event)"
+                            />
+                        </div>
+                        <div class="form-group ml-2 mr-2">
+                            <label for="showappRegHoursEndTime" class="col-sm-2 control-label text-nowrap">
+                                {{ l('ShowAppRegHoursEndTime') }}
+                            </label>
+                            <input
+                                id="showappRegHoursEndTime"
+                                type="datetime-local"
+                                class="form-control w-100"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                                required
+                                [ngModel]="hourEntryBeingEdited.endDateTime.format('YYYY-MM-DDTHH:mm')"
+                                (ngModelChange)="endDateTimeChanged($event)"
+                            />
+                        </div>
+                        <div class="form-group ml-2 mr-2">
+                            <label for="showappRegHoursDescription" class="col-sm-2 control-label">
+                                {{ l('ShowAppRegHoursDescription') }}
+                            </label>
+                            <input
+                                id="showappRegHoursDescription"
+                                type="text"
+                                class="form-control w-100"
+                                [(ngModel)]="hourEntryBeingEdited.description"
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
+                            />
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" (click)="hourEntryBeingEdited = null">
+                            Cancel
+                        </button>
+                        <button class="btn btn-primary" (click)="saveHourEntry(hourEntryBeingEdited)">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+    <!-- Modal backdrop -->
+    <div *ngIf="hourEntryBeingEdited" class="modal-backdrop show"></div>
 </div>
