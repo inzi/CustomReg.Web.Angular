@@ -116,7 +116,8 @@
                             <button *ngFor="let package of exhibitorPackagesWithoutAnAllotment()" class="btn btn-primary"
                               (click)="addPackageAllotment(package)">
                               <i class="la la-cube"></i>
-                              Add Allotment for {{package.name}}</button>
+                              Add Allotment for {{package.name}}
+                            </button>
                           </td>
                           <td></td>
                           <td></td>
@@ -161,11 +162,32 @@
                 </div>
               </tab>
             </ng-container>
+
+            <ng-container>
+              <tab *ngIf="canEditShowApp()">
+                  <ng-template tabHeading>
+                      <span>
+                          <i class="la la-mobile"></i>
+                          {{ l('ShowApp') }}
+                      </span>
+                  </ng-template>
+                      
+                  <show-app-exhibitor 
+                      [showAppExhibitor]="showAppExhibitor"
+                      [exhibitorId]="id"
+                      [eventId]="eventId">
+                  </show-app-exhibitor>
+
+              </tab>
+          </ng-container>
+
           </tabset>
 
         </div>
         <div class="modal-footer">
-          <button [disabled]="saving" type="button" class="btn btn-secondary" (click)="close()">{{l("Cancel")}}</button>
+          <button [disabled]="saving" type="button" class="btn btn-secondary" (click)="close()">
+            {{l("Cancel")}}
+          </button>
           <button type="submit" class="btn btn-primary blue" [disabled]="exhibitingCompanyForm.form.invalid"
             [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
             <i class="la la-save"></i>

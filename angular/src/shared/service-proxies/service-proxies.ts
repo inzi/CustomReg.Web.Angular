@@ -31127,17 +31127,19 @@ export class CreateOrEditExhibitingCompanyDto implements ICreateOrEditExhibiting
     boothNumber!: string | undefined;
     exhibitorPortalMessage!: string | undefined;
     allotments!: ExhibitingCompanyAllotmentEditDto[] | undefined;
+    defaultActionOnMaximumReached!: ActionOnMaximumReached | undefined;
     companyName!: string | undefined;
     emailAddress!: string | undefined;
     emailCC!: string | undefined;
     otherEmailAddresses!: EmailAddressEditDto[] | undefined;
     phoneNumber!: string | undefined;
     otherPhoneNumbers!: PhoneNumberEditDto[] | undefined;
-    address!: AddressDto;
+    address!: AddressDto | undefined;
     otherAddresses!: AddressEditDto[] | undefined;
     notes!: string | undefined;
     notes2!: string | undefined;
     notes3!: string | undefined;
+    smsoptin!: boolean | undefined;
 
     constructor(data?: ICreateOrEditExhibitingCompanyDto) {
         if (data) {
@@ -31148,38 +31150,40 @@ export class CreateOrEditExhibitingCompanyDto implements ICreateOrEditExhibiting
         }
     }
 
-    init(_data?: any) {
-        if (_data) {
-            this.boothNumber = _data["boothNumber"];
-            this.exhibitorPortalMessage = _data["exhibitorPortalMessage"];
-            if (Array.isArray(_data["allotments"])) {
+    init(data?: any) {
+        if (data) {
+            this.boothNumber = data["boothNumber"];
+            this.exhibitorPortalMessage = data["exhibitorPortalMessage"];
+            if (data["allotments"] && data["allotments"].constructor === Array) {
                 this.allotments = [] as any;
-                for (let item of _data["allotments"])
+                for (let item of data["allotments"])
                     this.allotments!.push(ExhibitingCompanyAllotmentEditDto.fromJS(item));
             }
-            this.companyName = _data["companyName"];
-            this.emailAddress = _data["emailAddress"];
-            this.emailCC = _data["emailCC"];
-            if (Array.isArray(_data["otherEmailAddresses"])) {
+            this.defaultActionOnMaximumReached = data["defaultActionOnMaximumReached"];
+            this.companyName = data["companyName"];
+            this.emailAddress = data["emailAddress"];
+            this.emailCC = data["emailCC"];
+            if (data["otherEmailAddresses"] && data["otherEmailAddresses"].constructor === Array) {
                 this.otherEmailAddresses = [] as any;
-                for (let item of _data["otherEmailAddresses"])
+                for (let item of data["otherEmailAddresses"])
                     this.otherEmailAddresses!.push(EmailAddressEditDto.fromJS(item));
             }
-            this.phoneNumber = _data["phoneNumber"];
-            if (Array.isArray(_data["otherPhoneNumbers"])) {
+            this.phoneNumber = data["phoneNumber"];
+            if (data["otherPhoneNumbers"] && data["otherPhoneNumbers"].constructor === Array) {
                 this.otherPhoneNumbers = [] as any;
-                for (let item of _data["otherPhoneNumbers"])
+                for (let item of data["otherPhoneNumbers"])
                     this.otherPhoneNumbers!.push(PhoneNumberEditDto.fromJS(item));
             }
-            this.address = _data["address"] ? AddressDto.fromJS(_data["address"]) : <any>undefined;
-            if (Array.isArray(_data["otherAddresses"])) {
+            this.address = data["address"] ? AddressDto.fromJS(data["address"]) : <any>undefined;
+            if (data["otherAddresses"] && data["otherAddresses"].constructor === Array) {
                 this.otherAddresses = [] as any;
-                for (let item of _data["otherAddresses"])
+                for (let item of data["otherAddresses"])
                     this.otherAddresses!.push(AddressEditDto.fromJS(item));
             }
-            this.notes = _data["notes"];
-            this.notes2 = _data["notes2"];
-            this.notes3 = _data["notes3"];
+            this.notes = data["notes"];
+            this.notes2 = data["notes2"];
+            this.notes3 = data["notes3"];
+            this.smsoptin = data["smsoptin"];
         }
     }
 
@@ -31194,27 +31198,28 @@ export class CreateOrEditExhibitingCompanyDto implements ICreateOrEditExhibiting
         data = typeof data === 'object' ? data : {};
         data["boothNumber"] = this.boothNumber;
         data["exhibitorPortalMessage"] = this.exhibitorPortalMessage;
-        if (Array.isArray(this.allotments)) {
+        if (this.allotments && this.allotments.constructor === Array) {
             data["allotments"] = [];
             for (let item of this.allotments)
                 data["allotments"].push(item.toJSON());
         }
+        data["defaultActionOnMaximumReached"] = this.defaultActionOnMaximumReached;
         data["companyName"] = this.companyName;
         data["emailAddress"] = this.emailAddress;
         data["emailCC"] = this.emailCC;
-        if (Array.isArray(this.otherEmailAddresses)) {
+        if (this.otherEmailAddresses && this.otherEmailAddresses.constructor === Array) {
             data["otherEmailAddresses"] = [];
             for (let item of this.otherEmailAddresses)
                 data["otherEmailAddresses"].push(item.toJSON());
         }
         data["phoneNumber"] = this.phoneNumber;
-        if (Array.isArray(this.otherPhoneNumbers)) {
+        if (this.otherPhoneNumbers && this.otherPhoneNumbers.constructor === Array) {
             data["otherPhoneNumbers"] = [];
             for (let item of this.otherPhoneNumbers)
                 data["otherPhoneNumbers"].push(item.toJSON());
         }
         data["address"] = this.address ? this.address.toJSON() : <any>undefined;
-        if (Array.isArray(this.otherAddresses)) {
+        if (this.otherAddresses && this.otherAddresses.constructor === Array) {
             data["otherAddresses"] = [];
             for (let item of this.otherAddresses)
                 data["otherAddresses"].push(item.toJSON());
@@ -31222,7 +31227,8 @@ export class CreateOrEditExhibitingCompanyDto implements ICreateOrEditExhibiting
         data["notes"] = this.notes;
         data["notes2"] = this.notes2;
         data["notes3"] = this.notes3;
-        return data;
+        data["smsoptin"] = this.smsoptin;
+        return data; 
     }
 }
 
@@ -31230,17 +31236,19 @@ export interface ICreateOrEditExhibitingCompanyDto {
     boothNumber: string | undefined;
     exhibitorPortalMessage: string | undefined;
     allotments: ExhibitingCompanyAllotmentEditDto[] | undefined;
+    defaultActionOnMaximumReached: ActionOnMaximumReached | undefined;
     companyName: string | undefined;
     emailAddress: string | undefined;
     emailCC: string | undefined;
     otherEmailAddresses: EmailAddressEditDto[] | undefined;
     phoneNumber: string | undefined;
     otherPhoneNumbers: PhoneNumberEditDto[] | undefined;
-    address: AddressDto;
+    address: AddressDto | undefined;
     otherAddresses: AddressEditDto[] | undefined;
     notes: string | undefined;
     notes2: string | undefined;
     notes3: string | undefined;
+    smsoptin: boolean | undefined;
 }
 
 export class CreateOrEditSessionDto implements ICreateOrEditSessionDto {
@@ -34937,6 +34945,7 @@ export class ExhibitingCompanyAllotmentEditDto implements IExhibitingCompanyAllo
     description!: string | undefined;
     allotment!: AllotmentDto;
     packagIds!: string[] | undefined;
+    actionOnMaximumCapacityReached!: ActionOnMaximumReached | undefined;
 
     constructor(data?: IExhibitingCompanyAllotmentEditDto) {
         if (data) {
@@ -34950,16 +34959,17 @@ export class ExhibitingCompanyAllotmentEditDto implements IExhibitingCompanyAllo
         }
     }
 
-    init(_data?: any) {
-        if (_data) {
-            this.name = _data["name"];
-            this.description = _data["description"];
-            this.allotment = _data["allotment"] ? AllotmentDto.fromJS(_data["allotment"]) : new AllotmentDto();
-            if (Array.isArray(_data["packagIds"])) {
+    init(data?: any) {
+        if (data) {
+            this.name = data["name"];
+            this.description = data["description"];
+            this.allotment = data["allotment"] ? AllotmentDto.fromJS(data["allotment"]) : new AllotmentDto();
+            if (data["packagIds"] && data["packagIds"].constructor === Array) {
                 this.packagIds = [] as any;
-                for (let item of _data["packagIds"])
+                for (let item of data["packagIds"])
                     this.packagIds!.push(item);
             }
+            this.actionOnMaximumCapacityReached = data["actionOnMaximumCapacityReached"];
         }
     }
 
@@ -34975,12 +34985,13 @@ export class ExhibitingCompanyAllotmentEditDto implements IExhibitingCompanyAllo
         data["name"] = this.name;
         data["description"] = this.description;
         data["allotment"] = this.allotment ? this.allotment.toJSON() : <any>undefined;
-        if (Array.isArray(this.packagIds)) {
+        if (this.packagIds && this.packagIds.constructor === Array) {
             data["packagIds"] = [];
             for (let item of this.packagIds)
                 data["packagIds"].push(item);
         }
-        return data;
+        data["actionOnMaximumCapacityReached"] = this.actionOnMaximumCapacityReached;
+        return data; 
     }
 }
 
@@ -34989,6 +35000,7 @@ export interface IExhibitingCompanyAllotmentEditDto {
     description: string | undefined;
     allotment: AllotmentDto;
     packagIds: string[] | undefined;
+    actionOnMaximumCapacityReached: ActionOnMaximumReached | undefined;
 }
 
 export class ExhibitingCompanyAllotmentWithRegistrantsDto implements IExhibitingCompanyAllotmentWithRegistrantsDto {
@@ -35054,6 +35066,8 @@ export class ExhibitingCompanyDetailsDto implements IExhibitingCompanyDetailsDto
     allotmentsWithRegistrants!: ExhibitingCompanyAllotmentWithRegistrantsDto[] | undefined;
     welcomeEmailSent!: boolean;
     ssoExhibitorUrl!: string | undefined;
+    defaultActionOnMaximumReached!: ActionOnMaximumReached | undefined;
+    smsoptin!: boolean | undefined;
     id!: string;
     clientId!: string | undefined;
     creationTime!: DateTime;
@@ -35092,6 +35106,8 @@ export class ExhibitingCompanyDetailsDto implements IExhibitingCompanyDetailsDto
             }
             this.welcomeEmailSent = _data["welcomeEmailSent"];
             this.ssoExhibitorUrl = _data["ssoExhibitorUrl"];
+            this.defaultActionOnMaximumReached = _data["defaultActionOnMaximumReached"];
+            this.smsoptin = _data["smsoptin"];
             this.id = _data["id"];
             this.clientId = _data["clientId"];
             this.creationTime = _data["creationTime"] ? DateTime.fromISO(_data["creationTime"].toString()) : <any>undefined;
@@ -35146,6 +35162,8 @@ export class ExhibitingCompanyDetailsDto implements IExhibitingCompanyDetailsDto
         }
         data["welcomeEmailSent"] = this.welcomeEmailSent;
         data["ssoExhibitorUrl"] = this.ssoExhibitorUrl;
+        data["defaultActionOnMaximumReached"] = this.defaultActionOnMaximumReached;
+        data["smsoptin"] = this.smsoptin;
         data["id"] = this.id;
         data["clientId"] = this.clientId;
         data["creationTime"] = this.creationTime ? this.creationTime.toString() : <any>undefined;
@@ -35189,6 +35207,8 @@ export interface IExhibitingCompanyDetailsDto {
     allotmentsWithRegistrants: ExhibitingCompanyAllotmentWithRegistrantsDto[] | undefined;
     welcomeEmailSent: boolean;
     ssoExhibitorUrl: string | undefined;
+    defaultActionOnMaximumReached: ActionOnMaximumReached | undefined;
+    smsoptin: boolean | undefined;
     id: string;
     clientId: string | undefined;
     creationTime: DateTime;
@@ -61961,6 +61981,171 @@ export class ShowAppServiceProxy {
     }
 
 
+    /**
+     * @param input (optional) 
+     * @return Success
+     */
+    updateExhibitor(input: ShowAppExhibitorDto | null | undefined): Observable<boolean> {
+        let url_ = this.baseUrl + "/api/services/app/ShowApp/UpdateExhibitor";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(input);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("put", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processUpdateExhibitor(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processUpdateExhibitor(<any>response_);
+                } catch (e) {
+                    return <Observable<boolean>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<boolean>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processUpdateExhibitor(response: HttpResponseBase): Observable<boolean> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 !== undefined ? resultData200 : <any>null;
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<boolean>(<any>null);
+    }
+
+    /**
+     * @param id (optional) 
+     * @return Success
+     */
+    getExhibitor(id: string | null | undefined): Observable<ShowAppExhibitorDto> {
+        let url_ = this.baseUrl + "/api/services/app/ShowApp/GetExhibitor?";
+        if (id !== undefined)
+            url_ += "id=" + encodeURIComponent("" + id) + "&"; 
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_ : any = {
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("get", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processGetExhibitor(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processGetExhibitor(<any>response_);
+                } catch (e) {
+                    return <Observable<ShowAppExhibitorDto>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<ShowAppExhibitorDto>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processGetExhibitor(response: HttpResponseBase): Observable<ShowAppExhibitorDto> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 ? ShowAppExhibitorDto.fromJS(resultData200) : new ShowAppExhibitorDto();
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<ShowAppExhibitorDto>(<any>null);
+    }
+
+    /**
+     * @param input (optional) 
+     * @return Success
+     */
+    createExhibitor(input: ShowAppExhibitorDto | null | undefined): Observable<string> {
+        let url_ = this.baseUrl + "/api/services/app/ShowApp/CreateExhibitor";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(input);
+
+        let options_ : any = {
+            body: content_,
+            observe: "response",
+            responseType: "blob",
+            headers: new HttpHeaders({
+                "Content-Type": "application/json", 
+                "Accept": "application/json"
+            })
+        };
+
+        return this.http.request("post", url_, options_).pipe(_observableMergeMap((response_ : any) => {
+            return this.processCreateExhibitor(response_);
+        })).pipe(_observableCatch((response_: any) => {
+            if (response_ instanceof HttpResponseBase) {
+                try {
+                    return this.processCreateExhibitor(<any>response_);
+                } catch (e) {
+                    return <Observable<string>><any>_observableThrow(e);
+                }
+            } else
+                return <Observable<string>><any>_observableThrow(response_);
+        }));
+    }
+
+    protected processCreateExhibitor(response: HttpResponseBase): Observable<string> {
+        const status = response.status;
+        const responseBlob = 
+            response instanceof HttpResponse ? response.body : 
+            (<any>response).error instanceof Blob ? (<any>response).error : undefined;
+
+        let _headers: any = {}; if (response.headers) { for (let key of response.headers.keys()) { _headers[key] = response.headers.get(key); }};
+        if (status === 200) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            let result200: any = null;
+            let resultData200 = _responseText === "" ? null : JSON.parse(_responseText, this.jsonParseReviver);
+            result200 = resultData200 !== undefined ? resultData200 : <any>null;
+            return _observableOf(result200);
+            }));
+        } else if (status !== 200 && status !== 204) {
+            return blobToText(responseBlob).pipe(_observableMergeMap(_responseText => {
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+            }));
+        }
+        return _observableOf<string>(<any>null);
+    }
 
     /**
      * @param tenantId (optional) 
@@ -62805,4 +62990,272 @@ export interface IShowAppShowHourEntryDto {
     description: string | undefined;
     startDateTime: moment.Moment | undefined;
     endDateTime: moment.Moment | undefined;
+}
+
+
+
+
+
+
+
+export class ShowAppExhibitorDto implements IShowAppExhibitorDto {
+    id!: string | undefined;
+    partitionKey!: string | undefined;
+    tenantId!: number | undefined;
+    eventId!: number | undefined;
+    companyName!: string | undefined;
+    boothNumber!: string | undefined;
+    emailAddress!: string | undefined;
+    phoneNumber!: string | undefined;
+    address!: ShowAppAddressDto | undefined;
+    isFavorite!: boolean | undefined;
+    isFeatured!: boolean | undefined;
+    logoURL!: string | undefined;
+    webSiteURL!: string | undefined;
+    aboutText!: string | undefined;
+
+    constructor(data?: IShowAppExhibitorDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.partitionKey = data["partitionKey"];
+            this.tenantId = data["tenantId"];
+            this.eventId = data["eventId"];
+            this.companyName = data["companyName"];
+            this.boothNumber = data["boothNumber"];
+            this.emailAddress = data["emailAddress"];
+            this.phoneNumber = data["phoneNumber"];
+            this.address = data["address"] ? ShowAppAddressDto.fromJS(data["address"]) : <any>undefined;
+            this.isFavorite = data["isFavorite"];
+            this.isFeatured = data["isFeatured"];
+            this.logoURL = data["logoURL"];
+            this.webSiteURL = data["webSiteURL"];
+            this.aboutText = data["aboutText"];
+        }
+    }
+
+    static fromJS(data: any): ShowAppExhibitorDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ShowAppExhibitorDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["partitionKey"] = this.partitionKey;
+        data["tenantId"] = this.tenantId;
+        data["eventId"] = this.eventId;
+        data["companyName"] = this.companyName;
+        data["boothNumber"] = this.boothNumber;
+        data["emailAddress"] = this.emailAddress;
+        data["phoneNumber"] = this.phoneNumber;
+        data["address"] = this.address ? this.address.toJSON() : <any>undefined;
+        data["isFavorite"] = this.isFavorite;
+        data["isFeatured"] = this.isFeatured;
+        data["logoURL"] = this.logoURL;
+        data["webSiteURL"] = this.webSiteURL;
+        data["aboutText"] = this.aboutText;
+        return data; 
+    }
+}
+
+export interface IShowAppExhibitorDto {
+    id: string | undefined;
+    partitionKey: string | undefined;
+    tenantId: number | undefined;
+    eventId: number | undefined;
+    companyName: string | undefined;
+    boothNumber: string | undefined;
+    emailAddress: string | undefined;
+    phoneNumber: string | undefined;
+    address: ShowAppAddressDto | undefined;
+    isFavorite: boolean | undefined;
+    isFeatured: boolean | undefined;
+    logoURL: string | undefined;
+    webSiteURL: string | undefined;
+    aboutText: string | undefined;
+}
+
+export class ShowAppAddressDto implements IShowAppAddressDto {
+    id!: string | undefined;
+    line1!: string | undefined;
+    line2!: string | undefined;
+    city!: string | undefined;
+    administrativeDivision!: string | undefined;
+    postalCode!: string | undefined;
+    country!: string | undefined;
+
+    constructor(data?: IShowAppAddressDto) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this.id = data["id"];
+            this.line1 = data["line1"];
+            this.line2 = data["line2"];
+            this.city = data["city"];
+            this.administrativeDivision = data["administrativeDivision"];
+            this.postalCode = data["postalCode"];
+            this.country = data["country"];
+        }
+    }
+
+    static fromJS(data: any): ShowAppAddressDto {
+        data = typeof data === 'object' ? data : {};
+        let result = new ShowAppAddressDto();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["id"] = this.id;
+        data["line1"] = this.line1;
+        data["line2"] = this.line2;
+        data["city"] = this.city;
+        data["administrativeDivision"] = this.administrativeDivision;
+        data["postalCode"] = this.postalCode;
+        data["country"] = this.country;
+        return data; 
+    }
+}
+
+export interface IShowAppAddressDto {
+    id: string | undefined;
+    line1: string | undefined;
+    line2: string | undefined;
+    city: string | undefined;
+    administrativeDivision: string | undefined;
+    postalCode: string | undefined;
+    country: string | undefined;
+}
+
+
+
+
+
+
+export enum PhoneNumberType {
+    Default = 0, 
+    Secondary = 1, 
+    Home = 2, 
+    Office = 3, 
+    Evening = 4, 
+    Emergency = 5, 
+    Onsite = 6, 
+    Direct = 7, 
+    Mobile = 8, 
+    MobileOther = 9, 
+    Fax = 10, 
+    Other = 11, 
+}
+
+export class KvPhoneNumberType implements IKvPhoneNumberType {
+    _0!: string | undefined;
+    _1!: string | undefined;
+    _2!: string | undefined;
+    _3!: string | undefined;
+    _4!: string | undefined;
+    _5!: string | undefined;
+    _6!: string | undefined;
+    _7!: string | undefined;
+    _8!: string | undefined;
+    _9!: string | undefined;
+    _10!: string | undefined;
+    _11!: string | undefined;
+
+    constructor(data?: IKvPhoneNumberType) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (<any>this)[property] = (<any>data)[property];
+            }
+        }
+        if (!data) {
+            this._0 = "Default";
+            this._1 = "Secondary";
+            this._2 = "Home";
+            this._3 = "Office";
+            this._4 = "Evening";
+            this._5 = "Emergency";
+            this._6 = "Onsite";
+            this._7 = "Direct";
+            this._8 = "Mobile";
+            this._9 = "MobileOther";
+            this._10 = "Fax";
+            this._11 = "Other";
+        }
+    }
+
+    init(data?: any) {
+        if (data) {
+            this._0 = data["0"] !== undefined ? data["0"] : "Default";
+            this._1 = data["1"] !== undefined ? data["1"] : "Secondary";
+            this._2 = data["2"] !== undefined ? data["2"] : "Home";
+            this._3 = data["3"] !== undefined ? data["3"] : "Office";
+            this._4 = data["4"] !== undefined ? data["4"] : "Evening";
+            this._5 = data["5"] !== undefined ? data["5"] : "Emergency";
+            this._6 = data["6"] !== undefined ? data["6"] : "Onsite";
+            this._7 = data["7"] !== undefined ? data["7"] : "Direct";
+            this._8 = data["8"] !== undefined ? data["8"] : "Mobile";
+            this._9 = data["9"] !== undefined ? data["9"] : "MobileOther";
+            this._10 = data["10"] !== undefined ? data["10"] : "Fax";
+            this._11 = data["11"] !== undefined ? data["11"] : "Other";
+        }
+    }
+
+    static fromJS(data: any): KvPhoneNumberType {
+        data = typeof data === 'object' ? data : {};
+        let result = new KvPhoneNumberType();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["0"] = this._0;
+        data["1"] = this._1;
+        data["2"] = this._2;
+        data["3"] = this._3;
+        data["4"] = this._4;
+        data["5"] = this._5;
+        data["6"] = this._6;
+        data["7"] = this._7;
+        data["8"] = this._8;
+        data["9"] = this._9;
+        data["10"] = this._10;
+        data["11"] = this._11;
+        return data; 
+    }
+}
+
+export interface IKvPhoneNumberType {
+    _0: string | undefined;
+    _1: string | undefined;
+    _2: string | undefined;
+    _3: string | undefined;
+    _4: string | undefined;
+    _5: string | undefined;
+    _6: string | undefined;
+    _7: string | undefined;
+    _8: string | undefined;
+    _9: string | undefined;
+    _10: string | undefined;
+    _11: string | undefined;
 }

@@ -1,0 +1,42 @@
+<div bsModal #modal="bs-modal" (onShown)="onShown()" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="modal" aria-hidden="true" [config]="{ backdrop: 'static' }">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form *ngIf="active && showAppExhibitor" #showAppForm="ngForm" (ngSubmit)="save()">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        <span>{{ l('EditShowAppDetails') }}</span>
+                    </h4>
+                    <button type="button" class="close" (click)="close()" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" *ngIf="showAppExhibitor">
+                    <show-app-exhibitor 
+                        [showAppExhibitor]="showAppExhibitor"
+                        [exhibitorId]="exhibitorId"
+                        [eventId]="eventId">
+                    </show-app-exhibitor>
+                </div>
+                <div class="modal-footer">
+                    <button [disabled]="saving" 
+                            type="button" 
+                            class="btn btn-default" 
+                            (click)="close()">
+                        {{ l('Cancel') }}
+                    </button>
+                    <button type="submit" 
+                            class="btn btn-primary blue" 
+                            [disabled]="showAppForm.form.invalid" 
+                            [buttonBusy]="saving" 
+                            [busyText]="l('SavingWithThreeDot')">
+                        <i class="la la-save"></i>
+                        <span>
+                            {{ l('Save') }}
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

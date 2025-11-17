@@ -1,27 +1,46 @@
-import { Component, ViewChild, Injector, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, ViewChild, Injector, Output, EventEmitter, OnInit, Input } from '@angular/core';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import {
-    ExhibitingCompanyServiceProxy, ExhibitingCompanyDetailsDto, CreateOrEditExhibitingCompanyDto, PhoneNumberEditDto, EmailAddressEditDto, ExhibitingCompanyAllotmentEditDto, AllotmentDto, ProductListDto
+    ExhibitingCompanyServiceProxy,
+    ExhibitingCompanyDetailsDto,
+    CreateOrEditExhibitingCompanyDto,
+    PhoneNumberEditDto,
+    PhoneNumberType,
+    EmailAddressEditDto,
+    ExhibitingCompanyAllotmentEditDto,
+    AllotmentDto,
+    ProductListDto,
+    ActionOnMaximumReached,
+    ShowAppServiceProxy,
+    ShowAppExhibitorDto,
 } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
+import { finalize, catchError } from 'rxjs/operators';
+import { forkJoin, of } from 'rxjs';
+import * as _ from 'lodash';
 import { v4 as uuidv4 } from 'uuid';
 
-import { finalize } from 'rxjs/operators';
-import * as _ from 'lodash';
+enum DefaultActionOnMaximumReachedValues {
+    DoNothing = 0,
+    Hide = 1,
+    Disable = 2,
+    Waitlist = 3,
+}
 
 @Component({
     selector: 'editExhibitingCompanyModal',
     templateUrl: './edit-exhibiting-company-modal.component.html',
-    styleUrls: ['./edit-exhibiting-company-modal.component.css']
+    styleUrls: ['./edit-exhibiting-company-modal.component.css'],
 })
 export class EditExhibitingCompanyModalComponent extends AppComponentBase implements OnInit {
-
     @Output() modalSave = new EventEmitter<CreateOrEditExhibitingCompanyDto>();
+    @Input() eventId: number;
 
-    @ViewChild('modal') modal: ModalDirective;
+    @ViewChild('modal', { static: false }) modal: ModalDirective;
 
     id = '';
     exhibitingCompany: CreateOrEditExhibitingCompanyDto;
+    showAppExhibitor: ShowAppExhibitorDto;
 
     packages: ProductListDto[];
 
@@ -30,121 +49,220 @@ export class EditExhibitingCompanyModalComponent extends AppComponentBase implem
     active = false;
     saving = false;
 
-    constructor(
-        injector: Injector,
-        private _exhibitingCompanyService: ExhibitingCompanyServiceProxy
-    ) {
+    constructor(injector: Injector, private _exhibitingCompanyService: ExhibitingCompanyServiceProxy, private _showAppService: ShowAppServiceProxy) {
         super(injector);
     }
 
     ngOnInit() {
-        if (this.event) {
-            this._exhibitingCompanyService.getPackages(this.event.id).subscribe(result => {
+        if (this.eventId) {
+            this._exhibitingCompanyService.getPackages(this.eventId).subscribe((result) => {
                 this.packages = result;
             });
         }
     }
+    // DefaultActionOnMaximumReachedValues: DefaultActionOnMaximumReachedValues;
+    defaultActions: DefaultActionOnMaximumReachedValues;
 
-    show(exhibitingCompany: ExhibitingCompanyDetailsDto = new ExhibitingCompanyDetailsDto({
-        eventId: undefined,
-        welcomeEmailSent: undefined,
-        ssoExhibitorUrl: undefined,
-        creationTime: undefined,
-        lastModificationTime: undefined,
-        emailLogs: [],
-        id: uuidv4(),
-        clientId: undefined,
-        companyName: undefined,
-        boothNumber: undefined,
-        exhibitorPortalMessage: undefined,
-        allotmentsWithRegistrants: [],
-        emailAddress: undefined,
-        emailCC: undefined,
-        otherEmailAddresses: undefined,
-        phoneNumber: undefined,
-        otherPhoneNumbers: [],
-        address: undefined,
-        otherAddresses: [],
-        notes: undefined,
-        notes2: undefined,
-        notes3: undefined
-    })): void {
+    selectedDefaultAction: DefaultActionOnMaximumReachedValues = DefaultActionOnMaximumReachedValues.Hide;
+    setDefaultAction(action: number) {
+        // this.exhibitingCompany.defaultActionOnMaximumReached = action;
+        this.selectedDefaultAction = action;
+    }
+    // get defaultAction(): number {
+    //     var _defaultAction = this.exhibitingCompany.defaultActionOnMaximumReached;
+    //     if (_defaultAction == null || _defaultAction == undefined) {
+    //         return DefaultActionOnMaximumReached.None;
+    //     }
+    //     return _defaultAction;
+    // }
+
+    show(
+        exhibitingCompany: ExhibitingCompanyDetailsDto = new ExhibitingCompanyDetailsDto({
+            eventId: undefined,
+            welcomeEmailSent: undefined,
+            ssoExhibitorUrl: undefined,
+            creationTime: undefined,
+            lastModificationTime: undefined,
+            emailLogs: [],
+            id: uuidv4(),
+            clientId: undefined,
+            companyName: undefined,
+            boothNumber: undefined,
+            exhibitorPortalMessage: undefined,
+            allotmentsWithRegistrants: [],
+            emailAddress: undefined,
+            emailCC: undefined,
+            otherEmailAddresses: undefined,
+            phoneNumber: undefined,
+            otherPhoneNumbers: [],
+            address: undefined,
+            otherAddresses: [],
+            notes: undefined,
+            notes2: undefined,
+            notes3: undefined,
+            defaultActionOnMaximumReached: undefined,
+            smsoptin: undefined
+        })
+    ): void {
         this.active = true;
 
+        if (this.eventId) {
+            this._exhibitingCompanyService.getPackages(this.eventId).subscribe((result) => {
+                this.packages = result;
+            });
+        }
         this.id = exhibitingCompany.id || uuidv4();
+
+        // Initialize ShowApp exhibitor synchronously first to avoid display issues
+        this.showAppExhibitor = new ShowAppExhibitorDto({
+            id: this.id,
+            partitionKey: undefined,
+            tenantId: undefined,
+            eventId: this.eventId,
+            companyName: exhibitingCompany.companyName,
+            boothNumber: exhibitingCompany.boothNumber,
+            emailAddress: exhibitingCompany.emailAddress,
+            phoneNumber: exhibitingCompany.phoneNumber && exhibitingCompany.phoneNumber.e164,
+            address: undefined,
+            isFavorite: false,
+            isFeatured: false,
+            logoURL: undefined,
+            webSiteURL: undefined,
+            aboutText: undefined
+        });
+
+        // Then load existing data if available (will override the defaults)
+        if (exhibitingCompany.id) {
+            this._showAppService.getExhibitor(exhibitingCompany.id).subscribe((result) => {
+                if (result) {
+                    this.showAppExhibitor = result;
+                }
+            }, (error) => {
+                // If ShowApp exhibitor doesn't exist, keep the default one we created above
+                console.log('ShowApp exhibitor not found, will create on save', error);
+            });
+        }
         this.exhibitingCompany = new CreateOrEditExhibitingCompanyDto({
             companyName: exhibitingCompany.companyName,
             boothNumber: exhibitingCompany.boothNumber,
             exhibitorPortalMessage: exhibitingCompany.exhibitorPortalMessage,
             allotments: exhibitingCompany.allotmentsWithRegistrants
-                .filter(a => a.exhibitingCompanyAllotment.packages.length)
-                .map(a => new ExhibitingCompanyAllotmentEditDto({
-                    name: a.exhibitingCompanyAllotment.name,
-                    description: a.exhibitingCompanyAllotment.description,
-                    allotment: a.exhibitingCompanyAllotment.allotment,
-                    packagIds: a.exhibitingCompanyAllotment.packages.map(p => p.id)
-                })),
+                .filter((a) => a.exhibitingCompanyAllotment.packages.length)
+                .map(
+                    (a) =>
+                        new ExhibitingCompanyAllotmentEditDto({
+                            name: a.exhibitingCompanyAllotment.name,
+                            description: a.exhibitingCompanyAllotment.description,
+                            allotment: a.exhibitingCompanyAllotment.allotment,
+                            packagIds: a.exhibitingCompanyAllotment.packages.map((p) => p.id),
+                            actionOnMaximumCapacityReached: exhibitingCompany.defaultActionOnMaximumReached,
+                        })
+                ),
             emailAddress: exhibitingCompany.emailAddress,
             emailCC: exhibitingCompany.emailCC,
-            otherEmailAddresses: exhibitingCompany.otherEmailAddresses && exhibitingCompany.otherEmailAddresses.map(e => new EmailAddressEditDto({ type: e.type, emailAddress: e.emailAddress })),
+            otherEmailAddresses:
+                exhibitingCompany.otherEmailAddresses &&
+                exhibitingCompany.otherEmailAddresses.map(
+                    (e) => new EmailAddressEditDto({ type: e.type, emailAddress: e.emailAddress })
+                ),
             phoneNumber: exhibitingCompany.phoneNumber && exhibitingCompany.phoneNumber.e164,
             otherPhoneNumbers: exhibitingCompany.otherPhoneNumbers && exhibitingCompany.otherPhoneNumbers.map(p => new PhoneNumberEditDto({ type: p.type, number: p.phoneNumber.e164 })),
             address: exhibitingCompany.address,
             otherAddresses: exhibitingCompany.otherAddresses,
             notes: exhibitingCompany.notes,
             notes2: exhibitingCompany.notes2,
-            notes3: exhibitingCompany.notes3
+            notes3: exhibitingCompany.notes3,
+            defaultActionOnMaximumReached: exhibitingCompany.defaultActionOnMaximumReached,
+            smsoptin: exhibitingCompany.smsoptin
         });
 
         if (!this.title) {
             this.title = exhibitingCompany.id ? this.l('EditExhibitingCompany') : this.l('AddExhibitingCompany');
         }
 
-        // Ensure packages are loaded before proceeding
-        if (!this.packages && this.event) {
-            this._exhibitingCompanyService.getPackages(this.event.id).subscribe(result => {
-                this.packages = result;
-                this.initializeAllotments();
-                this.modal.show();
-            });
-        } else if (this.packages) {
-            this.initializeAllotments();
-            this.modal.show();
-        } else {
-            // If no event is available, show modal without packages
-            this.modal.show();
+        if (!this.exhibitingCompany.allotments.length && this.packages) {
+            this.exhibitingCompany.allotments = this.packages.map(
+                (p) =>
+                    new ExhibitingCompanyAllotmentEditDto({
+                        name: p.name,
+                        description: undefined,
+                        allotment: new AllotmentDto({
+                            freeItems: 0,
+                            purchaseMaximum: undefined,
+                        }),
+                        packagIds: [p.id],
+                        actionOnMaximumCapacityReached: this.exhibitingCompany.defaultActionOnMaximumReached,
+                    })
+            );
         }
-    }
-
-    private initializeAllotments(): void {
-        if (!this.exhibitingCompany.allotments.length && this.packages && this.packages.length > 0) {
-            this.exhibitingCompany.allotments = this.packages.map(p => new ExhibitingCompanyAllotmentEditDto({
-                name: p.name,
-                description: undefined,
-                allotment: new AllotmentDto({
-                    freeItems: 0,
-                    purchaseMaximum: undefined
-                }),
-                packagIds: [p.id]
-            }));
+        switch (this.exhibitingCompany.defaultActionOnMaximumReached) {
+            case ActionOnMaximumReached.Hide:
+                this.selectedDefaultAction = DefaultActionOnMaximumReachedValues.Hide;
+                break;
+            case ActionOnMaximumReached.Disable:
+                this.selectedDefaultAction = DefaultActionOnMaximumReachedValues.Disable;
+                break;
+            case ActionOnMaximumReached.Waitlist:
+                this.selectedDefaultAction = DefaultActionOnMaximumReachedValues.Waitlist;
+                break;
+            default:
+                this.selectedDefaultAction = DefaultActionOnMaximumReachedValues.Disable;
         }
-
         this.modal.show();
     }
 
-    onShown(): void {
-    }
+    onShown(): void {}
 
     save(): void {
         this.saving = true;
-        this._exhibitingCompanyService.putExhibitingCompany(this.event.id, this.id, this.exhibitingCompany)
-        .pipe(finalize(() => this.saving = false))
-        .subscribe(() => {
-            this.notify.info(this.l('SavedSuccessfully'));
-            this.close();
-            this.modalSave.emit(this.exhibitingCompany);
-        });
+        switch (this.selectedDefaultAction) {
+            case DefaultActionOnMaximumReachedValues.Hide:
+                this.exhibitingCompany.defaultActionOnMaximumReached = ActionOnMaximumReached.Hide;
+                break;
+            case DefaultActionOnMaximumReachedValues.Disable:
+                this.exhibitingCompany.defaultActionOnMaximumReached = ActionOnMaximumReached.Disable;
+                break;
+            case DefaultActionOnMaximumReachedValues.Waitlist:
+                this.exhibitingCompany.defaultActionOnMaximumReached = ActionOnMaximumReached.Waitlist;
+                break;
+            default:
+                this.exhibitingCompany.defaultActionOnMaximumReached = null;
+        }
 
+        // Update ShowApp exhibitor with current company info
+        this.showAppExhibitor.id = this.id;
+        this.showAppExhibitor.eventId = this.eventId;
+        this.showAppExhibitor.companyName = this.exhibitingCompany.companyName;
+        this.showAppExhibitor.boothNumber = this.exhibitingCompany.boothNumber;
+        this.showAppExhibitor.emailAddress = this.exhibitingCompany.emailAddress;
+        this.showAppExhibitor.phoneNumber = this.exhibitingCompany.phoneNumber;
+
+        // Try to update first; if it fails (doesn't exist), create it (just in case for preexisting exhibitors)
+        const showAppObservable = this._showAppService.updateExhibitor(this.showAppExhibitor).pipe(
+            catchError(() => {
+                // If update fails, the exhibitor doesn't exist yet - create it (just in case for preexisting exhibitors)
+                console.log('ShowApp exhibitor update failed, creating new one');
+                return this._showAppService.createExhibitor(this.showAppExhibitor);
+            })
+        );
+
+        // Save both the exhibiting company and ShowApp exhibitor
+        forkJoin([
+            this._exhibitingCompanyService.putExhibitingCompany(this.eventId, this.id, this.exhibitingCompany),
+            showAppObservable
+        ])
+            .pipe(finalize(() => (this.saving = false)))
+            .subscribe(
+                () => {
+                    this.notify.info(this.l('SavedSuccessfully'));
+                    this.close();
+                    this.modalSave.emit(this.exhibitingCompany);
+                },
+                (error) => {
+                    console.error('Error saving exhibiting company:', error);
+                    this.notify.error(this.l('SaveError'));
+                }
+            );
     }
 
     close(): void {
@@ -153,27 +271,33 @@ export class EditExhibitingCompanyModalComponent extends AppComponentBase implem
     }
 
     packageName(id: string) {
-        return this.packages &&
-            this.packages.find(p => p.id === id) &&
-            this.packages.find(p => p.id === id).name;
+        return this.packages && this.packages.find((p) => p.id === id) && this.packages.find((p) => p.id === id).name;
     }
 
     exhibitorPackagesWithoutAnAllotment() {
-        return this.exhibitingCompany &&
-            this.packages &&
-            this.packages.filter(p => !this.exhibitingCompany.allotments.some(a => a.packagIds.some(id => p.id === id)));
+        let packagesWithoutAllotments;
+        if (this.exhibitingCompany && this.packages) {
+            packagesWithoutAllotments = this.packages.filter(
+                (p) => !this.exhibitingCompany.allotments.some((a) => a.packagIds.some((id) => p.id === id))
+            );
+        }
+        // console.log('Packages Without Allotments: ', packagesWithoutAllotments);
+        return packagesWithoutAllotments;
     }
 
     addPackageAllotment(myPackage: ProductListDto) {
-        this.exhibitingCompany.allotments.push(new ExhibitingCompanyAllotmentEditDto({
-            name: myPackage.name,
-            description: undefined,
-            allotment: new AllotmentDto({
-                freeItems: 0,
-                purchaseMaximum: undefined
-            }),
-            packagIds: [myPackage.id]
-        }));
+        this.exhibitingCompany.allotments.push(
+            new ExhibitingCompanyAllotmentEditDto({
+                name: myPackage.name,
+                description: undefined,
+                allotment: new AllotmentDto({
+                    freeItems: 0,
+                    purchaseMaximum: undefined,
+                }),
+                packagIds: [myPackage.id],
+                actionOnMaximumCapacityReached: this.exhibitingCompany.defaultActionOnMaximumReached,
+            })
+        );
     }
 
     deleteAllotment(allotment: ExhibitingCompanyAllotmentEditDto) {
@@ -190,4 +314,9 @@ export class EditExhibitingCompanyModalComponent extends AppComponentBase implem
         this.exhibitingCompany.allotments.splice(currentIndex, 1);
         this.exhibitingCompany.allotments.splice(currentIndex + 1, 0, allotment);
     }
+
+    canEditShowApp(): boolean {
+        return this.isGranted('Pages.Tenant.Event.ShowApp.Edit');
+    }
+    
 }
