@@ -1,18 +1,18 @@
-<div *ngIf="showAppExhibitor">
-    <div class="form-group" *ngIf="canSetFeaturedCompany()">
+<div *ngIf="showAppExhibitor" class="mt-6">
+    <div class="form-group mb-4" *ngIf="canSetFeaturedCompany()">
         <label>{{ l('IsFeaturedText') }}</label>
         <div class="kt-radio-list">
-            <div class="row">
+            <div class="row mt-2">
                 <div class="col-auto">
                     <label class="kt-radio">
-                        <input type="radio" name="isFeatured" [(ngModel)]="showAppExhibitor.isFeatured" [value]="true" />
+                        <input type="radio" class="form-check-input" name="isFeatured" [(ngModel)]="showAppExhibitor.isFeatured" [value]="true" />
                         {{ l('Yes') }}
                         <span></span>
                     </label>
                 </div>
                 <div class="col-auto">
                     <label class="kt-radio">
-                        <input type="radio" name="isFeatured" [(ngModel)]="showAppExhibitor.isFeatured" [value]="false" />
+                        <input type="radio" class="form-check-input" name="isFeatured" [(ngModel)]="showAppExhibitor.isFeatured" [value]="false" />
                         {{ l('No') }}
                         <span></span>
                     </label>
@@ -20,7 +20,7 @@
             </div>
         </div>
     </div>
-    <div class="form-group">
+    <div class="form-group mb-4">
         <label>{{ l('LogoURLText') }}</label>
         <div class="mb-3">
             <p class="text-muted" *ngIf="!showAppExhibitor.logoURL">
@@ -32,7 +32,7 @@
                  class="exhibitor-logo-preview" />
         </div>
         <form #logoUploadForm>
-            <div class="form-group">
+            <div class="form-group mb-4">
                 <input id="exhibitorLogoFileInput" 
                        type="file" 
                        ng2FileSelect 
@@ -47,12 +47,12 @@
             <button class="btn btn-primary" type="button" (click)="uploadLogo()">
                 {{ l('Upload') }}
             </button>
-            <button class="btn btn-default" type="button" (click)="clearLogo()">
+            <button class="btn btn-secondary" type="button" (click)="clearLogo()">
                 {{ l('Clear') }}
             </button>
         </form>
     </div>
-    <div class="form-group">
+    <div class="form-group mb-4">
         <label>{{ l('WebSiteURLText') }}</label>
         <input
             type="text"
@@ -65,7 +65,7 @@
             [class.is-invalid]="websiteURLInput.invalid"
         />
     </div>
-    <div class="form-group">
+    <div class="form-group mb-4">
         <label>{{ l('AboutTextText') }}</label>
         <textarea name="aboutText" 
                   class="form-control" 
