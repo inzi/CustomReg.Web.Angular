@@ -27,7 +27,7 @@ select.form-control {
 .alert i {
 	margin-right: 8px;
 	position: relative;
-	top: 3px;
+	color: inherit;
 }
 
 /* Button icon spacing */
