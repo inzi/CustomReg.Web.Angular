@@ -71,7 +71,8 @@ export class DemographicsDropdownComponent extends FormFieldComponent implements
                     demographicItemAnswer: new DemographicItemAnswer({
                         prompt: this.field.name(),
                         value: returnVal,
-                        isOther: isOther
+                        isOther: isOther,
+                        metadata: undefined
                     })
                 }));
             } else {

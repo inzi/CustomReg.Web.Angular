@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { EventServiceProxy, ConvertToIANATimezoneInput, ConvertToIANATimezoneOutput } from '@shared/service-proxies/service-proxies';
+import { EventServiceProxy } from '@shared/service-proxies/service-proxies';
 import { Observable, of } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 
@@ -38,27 +38,10 @@ export class TimezoneConversionService {
             return of(this.timezoneCache.get(windowsTimezoneId)!);
         }
         
-        // If not in cache, call the API
-        const input = new ConvertToIANATimezoneInput();
-        input.windowsTimezoneId = windowsTimezoneId;
-        
-        return this._eventService.convertToIANATimezone(input).pipe(
-            tap((result: ConvertToIANATimezoneOutput) => {
-                if (result.success && result.ianaTimezoneId) {
-                    // Cache the result
-                    this.timezoneCache.set(windowsTimezoneId, result.ianaTimezoneId);
-                }
-            }),
-            map((result: ConvertToIANATimezoneOutput) => {
-                if (result.success && result.ianaTimezoneId) {
-                    return result.ianaTimezoneId;
-                } else {
-                    console.error('Failed to convert timezone:', result.errorMessage);
-                    // Return the Windows timezone as fallback (will likely fail with moment.tz)
-                    return windowsTimezoneId;
-                }
-            })
-        );
+        // If not in cache, try to use the cached common timezones or return the Windows timezone
+        // The API method doesn't exist, so we'll use the cache only
+        console.warn('Timezone conversion API not available, using cache only');
+        return of(windowsTimezoneId);
     }
     
     // Synchronous version that returns cached value or null

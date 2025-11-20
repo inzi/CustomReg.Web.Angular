@@ -46,7 +46,9 @@ export class AddOrEditPaymentModalComponent extends AppComponentBase {
       description: '',
       amount: amount,
       currencyCode: this.event.settings.currencyCode,
-      transactionDate: undefined
+      transactionDate: undefined,
+      serviceFees: 0,
+      taxationFees: 0
     });
 
     this.active = true;
@@ -77,6 +79,8 @@ export class AddOrEditPaymentModalComponent extends AppComponentBase {
       amount: this.payment.amount,
       currencyCode: this.payment.currencyCode,
       transactionDate: this.payment.transactionDate ? this.payment.transactionDate : undefined,
+      serviceFees: this.payment.serviceFees || 0,
+      taxationFees: this.payment.taxationFees || 0,
     });
 
     if (this.id) {

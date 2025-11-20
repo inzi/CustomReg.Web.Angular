@@ -75,7 +75,8 @@ export class DemographicCheckboxComponent extends FormFieldComponent implements 
                     demographicItemAnswer: new DemographicItemAnswer({
                         prompt: this.prompt,
                         value: this.showOtherTextbox ? this.otherAnswer.value : this.field.name(),
-                        isOther: this.field.description.isOther || false
+                        isOther: this.field.description.isOther || false,
+                        metadata: undefined
                     })
                 }));
             } else {

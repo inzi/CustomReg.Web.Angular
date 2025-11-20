@@ -100,8 +100,7 @@ export class EditExhibitingCompanyModalComponent extends AppComponentBase implem
             notes: undefined,
             notes2: undefined,
             notes3: undefined,
-            defaultActionOnMaximumReached: undefined,
-            smsoptin: undefined
+            defaultActionOnMaximumReached: undefined
         })
     ): void {
         this.active = true;
@@ -172,8 +171,7 @@ export class EditExhibitingCompanyModalComponent extends AppComponentBase implem
             notes: exhibitingCompany.notes,
             notes2: exhibitingCompany.notes2,
             notes3: exhibitingCompany.notes3,
-            defaultActionOnMaximumReached: exhibitingCompany.defaultActionOnMaximumReached,
-            smsoptin: exhibitingCompany.smsoptin
+            defaultActionOnMaximumReached: exhibitingCompany.defaultActionOnMaximumReached
         });
 
         if (!this.title) {

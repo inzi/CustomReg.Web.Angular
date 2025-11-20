@@ -114,7 +114,7 @@
                                     class="form-control w-100"
                                     [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                     required
-                                    [ngModel]="sessionBeingEdited.startDateTime.format('YYYY-MM-DDTHH:mm')"
+                                    [ngModel]="formatDateTimeForInput(sessionBeingEdited.startDateTime)"
                                     (ngModelChange)="startDateTimeChanged($event)"
                                 />
                             </div>
@@ -128,7 +128,7 @@
                                     class="form-control w-100"
                                     [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                     required
-                                    [ngModel]="sessionBeingEdited.endDateTime.format('YYYY-MM-DDTHH:mm')"
+                                    [ngModel]="formatDateTimeForInput(sessionBeingEdited.endDateTime)"
                                     (ngModelChange)="endDateTimeChanged($event)"
                                 />
                             </div>

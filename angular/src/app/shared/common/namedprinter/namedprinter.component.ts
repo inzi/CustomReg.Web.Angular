@@ -49,16 +49,22 @@ export class NamedPrinterComponent extends AppComponentBase implements OnInit, O
             namedPrinterName: '',
             nowhere: true,
             printerName: '',
+            wpAsImage: false,
+            wpAsImageDPI: 300,
             host: '192.168.',
             port: 6101,
             host2: '192.168.',
             port2: 6101,
+            n1AsImage: false,
+            n1AsImageDPI: 300,
+            n2AsImage: false,
+            n2AsImageDPI: 300,
             dpi: 300,
             dpI2: 300,
             language: 'ZPL',
             orientation: 'portrait',
             eventId: this.eventId,
-            namedPrinterGroup: ''
+            namedPrinterGroup: undefined
         });
     };
 

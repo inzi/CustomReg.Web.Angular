@@ -14,6 +14,7 @@ import { finalize } from 'rxjs/operators';
 import { v4 as uuidv4 } from 'uuid';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import * as moment from 'moment-timezone';
+import { DateTime } from 'luxon';
 
 @Component({
     selector: 'show-app-sessions',
@@ -104,20 +105,27 @@ export class SessionsComponent extends AppComponentBase implements OnInit, After
         });
     }
 
+    formatDateTimeForInput(dateTime: DateTime): string {
+        if (!dateTime || !dateTime.isValid) {
+            return '';
+        }
+        return dateTime.toFormat('yyyy-MM-dd\'T\'HH:mm');
+    }
+
     startDateTimeChanged(event) {
-        this.sessionBeingEdited.startDateTime = moment(event);
+        this.sessionBeingEdited.startDateTime = DateTime.fromJSDate(moment(event).toDate());
     }
 
     endDateTimeChanged(event) {
-        this.sessionBeingEdited.endDateTime = moment(event);
+        this.sessionBeingEdited.endDateTime = DateTime.fromJSDate(moment(event).toDate());
     }
 
     createSession() {
         this.editingSessionId = null;
         this.sessionBeingEdited = ShowAppSessionDto.fromJS({});
         const now = moment().utc().tz(this.eventTimezoneIANA);
-        this.sessionBeingEdited.startDateTime = now;
-        this.sessionBeingEdited.endDateTime = now;
+        this.sessionBeingEdited.startDateTime = DateTime.fromJSDate(now.toDate());
+        this.sessionBeingEdited.endDateTime = DateTime.fromJSDate(now.toDate());
         this.sessionBeingEdited.tracks = [];
         this.sessionBeingEdited.docmentURLs = [];
         this.sessionBeingEdited.speakers = [];
@@ -225,11 +233,13 @@ export class SessionsComponent extends AppComponentBase implements OnInit, After
 
         // Convert timezone before saving
         const sessionToSave = ShowAppSessionDto.fromJS(this.sessionBeingEdited.toJSON());
-        sessionToSave.startDateTime = moment(this.sessionBeingEdited.startDateTime).utc().tz(this.eventTimezoneIANA);
-        sessionToSave.endDateTime = moment(this.sessionBeingEdited.endDateTime).utc().tz(this.eventTimezoneIANA);
+        const startMoment = moment(this.sessionBeingEdited.startDateTime.toString()).utc().tz(this.eventTimezoneIANA);
+        const endMoment = moment(this.sessionBeingEdited.endDateTime.toString()).utc().tz(this.eventTimezoneIANA);
+        sessionToSave.startDateTime = DateTime.fromJSDate(startMoment.toDate());
+        sessionToSave.endDateTime = DateTime.fromJSDate(endMoment.toDate());
         
-        console.log('Start DateTime with timezone:', sessionToSave.startDateTime.format('LLL'));
-        console.log('End DateTime with timezone:', sessionToSave.endDateTime.format('LLL'));
+        console.log('Start DateTime with timezone:', sessionToSave.startDateTime.toFormat('LLL'));
+        console.log('End DateTime with timezone:', sessionToSave.endDateTime.toFormat('LLL'));
 
         sessionToSave.tenantId = abp.session.tenantId;
         sessionToSave.eventId = this.event.id;

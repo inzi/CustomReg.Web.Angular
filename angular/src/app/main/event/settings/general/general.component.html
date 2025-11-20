@@ -25,7 +25,7 @@
                                     <label>
                                         {{ l('TimeZone') }}
                                     </label>
-                                    <timezone-combo name="timeZoneId" [(ngModel)]="event.timeZoneId" [defaultTimezoneScope]="1" (ngModelChange)="saveEventBasicInfo()"></timezone-combo>
+                                    <timezone-combo name="timeZoneId" [(ngModel)]="eventTimeZoneId" [defaultTimezoneScope]="1" (ngModelChange)="saveEventBasicInfo()"></timezone-combo>
                                     <small class="form-text text-muted">
                                         Used for scheduling purposes to show date/times in event time zone
                                     </small>
@@ -369,7 +369,7 @@
                                                             type="text"
                                                             class="form-control"
                                                             name="eventSeriesTag"
-                                                            [(ngModel)]="event.eventSeriesTag"
+                                                            [(ngModel)]="eventSeriesTag"
                                                             (change)="saveEventBasicInfo()"
                                                             maxlength="255"
                                                             placeholder="e.g. 2024-Conference"
@@ -458,7 +458,7 @@
                                 type="number"
                                 class="form-control"
                                 name="lrSalesEventID"
-                                [(ngModel)]="event.lrSalesEventID"
+                                [(ngModel)]="lrSalesEventID"
                                 (change)="saveEventBasicInfo()"
                             />
                             <small class="form-text text-muted">
@@ -474,7 +474,7 @@
                                 type="number"
                                 class="form-control"
                                 name="lrForEventId"
-                                [(ngModel)]="event.lrForEventId"
+                                [(ngModel)]="lrForEventId"
                                 (change)="saveEventBasicInfo()"
                             />
                             <small class="form-text text-muted">

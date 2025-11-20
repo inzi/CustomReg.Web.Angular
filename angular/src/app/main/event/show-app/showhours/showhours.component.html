@@ -103,7 +103,7 @@
                                 class="form-control w-100"
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                 required
-                                [ngModel]="hourEntryBeingEdited.startDateTime.format('YYYY-MM-DDTHH:mm')"
+                                [ngModel]="formatDateTimeForInput(hourEntryBeingEdited.startDateTime)"
                                 (ngModelChange)="startDateTimeChanged($event)"
                             />
                         </div>
@@ -117,7 +117,7 @@
                                 class="form-control w-100"
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                 required
-                                [ngModel]="hourEntryBeingEdited.endDateTime.format('YYYY-MM-DDTHH:mm')"
+                                [ngModel]="formatDateTimeForInput(hourEntryBeingEdited.endDateTime)"
                                 (ngModelChange)="endDateTimeChanged($event)"
                             />
                         </div>

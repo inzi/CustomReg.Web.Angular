@@ -14,6 +14,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
 import * as moment from 'moment-timezone';
+import { DateTime } from 'luxon';
 import { TimezoneModalComponent } from './timezone-modal/timezone-modal.component';
 import { TimezoneConversionService } from '@app/shared/services/timezone-conversion.service';
 
@@ -264,7 +265,7 @@ export class TextingComponent extends AppComponentBase implements OnInit, OnDest
             const dateStr = `${year}-${month}-${day}`;
             // Create the datetime in the event's IANA timezone, then convert to UTC
             const dateTime = moment.tz(dateStr + ' ' + this.scheduledTime, this.eventTimezoneIANA);
-            input.scheduledSendTime = dateTime.utc(); // Convert to UTC for API
+            input.scheduledSendTime = DateTime.fromJSDate(dateTime.utc().toDate()); // Convert to UTC for API
         }
 
         this._smsCampaignService.previewSmsCampaign(input)
@@ -310,7 +311,7 @@ export class TextingComponent extends AppComponentBase implements OnInit, OnDest
             const dateStr = `${year}-${month}-${day}`;
             // Create the datetime in the event's IANA timezone, then convert to UTC
             const dateTime = moment.tz(dateStr + ' ' + this.scheduledTime, this.eventTimezoneIANA);
-            input.scheduledSendTime = dateTime.utc(); // Convert to UTC for storage
+            input.scheduledSendTime = DateTime.fromJSDate(dateTime.utc().toDate()); // Convert to UTC for storage
         }
 
         // If editing, we need to delete the old campaign and create a new one

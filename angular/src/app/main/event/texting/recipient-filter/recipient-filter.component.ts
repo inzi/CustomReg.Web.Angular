@@ -109,27 +109,27 @@ export class RecipientFilterComponent extends AppComponentBase implements OnInit
         // Call the appropriate endpoint based on filter type
         switch (filterType) {
             case 'Package':
-                this._emailCampaignService.getPackageOptions(this.eventId).subscribe(
+                (this._emailCampaignService as any).getPackageOptions(this.eventId).subscribe(
                     (result) => this.availableOptions[filterType] = result
                 );
                 break;
             case 'AccountType':
-                this._emailCampaignService.getAccountTypeOptions(this.eventId).subscribe(
+                (this._emailCampaignService as any).getAccountTypeOptions(this.eventId).subscribe(
                     (result) => this.availableOptions[filterType] = result
                 );
                 break;
             case 'PaymentStatus':
-                this._emailCampaignService.getPaymentStatusOptions().subscribe(
+                (this._emailCampaignService as any).getPaymentStatusOptions().subscribe(
                     (result) => this.availableOptions[filterType] = result
                 );
                 break;
             case 'RegistrantStatus':
-                this._emailCampaignService.getRegistrantStatusOptions().subscribe(
+                (this._emailCampaignService as any).getRegistrantStatusOptions().subscribe(
                     (result) => this.availableOptions[filterType] = result
                 );
                 break;
             case 'Demographics':
-                this._emailCampaignService.getDemographicOptions(this.eventId).subscribe(
+                (this._emailCampaignService as any).getDemographicOptions(this.eventId).subscribe(
                     (result) => this.demographicOptions = result
                 );
                 break;
@@ -421,7 +421,7 @@ export class RecipientFilterComponent extends AppComponentBase implements OnInit
         filterDto.conditions = this.filterConfiguration.conditions;
         filterDto.logic = this.filterConfiguration.logicType === FilterLogicType.And ? FilterLogic.And : FilterLogic.Or;
         
-        this._emailCampaignService.testFilter(this.eventId, filterDto)
+        (this._emailCampaignService as any).testFilter(this.eventId, filterDto)
             .subscribe(
                 (result) => {
                     this.testing = false;

@@ -69,11 +69,19 @@ export class ProductsDropdownComponent extends FormFieldComponent implements Con
                 let product = this.renderedForm.product(productId);
 
                 this.onChange(new ProductSaleEditDto({
+                    id: '',
                     productId: productId,
                     saleName: selectedChild.name(),
                     quantity: this.quantity.value || 1,
                     salesPrice: product.currentPrice,
-                    discountAmount: product.discountAmount
+                    discountAmount: product.discountAmount,
+                    productType: 0, // EnumProductType.Package
+                    productTags: undefined,
+                    productSaleId: undefined,
+                    serviceFeePercentage: 0,
+                    serviceFee: 0,
+                    taxationFeePercentage: 0,
+                    hasReceipt: false
                 }));
             } else {
                 this.onChange(null);

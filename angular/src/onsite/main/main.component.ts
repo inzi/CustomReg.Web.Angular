@@ -213,7 +213,7 @@ export class OnsiteMainComponent extends AppComponentBase implements OnInit, Aft
         this.loading = true;
         let _selectedPrinter = this.selectedPrinter;
         this._registrantAppService
-            .selfCheckinByEmail(this.eventId, this.selectedPrinter, emailAddress)
+            .selfCheckinByEmail(this.eventId, emailAddress, this.selectedPrinter)
             .pipe(finalize(() => (this.loading = false)))
             .subscribe((errorMessage) => {
                 this.processCheckin(errorMessage);

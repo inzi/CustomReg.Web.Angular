@@ -8,6 +8,7 @@ import { WjFlexGridFilter } from '@grapecity/wijmo.angular2.grid.filter';
 import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 import * as wjCore from '@grapecity/wijmo';
 import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 
 @Component({
@@ -118,8 +119,8 @@ export class EntranceReportComponent extends AppComponentBase implements OnInit,
         this.loading = true;
         const formValue = this.form.value;
 
-        const start = formValue.start ? moment(formValue.start) : null;
-        const end = formValue.end ? moment(formValue.end) : null;
+        const start = formValue.start ? DateTime.fromJSDate(moment(formValue.start).toDate()) : undefined;
+        const end = formValue.end ? DateTime.fromJSDate(moment(formValue.end).toDate()) : undefined;
 
         // Clear any existing filters before fetching new data
         if (this.filter) {

@@ -44,11 +44,19 @@ export class AddProductsModalComponent extends AppComponentBase {
     packageSelected() {
         let packageMatched = this.packages.find(x => x.id === this.packageSale.productId);
         this.packageSale = new ProductSaleEditDto({
+            id: '',
             productId: this.packageSale.productId,
             saleName: undefined,
             quantity: 1,
             salesPrice: packageMatched.currentPrice,
-            discountAmount: 0
+            discountAmount: 0,
+            productType: 2, // EnumProductType.Package
+            productTags: undefined,
+            productSaleId: undefined,
+            serviceFeePercentage: 0,
+            serviceFee: 0,
+            taxationFeePercentage: 0,
+            hasReceipt: false
         });
     }
 
@@ -64,11 +72,19 @@ export class AddProductsModalComponent extends AppComponentBase {
         } else {
             let selectionMatched = this.selections.find(x => x.id === id);
             this.selectionSales.push(new ProductSaleEditDto({
+                id: '',
                 productId: id,
                 saleName: undefined,
                 quantity: 1,
                 salesPrice: selectionMatched.currentPrice,
-                discountAmount: 0
+                discountAmount: 0,
+                productType: 1, // EnumProductType.Selection
+                productTags: undefined,
+                productSaleId: undefined,
+                serviceFeePercentage: 0,
+                serviceFee: 0,
+                taxationFeePercentage: 0,
+                hasReceipt: false
             }));
         }
     }

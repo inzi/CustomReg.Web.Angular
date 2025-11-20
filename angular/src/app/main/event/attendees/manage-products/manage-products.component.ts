@@ -52,7 +52,7 @@ export class ManageProductsComponent extends AppComponentBase implements OnChang
             '','',
             isConfirmed => {
                 if (isConfirmed) {
-                    this._registrantService.deleteProductSale(this.registrant.id, packageId || '', selectionId || '')
+                    this._registrantService.deleteProductSale(this.registrant.id, packageId || '', selectionId || '', undefined)
                         .subscribe(() => {
                             _.remove(this.registrant.salesLedger.productSales, sale => (sale.package && sale.package.id === packageId) || (sale.selection && sale.selection.id === selectionId));
                             this.salesChanged.emit(null);

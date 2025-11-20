@@ -68,7 +68,8 @@ export class EditDemographicsDropdownComponent implements ControlValueAccessor, 
                     demographicItemAnswer: new DemographicItemAnswer({
                         prompt: this.demographicItem.prompt,
                         value: this.showOtherTextbox ? this.otherAnswer.value : this.demographicAnswer.value,
-                        isOther: this.selectedChild.isOther || false
+                        isOther: this.selectedChild.isOther || false,
+                        metadata: undefined
                     })
                 }));
             } else {

@@ -12,6 +12,7 @@ import {
 import { TimezoneModalComponent } from '@app/main/event/shared/timezone-modal/timezone-modal.component';
 import { finalize } from 'rxjs/operators';
 import * as moment from 'moment-timezone';
+import { DateTime } from 'luxon';
 import { v4 as uuidv4 } from 'uuid';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 
@@ -105,20 +106,27 @@ export class ShowHoursComponent extends AppComponentBase implements OnInit, Afte
         });
     }
 
+    formatDateTimeForInput(dateTime: DateTime): string {
+        if (!dateTime || !dateTime.isValid) {
+            return '';
+        }
+        return dateTime.toFormat('yyyy-MM-dd\'T\'HH:mm');
+    }
+
     startDateTimeChanged(event) {
-        this.hourEntryBeingEdited.startDateTime = moment(event);
+        this.hourEntryBeingEdited.startDateTime = DateTime.fromJSDate(moment(event).toDate());
     }
 
     endDateTimeChanged(event) {
-        this.hourEntryBeingEdited.endDateTime = moment(event);
+        this.hourEntryBeingEdited.endDateTime = DateTime.fromJSDate(moment(event).toDate());
     }
 
     createShowHourEntry() {
         this.hourEntryBeingEdited = new ShowAppShowHourEntryDto();
         this.hourEntryBeingEdited.id = uuidv4();
         const now = moment().utc().tz(this.eventTimezoneIANA);
-        this.hourEntryBeingEdited.startDateTime = now;
-        this.hourEntryBeingEdited.endDateTime = now;
+        this.hourEntryBeingEdited.startDateTime = DateTime.fromJSDate(now.toDate());
+        this.hourEntryBeingEdited.endDateTime = DateTime.fromJSDate(now.toDate());
     }
 
     editShowHourEntry(hours: ShowAppShowHourEntryDto) {
@@ -172,11 +180,13 @@ export class ShowHoursComponent extends AppComponentBase implements OnInit, Afte
     saveHourEntry(hours: ShowAppShowHourEntryDto) {
         // Convert timezone before saving
         const entryToSave = ShowAppShowHourEntryDto.fromJS(hours.toJSON());
-        entryToSave.startDateTime = moment(hours.startDateTime).utc().tz(this.eventTimezoneIANA);
-        entryToSave.endDateTime = moment(hours.endDateTime).utc().tz(this.eventTimezoneIANA);
+        const startMoment = moment(hours.startDateTime.toString()).utc().tz(this.eventTimezoneIANA);
+        const endMoment = moment(hours.endDateTime.toString()).utc().tz(this.eventTimezoneIANA);
+        entryToSave.startDateTime = DateTime.fromJSDate(startMoment.toDate());
+        entryToSave.endDateTime = DateTime.fromJSDate(endMoment.toDate());
         
-        console.log('Start DateTime with timezone:', entryToSave.startDateTime.format('LLL'));
-        console.log('End DateTime with timezone:', entryToSave.endDateTime.format('LLL'));
+        console.log('Start DateTime with timezone:', entryToSave.startDateTime.toFormat('LLL'));
+        console.log('End DateTime with timezone:', entryToSave.endDateTime.toFormat('LLL'));
         
         this.hourEntryBeingEdited = null;
         

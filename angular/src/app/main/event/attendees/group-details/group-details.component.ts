@@ -1,6 +1,7 @@
 import { Component, OnInit, Injector, Input, OnChanges, EventEmitter, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { GroupRegistrationServiceProxy, GroupRegistrationDto, JournalEntryListDto, JournalEntryEditDto, GroupRegistrationEditDto, PaymentStatus, NameValueDto, FindRegistrantsInput, CommonLookupServiceProxy, RegistrantListDto } from '@shared/service-proxies/service-proxies';
+import { DateTime } from 'luxon';
 
 import { CommonLookupModalComponent } from '@app/shared/common/lookup/common-lookup-modal.component';
 
@@ -35,7 +36,7 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
   defaultGroup: GroupRegistrationDto = new GroupRegistrationDto({
     eventId: this.event.id,
     id: uuidv4(),
-    creationTime: undefined,
+    creationTime: DateTime.now(),
     lastModificationTime: undefined,
     groupName: '',
     emailAddress: '',
@@ -48,7 +49,8 @@ export class GroupDetailsComponent extends AppComponentBase implements OnChanges
     allocations: [],
     entries: [],
     emailLogs: [],
-    groupInviteUrl: null
+    groupInviteUrl: undefined,
+    groupPaymentUrl: undefined
   })
 
   constructor(

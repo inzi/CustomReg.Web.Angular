@@ -47,7 +47,10 @@ export class BasicDetailsComponent extends AppComponentBase implements OnChanges
   savePhoto(id: string) {
     this.saving = true;
     let editDto = new PutAttendeePortalRegistrantDto({
-      photoId: id
+      photoId: id,
+      emailAddress: undefined,
+      firstName: undefined,
+      lastName: undefined
     });
     this._registrantAppService.putAttendeePortalRegistrant(this.id, editDto)
       .pipe(finalize(() => this.saving = false))

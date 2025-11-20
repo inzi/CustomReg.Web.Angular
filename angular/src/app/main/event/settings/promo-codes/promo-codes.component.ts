@@ -8,6 +8,7 @@ import { DataMap } from '@grapecity/wijmo.grid';
 import { FlexGridXlsxConverter } from '@grapecity/wijmo.grid.xlsx';
 
 import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import * as _ from 'lodash';
 import { finalize, tap } from 'rxjs/operators';
 
@@ -148,7 +149,7 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
                         uses: item.uses,
                         maximumUses: item.maximumUses || '',
                         active: item.isActive,
-                        expires: item.activeUntil ? item.activeUntil.toDate() : '',
+                        expires: item.activeUntil ? item.activeUntil.toJSDate() : '',
                         applyBasedOnEmailDomain: item.applyBasedOnEmailDomain,
                         emailDomains: item.emailDomains,
                     };
@@ -219,7 +220,7 @@ export class PromoCodesComponent extends AppComponentBase implements OnInit {
                 description: row.description,
                 maximumUses: row.maximumUses,
                 isActive: row.active,
-                activeUntil: row.expires ? moment(row.expires) : null,
+                activeUntil: row.expires ? DateTime.fromJSDate(moment(row.expires).toDate()) : null,
                 applyBasedOnEmailDomain: row.applyBasedOnEmailDomain,
                 emailDomains: row.emailDomains,
                 packageDiscounts: packageDiscounts,

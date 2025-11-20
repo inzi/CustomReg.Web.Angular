@@ -65,7 +65,8 @@ export class EditDemographicCheckboxComponent implements ControlValueAccessor, O
                     demographicItemAnswer: new DemographicItemAnswer({
                         prompt: this.demographicItemOption.value,
                         value: this.showOtherTextbox ? this.otherAnswer.value : this.demographicItemOption.value,
-                        isOther: this.demographicItemOption.isOther || false
+                        isOther: this.demographicItemOption.isOther || false,
+                        metadata: undefined
                     })
                 }));
             } else {

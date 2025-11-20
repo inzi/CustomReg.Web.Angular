@@ -519,16 +519,16 @@
                                             <div class="form-group">
                                                 <label>Start Time</label>
                                                 <input type="time" class="form-control"
-                                                    [ngModel]="editingGrant.start ? editingGrant.start.format('HH:mm') : ''"
-                                                    (ngModelChange)="editingGrant.start = moment(editingGrant.start).hours(+$event.split(':')[0]).minutes(+$event.split(':')[1])">
+                                                    [ngModel]="formatTimeForInput(editingGrant.start)"
+                                                    (ngModelChange)="updateGrantStartTime($event)">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label>End Time</label>
                                                 <input type="time" class="form-control"
-                                                    [ngModel]="editingGrant.end ? editingGrant.end.format('HH:mm') : ''"
-                                                    (ngModelChange)="editingGrant.end = moment(editingGrant.end).hours(+$event.split(':')[0]).minutes(+$event.split(':')[1])">
+                                                    [ngModel]="formatTimeForInput(editingGrant.end)"
+                                                    (ngModelChange)="updateGrantEndTime($event)">
                                             </div>
                                         </div>
                                     </div>
@@ -654,16 +654,16 @@
                                             <div class="form-group">
                                                 <label>Start Time</label>
                                                 <input type="time" class="form-control"
-                                                    [ngModel]="editingDeny.start ? editingDeny.start.format('HH:mm') : ''"
-                                                    (ngModelChange)="editingDeny.start = moment(editingDeny.start).hours(+$event.split(':')[0]).minutes(+$event.split(':')[1])">
+                                                    [ngModel]="formatTimeForInput(editingDeny.start)"
+                                                    (ngModelChange)="updateDenyStartTime($event)">
                                             </div>
                                         </div>
                                         <div class="col-md-6">
                                             <div class="form-group">
                                                 <label>End Time</label>
                                                 <input type="time" class="form-control"
-                                                    [ngModel]="editingDeny.end ? editingDeny.end.format('HH:mm') : ''"
-                                                    (ngModelChange)="editingDeny.end = moment(editingDeny.end).hours(+$event.split(':')[0]).minutes(+$event.split(':')[1])">
+                                                    [ngModel]="formatTimeForInput(editingDeny.end)"
+                                                    (ngModelChange)="updateDenyEndTime($event)">
                                             </div>
                                         </div>
                                     </div>

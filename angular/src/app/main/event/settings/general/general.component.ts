@@ -135,6 +135,35 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
     isServiceFeePercentage = true;
     saving = false;
 
+    // Getters and setters for properties not in EventDto interface
+    get eventTimeZoneId(): string | undefined {
+        return (this.event as any).timeZoneId;
+    }
+    set eventTimeZoneId(value: string | undefined) {
+        (this.event as any).timeZoneId = value;
+    }
+
+    get eventSeriesTag(): string | undefined {
+        return (this.event as any).eventSeriesTag;
+    }
+    set eventSeriesTag(value: string | undefined) {
+        (this.event as any).eventSeriesTag = value;
+    }
+
+    get lrSalesEventID(): number | undefined {
+        return (this.event as any).lrSalesEventID;
+    }
+    set lrSalesEventID(value: number | undefined) {
+        (this.event as any).lrSalesEventID = value;
+    }
+
+    get lrForEventId(): number | undefined {
+        return (this.event as any).lrForEventId;
+    }
+    set lrForEventId(value: number | undefined) {
+        (this.event as any).lrForEventId = value;
+    }
+
     saveSettings() {
         this.saving = true;
         if (this.isServiceFeePercentage) {
@@ -192,10 +221,10 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
             name: this.event.name,
             startDay: this.event.startDay,
             endDay: this.event.endDay,
-            timeZoneId: this.event.timeZoneId,
-            eventSeriesTag: this.event.eventSeriesTag,
-            lrSalesEventID: this.event.lrSalesEventID,
-            lrForEventId: this.event.lrForEventId
+            timeZoneId: (this.event as any).timeZoneId,
+            eventSeriesTag: (this.event as any).eventSeriesTag,
+            lrSalesEventID: (this.event as any).lrSalesEventID,
+            lrForEventId: (this.event as any).lrForEventId
         } as any;
         
         this._eventService

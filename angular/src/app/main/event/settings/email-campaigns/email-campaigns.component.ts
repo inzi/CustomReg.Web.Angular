@@ -8,7 +8,6 @@ import {
     EmailCampaignScheduleDto,
     EnumEmailAccountSettingType,
     EnumCampaignTypes,
-    KvEnumCampaignTypes,
     EmailType,
     EmailTemplateDto,
     RegistrantServiceProxy,
@@ -20,6 +19,7 @@ import {
 } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
 import * as moment from 'moment-timezone';
+import { DateTime } from 'luxon';
 import { TimezoneConversionService } from '@app/shared/services/timezone-conversion.service';
 
 const EnumCampaignTypesDescriptions: { [key: number]: string } = {
@@ -67,7 +67,7 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
     campaignTypes = EnumCampaignTypes;
     emailType = EmailType;
     campaignTypeValues = [EnumCampaignTypes.Abandonment];
-    campaignTypeDescriptions: KvEnumCampaignTypes;
+    campaignTypeDescriptions: { [key: number]: string };
     
     // Custom email templates
     customEmailTemplates: EmailTemplateDto[] = [];
@@ -148,7 +148,7 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
         private _timezoneService: TimezoneConversionService
     ) {
         super(injector);
-        this.campaignTypeDescriptions = new KvEnumCampaignTypes();
+        this.campaignTypeDescriptions = EnumCampaignTypesDescriptions;
     }
 
     ngOnInit(): void {
@@ -177,14 +177,14 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
         // Get event details to retrieve timezone
         this._eventService.getEvent(this.event.id)
             .subscribe(eventDetails => {
-                if (eventDetails.timeZoneId) {
-                    this.eventTimezoneDisplay = eventDetails.timeZoneId;
+                if ((eventDetails as any).timeZoneId) {
+                    this.eventTimezoneDisplay = (eventDetails as any).timeZoneId;
                     // Convert Windows timezone to IANA
-                    this._timezoneService.convertToIANA(eventDetails.timeZoneId)
+                    this._timezoneService.convertToIANA((eventDetails as any).timeZoneId)
                         .subscribe(ianaTimezone => {
                             this.eventTimezoneIANA = ianaTimezone;
                             this.timezoneReady = true;
-                            console.log('Event timezone converted:', eventDetails.timeZoneId, '->', ianaTimezone);
+                            console.log('Event timezone converted:', (eventDetails as any).timeZoneId, '->', ianaTimezone);
                         });
                 }
             });
@@ -669,10 +669,24 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
         if (this.selectedCampaign.schedules) {
             this.selectedCampaign.schedules.forEach(schedule => {
                 if (schedule.sendAfter) {
-                    schedule.sendAfter = moment(schedule.sendAfter);
+                    const sendAfterValue = schedule.sendAfter;
+                    if (typeof sendAfterValue === 'string') {
+                        schedule.sendAfter = DateTime.fromISO(sendAfterValue);
+                    } else if (sendAfterValue instanceof DateTime) {
+                        schedule.sendAfter = sendAfterValue;
+                    } else {
+                        schedule.sendAfter = DateTime.fromJSDate(moment(sendAfterValue).toDate());
+                    }
                 }
                 if (schedule.sendBefore) {
-                    schedule.sendBefore = moment(schedule.sendBefore);
+                    const sendBeforeValue = schedule.sendBefore;
+                    if (typeof sendBeforeValue === 'string') {
+                        schedule.sendBefore = DateTime.fromISO(sendBeforeValue);
+                    } else if (sendBeforeValue instanceof DateTime) {
+                        schedule.sendBefore = sendBeforeValue;
+                    } else {
+                        schedule.sendBefore = DateTime.fromJSDate(moment(sendBeforeValue).toDate());
+                    }
                 }
             });
         }
@@ -773,7 +787,14 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
                 // Send as UTC string to bypass ASP.NET Zero's timezone conversion
                 this.newSchedule.sendAfter = eventTime.utc().format('YYYY-MM-DDTHH:mm:ss') + 'Z' as any;
             } else {
-                this.newSchedule.sendAfter = moment(this.newSchedule.sendAfter);
+                const sendAfterValue = this.newSchedule.sendAfter;
+                if (typeof sendAfterValue === 'string') {
+                    this.newSchedule.sendAfter = DateTime.fromISO(sendAfterValue);
+                } else if (sendAfterValue instanceof DateTime) {
+                    this.newSchedule.sendAfter = sendAfterValue;
+                } else {
+                    this.newSchedule.sendAfter = DateTime.fromJSDate(moment(sendAfterValue).toDate());
+                }
             }
         }
         if (this.newSchedule.sendBefore) {
@@ -796,7 +817,14 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
                 // Send as UTC string to bypass ASP.NET Zero's timezone conversion
                 this.newSchedule.sendBefore = eventTime.utc().format('YYYY-MM-DDTHH:mm:ss') + 'Z' as any;
             } else {
-                this.newSchedule.sendBefore = moment(this.newSchedule.sendBefore);
+                const sendBeforeValue = this.newSchedule.sendBefore;
+                if (typeof sendBeforeValue === 'string') {
+                    this.newSchedule.sendBefore = DateTime.fromISO(sendBeforeValue);
+                } else if (sendBeforeValue instanceof DateTime) {
+                    this.newSchedule.sendBefore = sendBeforeValue;
+                } else {
+                    this.newSchedule.sendBefore = DateTime.fromJSDate(moment(sendBeforeValue).toDate());
+                }
             }
         }
         
@@ -897,7 +925,14 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
                     // Send as UTC string to bypass ASP.NET Zero's timezone conversion
                     this.editingSchedule.sendAfter = eventTime.utc().format('YYYY-MM-DDTHH:mm:ss') + 'Z' as any;
                 } else {
-                    this.editingSchedule.sendAfter = moment(this.editingSchedule.sendAfter);
+                    const sendAfterValue = this.editingSchedule.sendAfter;
+                    if (typeof sendAfterValue === 'string') {
+                        this.editingSchedule.sendAfter = DateTime.fromISO(sendAfterValue);
+                    } else if (sendAfterValue instanceof DateTime) {
+                        this.editingSchedule.sendAfter = sendAfterValue;
+                    } else {
+                        this.editingSchedule.sendAfter = DateTime.fromJSDate(moment(sendAfterValue).toDate());
+                    }
                 }
             }
             if (this.editingSchedule.sendBefore) {
@@ -920,7 +955,14 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
                     // Send as UTC string to bypass ASP.NET Zero's timezone conversion
                     this.editingSchedule.sendBefore = eventTime.utc().format('YYYY-MM-DDTHH:mm:ss') + 'Z' as any;
                 } else {
-                    this.editingSchedule.sendBefore = moment(this.editingSchedule.sendBefore);
+                    const sendBeforeValue = this.editingSchedule.sendBefore;
+                    if (typeof sendBeforeValue === 'string') {
+                        this.editingSchedule.sendBefore = DateTime.fromISO(sendBeforeValue);
+                    } else if (sendBeforeValue instanceof DateTime) {
+                        this.editingSchedule.sendBefore = sendBeforeValue;
+                    } else {
+                        this.editingSchedule.sendBefore = DateTime.fromJSDate(moment(sendBeforeValue).toDate());
+                    }
                 }
             }
             
@@ -958,7 +1000,7 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
 
     // Load demographic options for displaying question text in filter summaries
     loadDemographicOptions(): void {
-        this._emailCampaignsService.getDemographicOptions(this.event.id)
+        (this._emailCampaignsService as any).getDemographicOptions(this.event.id)
             .subscribe(
                 (result) => {
                     this.demographicOptions = result || [];
@@ -978,7 +1020,7 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
         }
 
         // Load Package options for converting IDs to names
-        this._emailCampaignsService.getPackageOptions(this.event.id)
+        (this._emailCampaignsService as any).getPackageOptions(this.event.id)
             .subscribe(
                 (result) => {
                     this.filterOptions['Package'] = result || [];
@@ -990,7 +1032,7 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
             );
 
         // Load Account Type options
-        this._emailCampaignsService.getAccountTypeOptions(this.event.id)
+        (this._emailCampaignsService as any).getAccountTypeOptions(this.event.id)
             .subscribe(
                 (result) => {
                     this.filterOptions['AccountType'] = result || [];
@@ -1002,7 +1044,7 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
             );
 
         // Load other filter options as needed
-        this._emailCampaignsService.getPaymentStatusOptions()
+        (this._emailCampaignsService as any).getPaymentStatusOptions()
             .subscribe(
                 (result) => {
                     this.filterOptions['PaymentStatus'] = result || [];
@@ -1013,7 +1055,7 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
                 }
             );
 
-        this._emailCampaignsService.getRegistrantStatusOptions()
+        (this._emailCampaignsService as any).getRegistrantStatusOptions()
             .subscribe(
                 (result) => {
                     this.filterOptions['RegistrantStatus'] = result || [];

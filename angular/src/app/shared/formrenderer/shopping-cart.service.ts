@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { RegistrantCreateDto, ProductSaleEditDto, FormSubmissionDto, RegistrantOtherFieldDto, PhoneNumberEditDto, AddressEditDto, DemographicItemAnswerInRegistrantDto, DemographicItemAnswer } from '@shared/service-proxies/service-proxies';
+import { RegistrantCreateDto, ProductSaleEditDto, FormSubmissionDto, RegistrantOtherFieldDto, PhoneNumberEditDto, AddressEditDto, DemographicItemAnswerInRegistrantDto, DemographicItemAnswer, PaymentInformationDto } from '@shared/service-proxies/service-proxies';
 import { RenderedForm } from './rendered-form';
 import { IFormField } from '@app/shared/formrenderer/controls/IFormField';
 
@@ -202,9 +202,15 @@ export class ShoppingCartService {
                     registrant.otherFields;
                 return registrant;
             }),
-            paymentInformation: null,
-            exhibitingCompanyId: null,
-            groupReceiptEmailAddress: null
+            registrantId: undefined,
+            paymentInformation: new PaymentInformationDto({ 
+                paymentMethod: 0, 
+                paymentAmount: 0,
+                payment_method_token: undefined,
+                purchaseOrderNumber: undefined
+            }),
+            exhibitingCompanyId: undefined,
+            groupReceiptEmailAddress: undefined
         });
     }
 

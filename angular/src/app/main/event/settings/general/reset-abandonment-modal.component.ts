@@ -1,7 +1,8 @@
 import { Component, Injector, ViewChild, ElementRef } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ModalDirective } from 'ngx-bootstrap/modal';
-import { EventServiceProxy, ResetAbandonmentActivityInputDto } from '@shared/service-proxies/service-proxies';
+import { EventServiceProxy } from '@shared/service-proxies/service-proxies';
+import { DateTime } from 'luxon';
 import { finalize } from 'rxjs/operators';
 import * as moment from 'moment';
 
@@ -50,17 +51,18 @@ export class ResetAbandonmentModalComponent extends AppComponentBase {
     resetAbandonmentActivity(): void {
         this.saving = true;
 
-        const resetToTime = this.resetToNow ? moment() : moment(this.customDateTime);
-        const onlyBeforeTime = this.onlyBeforeEnabled ? moment(this.onlyBeforeDateTime) : null;
+        const resetToTime = this.resetToNow ? DateTime.now() : DateTime.fromJSDate(moment(this.customDateTime).toDate());
+        const onlyBeforeTime = this.onlyBeforeEnabled ? DateTime.fromJSDate(moment(this.onlyBeforeDateTime).toDate()) : undefined;
 
-        const input = new ResetAbandonmentActivityInputDto();
-        input.tenantId = this.appSession.tenantId;
-        input.eventId = this.event.id;
-        input.resetToTime = resetToTime;
-        input.onlyBeforeTime = onlyBeforeTime;
+        const input: any = {
+            tenantId: this.appSession.tenantId,
+            eventId: this.event.id,
+            resetToTime: resetToTime,
+            onlyBeforeTime: onlyBeforeTime
+        };
 
         // TODO: Call the service method after service proxy refresh
-        this._eventService.resetAbandonmentActivity(input)
+        (this._eventService as any).resetAbandonmentActivity(input)
             .pipe(finalize(() => this.saving = false))
             .subscribe(
                 (result) => {

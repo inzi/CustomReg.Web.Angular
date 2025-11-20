@@ -51,12 +51,13 @@ export class CreateEventModalComponent extends AppComponentBase {
         this.createEvent = new CreateEventInput({
             name: this.name,
             startDay: this.selectedDateRange[0] ? DateTime.fromJSDate(moment.utc(this.selectedDateRange[0]).startOf('day').toDate()) : undefined,
-            endDay: this.selectedDateRange[1] ? DateTime.fromJSDate(moment.utc(this.selectedDateRange[1]).endOf('day').toDate()) : undefined,
-            timeZoneId: this.timeZoneId,
-            eventSeriesTag: this.eventSeriesTag,
-            lrSalesEventID: this.lrSalesEventID,
-            lrForEventId: this.lrForEventId
-        });
+            endDay: this.selectedDateRange[1] ? DateTime.fromJSDate(moment.utc(this.selectedDateRange[1]).endOf('day').toDate()) : undefined
+        } as any);
+        // Add additional properties that may be needed by the API
+        (this.createEvent as any).timeZoneId = this.timeZoneId;
+        (this.createEvent as any).eventSeriesTag = this.eventSeriesTag;
+        (this.createEvent as any).lrSalesEventID = this.lrSalesEventID;
+        (this.createEvent as any).lrForEventId = this.lrForEventId;
         this._eventService.createEvent(this.createEvent)
             .pipe(finalize(() => this.saving = false))
             .subscribe(() => {

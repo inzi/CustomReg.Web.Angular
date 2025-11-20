@@ -4,6 +4,7 @@ import { SmsCampaignsServiceProxy, SmsActivityReportDto, SmsDailyActivityDto, Sm
 import { FormGroup, FormBuilder, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
 import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 
 @Component({
@@ -189,8 +190,8 @@ export class SmsActivityReportComponent extends AppComponentBase implements OnIn
 
         this._smsCampaignsService.getSmsActivityReport(
             this.event.id,
-            moment(startDate),
-            moment(endDate)
+            DateTime.fromJSDate(moment(startDate).toDate()),
+            DateTime.fromJSDate(moment(endDate).toDate())
         )
         .pipe(
             finalize(() => {
@@ -230,8 +231,8 @@ export class SmsActivityReportComponent extends AppComponentBase implements OnIn
         const utcDateTime = moment.utc(dateValue).hour(utcHour).minute(0).second(0);
 
         // Convert to event timezone if available
-        if (this.event && this.event.timeZoneId) {
-            const eventTimeZone = this.event.timeZoneId;
+        if (this.event && (this.event as any).timeZoneId) {
+            const eventTimeZone = (this.event as any).timeZoneId;
             // Use moment-timezone to convert
             const localTime = utcDateTime.clone().tz(eventTimeZone);
             return localTime.format('h:mm A');

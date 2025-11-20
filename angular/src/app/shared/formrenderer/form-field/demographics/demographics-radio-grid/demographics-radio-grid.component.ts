@@ -70,7 +70,8 @@ export class DemographicsRadioGridComponent extends FormFieldComponent implement
                     demographicItemAnswer: new DemographicItemAnswer({
                         prompt: this.field.name(),
                         value: this.showOtherTextbox ? this.otherAnswer.value : this.demographicAnswer.value,
-                        isOther: this.selectedChild.description.isOther || false
+                        isOther: this.selectedChild.description.isOther || false,
+                        metadata: undefined
                     })
                 }));
             } else {

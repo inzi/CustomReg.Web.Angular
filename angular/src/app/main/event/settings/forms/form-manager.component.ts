@@ -105,7 +105,8 @@ export class FormManagerComponent extends AppComponentBase implements OnInit {
             description: this.modelToSave.description,
             isActive: this.modelToSave.isActive,
             activeUntil: this.modelToSave.activeUntil ? DateTime.fromJSDate(this.modelToSave.activeUntil) : undefined,
-            inactiveHtmlContent: this.modelToSave.inactiveHtmlContent
+            inactiveHtmlContent: this.modelToSave.inactiveHtmlContent,
+            formSettings: undefined
         });
 
         this._eventService.putFormDetails(this.event.id, this.editingDetailsFor.id, dto)

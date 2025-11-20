@@ -4,6 +4,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { ZoneDefinitionDto, ZoneDto, GrantDto, DenyDto, ZoneServiceProxy, ProductDisplayDto, ProductListDto, EnumZoneType } from '@shared/service-proxies/service-proxies';
 import * as moment from 'moment';
+import { DateTime } from 'luxon';
 import { v4 as uuidv4 } from 'uuid';
 
 @Component({
@@ -493,15 +494,50 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
         this.refreshAvailableLists();
     }
 
+    formatTimeForInput(dateTime: DateTime): string {
+        if (!dateTime || !dateTime.isValid) {
+            return '';
+        }
+        return dateTime.toFormat('HH:mm');
+    }
+
+    updateGrantStartTime(timeString: string): void {
+        if (this.editingGrant.start) {
+            const [hours, minutes] = timeString.split(':').map(Number);
+            this.editingGrant.start = this.editingGrant.start.set({ hour: hours, minute: minutes });
+        }
+    }
+
+    updateGrantEndTime(timeString: string): void {
+        if (this.editingGrant.end) {
+            const [hours, minutes] = timeString.split(':').map(Number);
+            this.editingGrant.end = this.editingGrant.end.set({ hour: hours, minute: minutes });
+        }
+    }
+
+    updateDenyStartTime(timeString: string): void {
+        if (this.editingDeny.start) {
+            const [hours, minutes] = timeString.split(':').map(Number);
+            this.editingDeny.start = this.editingDeny.start.set({ hour: hours, minute: minutes });
+        }
+    }
+
+    updateDenyEndTime(timeString: string): void {
+        if (this.editingDeny.end) {
+            const [hours, minutes] = timeString.split(':').map(Number);
+            this.editingDeny.end = this.editingDeny.end.set({ hour: hours, minute: minutes });
+        }
+    }
+
     toggleGrantDates(enabled: boolean): void {
         if (enabled) {
-            const now = moment();
+            const now = DateTime.fromJSDate(moment().toDate());
             // Only set the time part
             this.editingGrant.start = now;
             this.editingGrant.end = now;
         } else {
-            this.editingGrant.start = null;
-            this.editingGrant.end = null;
+            this.editingGrant.start = undefined;
+            this.editingGrant.end = undefined;
         }
         this.grantDateEnabled = enabled;
     }
@@ -558,13 +594,13 @@ export class ZonesComponent extends AppComponentBase implements OnInit {
 
     toggleDenyDates(enabled: boolean): void {
         if (enabled) {
-            const now = moment();
+            const now = DateTime.fromJSDate(moment().toDate());
             // Only set the time part
             this.editingDeny.start = now;
             this.editingDeny.end = now;
         } else {
-            this.editingDeny.start = null;
-            this.editingDeny.end = null;
+            this.editingDeny.start = undefined;
+            this.editingDeny.end = undefined;
         }
         this.denyDateEnabled = enabled;
     }
