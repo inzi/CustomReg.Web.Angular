@@ -41844,6 +41844,7 @@ export class EventDto implements IEventDto {
     endDay!: DateTime | undefined;
     daysOut!: number | undefined;
     previousEvent_Id!: number | undefined;
+    timeZoneId!: string | undefined;
     settings!: EventSettings;
     demographicItems!: DemographicItemListDto[] | undefined;
     pricingPeriods!: PricingPeriodsListDto[] | undefined;
@@ -41882,6 +41883,7 @@ export class EventDto implements IEventDto {
             this.endDay = _data["endDay"] ? DateTime.fromISO(_data["endDay"].toString()) : <any>undefined;
             this.daysOut = _data["daysOut"];
             this.previousEvent_Id = _data["previousEvent_Id"];
+            this.timeZoneId = _data["timeZoneId"];
             this.settings = _data["settings"] ? EventSettings.fromJS(_data["settings"]) : <any>undefined;
             if (Array.isArray(_data["demographicItems"])) {
                 this.demographicItems = [] as any;
@@ -41952,6 +41954,7 @@ export class EventDto implements IEventDto {
         data["endDay"] = this.endDay ? this.endDay.toString() : <any>undefined;
         data["daysOut"] = this.daysOut;
         data["previousEvent_Id"] = this.previousEvent_Id;
+        data["timeZoneId"] = this.timeZoneId;
         data["settings"] = this.settings ? this.settings.toJSON() : <any>undefined;
         if (Array.isArray(this.demographicItems)) {
             data["demographicItems"] = [];
@@ -42007,6 +42010,7 @@ export interface IEventDto {
     endDay: DateTime | undefined;
     daysOut: number | undefined;
     previousEvent_Id: number | undefined;
+    timeZoneId: string | undefined;
     settings: EventSettings;
     demographicItems: DemographicItemListDto[] | undefined;
     pricingPeriods: PricingPeriodsListDto[] | undefined;
@@ -70639,6 +70643,7 @@ export class UpdateEventInput implements IUpdateEventInput {
     name!: string;
     startDay!: DateTime | undefined;
     endDay!: DateTime | undefined;
+    timeZoneId!: string | undefined;
     id!: number;
 
     constructor(data?: IUpdateEventInput) {
@@ -70655,6 +70660,7 @@ export class UpdateEventInput implements IUpdateEventInput {
             this.name = _data["name"];
             this.startDay = _data["startDay"] ? DateTime.fromISO(_data["startDay"].toString()) : <any>undefined;
             this.endDay = _data["endDay"] ? DateTime.fromISO(_data["endDay"].toString()) : <any>undefined;
+            this.timeZoneId = _data["timeZoneId"];
             this.id = _data["id"];
         }
     }
@@ -70671,6 +70677,7 @@ export class UpdateEventInput implements IUpdateEventInput {
         data["name"] = this.name;
         data["startDay"] = this.startDay ? this.startDay.toString() : <any>undefined;
         data["endDay"] = this.endDay ? this.endDay.toString() : <any>undefined;
+        data["timeZoneId"] = this.timeZoneId;
         data["id"] = this.id;
         return data;
     }
@@ -70680,6 +70687,7 @@ export interface IUpdateEventInput {
     name: string;
     startDay: DateTime | undefined;
     endDay: DateTime | undefined;
+    timeZoneId: string | undefined;
     id: number;
 }
 

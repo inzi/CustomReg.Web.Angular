@@ -36,7 +36,13 @@ export class EditEventModalComponent extends AppComponentBase {
 
     show(event: EventListDto): void {
         this.active = true;
-        this.editEvent = new UpdateEventInput(event);
+        this.editEvent = new UpdateEventInput({
+            id: event.id,
+            name: event.name,
+            startDay: event.startDay,
+            endDay: event.endDay,
+            timeZoneId: undefined
+        });
         
         // Convert Luxon DateTime objects to JavaScript Date objects for the datepicker
         this.selectedDateRange = [
