@@ -41844,7 +41844,6 @@ export class EventDto implements IEventDto {
     endDay!: DateTime | undefined;
     daysOut!: number | undefined;
     previousEvent_Id!: number | undefined;
-    timeZoneId!: string | undefined;
     settings!: EventSettings;
     demographicItems!: DemographicItemListDto[] | undefined;
     pricingPeriods!: PricingPeriodsListDto[] | undefined;
@@ -41854,6 +41853,10 @@ export class EventDto implements IEventDto {
     products!: ProductDisplayDto[] | undefined;
     tickets!: TicketDto[] | undefined;
     forms!: FormListDto[] | undefined;
+    timeZoneId!: string | undefined;
+    eventSeriesTag!: string | undefined;
+    lrSalesEventID!: number | undefined;
+    lrForEventId!: number | undefined;
 
     constructor(data?: IEventDto) {
         if (data) {
@@ -41883,7 +41886,6 @@ export class EventDto implements IEventDto {
             this.endDay = _data["endDay"] ? DateTime.fromISO(_data["endDay"].toString()) : <any>undefined;
             this.daysOut = _data["daysOut"];
             this.previousEvent_Id = _data["previousEvent_Id"];
-            this.timeZoneId = _data["timeZoneId"];
             this.settings = _data["settings"] ? EventSettings.fromJS(_data["settings"]) : <any>undefined;
             if (Array.isArray(_data["demographicItems"])) {
                 this.demographicItems = [] as any;
@@ -41925,6 +41927,10 @@ export class EventDto implements IEventDto {
                 for (let item of _data["forms"])
                     this.forms!.push(FormListDto.fromJS(item));
             }
+            this.timeZoneId = _data["timeZoneId"];
+            this.eventSeriesTag = _data["eventSeriesTag"];
+            this.lrSalesEventID = _data["lrSalesEventID"];
+            this.lrForEventId = _data["lrForEventId"];
         }
     }
 
@@ -41954,7 +41960,6 @@ export class EventDto implements IEventDto {
         data["endDay"] = this.endDay ? this.endDay.toString() : <any>undefined;
         data["daysOut"] = this.daysOut;
         data["previousEvent_Id"] = this.previousEvent_Id;
-        data["timeZoneId"] = this.timeZoneId;
         data["settings"] = this.settings ? this.settings.toJSON() : <any>undefined;
         if (Array.isArray(this.demographicItems)) {
             data["demographicItems"] = [];
@@ -41996,6 +42001,10 @@ export class EventDto implements IEventDto {
             for (let item of this.forms)
                 data["forms"].push(item.toJSON());
         }
+        data["timeZoneId"] = this.timeZoneId;
+        data["eventSeriesTag"] = this.eventSeriesTag;
+        data["lrSalesEventID"] = this.lrSalesEventID;
+        data["lrForEventId"] = this.lrForEventId;
         return data;
     }
 }
@@ -42010,7 +42019,6 @@ export interface IEventDto {
     endDay: DateTime | undefined;
     daysOut: number | undefined;
     previousEvent_Id: number | undefined;
-    timeZoneId: string | undefined;
     settings: EventSettings;
     demographicItems: DemographicItemListDto[] | undefined;
     pricingPeriods: PricingPeriodsListDto[] | undefined;
@@ -42020,6 +42028,10 @@ export interface IEventDto {
     products: ProductDisplayDto[] | undefined;
     tickets: TicketDto[] | undefined;
     forms: FormListDto[] | undefined;
+    timeZoneId: string | undefined;
+    eventSeriesTag: string | undefined;
+    lrSalesEventID: number | undefined;
+    lrForEventId: number | undefined;
 }
 
 export class EventExhibitorPortalSettings implements IEventExhibitorPortalSettings {
