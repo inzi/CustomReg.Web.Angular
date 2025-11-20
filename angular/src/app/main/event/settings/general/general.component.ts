@@ -1,11 +1,14 @@
-import { AfterViewInit, Component, ElementRef, Injector, OnInit, QueryList, ViewChildren, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Injector, OnInit, QueryList, ViewChildren, ViewChild, OnDestroy } from '@angular/core';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { EventServiceProxy } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ActivatedRoute, Router } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { AppConsts } from '@shared/AppConsts';
 
 import { finalize } from 'rxjs/operators';
 import { ResetAbandonmentModalComponent } from './reset-abandonment-modal.component';
+import { Subscription } from 'rxjs';
 
 @Component({
     selector: 'general-settings',
@@ -14,8 +17,9 @@ import { ResetAbandonmentModalComponent } from './reset-abandonment-modal.compon
     animations: [appModuleAnimation()],
     // ,providers: [Router]
 })
-export class GeneralSettingsComponent extends AppComponentBase implements OnInit, AfterViewInit {
+export class GeneralSettingsComponent extends AppComponentBase implements OnInit, AfterViewInit, OnDestroy {
     @ViewChild('resetAbandonmentModal', { static: false }) resetAbandonmentModal: ResetAbandonmentModalComponent;
+    private eventSubscription: Subscription;
 
     // make the panels collapsable
     ngAfterViewInit() {
@@ -52,7 +56,8 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
         injector: Injector,
         private _eventService: EventServiceProxy,
         private _router: Router,
-        private el: ElementRef
+        private el: ElementRef,
+        private _http: HttpClient
     ) {
         super(injector);
     }
@@ -131,6 +136,57 @@ export class GeneralSettingsComponent extends AppComponentBase implements OnInit
         if (this.event.settings.enableServiceFee && this.event.settings.serviceFee > 0) {
             this.isServiceFeePercentage = false;
         }
+
+        // Ensure timeZoneId is loaded from the API response
+        // Since timeZoneId is not in the EventDto interface, we need to fetch it explicitly
+        this.loadEventTimezone();
+
+        // Subscribe to event changes to reload timeZoneId when event is refreshed
+        this.eventSubscription = this.eventDataService.$eventChanged.subscribe(event => {
+            if (event && event.id) {
+                this.loadEventTimezone();
+            }
+        });
+    }
+
+    ngOnDestroy(): void {
+        if (this.eventSubscription) {
+            this.eventSubscription.unsubscribe();
+        }
+    }
+
+    loadEventTimezone(): void {
+        // Get event details to retrieve timeZoneId which may not be in the EventDto interface
+        if (!this.event || !this.event.id) {
+            return;
+        }
+        
+        // Get the base URL from AppConsts to make a raw HTTP call
+        // This allows us to get the raw JSON response before it's deserialized by EventDto.fromJS
+        const baseUrl = AppConsts.remoteServiceBaseUrl || (this._eventService as any).baseUrl || '';
+        const url = `${baseUrl}/api/services/app/Event/GetEvent?id=${this.event.id}`;
+        
+        // Make a raw HTTP GET request to get the JSON response directly
+        this._http.get<any>(url, {
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).subscribe(
+            (rawResponse: any) => {
+                // ABP framework typically wraps responses in a 'result' property
+                // Try both result.timeZoneId and direct timeZoneId
+                const timeZoneIdFromApi = rawResponse.result?.timeZoneId || rawResponse.timeZoneId;
+                
+                // Extract timeZoneId from the raw JSON response and set it on the event object
+                if (timeZoneIdFromApi !== undefined && timeZoneIdFromApi !== null) {
+                    (this.event as any).timeZoneId = timeZoneIdFromApi;
+                }
+            },
+            () => {
+                // Fallback to the service proxy method (though it won't have timeZoneId)
+                this._eventService.getEvent(this.event.id).subscribe();
+            }
+        );
     }
     isServiceFeePercentage = true;
     saving = false;
