@@ -26,6 +26,7 @@ export class CancellationsComponent extends ExportComponentBase implements OnIni
 
     data;
     loading = true;
+    itemsCount: number = null;
 
     saveAs = '';
     definitions = new Array<string>();
@@ -158,6 +159,7 @@ export class CancellationsComponent extends ExportComponentBase implements OnIni
 
                     return item;
                 });
+                this.itemsCount = this.data ? this.data.length : 0;
             });
     }
 

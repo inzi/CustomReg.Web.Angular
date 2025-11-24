@@ -36,6 +36,7 @@ export class RevenueExportComponent extends ExportComponentBase implements OnIni
   data;
   dataFiltered;
   loading = true;
+  itemsCount: number = null;
 
   constructor(
     injector: Injector,
@@ -60,6 +61,7 @@ export class RevenueExportComponent extends ExportComponentBase implements OnIni
           return dto;
         });
         this.dataFiltered = this.data;
+        this.itemsCount = this.dataFiltered ? this.dataFiltered.length : 0;
       });
   }
 

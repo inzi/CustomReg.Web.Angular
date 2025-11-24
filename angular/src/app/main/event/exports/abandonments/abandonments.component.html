@@ -1,14 +1,14 @@
 <div [@routerTransition]>
-    <sub-header [title]="'Abandonments' | localize" [description]=flexGrid?.collectionView?.items?.length>
+    <sub-header [title]="'Abandonments' | localize" [description]="itemsCount">
         <div role="actions">
-            <button class="btn btn-secondary" *ngIf="this.flexGrid?.selectedItems[0]"
-                (click)="delete(this.flexGrid.selectedItems[0].emailAddress)" [buttonBusy]="exporting"
+            <button class="btn btn-secondary" *ngIf="selectedItem"
+                (click)="delete(selectedItem.emailAddress)" [buttonBusy]="exporting"
                 [busyText]="l('SavingWithThreeDot')">
                 <i class="la la-trash"></i> 
                 {{l("Delete")}}
             </button>
             <button class="btn btn-outline btn-outline-success btn-active-light-success" 
-            [disabled]="!selectedFormId || !this.flexGrid?.itemsSource.length || !data?.length" 
+            [disabled]="!selectedFormId || !itemsCount || !data?.length" 
             (click)="export()" 
             [buttonBusy]="exporting" 
             [busyText]="l('SavingWithThreeDot')">

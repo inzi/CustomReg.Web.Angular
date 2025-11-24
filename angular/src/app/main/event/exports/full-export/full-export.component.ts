@@ -26,6 +26,7 @@ export class FullExportComponent extends ExportComponentBase implements OnInit {
 
     data;
     loading = true;
+    itemsCount: number = null;
 
     saveAs = '';
     definitions = new Array<string>();
@@ -137,6 +138,7 @@ export class FullExportComponent extends ExportComponentBase implements OnInit {
 
                     return item;
                 });
+                this.itemsCount = this.data ? this.data.length : 0;
             });
     }
 

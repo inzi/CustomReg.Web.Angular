@@ -1,6 +1,6 @@
 <div [@routerTransition]>
     <sub-header [title]="'Revenue / Financial Transactions' | localize"
-        [description]=flexGrid?.collectionView?.items?.length>
+        [description]="itemsCount">
         <div role="actions">
             <button class="btn btn-outline btn-outline-success btn-active-light-success" (click)="export()"
             [disabled]="!enabledColumns?.length || !dataFiltered?.length" [buttonBusy]="exporting"

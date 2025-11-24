@@ -23,6 +23,7 @@ export class SelectionExportComponent extends ExportComponentBase {
     }
 
     data = null;
+    itemsCount: number = null;
 
     selections = this.event.selections;
 
@@ -47,9 +48,11 @@ export class SelectionExportComponent extends ExportComponentBase {
                         item.selectionTotalPrice = dto.salesLedger.selectionSales.find(s => s.selection.id === selection.id).totalPrice;
                         return item;
                     });
+                    this.itemsCount = this.data ? this.data.length : 0;
                 });
         } else {
             this.data = null;
+            this.itemsCount = null;
         }
     }
 

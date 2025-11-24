@@ -1,4 +1,4 @@
-import { Component, Injector, ViewChild } from '@angular/core';
+import { Component, Injector, ViewChild, AfterViewInit } from '@angular/core';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { AbandonmentDto, ReportsServiceProxy, FormType } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
@@ -14,10 +14,13 @@ import * as _ from 'lodash';
   styleUrls: ['./abandonments.component.css'],
   animations: [appModuleAnimation(), fadeInOutAnimation()]
 })
-export class AbandonmentsComponent extends AppComponentBase {
+export class AbandonmentsComponent extends AppComponentBase implements AfterViewInit {
 
   loading = false;
   exporting = false;
+  itemsCount: number = null;
+  selectedItem: AbandonmentDto = null;
+  private selectionListenerSetup = false;
 
   forms = this.event.forms.filter(f => f.type === FormType.Public);
   selectedFormId: string = undefined;
@@ -64,13 +67,42 @@ export class AbandonmentsComponent extends AppComponentBase {
 
   getAbandonments(id: string) {
     this.selectedFormId = id;
+    this.selectedItem = null;
     if (id) {
       this.loading = true;
       this._reportsService.getAbandonments(this.event.id, id)
-        .pipe(finalize(() => this.loading = false))
-        .subscribe(result => this.data = result.items);
+        .pipe(finalize(() => {
+          this.loading = false;
+          // Setup selection listener after data is loaded and grid is rendered
+          setTimeout(() => {
+            this.setupSelectionListener();
+          }, 0);
+        }))
+        .subscribe(result => {
+          this.data = result.items;
+          this.itemsCount = this.data ? this.data.length : 0;
+        });
     } else {
       this.data = [];
+      this.itemsCount = 0;
+    }
+  }
+
+  ngAfterViewInit() {
+    // Setup selection listener when view is initialized
+    setTimeout(() => {
+      this.setupSelectionListener();
+    }, 0);
+  }
+
+  private setupSelectionListener() {
+    if (this.flexGrid && !this.selectionListenerSetup) {
+      this.selectionListenerSetup = true;
+      this.flexGrid.selectionChanged.addHandler(() => {
+        this.selectedItem = this.flexGrid?.selectedItems?.[0] || null;
+      });
+      // Initialize selectedItem
+      this.selectedItem = this.flexGrid?.selectedItems?.[0] || null;
     }
   }
 
@@ -99,6 +131,9 @@ export class AbandonmentsComponent extends AppComponentBase {
 
             let c = this.flexGrid.rows.find(a => emailAddress.localeCompare(a.dataItem.emailAddress) === 0);
             this.flexGrid.rows.remove(c);
+            // Update counts and selection
+            this.itemsCount = this.data ? this.data.length : 0;
+            this.selectedItem = this.flexGrid?.selectedItems?.[0] || null;
           });
       }
     });
