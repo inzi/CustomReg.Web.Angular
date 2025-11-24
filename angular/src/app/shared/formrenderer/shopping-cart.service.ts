@@ -1,8 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector } from '@angular/core';
 
 import { RegistrantCreateDto, ProductSaleEditDto, FormSubmissionDto, RegistrantOtherFieldDto, PhoneNumberEditDto, AddressEditDto, DemographicItemAnswerInRegistrantDto, DemographicItemAnswer, PaymentInformationDto } from '@shared/service-proxies/service-proxies';
 import { RenderedForm } from './rendered-form';
 import { IFormField } from '@app/shared/formrenderer/controls/IFormField';
+import { PricingService } from '@shared/common/pricing/pricing.service';
 
 import * as _ from 'lodash';
 import { Subject, Subscription } from 'rxjs';
@@ -82,6 +83,13 @@ export class ShoppingCartService {
     otherFields = new Array<RegistrantOtherFieldDto>(); //other fields we will append to the payload for each registrant
 
     subs: Subscription[] = [];
+
+    private _pricingService: PricingService;
+
+    constructor(private injector: Injector) {
+        // Use injector to get PricingService to avoid circular dependency issues
+        this._pricingService = this.injector.get(PricingService);
+    }
 
     initialize(form: RenderedForm) {
         let service = this;
@@ -164,8 +172,6 @@ export class ShoppingCartService {
         this.currentRegistrant = newRegistrant;
     }
 
-    constructor() {
-    }
 
     totalPrice(sale: ProductSaleEditDto): number {
         return Math.max(0, (sale.salesPrice - (sale.discountAmount || 0)) * sale.quantity);
@@ -200,6 +206,12 @@ export class ShoppingCartService {
                 registrant.otherFields = this.otherFields ?
                     (registrant.otherFields || []).concat(this.otherFields) :
                     registrant.otherFields;
+                
+                // Sanitize product sales to ensure empty id fields are set to null instead of empty string
+                if (registrant.productSales && registrant.productSales.length > 0) {
+                    registrant.productSales = this._pricingService.sanitizeProductSaleEditDtoForPost(registrant.productSales);
+                }
+                
                 return registrant;
             }),
             registrantId: undefined,

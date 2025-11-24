@@ -1,15 +1,15 @@
 import { Injectable } from '@angular/core';
-import { ProductSaleEditDto, RegistrantDto, EventDto, JournalEntryType, EventSettingsDto, ProductDisplayDto, /*EnumProductType,*/ RegistrantSalesLedgerDto, ProductSaleListDto, JournalEntryListDto } from '@shared/service-proxies/service-proxies';
+import { ProductSaleEditDto, RegistrantDto, EventDto, JournalEntryType, EventSettingsDto, ProductDisplayDto, EnumProductType, RegistrantSalesLedgerDto, ProductSaleListDto, JournalEntryListDto } from '@shared/service-proxies/service-proxies';
 import { RenderedForm } from '@app/shared/formrenderer/rendered-form';
 import * as _ from 'lodash';
 import { EventsComponent } from '@app/main/events/events.component';
-const uuidv4 = require('uuid/v4');
+import { v4 as uuidv4 } from 'uuid';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PricingService {
-/*
+
   initialize() {
     console.log('PricingService live');
   }
@@ -334,6 +334,11 @@ export class PricingService {
   // ensures that object properties are not null or undefined to avoid 500 error on model validation
   public sanitizeProductSaleEditDtoForPost(productSales: ProductSaleEditDto[]) {
     _.forEach(productSales, productSale => {
+      // Handle id field - if it's an empty string or null/undefined, generate a new GUID for new product sales
+      // The backend requires a valid GUID, not null or empty string
+      if (!productSale.id || productSale.id === '' || productSale.id === null || productSale.id === undefined) {
+        productSale.id = uuidv4();
+      }
       if (_.isUndefined(productSale.productSaleId) || _.isNull(productSale.productSaleId)) {
         productSale.productSaleId = ''; // Assuming empty GUID format
       }
@@ -673,5 +678,5 @@ export class PricingService {
     var _safeProductSales = productSales.filter(p => !!p);
     if (!exclude) return _safeProductSales.filter(s => productTypes.includes(s.productType)).filter(s => !s.isDeleted);
     return _safeProductSales.filter(s => !productTypes.includes(s.productType)).filter(s => !s.isDeleted);
-  }*/
+  }
 }

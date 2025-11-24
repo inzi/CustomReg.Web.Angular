@@ -4,6 +4,7 @@ import { FormGroup } from '@angular/forms';
 import { ModalDirective } from 'ngx-bootstrap/modal';
 import { EventServiceProxy, RegistrantServiceProxy, RegistrantDto, ProductDisplayDto, ProductSaleListDto, ProductSaleEditDto } from '@shared/service-proxies/service-proxies';
 import { AppComponentBase } from '@shared/common/app-component-base';
+import { PricingService } from '@shared/common/pricing/pricing.service';
 
 import * as _ from 'lodash';
 import { Observable, forkJoin } from 'rxjs';
@@ -31,7 +32,8 @@ export class AddProductsModalComponent extends AppComponentBase {
     constructor(
         injector: Injector,
         private _eventService: EventServiceProxy,
-        private _registrantService: RegistrantServiceProxy
+        private _registrantService: RegistrantServiceProxy,
+        private _pricingService: PricingService
     ) {
         super(injector);
     }
@@ -154,9 +156,12 @@ export class AddProductsModalComponent extends AppComponentBase {
     save(): void {
         this.saving = true;
 
+        // Sanitize product sales to ensure empty id fields are set to null instead of empty string
+        let sanitizedProductSales = this._pricingService.sanitizeProductSaleEditDtoForPost(this.productSales);
+
         this._registrantService.putProductSales(
             this.registrant.id,
-            this.productSales
+            sanitizedProductSales
         )
             .pipe(finalize(() => this.saving = false))
             .subscribe(newSales => {
