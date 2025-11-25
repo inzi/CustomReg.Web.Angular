@@ -26,6 +26,9 @@ import { ActivatedRoute } from '@angular/router';
 import { CriService } from '@shared/common/cri/cri.service';
 import { criDTFormats } from '@shared/AppEnums';
 
+import { PricingService } from '@shared/common/pricing/pricing.service';
+import { NotifyServiceExtended} from './notifyServiceExtended/NotifyServiceExtended';
+
 interface AbpEventSubscription {
     eventName: string;
     callback: (...args: any[]) => void;
@@ -40,7 +43,7 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
     localization: LocalizationService;
     permission: PermissionCheckerService;
     feature: FeatureCheckerService;
-    notify: NotifyService;
+    notify: NotifyServiceExtended;
     setting: SettingService;
     message: MessageService;
     multiTenancy: AbpMultiTenancyService;
@@ -56,6 +59,8 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
 
     eventDataService: EventDataService;
     event: EventDto;
+
+    pricingService: PricingService;
 
     activatedRoute: ActivatedRoute;
     private ngxSpinnerTextService: NgxSpinnerTextService;
@@ -92,7 +97,7 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
         this.localization = injector.get(LocalizationService);
         this.permission = injector.get(PermissionCheckerService);
         this.feature = injector.get(FeatureCheckerService);
-        this.notify = injector.get(NotifyService);
+        this.notify = injector.get(NotifyServiceExtended);
         this.setting = injector.get(SettingService);
         this.message = injector.get(MessageService);
         this.multiTenancy = injector.get(AbpMultiTenancyService);
@@ -114,6 +119,8 @@ export abstract class AppComponentBase implements OnDestroy, OnInit {
         });
         this.criService= injector.get(CriService);
         this.criDTFormats= criDTFormats;
+        
+        this.pricingService = injector.get(PricingService);
     }
 
     get currentTheme(): UiCustomizationSettingsDto {

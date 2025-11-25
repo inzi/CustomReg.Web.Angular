@@ -334,11 +334,6 @@ export class PricingService {
   // ensures that object properties are not null or undefined to avoid 500 error on model validation
   public sanitizeProductSaleEditDtoForPost(productSales: ProductSaleEditDto[]) {
     _.forEach(productSales, productSale => {
-      // Handle id field - if it's an empty string or null/undefined, generate a new GUID for new product sales
-      // The backend requires a valid GUID, not null or empty string
-      if (!productSale.id || productSale.id === '' || productSale.id === null || productSale.id === undefined) {
-        productSale.id = uuidv4();
-      }
       if (_.isUndefined(productSale.productSaleId) || _.isNull(productSale.productSaleId)) {
         productSale.productSaleId = ''; // Assuming empty GUID format
       }
