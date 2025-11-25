@@ -52,11 +52,17 @@
                     <div class="product-quantity"
                         *ngIf="selectedChildDescription && renderedForm.product(productId.value)?.quantityPerPersonAllowed > 1">
                         <div>Quantity:</div>
-                        <select class="form-control" formControlName="quantity">
-                            <option [value]="value"
-                                *ngFor="let value of (1 | range : renderedForm.product(productId.value).quantityPerPersonAllowed)">
-                                {{value}}</option>
-                        </select>
+                        <div class="position-relative">
+                            <select class="form-control" formControlName="quantity">
+                                <option [value]="value"
+                                    *ngFor="let value of (1 | range : renderedForm.product(productId.value).quantityPerPersonAllowed)">
+                                    {{value}}
+                                </option>
+                            </select>
+                            <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                                <i class="la la-angle-down"></i>
+                            </div>
+                        </div>
                     </div>
                 </form>
 

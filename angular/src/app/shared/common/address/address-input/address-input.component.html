@@ -11,19 +11,23 @@
     <div class="card-body">
 
         <div class="form-group mb-3" [class.row]="horizontalLayout">
-            <label for="addressLine1" class="col-form-label" [class.col-xl-3]="horizontalLayout">{{l("AddressLine1")}}
+            <label for="addressLine1" class="col-form-label" [class.col-xl-3]="horizontalLayout">
+                {{l("AddressLine1")}}
             </label>
             <div [class.col-xl-9]="horizontalLayout">
                 <input type="text" class="form-control" [formControl]="line1" [placeholder]="placeholder || ''"
                     autocomplete="shipping street-address" [class.is-valid]="line1.touched && line1.valid"
                     [class.is-invalid]="touched && line1.invalid" />
                 <span *ngIf="touched && line1.hasError('required')"
-                    class="form-control-feedback">{{l("Required")}}</span>
+                    class="form-control-feedback">
+                    {{l("Required")}}
+                </span>
             </div>
         </div>
 
         <div class="form-group mb-3" [@fadeInOut] [class.row]="horizontalLayout">
-            <label for="addressLine2" class="col-form-label" [class.col-xl-3]="horizontalLayout">{{l("AddressLine2")}}
+            <label for="addressLine2" class="col-form-label" [class.col-xl-3]="horizontalLayout">
+                {{l("AddressLine2")}}
             </label>
             <div [class.col-xl-9]="horizontalLayout">
                 <input type="text" class="form-control" [formControl]="line2" />
@@ -31,28 +35,37 @@
         </div>
 
         <div class="form-group mb-3" [@fadeInOut] [class.row]="horizontalLayout">
-            <label for="addressCity" class="col-form-label" [class.col-xl-3]="horizontalLayout">{{l("AddressCity")}}
+            <label for="addressCity" class="col-form-label" [class.col-xl-3]="horizontalLayout">
+                {{l("AddressCity")}}
             </label>
             <div [class.col-xl-9]="horizontalLayout">
                 <input type="text" class="form-control" [formControl]="city" autocomplete="shipping locality"
                     [class.is-valid]="city.touched && city.valid" [class.is-invalid]="touched && city.invalid" />
                 <span *ngIf="touched && city.hasError('required')"
-                    class="form-control-feedback">{{l("Required")}}</span>
+                    class="form-control-feedback">
+                    {{l("Required")}}
+                </span>
             </div>
         </div>
 
         <div class="form-group mb-3" [@fadeInOut] [class.row]="horizontalLayout">
             <label for="addressState" class="col-form-label"
-                [class.col-xl-3]="horizontalLayout">{{l("AddressAdministrativeDivision")}}
+                [class.col-xl-3]="horizontalLayout">
+                {{l("AddressAdministrativeDivision")}}
             </label>
             <div [class.col-xl-9]="horizontalLayout">
-                <select *ngIf="selectedCountry?.states?.length; else noKnownStates" class="form-control"
-                    [formControl]="administrativeDivision" autocomplete="shipping region"
-                    [class.is-valid]="administrativeDivision.touched && administrativeDivision.valid"
-                    [class.is-invalid]="touched && administrativeDivision.invalid">
-                    <option [ngValue]="null"></option>
-                    <option *ngFor="let s of selectedCountry.states" [value]="s.name">{{s.name}}</option>
-                </select>
+                <div *ngIf="selectedCountry?.states?.length; else noKnownStates" class="position-relative">
+                    <select class="form-control"
+                        [formControl]="administrativeDivision" autocomplete="shipping region"
+                        [class.is-valid]="administrativeDivision.touched && administrativeDivision.valid"
+                        [class.is-invalid]="touched && administrativeDivision.invalid">
+                        <option [ngValue]="null"></option>
+                        <option *ngFor="let s of selectedCountry.states" [value]="s.name">{{s.name}}</option>
+                    </select>
+                    <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                        <i class="la la-angle-down"></i>
+                    </div>
+                </div>
                 <ng-template #noKnownStates>
                     <input type="text" class="form-control" [formControl]="administrativeDivision"
                         autocomplete="shipping region" required
@@ -60,26 +73,35 @@
                         [class.is-invalid]="touched && administrativeDivision.invalid" />
                 </ng-template>
                 <span *ngIf="touched && administrativeDivision.hasError('required')"
-                    class="form-control-feedback">{{l("Required")}}</span>
+                    class="form-control-feedback">
+                    {{l("Required")}}
+                </span>
             </div>
         </div>
 
         <div class="form-group mb-3" *ngIf="showPostalCode" [@fadeInOut] [class.row]="horizontalLayout">
             <label for="addressZipCode" class="col-form-label"
-                [class.col-xl-3]="horizontalLayout">{{l("AddressPostalCode")}}
+                [class.col-xl-3]="horizontalLayout">
+                {{l("AddressPostalCode")}}
             </label>
             <div [class.col-xl-9]="horizontalLayout">
                 <input type="text" class="form-control" [formControl]="postalCode" (blur)="touch()"
                     autocomplete="shipping postal-code" [class.is-valid]="postalCode.touched && postalCode.valid"
                     [class.is-invalid]="touched && postalCode.invalid" />
                 <span *ngIf="touched && postalCode.hasError('required')"
-                    class="form-control-feedback">{{l("Required")}}</span>
+                    class="form-control-feedback">
+                    {{l("Required")}}
+                </span>
                 <ng-container *ngIf="touched && postalCode.hasError('postalCodeInvalid')">
                     <span
-                        class="form-control-feedback">{{l("AddressPostalCodeNotInCountry{0}", selectedCountry?.name)}}</span>
+                        class="form-control-feedback">
+                        {{l("AddressPostalCodeNotInCountry{0}", selectedCountry?.name)}}
+                    </span>
                     <div class="form-control-feedback" *ngIf="canIgnorePostalCodeValidation">
                         If you would like to continue, please click
-                        <button type="button" class="btn btn-secondary" (click)="postalCodeIsValidOverride()">I'm sure this is valid</button>
+                        <button type="button" class="btn btn-secondary" (click)="postalCodeIsValidOverride()">
+                            I'm sure this is valid
+                        </button>
                     </div>
                 </ng-container>
             </div>
@@ -87,15 +109,23 @@
 
         <div class="form-group mb-3" [class.row]="horizontalLayout">
             <label for="addressCountry" class="col-form-label"
-                [class.col-xl-3]="horizontalLayout">{{l("AddressCountry")}}
+                [class.col-xl-3]="horizontalLayout">
+                {{l("AddressCountry")}}
             </label>
             <div [class.col-xl-9]="horizontalLayout">
-                <select class="form-control" [formControl]="country" (change)="touch()" autocomplete="shipping country"
-                    [class.is-valid]="touched && country.valid" [class.is-invalid]="touched && country.invalid">
-                    <option *ngFor="let c of countries" [value]="c.name">{{c.name}}</option>
-                </select>
+                <div class="position-relative">
+                    <select class="form-control" [formControl]="country" (change)="touch()" autocomplete="shipping country"
+                        [class.is-valid]="touched && country.valid" [class.is-invalid]="touched && country.invalid">
+                        <option *ngFor="let c of countries" [value]="c.name">{{c.name}}</option>
+                    </select>
+                    <div class="position-absolute" style="right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none;">
+                        <i class="la la-angle-down"></i>
+                    </div>
+                </div>
                 <span *ngIf="touched && country.hasError('required')"
-                    class="form-control-feedback">{{l("Required")}}</span>
+                    class="form-control-feedback">
+                    {{l("Required")}}
+                </span>
             </div>
         </div>
 
