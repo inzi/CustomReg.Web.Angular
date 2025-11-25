@@ -157,7 +157,7 @@
                                                         <td
                                                             *ngFor="let pricingPeriodPrice of pricingPeriods; let i = index">
                                                             <div class="form-group">
-                                                                <input type="number" min="0.01" step="1"
+                                                                <input type="number" min="0" step="1"
                                                                     class="form-control kt-input" #priceInput="ngModel"
                                                                     name="pricingPeriodPrice-{{package.id}}-{{i}}"
                                                                     [(ngModel)]="package.pricingPeriodPrices[i]"
@@ -174,7 +174,7 @@
                                                     <ng-template #noPricingPeriods>
                                                         <td [attr.colspan]="pricingPeriods?.length" class="active">
                                                             <div class="form-group">
-                                                                <input type="number" min="0.01" step="1"
+                                                                <input type="number" min="0" step="1"
                                                                     class="form-control kt-input" #basePrice="ngModel"
                                                                     name="basePrice-{{package.id}}"
                                                                     [(ngModel)]="package.basePrice" required
@@ -340,7 +340,7 @@
                                                         <td
                                                             *ngFor="let pricingPeriodPrice of pricingPeriods; let i = index">
                                                             <div class="form-group">
-                                                                <input type="number" min="0.01" step="1"
+                                                                <input type="number" min="0" step="1"
                                                                     class="form-control kt-input" #priceInput="ngModel"
                                                                     name="pricingPeriodPrice-{{selection.id}}-{{i}}"
                                                                     [(ngModel)]="selection.pricingPeriodPrices[i]"
@@ -357,7 +357,7 @@
                                                     <ng-template #noPricingPeriods>
                                                         <td [attr.colspan]="pricingPeriods?.length" class="active">
                                                             <div class="form-group">
-                                                                <input type="number" min="0.01" step="1"
+                                                                <input type="number" min="0" step="1"
                                                                     class="form-control kt-input" #basePrice="ngModel"
                                                                     name="basePrice-{{selection.id}}"
                                                                     [(ngModel)]="selection.basePrice" required
