@@ -108,5 +108,5 @@
             </div> -->
         </div>
     </div>
-    <editExhibitingCompanyModal #editExhibitingCompanyModal (modalSave)="getExhibitingCompanies()">
+    <editExhibitingCompanyModal #editExhibitingCompanyModal [eventId]="event?.id" (modalSave)="getExhibitingCompanies()">
     </editExhibitingCompanyModal>

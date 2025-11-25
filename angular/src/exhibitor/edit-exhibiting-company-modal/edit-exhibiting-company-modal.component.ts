@@ -105,6 +105,11 @@ export class EditExhibitingCompanyModalComponent extends AppComponentBase implem
     ): void {
         this.active = true;
 
+        // Ensure eventId is set - prefer from exhibitingCompany, fall back to input.
+        if (exhibitingCompany.eventId) {
+            this.eventId = exhibitingCompany.eventId;
+        }
+
         if (this.eventId) {
             this._exhibitingCompanyService.getPackages(this.eventId).subscribe((result) => {
                 this.packages = result;
@@ -212,6 +217,12 @@ export class EditExhibitingCompanyModalComponent extends AppComponentBase implem
     onShown(): void {}
 
     save(): void {
+        // Validate that eventId is set - it should never be null or undefined.
+        if (!this.eventId) {
+            this.notify.error(this.l('EventIdIsRequired'));
+            return;
+        }
+
         this.saving = true;
         switch (this.selectedDefaultAction) {
             case DefaultActionOnMaximumReachedValues.Hide:
