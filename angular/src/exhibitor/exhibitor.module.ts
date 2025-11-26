@@ -30,6 +30,7 @@ import { AddExhibitorModalComponent } from './add-exhibitor-modal/add-exhibitor-
 import { ExhibitingCompanyDetailsComponent } from './exhibiting-company-details/exhibiting-company-details.component';
 import { EditExhibitingCompanyModalComponent } from './edit-exhibiting-company-modal/edit-exhibiting-company-modal.component';
 import { ShowAppExhibitorComponent } from './show-app-exhibitor/show-app-exhibitor.component';
+import { ShowAppExhibitorDetailsComponent } from './show-app-exhibitor-details/show-app-exhibitor-details.component';
 import { EditShowAppModalComponent } from './edit-show-app-modal/edit-show-app-modal.component';
 import { FormRendererModule } from '@app/shared/formrenderer';
 import { EmailsModule } from '@app/shared/emails/emails.module';
@@ -49,6 +50,7 @@ import { MultiSelectModule } from 'primeng/multiselect';
         ExhibitingCompanyDetailsComponent,
         EditExhibitingCompanyModalComponent,
         ShowAppExhibitorComponent,
+        ShowAppExhibitorDetailsComponent,
         EditShowAppModalComponent
     ],
     imports: [

@@ -1,0 +1,10 @@
+/* Preserve line breaks in About Exhibitor text */
+.about-text {
+  white-space: pre-line;
+}
+
+/* Match the height of the Show App Details Edit button */
+.edit-show-app-btn {
+  height: 40px;
+  min-width: 40px;
+}

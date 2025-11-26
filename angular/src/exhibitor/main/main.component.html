@@ -4,4 +4,5 @@
 <div [busyIf]="loading">
     <app-exhibiting-company-details #exhibitingCompanyDetails [exhibitingCompany]="exhibitingCompany" [showCompanyNameInHeader]="false"></app-exhibiting-company-details>
     <app-exhibiting-company-members #exhibitingCompanyMembers [exhibitingCompany]="exhibitingCompany" [showCompanyNameInHeader]="false"></app-exhibiting-company-members>
+    <app-show-app-exhibitor-details #showAppExhibitorDetails [exhibitorId]="exhibitingCompany?.id" [eventId]="exhibitingCompany?.eventId" [companyName]="exhibitingCompany?.companyName" [boothNumber]="exhibitingCompany?.boothNumber"></app-show-app-exhibitor-details>
 </div>

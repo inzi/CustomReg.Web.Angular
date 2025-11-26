@@ -1,0 +1,70 @@
+<div class="card m-3 p-3 shadow-sm">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="la la-mobile" style="font-size: 2rem;"></i>
+                </span>
+            <h3>{{ l('ShowAppDetails') }}</h3>
+        </div>
+        <div class="card-toolbar" *ngIf="!loading && exhibitorId">
+            <button
+                class="btn btn-secondary btn-icon edit-show-app-btn"
+                [tooltip]="l('EditShowAppDetails')"
+                container="body"
+                *ngIf="!permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.EditDetails') && !showAppDetailsCollapsed"
+                (click)="openEditModal()"
+            >
+                <i class="la la-edit"></i>
+            </button>
+            <button 
+                type="button" 
+                class="btn btn-circle btn-secondary" 
+                (click)="showAppDetailsCollapsed = !showAppDetailsCollapsed">
+                <i [class]="showAppDetailsCollapsed ? 'la la-chevron-down' : 'la la-chevron-up'"></i>
+            </button>
+        </div>
+    </div>
+    <div class="card-body" [busyIf]="loading" [class.d-none]="showAppDetailsCollapsed">
+        <div *ngIf="!showAppExhibitor" class="alert alert-info">
+            {{ l('NoShowAppDetails') }}
+        </div>
+
+        <dl *ngIf="showAppExhibitor">
+            <dt>
+                {{ l('IsFeaturedText') }}
+            </dt>
+            <dd>
+                {{ showAppExhibitor.isFeatured ? l('Yes') : l('No') }}
+            </dd>
+
+            <dt *ngIf="showAppExhibitor.logoURL">
+                {{ l('LogoURLText') }}
+            </dt>
+            <dd *ngIf="showAppExhibitor.logoURL">
+                <img [src]="showAppExhibitor.logoURL" alt="Exhibitor Logo" style="max-width: 200px; max-height: 200px;" />
+            </dd>
+
+            <dt *ngIf="showAppExhibitor.webSiteURL">
+                {{ l('WebSiteURLText') }}
+            </dt>
+            <dd *ngIf="showAppExhibitor.webSiteURL">
+                <a [href]="showAppExhibitor.webSiteURL" target="_blank">
+                    {{ showAppExhibitor.webSiteURL }}
+                </a>
+            </dd>
+
+            <dt *ngIf="showAppExhibitor.aboutText">
+                {{ l('AboutTextText') }}
+            </dt>
+            <dd *ngIf="showAppExhibitor.aboutText" class="about-text">
+                {{ showAppExhibitor.aboutText }}
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<editShowAppModal
+    #editShowAppModal
+    [eventId]="eventId"
+    (modalSave)="onShowAppSaved($event)">
+</editShowAppModal>
