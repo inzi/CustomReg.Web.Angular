@@ -112,6 +112,22 @@ export class SessionsComponent extends AppComponentBase implements OnInit, After
         return dateTime.toFormat('yyyy-MM-dd\'T\'HH:mm');
     }
 
+    formatDateTimeForDisplay(dateTime: DateTime): string {
+        if (!dateTime || !dateTime.isValid) {
+            return '';
+        }
+        // Convert Luxon DateTime to Moment for formatting
+        return moment(dateTime.toJSDate()).format('LLL');
+    }
+
+    formatTimeForDisplay(dateTime: DateTime): string {
+        if (!dateTime || !dateTime.isValid) {
+            return '';
+        }
+        // Convert Luxon DateTime to Moment for formatting
+        return moment(dateTime.toJSDate()).format('LT');
+    }
+
     startDateTimeChanged(event) {
         this.sessionBeingEdited.startDateTime = DateTime.fromJSDate(moment(event).toDate());
     }

@@ -3,3 +3,18 @@
     border-right: 0 !important;
     margin-right: 0 !important;
 }
+
+.table-bordered {
+    border: 1px solid var(--kt-border-color, #dee2e6) !important;
+}
+
+.table-bordered th,
+.table-bordered td {
+    border: 1px solid var(--kt-border-color, #dee2e6) !important;
+    padding: 0.75rem !important;
+}
+
+.table-bordered thead th {
+    border-bottom-width: 2px !important;
+}
+
