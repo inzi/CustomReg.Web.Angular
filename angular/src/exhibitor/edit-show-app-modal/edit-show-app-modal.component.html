@@ -6,8 +6,8 @@
                     <h4 class="modal-title">
                         <span>{{ l('EditShowAppDetails') }}</span>
                     </h4>
-                    <button type="button" class="close" (click)="close()" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                    <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="close()" aria-label="Close">
+                        <i class="fa fa-times fs-1"></i>
                     </button>
                 </div>
                 <div class="modal-body" *ngIf="showAppExhibitor">
@@ -20,7 +20,7 @@
                 <div class="modal-footer">
                     <button [disabled]="saving" 
                             type="button" 
-                            class="btn btn-default" 
+                            class="btn btn-secondary" 
                             (click)="close()">
                         {{ l('Cancel') }}
                     </button>

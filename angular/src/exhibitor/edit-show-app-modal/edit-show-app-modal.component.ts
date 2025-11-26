@@ -79,7 +79,10 @@ export class EditShowAppModalComponent extends AppComponentBase implements OnIni
 
         // Update ShowApp exhibitor with current values
         this.showAppExhibitor.id = this.exhibitorId;
-        this.showAppExhibitor.tenantId = abp.session.tenantId;
+        // Only set tenantId if user is authenticated
+        if (this.appSession.tenantId) {
+            this.showAppExhibitor.tenantId = this.appSession.tenantId;
+        }
         this.showAppExhibitor.eventId = this.eventId;
 
         // Try to update first; if it fails (doesn't exist), create it
