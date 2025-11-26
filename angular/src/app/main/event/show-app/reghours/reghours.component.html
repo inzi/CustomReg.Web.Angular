@@ -22,8 +22,8 @@
                             <button
                                 *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                                 class="btn btn-sm btn-primary"
-                                (click)="createShowHourEntry()"
-                            >
+                                (click)="createShowHourEntry()">
+
                                 <i class="fa fa-plus"></i>
                                 {{ l('ShowAppCreateRegHours') }}
                             </button>
@@ -35,10 +35,10 @@
                         </div>
                         <div class="row" *ngIf="showHours.hours && showHours.hours.length > 0">
                             <div class="col-12">
-                                <div class="card mb-3" *ngFor="let hourEntry of showHours.hours">
+                                <div class="card mb-3 shadow-sm" *ngFor="let hourEntry of showHours.hours">
                                     <div class="card-header d-flex justify-content-between align-items-center">
                                         <h4 class="mb-0">
-                                            {{ hourEntry.startDateTime.format('LL') }}
+                                            {{ formatDateForDisplay(hourEntry.startDateTime) }}
                                         </h4>
                                         <div>
                                             <button
@@ -59,7 +59,7 @@
                                     </div>
                                     <div class="card-body">
                                         <div class="row mb-3">
-                                            Time: {{ hourEntry.startDateTime.format('LLL') }} - {{ hourEntry.endDateTime.format('LT') }}
+                                            Time: {{ formatDateTimeForDisplay(hourEntry.startDateTime) }} - {{ formatTimeForDisplay(hourEntry.endDateTime) }}
                                         </div>
                                         <div class="row">
                                             <div class="col-12">
@@ -71,7 +71,9 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="card-footer"></div>
+
                 </div>
             </div>
         </div>
@@ -86,12 +88,15 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title">
+                            
                             {{ isEditingEntry() ? l('ShowAppEditRegHoursEntry') : l('ShowAppCreateRegHoursEntry') }}
                         </h4>
+
                         <button type="button" class="btn btn-icon btn-sm text-hover-primary" (click)="hourEntryBeingEdited = null" aria-label="Close">
                             <i class="fa fa-times fs-1"></i>
                         </button>
                     </div>
+                    
                     <div class="modal-body">
                         <div class="form-group ml-2 mr-2 mb-4">
                             <label for="showappRegHoursStartTime" class="col-sm-2 control-label text-nowrap">
@@ -135,12 +140,15 @@
                         </div>
                     </div>
                     <div class="modal-footer">
+
                         <button class="btn btn-secondary" (click)="hourEntryBeingEdited = null">
                             Cancel
                         </button>
+
                         <button class="btn btn-primary" (click)="saveHourEntry(hourEntryBeingEdited)">
                             Save
                         </button>
+
                     </div>
                 </div>
             </div>

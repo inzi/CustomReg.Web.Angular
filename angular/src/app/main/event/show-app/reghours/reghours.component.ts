@@ -113,6 +113,30 @@ export class RegHoursComponent extends AppComponentBase implements OnInit, After
         return dateTime.toFormat('yyyy-MM-dd\'T\'HH:mm');
     }
 
+    formatDateTimeForDisplay(dateTime: DateTime): string {
+        if (!dateTime || !dateTime.isValid) {
+            return '';
+        }
+        // Convert Luxon DateTime to Moment for formatting
+        return moment(dateTime.toJSDate()).format('LLL');
+    }
+
+    formatDateForDisplay(dateTime: DateTime): string {
+        if (!dateTime || !dateTime.isValid) {
+            return '';
+        }
+        // Convert Luxon DateTime to Moment for formatting
+        return moment(dateTime.toJSDate()).format('LL');
+    }
+
+    formatTimeForDisplay(dateTime: DateTime): string {
+        if (!dateTime || !dateTime.isValid) {
+            return '';
+        }
+        // Convert Luxon DateTime to Moment for formatting
+        return moment(dateTime.toJSDate()).format('LT');
+    }
+
     startDateTimeChanged(event) {
         this.hourEntryBeingEdited.startDateTime = DateTime.fromJSDate(moment(event).toDate());
     }
