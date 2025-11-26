@@ -7,24 +7,30 @@
             (onSave)="bulkEditEnabled = false; getExhibitingCompanies()"></app-exhibiting-companies-bulk-edit>
         <ng-template #readOnly>
             <div class="alert alert-info" *ngIf="!(loading$ | async) && exhibitingCompanies.length === 0">
-                {{l("NoExhibitingCompaniesYet")}}</div>
+                {{l("NoExhibitingCompaniesYet")}}
+            </div>
             <div *ngIf="exhibitingCompanies.length">
 
                 <p-table #exhibitorsGrid [value]="exhibitingCompanies" selectionMode="single"
                     [selection]="selectedCompany" (selectionChange)="selectCompany($event)"
-                    styleClass="table table-hover" sortField="CompanyName" [responsive]="true" [resizableColumns]="true" [paginator]="true" [rows]="20">
+                    styleClass="table table-hover" sortField="CompanyName" [responsive]="true" 
+                    [resizableColumns]="true" [paginator]="true" [rows]="20">
                     <ng-template pTemplate="header">
                         <tr>
-                            <th pSortableColumn="companyName" style="width:50%">{{l("CompanyName")}}
+                            <th pSortableColumn="companyName" style="width:42%">
+                                {{l("CompanyName")}}
                                 <p-sortIcon field="companyName"></p-sortIcon>
                             </th>
-                            <th pSortableColumn="boothNumber" style="width:20%">{{l("BoothNumber")}}
+                            <th pSortableColumn="boothNumber" style="width:18%">
+                                {{l("BoothNumber")}}
                                 <p-sortIcon field="boothNumber"></p-sortIcon>
                             </th>
-                            <th pSortableColumn="welcomeEmailCount" style="width:10%">{{l("WelcomeEmailSent")}}
+                            <th pSortableColumn="welcomeEmailCount" style="width:19%">
+                                {{l("WelcomeEmailSent")}}
                                 <p-sortIcon field="welcomeEmailCount"></p-sortIcon>
                             </th>
-                            <th pSortableColumn="registrantsCount" style="width:10%">{{l("Registrants")}}
+                            <th pSortableColumn="registrantsCount" style="width:16%">
+                                {{l("Registrants")}}
                                 <p-sortIcon field="registrantsCount"></p-sortIcon>
                             </th>
                         </tr>
@@ -92,12 +98,17 @@
             <div class="col-lg-12 actions">
                 <button type="button" class="btn btn-secondary mr-3"
                     *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.BulkImport')"
-                    (click)="bulkEditEnabled = true; selectCompany(null);">{{l("BulkEdit")}}</button>
+                    (click)="bulkEditEnabled = true; selectCompany(null);">
+                    {{l("BulkEdit")}}
+                </button>
                 <button class="btn btn-dark" (click)="bulkSendWelcomeEmail()"
                     *ngIf="exhibitingCompanies.length && permission.isGranted('Pages.Tenant.Event.Exhibitors.Company.BulkSendWelcomeEmail')"
                     [disabled]="!companiesReadyForWelcomeEmail">
-                    <i class="la la-send"></i> {{l("BulkSendWelcomeEmail")}} <span
-                        class="badge badge-secondary">{{companiesReadyForWelcomeEmail}}</span>
+                    <i class="la la-send"></i> 
+                    {{l("BulkSendWelcomeEmail")}} 
+                    <span class="badge badge-secondary">
+                        {{companiesReadyForWelcomeEmail}}
+                    </span>
                 </button>
             </div>
             <!-- todo this is not working <div class="col-lg-6" *ngIf="!bulkEditEnabled">

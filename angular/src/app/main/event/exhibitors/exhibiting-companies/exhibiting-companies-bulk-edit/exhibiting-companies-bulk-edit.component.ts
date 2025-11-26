@@ -71,7 +71,7 @@ export class ExhibitingCompaniesBulkEditComponent extends AppComponentBase imple
     this._exhibitingCompanyService.putExhibitingCompanies(this.event.id, this.exhibitingCompanies)
       .pipe(finalize(() => this.loading = false))
       .subscribe(() => {
-        this.notify.success('SuccessfullySaved');
+        this.notify.success(this.l('SuccessfullySaved'));
         this.onSave.emit(null);
       });
   }
