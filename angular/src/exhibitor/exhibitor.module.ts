@@ -87,6 +87,7 @@ import { MultiSelectModule } from 'primeng/multiselect';
         ExhibitingCompanyDetailsComponent,
         EditExhibitingCompanyModalComponent,
         ShowAppExhibitorComponent,
+        ShowAppExhibitorDetailsComponent,
         EditShowAppModalComponent
     ]
 })
