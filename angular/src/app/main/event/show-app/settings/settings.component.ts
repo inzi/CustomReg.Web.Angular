@@ -21,6 +21,7 @@ import { FileUploader, FileUploaderOptions } from '@node_modules/ng2-file-upload
 @Component({
     selector: 'show-app-settings',
     templateUrl: './settings.component.html',
+    styleUrls: ['./settings.component.css'],
     animations: [appModuleAnimation()],
 })
 export class SettingsComponent extends AppComponentBase implements OnInit, AfterViewInit {
@@ -373,7 +374,16 @@ export class SettingsComponent extends AppComponentBase implements OnInit, After
     }
 
     editSocialMediaLink(id: string): void {
-        this.socialMediaLink = this.showInfo.socialMediaAccounts.find((a) => a.id === id);
+        const existingAccount = this.showInfo.socialMediaAccounts.find((a) => a.id === id);
+        if (existingAccount) {
+            // Create a copy to prevent live updates to the table
+            this.socialMediaLink = ShowAppSocialMediaInfoDto.fromJS({
+                id: existingAccount.id,
+                socialMediaType: existingAccount.socialMediaType,
+                socialMediaHandle: existingAccount.socialMediaHandle,
+                socialMediaUrl: existingAccount.socialMediaUrl
+            });
+        }
     }
 
     deleteSocialMediaLink(id: string): void {
@@ -392,7 +402,13 @@ export class SettingsComponent extends AppComponentBase implements OnInit, After
     saveSocialMedia(socialMediaLink: ShowAppSocialMediaInfoDto): void {
         let account = this.showInfo.socialMediaAccounts.find((a) => a.id === socialMediaLink.id);
         if (account == undefined) {
+            // Adding a new account
             this.showInfo.socialMediaAccounts.push(socialMediaLink);
+        } else {
+            // Updating an existing account
+            account.socialMediaType = socialMediaLink.socialMediaType;
+            account.socialMediaHandle = socialMediaLink.socialMediaHandle;
+            account.socialMediaUrl = socialMediaLink.socialMediaUrl;
         }
         this.socialMediaLink = null;
     }

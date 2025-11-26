@@ -6,8 +6,8 @@
     <div class="card card-custom gutter-b m-3 p-3 shadow-sm">
         <div class="row">
             <div class="col-lg-12" *ngIf="event?.settings" [busyIf]="saving">
-                <div class="kt-portlet kt-portlet--mobile">
-                    <div class="kt-portlet__body">
+                <div>
+                    <div class="card-body">
                         <div class="form-group mb-4 mt-4">
                             <label for="showappShowName" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppShowName') }}
@@ -85,8 +85,8 @@
                                 class="form-control w-100"
                                 rows="10"
                                 [(ngModel)]="showInfo.aboutText"
-                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
-                            ></textarea>
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')">
+                            </textarea>
                         </div>
                         <div class="form-group mb-4">
                             <label for="showappVenueName" class="col-sm-2 control-label text-nowrap">
@@ -122,8 +122,8 @@
                                 class="form-control w-100"
                                 rows="10"
                                 [(ngModel)]="showInfo.venueAboutText"
-                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
-                            ></textarea>
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')">
+                            </textarea>
                         </div>
                         <div class="form-group mb-4">
                             <label for="showappAppName" class="col-sm-2 control-label text-nowrap">
@@ -161,10 +161,7 @@
                                 [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
                             />
                         </div>
-                        <div
-                            class="form-group mb-4"
-                            *ngIf="showInfo.launchSiteImageURL !== null || showInfo.launchSiteImageURL !== ''"
-                        >
+                        <div class="form-group mb-4" *ngIf="showInfo.launchSiteImageURL !== null || showInfo.launchSiteImageURL !== ''">
                             <label for="showappLaunchSiteImageURL" class="col-sm-2 control-label text-nowrap">
                                 {{ l('ShowAppLaunchSiteImageURL') }}
                             </label>
@@ -185,10 +182,7 @@
                             />
                         </div>
                         <div>&nbsp;</div>
-                        <div
-                            class="form-group"
-                            *ngIf="showInfo.launchSiteImageURL === null || showInfo.launchSiteImageURL === ''"
-                        >
+                        <div class="form-group" *ngIf="showInfo.launchSiteImageURL === null || showInfo.launchSiteImageURL === ''">
                             <form #logoUploadForm *ngIf="isGranted('Pages.Tenant.Event.ShowApp.Edit')" class="mb-4">
                                 <label for="launchSiteImage" class="col-sm-2 control-label text-nowrap">
                                     {{ l('ShowAppLaunchSiteLogo') }}
@@ -218,8 +212,8 @@
                                 class="form-control w-100"
                                 rows="10"
                                 [(ngModel)]="showInfo.launchSiteText"
-                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')"
-                            ></textarea>
+                                [disabled]="!isGranted('Pages.Tenant.Event.ShowApp.Edit')">
+                            </textarea>
                         </div>
                         <div class="ml-2 mr-2 mb-2">
                             {{ l('ShowAppSocialMediaLinks') }}
@@ -234,10 +228,7 @@
                             </button>
                         </div>
                         <div class="table-responsive mb-4">
-                            <table
-                                class="table table-bordered"
-                                *ngIf="showInfo.socialMediaAccounts && showInfo.socialMediaAccounts.length > 0"
-                            >
+                            <table class="table table-bordered" *ngIf="showInfo.socialMediaAccounts && showInfo.socialMediaAccounts.length > 0">
                                 <thead>
                                     <tr>
                                         <th>Type</th>
@@ -311,8 +302,8 @@
                             Social Media App
                             <span class="text-danger">*</span>
                         </label>
-                        <select class="form-control" id="socialMediaType" (change)="onSocialMediaTypeChange($event)">
-                            <option value="Facebook" selected>Facebook</option>
+                        <select class="form-control" id="socialMediaType" [(ngModel)]="socialMediaLink.socialMediaType">
+                            <option value="Facebook">Facebook</option>
                             <option value="Instagram">Instagram</option>
                             <option value="YouTube">YouTube</option>
                             <option value="TikTok">TikTok</option>
