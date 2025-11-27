@@ -72,7 +72,7 @@
                             *ngIf="zoneDefinition && zoneDefinition.zones && zoneDefinition.zones.length > 0">
                             <div class="col-12">
                                 <!-- Update to use filteredZones -->
-                                <div class="card mb-3" *ngFor="let zone of filteredZones">
+                                <div class="card mb-3 shadow-sm" *ngFor="let zone of filteredZones">
                                     <div class="card-header d-flex justify-content-between align-items-center"
                                         [ngClass]="'cri-' + getZoneTypeLabel(zone.zoneType).toLowerCase()">
                                         <h4 class="mb-0">
@@ -104,14 +104,18 @@
                                         <!-- Add barcode section -->
                                         <div *ngIf="showbarcode && setupBarcodeZoneId === zone.name"
                                             class="mb-4 text-center">
-                                            <h5>Setup Barcode</h5>
+                                            <h5>
+                                                Setup Barcode
+                                            </h5>
                                             <img [src]="getBarcodeUrl(zone)" alt="Setup QR Code" class="img-fluid"
                                                 style="max-width: 200px;" />
                                         </div>
 
                                         <div class="row mb-3" *ngIf="zone.singleGrant">
                                             <div class="col-12">
-                                                <span class="badge badge-warning">Single Grant</span>
+                                                <span class="badge badge-warning">
+                                                    Single Grant
+                                                </span>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -126,7 +130,9 @@
                                                 </div>
                                                 <div
                                                     *ngIf="zone.alwaysGrantConfirmationNumbers && zone.alwaysGrantConfirmationNumbers.length > 0">
-                                                    <p><strong>Always Grant Confirmation Numbers:</strong></p>
+                                                    <p style="overflow-wrap: nowrap;">
+                                                        <strong>Always Grant Confirmation Numbers:</strong>
+                                                    </p>
                                                     <ul class="list-unstyled">
                                                         <li *ngFor="let number of zone.alwaysGrantConfirmationNumbers">
                                                             {{number}}
@@ -221,14 +227,14 @@
                         <div [formGroup]="zoneForm" class="form-horizontal">
                             <div class="form-group mb-8">
                                 <label class="col-sm-2 control-label">Name</label>
-                                <div class="col-sm-10">
+                                <div class="w-100">
                                     <input type="text" class="form-control w-100" formControlName="name" />
                                 </div>
                             </div>
 
                             <div class="form-group mb-8">
                                 <label class="col-sm-2 control-label">Zone Type</label>
-                                <div class="col-sm-10">
+                                <div class="w-100">
                                     <select class="form-select w-100" formControlName="type">
                                         <option *ngFor="let type of zoneTypes" [ngValue]="type.value">
                                             {{type.label}}
@@ -241,7 +247,7 @@
                             <ng-container *ngIf="!isTrafficType">
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label mb-3">Allow Override</label>
-                                    <div class="col-sm-10">
+                                    <div class="w-100">
                                         <div class="form-check mb-8">
                                             <input class="form-check-input" type="checkbox" formControlName="allowOverride" id="allowOverride">
                                             <label class="form-check-label" for="allowOverride">
@@ -253,7 +259,7 @@
 
                                 <div class="form-group">
                                     <label class="col-sm-2 control-label mb-3">Single Grant</label>
-                                    <div class="col-sm-10">
+                                    <div class="w-100">
                                         <div class="form-check mb-8">
                                             <input class="form-check-input" type="checkbox" formControlName="singleGrant" id="singleGrant">
                                             <label class="form-check-label" for="singleGrant">
@@ -266,14 +272,14 @@
                                 <!-- Rest of your existing form content -->
                                 <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Selected Product</label>
-                                    <div class="col-sm-10">
+                                    <div class="w-100">
                                         <input type="text" class="form-control" formControlName="productId" readonly />
                                     </div>
                                 </div>
 
                                 <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Package</label>
-                                    <div class="col-sm-10">
+                                    <div class="w-100">
                                         <select class="form-select" formControlName="packageId">
                                             <option [ngValue]="null">
                                                 Select a package...
@@ -287,7 +293,7 @@
 
                                 <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Selection</label>
-                                    <div class="col-sm-10">
+                                    <div class="w-100">
                                         <select class="form-select" formControlName="selectionId">
                                             <option [ngValue]="null">Select a selection...</option>
                                             <option *ngFor="let selection of availableSelections"
@@ -318,7 +324,7 @@
                                 <!-- Always Deny Codes -->
                                 <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Always Deny Codes</label>
-                                    <div class="col-sm-10">
+                                    <div class="w-100">
                                         <div class="input-group mb-2">
                                             <input type="text" class="form-control" [(ngModel)]="newDenyCode"
                                                 [ngModelOptions]="{standalone: true}" placeholder="Enter code"
@@ -343,10 +349,10 @@
 
                                 <!-- Always Grant Confirmation Numbers -->
                                 <div class="form-group mb-8">
-                                    <label class="col-sm-2 control-label">
+                                    <label class="col-sm-10 control-label no-early-wrap">
                                         Always Grant Confirmation Numbers
                                     </label>
-                                    <div class="col-sm-10">
+                                    <div class="w-100"> 
                                         <div class="input-group mb-2">
                                             <input type="text" class="form-control" [(ngModel)]="newGrantNumber"
                                                 [ngModelOptions]="{standalone: true}"
@@ -374,7 +380,7 @@
                                 <!-- Grants -->
                                 <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Grants</label>
-                                    <div class="col-sm-10">
+                                    <div class="w-100">
                                         <button type="button" class="btn btn-primary mt-4" (click)="addGrant()">
                                             Add Grant
                                         </button>
@@ -418,7 +424,7 @@
                                 <!-- Denies -->
                                 <div class="form-group mb-8">
                                     <label class="col-sm-2 control-label">Denies</label>
-                                    <div class="col-sm-10">
+                                    <div class="w-100">
                                         <button type="button" class="btn btn-primary mt-4" (click)="addDeny()">
                                             Add Deny
                                         </button>
@@ -461,10 +467,12 @@
                             <!-- Form buttons -->
                             <div class="form-group mb-8">
                                 <div class="col-sm-offset-2 col-sm-10">
-                                    <button type="button" class="btn btn-primary" (click)="save()"
-                                        [disabled]="!zoneForm.valid">Save</button>
-                                    <button type="button" class="btn btn-secondary" (click)="cancelEdit()"
-                                        *ngIf="isFormDirty()">Cancel</button>
+                                    <button type="button" class="btn btn-primary" (click)="save()" [disabled]="!zoneForm.valid">
+                                        Save
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" (click)="cancelEdit()" *ngIf="isFormDirty()">
+                                        Cancel
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -587,12 +595,10 @@
                                     </div>
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary"
-                                        (click)="closeGrantModal()">
+                                    <button type="button" class="btn btn-secondary" (click)="closeGrantModal()">
                                         Cancel
                                     </button>
-                                    <button type="button" class="btn btn-primary"
-                                        (click)="saveGrant(editingGrant)">
+                                    <button type="button" class="btn btn-primary" (click)="saveGrant(editingGrant)">
                                         Save
                                     </button>
                                 </div>
@@ -723,12 +729,10 @@
                                     </div>
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary"
-                                        (click)="closeDenyModal()">
+                                    <button type="button" class="btn btn-secondary" (click)="closeDenyModal()">
                                         Cancel
                                     </button>
-                                    <button type="button" class="btn btn-primary"
-                                        (click)="saveDeny(editingDeny)">
+                                    <button type="button" class="btn btn-primary" (click)="saveDeny(editingDeny)">
                                         Save
                                     </button>
                                 </div>
@@ -738,6 +742,7 @@
 
                     <!-- Modal backdrop -->
                     <div *ngIf="editingGrant || editingDeny" class="modal-backdrop show"></div>
+                    
                 </div>
             </div>
         </div>
