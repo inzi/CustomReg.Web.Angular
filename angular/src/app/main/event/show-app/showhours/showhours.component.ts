@@ -19,6 +19,7 @@ import { appModuleAnimation } from '@shared/animations/routerTransition';
 @Component({
     selector: 'show-app-showhours',
     templateUrl: './showhours.component.html',
+    styleUrls: ['./showhours.component.css'],
     animations: [appModuleAnimation()],
 })
 export class ShowHoursComponent extends AppComponentBase implements OnInit, AfterViewInit {

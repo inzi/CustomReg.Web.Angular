@@ -1,3 +1,7 @@
+.kt-content {
+    overflow-x: hidden;
+}
+
 .flat-left-button {
     border-radius: 0 0.5rem 0.5rem 0 !important;
     border-right: 0 !important;
