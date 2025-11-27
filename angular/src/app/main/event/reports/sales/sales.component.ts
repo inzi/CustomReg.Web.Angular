@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild, Injector } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
 import { appModuleAnimation } from '@shared/animations/routerTransition';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { ReportsServiceProxy, SalesReportDto, TicketSalesReportDto, RegistrantStatus } from '@shared/service-proxies/service-proxies';
@@ -80,6 +79,7 @@ export class SalesComponent extends AppComponentBase implements OnInit {
 
     packagesPricePointsExpanded = false;
     selectionsPricePointsExpanded = false;
+    packagesGroupedByRegistrantType = false;
 
     // Filters
     selectedDateRange: Array<Date> = undefined;
@@ -87,12 +87,10 @@ export class SalesComponent extends AppComponentBase implements OnInit {
     registrantTypes = this.event.registrantTypes;
     registrantType = '';
     status: RegistrantStatus;
-    public packagesGroupedByRegistrantType: any;
 
     constructor(
         injector: Injector,
         private reportsService: ReportsServiceProxy,
-        private currencyPipe: CurrencyPipe
     ) {
         super(injector);
     }
@@ -132,10 +130,6 @@ export class SalesComponent extends AppComponentBase implements OnInit {
         if (this.selectedDateRange) {
             dataFiltered = dataFiltered.filter(x =>
                 Interval.fromDateTimes(this.selectedDateRange[0],this.selectedDateRange[1]).contains(x.creationTime)
-
-                // x.creationTime.isBetween(
-                //     moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
-                //     moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
             );
         }
 
@@ -182,10 +176,6 @@ export class SalesComponent extends AppComponentBase implements OnInit {
         if (this.selectedDateRange) {
             ticketsDataFiltered = this.tickets.filter(x =>
                 Interval.fromDateTimes(this.selectedDateRange[0],this.selectedDateRange[1]).contains(x.creationTime)
-
-                // x.creationTime.isBetween(
-                //     moment.utc(this.selectedDateRange[0].toDateString()).startOf('day'), //strip timezone info from date. daterangepicker is in local time which gives different data for different users
-                //     moment.utc(this.selectedDateRange[1].toDateString()).endOf('day'))
             );
         }
 
@@ -193,89 +183,64 @@ export class SalesComponent extends AppComponentBase implements OnInit {
         this.ticketsFiltered = _.map(ticketsByNameGrouping, (value, key) => new TicketRow(key, _.sumBy(value, t => t.quantity))).sort((a, b) => a.name.localeCompare(b.name));
     }
 
-    private formatCurrencyForExport(value: number): string {
-        if (value == null || isNaN(value)) {
-            return '0';
-        }
-
-        const currencyCode = this.event?.settings?.currencyCode || 'USD';
-        
-        // Only USD should show decimal places (.00), all others should be whole numbers
-        const useDecimals = currencyCode === 'USD';
-        
-        try {
-            const formatter = new Intl.NumberFormat('en-US', {
-                style: 'currency',
-                currency: currencyCode,
-                minimumFractionDigits: useDecimals ? 2 : 0,
-                maximumFractionDigits: useDecimals ? 2 : 0,
-                currencyDisplay: 'symbol',
-            });
-            
-            return formatter.format(value);
-        } catch (error) {
-            // Fallback if currency code is invalid
-            const decimals = useDecimals ? 2 : 0;
-            return `${currencyCode === 'USD' ? '$' : currencyCode + ' '}${value.toFixed(decimals)}`;
-        }
-    }
-
     exportPackagesToCSV() {
-        const csvData = [];
+        // Add BOM for UTF-8 encoding
+        let csvString = '\uFEFF';
         
-        // Different headers based on drill mode
-        const headers = this.packagesPricePointsExpanded 
-            ? ['Package Name', 'Price', 'Quantity', 'Total Sales']
-            : ['Package Name', 'Quantity', 'Total Sales'];
+        const csvData = [];
+        const headers = this.packagesPricePointsExpanded ? 
+            ['Package Name', 'Price', 'Quantity', 'Total Sales'] :
+            ['Package Name', 'Quantity', 'Total Sales'];
         csvData.push(headers);
+
+        // Create currency formatter
+        const formatter = new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: this.event.settings.currencyCode,
+            minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
+            maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
+            currencyDisplay: 'symbol'
+        });
 
         // Add data rows
         this.packages.forEach(package_ => {
             if (this.packagesPricePointsExpanded) {
-                // Add individual price points (drill-down mode)
+                // Add individual price points
                 package_.pricePoints.forEach(pricing => {
                     csvData.push([
-                        package_.name,
-                        this.formatCurrencyForExport(pricing.pricePoint),
+                        `"${package_.name}"`,
+                        `"${formatter.format(pricing.pricePoint)}"`,
                         pricing.quantity,
-                        this.formatCurrencyForExport(pricing.totalPrice)
+                        `"${formatter.format(pricing.totalPrice)}"`
                     ]);
                 });
                 // Add subtotal for this package
                 csvData.push([
-                    package_.name + ' Total',
+                    `"${package_.name} Total"`,
                     '',
                     package_.quantity,
-                    this.formatCurrencyForExport(package_.totalPrice)
+                    `"${formatter.format(package_.totalPrice)}"`
                 ]);
             } else {
-                // Add summary row only (drill-up mode - no price column)
+                // Add summary row only
                 csvData.push([
-                    package_.name,
+                    `"${package_.name}"`,
                     package_.quantity,
-                    this.formatCurrencyForExport(package_.totalPrice)
+                    `"${formatter.format(package_.totalPrice)}"`
                 ]);
             }
         });
 
         // Add grand total
-        if (this.packagesPricePointsExpanded) {
-            csvData.push([
-                'Total',
-                '',
-                this.packagesTotalQuantity,
-                this.formatCurrencyForExport(this.packagesTotalPrice)
-            ]);
-        } else {
-            csvData.push([
-                'Total',
-                this.packagesTotalQuantity,
-                this.formatCurrencyForExport(this.packagesTotalPrice)
-            ]);
-        }
+        csvData.push([
+            '"Total"',
+            ...(this.packagesPricePointsExpanded ? [''] : []),
+            this.packagesTotalQuantity,
+            `"${formatter.format(this.packagesTotalPrice)}"`
+        ]);
 
         // Convert to CSV string
-        const csvString = csvData.map(row => row.join(',')).join('\n');
+        csvString += csvData.map(row => row.join(',')).join('\n');
 
         // Create and trigger download
         const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
@@ -283,7 +248,7 @@ export class SalesComponent extends AppComponentBase implements OnInit {
         if (link.download !== undefined) {
             const url = URL.createObjectURL(blob);
             link.setAttribute('href', url);
-            link.setAttribute('download', 'packages_report.csv');
+            link.setAttribute('download', `packages_report_${this.packagesPricePointsExpanded ? 'expanded' : 'collapsed'}.csv`);
             link.style.visibility = 'hidden';
             document.body.appendChild(link);
             link.click();
@@ -292,61 +257,63 @@ export class SalesComponent extends AppComponentBase implements OnInit {
     }
 
     exportSelectionsToCSV() {
-        const csvData = [];
+        // Add BOM for UTF-8 encoding
+        let csvString = '\uFEFF';
         
-        // Different headers based on drill mode
-        const headers = this.selectionsPricePointsExpanded 
-            ? ['Selection Name', 'Price', 'Quantity', 'Total Sales']
-            : ['Selection Name', 'Quantity', 'Total Sales'];
+        const csvData = [];
+        const headers = this.selectionsPricePointsExpanded ? 
+            ['Selection Name', 'Price', 'Quantity', 'Total Sales'] :
+            ['Selection Name', 'Quantity', 'Total Sales'];
         csvData.push(headers);
+
+        // Create currency formatter
+        const formatter = new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: this.event.settings.currencyCode,
+            minimumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
+            maximumFractionDigits: this.event.settings.currencyCode === 'USD' ? 2 : 0,
+            currencyDisplay: 'symbol'
+        });
 
         // Add data rows
         this.selections.forEach(selection => {
             if (this.selectionsPricePointsExpanded) {
-                // Add individual price points (drill-down mode)
+                // Add individual price points
                 selection.pricePoints.forEach(pricing => {
                     csvData.push([
-                        selection.name,
-                        this.formatCurrencyForExport(pricing.pricePoint),
+                        `"${selection.name}"`,
+                        `"${formatter.format(pricing.pricePoint)}"`,
                         pricing.quantity,
-                        this.formatCurrencyForExport(pricing.totalPrice)
+                        `"${formatter.format(pricing.totalPrice)}"`
                     ]);
                 });
                 // Add subtotal for this selection
                 csvData.push([
-                    selection.name + ' Total',
+                    `"${selection.name} Total"`,
                     '',
                     selection.quantity,
-                    this.formatCurrencyForExport(selection.totalPrice)
+                    `"${formatter.format(selection.totalPrice)}"`
                 ]);
             } else {
-                // Add summary row only (drill-up mode - no price column)
+                // Add summary row only
                 csvData.push([
-                    selection.name,
+                    `"${selection.name}"`,
                     selection.quantity,
-                    this.formatCurrencyForExport(selection.totalPrice)
+                    `"${formatter.format(selection.totalPrice)}"`
                 ]);
             }
         });
 
         // Add grand total
-        if (this.selectionsPricePointsExpanded) {
-            csvData.push([
-                'Total',
-                '',
-                this.selectionsTotalQuantity,
-                this.formatCurrencyForExport(this.selectionsTotalPrice)
-            ]);
-        } else {
-            csvData.push([
-                'Total',
-                this.selectionsTotalQuantity,
-                this.formatCurrencyForExport(this.selectionsTotalPrice)
-            ]);
-        }
+        csvData.push([
+            '"Total"',
+            ...(this.selectionsPricePointsExpanded ? [''] : []),
+            this.selectionsTotalQuantity,
+            `"${formatter.format(this.selectionsTotalPrice)}"`
+        ]);
 
         // Convert to CSV string
-        const csvString = csvData.map(row => row.join(',')).join('\n');
+        csvString += csvData.map(row => row.join(',')).join('\n');
 
         // Create and trigger download
         const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
@@ -354,7 +321,7 @@ export class SalesComponent extends AppComponentBase implements OnInit {
         if (link.download !== undefined) {
             const url = URL.createObjectURL(blob);
             link.setAttribute('href', url);
-            link.setAttribute('download', 'selections_report.csv');
+            link.setAttribute('download', `selections_report_${this.selectionsPricePointsExpanded ? 'expanded' : 'collapsed'}.csv`);
             link.style.visibility = 'hidden';
             document.body.appendChild(link);
             link.click();
@@ -364,7 +331,7 @@ export class SalesComponent extends AppComponentBase implements OnInit {
 
     exportTicketsToCSV() {
         const csvData = [];
-        const headers = ['Ticket Name', 'Quantity'];
+        const headers = ['Ticket', 'Quantity'];
         csvData.push(headers);
 
         // Add data rows
@@ -384,18 +351,15 @@ export class SalesComponent extends AppComponentBase implements OnInit {
         // Convert to CSV string
         const csvString = csvData.map(row => row.join(',')).join('\n');
 
-        // Create and trigger download
+        // Create and download file
         const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
         const link = document.createElement('a');
-        if (link.download !== undefined) {
-            const url = URL.createObjectURL(blob);
-            link.setAttribute('href', url);
-            link.setAttribute('download', 'tickets_report.csv');
-            link.style.visibility = 'hidden';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', 'tickets_report.csv');
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
     }
-
 }
