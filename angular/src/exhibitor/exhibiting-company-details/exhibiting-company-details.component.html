@@ -137,5 +137,5 @@
         </div>
     </div>
 </div>
-<editExhibitingCompanyModal #editExhibitingCompanyModal [eventId]="exhibitingCompanyDetails?.eventId" (modalSave)="modified($event);"></editExhibitingCompanyModal>
+<editExhibitingCompanyModal #editExhibitingCompanyModal [eventId]="exhibitingCompanyDetails?.eventId" (modalSave)="modified($event);" (showAppSaved)="onShowAppSaved.emit()"></editExhibitingCompanyModal>
 <entityTypeHistoryModal #entityTypeHistoryModal></entityTypeHistoryModal>

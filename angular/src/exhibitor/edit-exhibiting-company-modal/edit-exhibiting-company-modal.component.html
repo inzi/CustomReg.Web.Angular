@@ -16,18 +16,24 @@
           <tabset>
             <tab>
               <ng-template tabHeading>
-                <span><i class="la la-user"></i> {{l('ContactInformation')}}</span>
+                <span><i class="la la-user"></i> 
+                  {{l('ContactInformation')}}
+                </span>
               </ng-template>
 
               <div class="form-group mt-6 mb-3">
-                <label>{{l("CompanyName")}}</label>
+                <label>
+                  {{l("CompanyName")}}
+                </label>
                 <input type="text" name="companyName" #companyNameInput="ngModel" class="form-control"
                   [class.edited]="exhibitingCompany.companyName" [(ngModel)]="exhibitingCompany.companyName"
                   maxlength="100" [class.is-invalid]="companyNameInput.invalid" />
                   <validation-messages [formCtrl]="companyNameInput"></validation-messages>
               </div>
               <div class="form-group mb-3">
-                <label>{{l("BoothNumber")}}</label>
+                <label>
+                  {{l("BoothNumber")}}
+                </label>
                 <input type="text" name="boothNumber" #boothNumberInput="ngModel" class="form-control"
                   [class.edited]="exhibitingCompany.boothNumber" [(ngModel)]="exhibitingCompany.boothNumber"
                   maxlength="16" [class.is-invalid]="boothNumberInput.invalid" />
@@ -35,16 +41,22 @@
               </div>
 
               <div class="form-group mb-3">
-                <label>{{l("EmailAddress")}}</label>
+                <label>
+                  {{l("EmailAddress")}}
+                </label>
                 <input type="text" name="emailAddress" #emailAddress="ngModel" class="form-control"
                   [class.edited]="exhibitingCompany.emailAddress" [(ngModel)]="exhibitingCompany.emailAddress" email
                   maxlength="128" [class.is-invalid]="emailAddress.invalid" />
                 <span class="form-control-feedback"
-                  *ngIf="emailAddress.invalid && emailAddress.hasError('email')">{{l("InvalidEmailAddress")}}</span>
+                  *ngIf="emailAddress.invalid && emailAddress.hasError('email')">
+                  {{l("InvalidEmailAddress")}}
+                </span>
               </div>
 
               <div class="form-group mb-3">
-                <label>{{l("PhoneNumber")}}</label>
+                <label>
+                  {{l("PhoneNumber")}}
+                </label>
                 <app-phone-input name="phone" #phone="ngModel" [(ngModel)]="exhibitingCompany.phoneNumber">
                 </app-phone-input>
               </div>
@@ -57,7 +69,9 @@
             <ng-container *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.EditAllotments')">
               <tab>
                 <ng-template tabHeading>
-                  <span><i class="la la-cubes"></i> {{l('Allotments')}}</span>
+                  <span><i class="la la-cubes"></i> 
+                    {{l('Allotments')}}
+                  </span>
                 </ng-template>
                 <div class="mt-6">
                   <div class="form-group table-responsive-lg">
@@ -68,8 +82,10 @@
                           <th width="40%"></th>
                           <th width="10%"></th>
                           <th width="20%">Free</th>
-                          <th width="20%" tooltip="Leave blank for unlimited" container="body">Purchase Max <i
-                              class="la la-question-circle"></i></th>
+                          <th width="20%" tooltip="Leave blank for unlimited" container="body">
+                            Purchase Max 
+                            <iclass="la la-question-circle"></i>
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -85,7 +101,9 @@
                               <input type="text" name="allotment-{{i}}" [(ngModel)]="allotment.name" required
                                 class="form-control" />
                             </div>
-                            <div class="mx-3" *ngFor="let id of allotment.packagIds">{{packageName(id)}}</div>
+                            <div class="mx-3" *ngFor="let id of allotment.packagIds">
+                              {{packageName(id)}}
+                            </div>
                             <!-- todo in a future release <button class="btn btn-secondary btn-sm m-3">Add Package</button> -->
                           </td>
                           <td>
@@ -103,7 +121,9 @@
                             <input type="number" step="1.0" min="0" class="form-control" #freeItems="ngModel"
                               name="allotmentFreeItems-{{i}}" [(ngModel)]="allotment.allotment.freeItems" required />
                             <span class="form-control-feedback"
-                              *ngIf="freeItems.hasError('required')">{{l("Required")}}</span>
+                              *ngIf="freeItems.hasError('required')">
+                              {{l("Required")}}
+                            </span>
                           </td>
                           <td>
                             <input type="number" step="1.0" class="form-control" name="purchaseMax-{{i}}"
@@ -132,7 +152,9 @@
             <ng-container *ngIf="isGranted('Pages.Tenant.Event.Exhibitors.Company.EditAllotments')">
               <tab>
                 <ng-template tabHeading>
-                  <span><i class="la la-sticky-note"></i> {{l('Notes')}}</span>
+                  <span><i class="la la-sticky-note"></i> 
+                    {{l('Notes')}}
+                  </span>
                 </ng-template>
 
                 <div class="form-group mt-6 mb-3">
@@ -191,7 +213,9 @@
           <button type="submit" class="btn btn-primary blue" [disabled]="exhibitingCompanyForm.form.invalid"
             [buttonBusy]="saving" [busyText]="l('SavingWithThreeDot')">
             <i class="la la-save"></i>
-            <span>{{l("Save")}}</span>
+            <span>
+              {{l("Save")}}
+            </span>
           </button>
         </div>
       </form>

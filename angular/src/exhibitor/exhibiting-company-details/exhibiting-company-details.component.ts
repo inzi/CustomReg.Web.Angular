@@ -21,6 +21,7 @@ export class ExhibitingCompanyDetailsComponent extends AppComponentBase implemen
 
     @Output() onModified = new EventEmitter<ExhibitingCompanyListDto>();
     @Output() onDeleted = new EventEmitter<ExhibitingCompanyListDto>();
+    @Output() onShowAppSaved = new EventEmitter<void>();
 
     @ViewChild('entityTypeHistoryModal', { static: true }) entityTypeHistoryModal: EntityTypeHistoryModalComponent;
     _entityTypeFullName = 'CustomReg.RegistrationEvents.Exhibitors.ExhibitingCompany';

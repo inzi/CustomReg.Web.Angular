@@ -4,6 +4,7 @@ import { AppComponentBase } from '@shared/common/app-component-base';
 import { ExhibitingCompaniesComponent } from './exhibiting-companies/exhibiting-companies.component';
 import { ExhibitingCompanyDetailsComponent } from 'exhibitor/exhibiting-company-details/exhibiting-company-details.component';
 import { ExhibitingCompanyMembersComponent } from 'exhibitor/exhibiting-company-members/exhibiting-company-members.component';
+import { ShowAppExhibitorDetailsComponent } from 'exhibitor/show-app-exhibitor-details/show-app-exhibitor-details.component';
 import { ExhibitingCompanyListDto } from '@shared/service-proxies/service-proxies';
 
 @Component({
@@ -17,6 +18,7 @@ export class ExhibitorsComponent extends AppComponentBase implements OnInit {
     @ViewChild('exhibitingCompanies') exhibitingCompanies: ExhibitingCompaniesComponent;
     @ViewChild('exhibitingCompanyDetails') exhibitingCompanyDetails: ExhibitingCompanyDetailsComponent;
     @ViewChild('exhibitingCompanyMembers') exhibitingCompanyMembers: ExhibitingCompanyMembersComponent;
+    @ViewChild('showAppExhibitorDetails') showAppExhibitorDetails: ShowAppExhibitorDetailsComponent;
 
     constructor(
         injector: Injector

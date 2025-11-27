@@ -1,7 +1,8 @@
-import { Component, OnInit, Injector, Input, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Injector, Input, AfterViewInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AppComponentBase } from '@shared/common/app-component-base';
 import { EventServiceProxy, ExhibitingCompanyDetailsDto, ExhibitingCompanyServiceProxy } from '@shared/service-proxies/service-proxies';
+import { ShowAppExhibitorDetailsComponent } from '../show-app-exhibitor-details/show-app-exhibitor-details.component';
 
 @Component({
     selector: 'exhibitors-main',
@@ -11,6 +12,8 @@ import { EventServiceProxy, ExhibitingCompanyDetailsDto, ExhibitingCompanyServic
 export class ExhibitorMainComponent extends AppComponentBase implements OnInit, AfterViewInit {
 
     exhibitingCompany: ExhibitingCompanyDetailsDto;
+
+    @ViewChild('showAppExhibitorDetails') showAppExhibitorDetails: ShowAppExhibitorDetailsComponent;
 
 
     constructor(

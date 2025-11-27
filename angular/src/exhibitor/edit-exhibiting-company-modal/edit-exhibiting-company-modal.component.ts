@@ -34,6 +34,7 @@ enum DefaultActionOnMaximumReachedValues {
 })
 export class EditExhibitingCompanyModalComponent extends AppComponentBase implements OnInit {
     @Output() modalSave = new EventEmitter<CreateOrEditExhibitingCompanyDto>();
+    @Output() showAppSaved = new EventEmitter<ShowAppExhibitorDto>();
     @Input() eventId: number;
 
     @ViewChild('modal', { static: false }) modal: ModalDirective;
@@ -262,10 +263,12 @@ export class EditExhibitingCompanyModalComponent extends AppComponentBase implem
         ])
             .pipe(finalize(() => (this.saving = false)))
             .subscribe(
-                () => {
+                (results) => {
                     this.notify.info(this.l('SavedSuccessfully'));
                     this.close();
                     this.modalSave.emit(this.exhibitingCompany);
+                    // Emit ShowApp save event to trigger refresh in ShowAppExhibitorDetailsComponent
+                    this.showAppSaved.emit(this.showAppExhibitor);
                 },
                 (error) => {
                     console.error('Error saving exhibiting company:', error);

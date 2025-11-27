@@ -40,7 +40,8 @@
                     *ngIf="exhibitingCompanies?.exhibitingCompanies.length"
                     [exhibitingCompany]="exhibitingCompanies.selectedCompany"
                     (onModified)="exhibitingCompanyMembers.getExhibitingCompanyDetails(); exhibitingCompanies.getExhibitingCompanies($event)"
-                    (onDeleted)="exhibitingCompanies.getExhibitingCompanies()">
+                    (onDeleted)="exhibitingCompanies.getExhibitingCompanies()"
+                    (onShowAppSaved)="showAppExhibitorDetails?.loadShowAppExhibitor()">
                 </app-exhibiting-company-details>
 
                 <app-exhibiting-company-members #exhibitingCompanyMembers
