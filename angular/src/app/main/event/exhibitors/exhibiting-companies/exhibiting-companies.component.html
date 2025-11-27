@@ -81,7 +81,8 @@
                                 <i class="la la-exclamation-circle" *ngIf="!exhibitingCompany.emailAddress"
                                     [tooltip]="l('NoEmailAddressYet')"></i>
                                 <i class="la la-exclamation-triangle" *ngIf="!exhibitingCompany.allotmentsCount"
-                                    [tooltip]="l('ExhibitingCompanyPackageAllotmentsNotConfigured')"></i>
+                                    [tooltip]="l('ExhibitingCompanyPackageAllotmentsNotConfigured')">
+                                </i>
                             </td>
                             <td>
                                 {{exhibitingCompany.registrantsCount}}

@@ -34,6 +34,11 @@ export class ShowAppExhibitorComponent extends AppComponentBase implements OnIni
     }
 
     ngOnChanges(changes: SimpleChanges) {
+        // Set default isFeatured to false for new companies (when isFeatured is undefined or null)
+        if (this.showAppExhibitor && (this.showAppExhibitor.isFeatured === undefined || this.showAppExhibitor.isFeatured === null)) {
+            this.showAppExhibitor.isFeatured = false;
+        }
+
         // Reinitialize logo uploader when exhibitorId or eventId changes
         if (this.exhibitorId && this.eventId && !this.logoUploader) {
             this.initLogoUploader();
