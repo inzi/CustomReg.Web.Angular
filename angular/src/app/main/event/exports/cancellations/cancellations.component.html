@@ -50,18 +50,22 @@
                                     <span class="me-2">
                                         <i class="flaticon-list" style="font-size: 1.25em;"></i>
                                     </span>
-                                    <h3 class="">
+                                    <h3>
                                         Columns
                                     </h3>
                                 </div>
                                 <div class="card-toolbar" *ngIf="!loading">
                                     <button class="btn btn-sm btn-secondary" (click)="selectAll()"
-                                        [tooltip]="'Select All Columns'" container="body">All</button>
+                                        [tooltip]="'Select All Columns'" container="body">
+                                        All
+                                    </button>
                                     <button class="btn btn-sm btn-secondary" (click)="selectNone()"
-                                        [tooltip]="'Select No Columns'" container="body">None</button>
+                                        [tooltip]="'Select No Columns'" container="body">
+                                        None
+                                    </button>
                                 </div>
                             </div>
-                            <div class="" *ngIf="!loading" [@fadeInOut]>
+                            <div *ngIf="!loading" [@fadeInOut]>
                                 <div class="row">
 
                                     <div class="col-md-6">
@@ -72,7 +76,7 @@
                                     </div>
 
                                     <div class="col-md-6">
-                                        <div class="card p-3">
+                                        <div class="card p-3 shadow-sm">
                                             <div class="card-header mb-3 px-0">
                                                 <div class="card-title">
                                                     <!-- <span class="fs-1">
@@ -83,7 +87,7 @@
                                                     </h3>
                                                 </div>
                                             </div>
-                                            <div class="">
+                                            <div>
                                                 <label class="form-check m-3" *ngFor="let col of salesLedgerColumns">
                                                     <input class="form-check-input" type="checkbox"
                                                         [(ngModel)]="col.enabled">
