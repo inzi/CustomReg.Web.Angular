@@ -24,13 +24,17 @@
                                     <div class="kt-portlet__head-group">
                                         <button type="button" class="btn btn-circle btn-secondary"
                                             (click)="resetFilters()">
-                                            <i class="la la-undo"></i> {{l("Reset")}}</button>
+                                            <i class="la la-undo"></i> 
+                                            {{l("Reset")}}
+                                        </button>
                                     </div>
                                 </div>
                             </div>
                             <div class="card-body">
                                 <div class="form-group row align-items-center">
-                                    <label class="col-md-3 control-label mb-0 fs-5">{{l("DateRange")}}</label>
+                                    <label class="col-md-3 control-label mb-0 fs-5">
+                                        {{l("DateRange")}}
+                                    </label>
                                     <div class="col-md-9">
                                         <input class="form-control" bsDaterangepicker [(ngModel)]="selectedDateRange"
                                             (ngModelChange)="filter()" [placeholder]="'AllTime' | localize">
@@ -74,8 +78,9 @@
                                         <tbody>
                                             <tr *ngIf="paymentTotalForCreditCards() > 0">
                                                 <td class="ps-3"> {{l("JournalEntryCreditCard")}} </td>
-                                                <td> {{paymentTotalForCreditCards() | currency:
-                                                    event.settings.currencyCode}} </td>
+                                                <td> 
+                                                    {{paymentTotalForCreditCards() | currency: event.settings.currencyCode}} 
+                                                </td>
                                                 <td>
                                                     <div class="btn-group d-print-none">
                                                         <button type="button" class="btn btn-default btn-sm"
@@ -90,8 +95,9 @@
                                             </tr>
                                             <tr *ngIf="paymentTotalForType(paymentTypes.Cash)">
                                                 <td class="ps-3"> {{l("JournalEntryCash")}} </td>
-                                                <td> {{paymentTotalForType(paymentTypes.Cash) | currency:
-                                                    event.settings.currencyCode}} </td>
+                                                <td> 
+                                                    {{paymentTotalForType(paymentTypes.Cash) | currency: event.settings.currencyCode}} 
+                                                </td>
                                                 <td>
                                                     <div class="btn-group">
                                                         <!--<button type="button" class="btn btn-default">Show Details</button>-->
@@ -100,8 +106,9 @@
                                             </tr>
                                             <tr *ngIf="paymentTotalForType(paymentTypes.Check)">
                                                 <td class="ps-3"> {{l("JournalEntryCheck")}} </td>
-                                                <td> {{paymentTotalForType(paymentTypes.Check) | currency:
-                                                    event.settings.currencyCode}} </td>
+                                                <td> 
+                                                    {{paymentTotalForType(paymentTypes.Check) | currency: event.settings.currencyCode}} 
+                                                </td>
                                                 <td>
                                                     <div class="btn-group">
                                                         <!--<button type="button" class="btn btn-default">Show Details</button>-->
@@ -110,8 +117,8 @@
                                             </tr>
                                             <tr *ngIf="paymentTotalForType(paymentTypes.PurchaseOrder)">
                                                 <td class="ps-3"> {{l("JournalEntryPurchaseOrder")}} </td>
-                                                <td> {{paymentTotalForType(paymentTypes.PurchaseOrder) | currency:
-                                                    event.settings.currencyCode}}
+                                                <td> 
+                                                    {{paymentTotalForType(paymentTypes.PurchaseOrder) | currency: event.settings.currencyCode}}
                                                 </td>
                                                 <td>
                                                     <div class="btn-group">
@@ -121,8 +128,9 @@
                                             </tr>
                                             <tr *ngIf="paymentTotalForType(paymentTypes.Other)">
                                                 <td class="ps-3"> {{l("JournalEntryOther")}} </td>
-                                                <td> {{paymentTotalForType(paymentTypes.Other) | currency:
-                                                    event.settings.currencyCode}} </td>
+                                                <td> 
+                                                    {{paymentTotalForType(paymentTypes.Other) | currency:  event.settings.currencyCode}} 
+                                                </td>
                                                 <td>
                                                     <div class="btn-group">
                                                         <!--<button type="button" class="btn btn-default">Show Details</button>-->
@@ -131,8 +139,9 @@
                                             </tr>
                                             <tr *ngIf="paymentTotalForType(paymentTypes.Unknown)">
                                                 <td class="ps-3"> {{l("JournalEntryUnknown")}} </td>
-                                                <td> {{paymentTotalForType(paymentTypes.Unknown) | currency:
-                                                    event.settings.currencyCode}} </td>
+                                                <td> 
+                                                    {{paymentTotalForType(paymentTypes.Unknown) | currency: event.settings.currencyCode}} 
+                                                </td>
                                                 <td>
                                                     <div class="btn-group">
                                                         <!--<button type="button" class="btn btn-default">Show Details</button>-->
@@ -141,7 +150,9 @@
                                             </tr>
                                             <tr class="fw-bolder text-uppercase">
                                                 <td class="ps-3"> {{l("Total")}} </td>
-                                                <td> {{paymentTotal() | currency: event.settings.currencyCode}} </td>
+                                                <td> 
+                                                    {{paymentTotal() | currency: event.settings.currencyCode}} 
+                                                </td>
                                                 <td></td>
                                             </tr>
                                         </tbody>
@@ -179,14 +190,16 @@
                                         <tbody>
                                             <tr *ngFor="let cardType of cardTypes">
                                                 <td class="ps-3"> {{cardType}} </td>
-                                                <td> {{paymentTotalForCreditCardType(cardType) | currency:
-                                                    event.settings.currencyCode}} </td>
+                                                <td> 
+                                                    {{paymentTotalForCreditCardType(cardType) | currency: event.settings.currencyCode}} 
+                                                </td>
                                             </tr>
                                             <tr *ngIf="paymentTotalForCreditCards()"
                                                 class="fw-bolder text-uppercase">
                                                 <td class="ps-3"> {{l("Total")}} </td>
-                                                <td> {{paymentTotalForCreditCards() | currency:
-                                                    event.settings.currencyCode}} </td>
+                                                <td> 
+                                                    {{paymentTotalForCreditCards() | currency: event.settings.currencyCode}} 
+                                                </td>
                                             </tr>
                                         </tbody>
                                     </table>
