@@ -272,7 +272,9 @@
 
                 <!-- Step 4: Review and Send -->
                 <div *ngIf="currentStep === 4">
-                    <h4>{{"ReviewYourCampaign" | localize}}</h4>
+                    <h4>
+                        {{"ReviewYourCampaign" | localize}}
+                    </h4>
                     
                     <div class="row">
                         <div class="col-lg-8">
@@ -284,7 +286,9 @@
                                     <dl class="row">
                                         <dt class="col-sm-4">{{"Message" | localize}}:</dt>
                                         <dd class="col-sm-8">
-                                            <div class="message-preview">{{getFullMessageWithOptOut()}}</div>
+                                            <div class="message-preview">
+                                                {{getFullMessageWithOptOut()}}
+                                            </div>
                                         </dd>
                                         
                                         <dt class="col-sm-4">{{"MessageLength" | localize}}:</dt>
@@ -471,8 +475,7 @@
                                             <small class="text-muted">{{campaign.description}}</small>
                                         </td>
                                         <td>
-                                            <span class="text-truncate d-inline-block" style="max-width: 200px;" 
-                                                  [title]="campaign.messageText">
+                                            <span class="text-truncate d-inline-block" style="max-width: 200px;"  [title]="campaign.messageText">
                                                 {{campaign.messageText || 'N/A'}}
                                             </span>
                                         </td>
@@ -541,19 +544,19 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr *ngFor="let campaign of filteredSentCampaigns" 
-                                        [class.table-info]="cloningCampaignId === campaign.id">
+                                    <tr *ngFor="let campaign of filteredSentCampaigns" [class.table-info]="cloningCampaignId === campaign.id">
                                         <td>
                                             <strong>{{campaign.name}}</strong>
                                             <span class="badge badge-success ml-2">
                                                 {{"Sent" | localize}}
                                             </span>
                                             <br>
-                                            <small class="text-muted">{{campaign.description}}</small>
+                                            <small class="text-muted">
+                                                {{campaign.description}}
+                                            </small>
                                         </td>
                                         <td>
-                                            <span class="text-truncate d-inline-block" style="max-width: 200px;" 
-                                                  [title]="campaign.messageText">
+                                            <span class="text-truncate d-inline-block" style="max-width: 200px;" [title]="campaign.messageText">
                                                 {{campaign.messageText || 'N/A'}}
                                             </span>
                                         </td>

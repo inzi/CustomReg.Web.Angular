@@ -8,14 +8,13 @@ import {
     ValidateEventTimezoneOutput,
     PreviewSmsCampaignInput,
     PreviewSmsCampaignOutput,
-    EnumSmsAccountSettingType,
     SmsCampaignDto,
     PagedResultDtoOfSmsCampaignDto
 } from '@shared/service-proxies/service-proxies';
 import { finalize } from 'rxjs/operators';
 import * as moment from 'moment-timezone';
 import { DateTime } from 'luxon';
-import { TimezoneModalComponent } from './timezone-modal/timezone-modal.component';
+import { TimezoneModalComponent } from '@app/main/event/shared/timezone-modal/timezone-modal.component';
 import { TimezoneConversionService } from '@app/shared/services/timezone-conversion.service';
 
 @Component({

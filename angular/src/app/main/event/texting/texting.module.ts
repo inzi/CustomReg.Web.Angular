@@ -12,8 +12,8 @@ import { TimepickerModule } from 'ngx-bootstrap/timepicker';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
 
 import { TextingComponent } from './texting.component';
-import { TimezoneModalComponent } from './timezone-modal/timezone-modal.component';
 import { RecipientFilterSharedModule } from './shared/recipient-filter-shared.module';
+import { TimezoneModalModule } from '@app/main/event/shared/timezone-modal.module';
 
 @NgModule({
     imports: [
@@ -35,11 +35,11 @@ import { RecipientFilterSharedModule } from './shared/recipient-filter-shared.mo
         BsDatepickerModule.forRoot(),
         TimepickerModule.forRoot(),
         TooltipModule.forRoot(),
-        RecipientFilterSharedModule
+        RecipientFilterSharedModule,
+        TimezoneModalModule
     ],
     declarations: [
-        TextingComponent,
-        TimezoneModalComponent
+        TextingComponent
     ]
 })
 export class TextingModule { }
