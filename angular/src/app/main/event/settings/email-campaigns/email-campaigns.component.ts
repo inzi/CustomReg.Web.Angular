@@ -161,7 +161,7 @@ export class EmailCampaignComponent extends AppComponentBase implements OnInit {
 
     loadEmailCampaigns(): void {
         this.loading = true;
-        this._emailCampaignsService.getAll(this.event.id, null, 0, 1000)
+        this._emailCampaignsService.getAll(this.event.id, undefined, 0, 1000)
             .pipe(finalize(() => this.loading = false))
             .subscribe(result => {
                 this.emailCampaigns = result.items.sort((a, b) => {
